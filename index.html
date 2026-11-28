@@ -218,6 +218,27 @@
       animation: speechPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
+    /* Nube de sueños al dormir */
+    @keyframes dreamFloat {
+      0%, 100% { transform: translate(-50%, 0px); }
+      50% { transform: translate(-50%, -6px); }
+    }
+    @keyframes dreamIn {
+      0% { opacity: 0; transform: translate(-50%, 12px) scale(0.82); }
+      100% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+    }
+    .dream-bubble {
+      background: linear-gradient(155deg, rgba(255, 253, 250, 0.96) 0%, rgba(244, 238, 255, 0.96) 55%, rgba(255, 245, 224, 0.96) 100%);
+      border: 2.5px solid #D9C8F5;
+      box-shadow: 0 12px 30px rgba(74, 46, 118, 0.18), 0 0 0 4px rgba(255, 255, 255, 0.55) inset;
+      animation: dreamIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, dreamFloat 3.6s ease-in-out 0.45s infinite;
+    }
+    .dream-thought-dot {
+      background: rgba(255, 252, 255, 0.95);
+      border: 2px solid #D9C8F5;
+      box-shadow: 0 3px 8px rgba(74, 46, 118, 0.14);
+    }
+
     /* Notificaciones Toast */
     @keyframes toastIn {
       0% { opacity: 0; transform: translateY(-14px) scale(0.92); }
@@ -319,6 +340,20 @@
   <!-- Burbuja de diálogo de Pompompurin -->
   <div id="speech-bubble" class="hidden speech-bubble fixed z-30 pointer-events-none cozy-panel rounded-2xl px-3.5 py-1.5 text-xs sm:text-sm font-extrabold text-[#4A2618] max-w-[230px] text-center shadow-md">
     <span id="speech-text"></span>
+  </div>
+  <!-- Nube de sueños animada mientras Pompompurin duerme -->
+  <div id="dream-bubble" class="hidden dream-bubble fixed z-20 pointer-events-auto cursor-pointer rounded-[28px] p-2.5 w-[230px] sm:w-[258px] select-none" title="Toca la nube para espiar otro sueño de tu mascota">
+    <div class="flex items-center justify-between gap-1.5 px-1 mb-1.5">
+      <span id="dream-title" class="font-display font-bold text-[11px] sm:text-xs text-[#543782] truncate">💭 Soñando...</span>
+      <span class="px-1.5 py-0.5 rounded-full bg-[#EFE7FF] text-[#6A45A3] text-[9px] font-extrabold shrink-0">✨ Zzz</span>
+    </div>
+    <div class="rounded-2xl overflow-hidden border-2 border-[#E4D7FA] bg-[#FFFDF8] shadow-inner">
+      <canvas id="dream-canvas" width="232" height="104" class="block w-full h-[92px] sm:h-[104px]"></canvas>
+    </div>
+    <p id="dream-quote" class="mt-1.5 px-1 text-[11px] font-extrabold text-[#5D3B6E] text-center leading-snug italic"></p>
+    <!-- Bolitas de nube de pensamiento -->
+    <div class="dream-thought-dot absolute -bottom-3 left-1/2 -translate-x-5 w-3.5 h-3.5 rounded-full pointer-events-none"></div>
+    <div class="dream-thought-dot absolute -bottom-6 left-1/2 -translate-x-8 w-2.5 h-2.5 rounded-full pointer-events-none"></div>
   </div>
   <!-- Contenedor de notificaciones Toast y Logros -->
   <div id="toast-container" class="fixed top-28 sm:top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
@@ -2707,7 +2742,7 @@
         clickBonus: 950
       },
 
-      // === 9 PRENDAS DESBLOQUEABLES POR MINIJUEGOS (3 Victorias en cada Minijuego 🎮) ===
+      // === 12 PRENDAS VIP DESBLOQUEABLES POR MINIJUEGOS (3 Victorias + 🌟 Pudines Dorados) ===
       {
         id: 'head_berry_toque',
         slot: 'head',
@@ -2716,12 +2751,12 @@
         reqWins: 3,
         name: 'Toque Pastelero Fresa',
         icon: '🍰',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: gorro maestro con fresa glaseada.',
-        cost: 4200,
-        currency: 'puddings',
-        ppsBonus: 14,
-        clickBonus: 18
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: gorro maestro VIP con fresa glaseada.',
+        cost: 4,
+        currency: 'golden',
+        ppsBonus: 1800,
+        clickBonus: 65
       },
       {
         id: 'top_pastry_vest',
@@ -2731,12 +2766,12 @@
         reqWins: 3,
         name: 'Chaquetilla Maestra Pastelera',
         icon: '🧁',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: chaquetilla crema con botones dorados.',
-        cost: 7800,
-        currency: 'puddings',
-        ppsBonus: 26,
-        clickBonus: 28
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: chaquetilla crema VIP con botones dorados.',
+        cost: 6,
+        currency: 'golden',
+        ppsBonus: 4200,
+        clickBonus: 140
       },
       {
         id: 'shoes_chef_clogs',
@@ -2746,12 +2781,12 @@
         reqWins: 3,
         name: 'Zuecos Dulces de Cocina',
         icon: '🍮',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: zuecos redondeados caramelo con brillo.',
-        cost: 5600,
-        currency: 'puddings',
-        ppsBonus: 18,
-        clickBonus: 22
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: zuecos redondeados caramelo VIP con brillo.',
+        cost: 4,
+        currency: 'golden',
+        ppsBonus: 1800,
+        clickBonus: 65
       },
       {
         id: 'head_cyber_visor',
@@ -2761,12 +2796,12 @@
         reqWins: 3,
         name: 'Visor Cyber Neón',
         icon: '🎧',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: visor holográfico con antenitas LED.',
-        cost: 55000,
-        currency: 'puddings',
-        ppsBonus: 120,
-        clickBonus: 95
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: visor holográfico VIP con antenitas LED.',
+        cost: 6,
+        currency: 'golden',
+        ppsBonus: 32000,
+        clickBonus: 480
       },
       {
         id: 'top_cyber_jacket',
@@ -2776,12 +2811,12 @@
         reqWins: 3,
         name: 'Cazadora Cyber Pop LED',
         icon: '⚡',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: chaqueta futurista cian y magenta.',
-        cost: 110000,
-        currency: 'puddings',
-        ppsBonus: 240,
-        clickBonus: 165
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: chaqueta futurista VIP cian y magenta.',
+        cost: 9,
+        currency: 'golden',
+        ppsBonus: 78000,
+        clickBonus: 980
       },
       {
         id: 'shoes_cyber_kicks',
@@ -2791,12 +2826,12 @@
         reqWins: 3,
         name: 'Deportivas Cyber Neón',
         icon: '👟',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: zapatillas aerodinámicas con halo LED.',
-        cost: 78000,
-        currency: 'puddings',
-        ppsBonus: 170,
-        clickBonus: 125
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: zapatillas aerodinámicas VIP con halo LED.',
+        cost: 6,
+        currency: 'golden',
+        ppsBonus: 32000,
+        clickBonus: 480
       },
       {
         id: 'head_clock_hat',
@@ -2806,12 +2841,12 @@
         reqWins: 3,
         name: 'Chistera del Relojero',
         icon: '⏳',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: chistera índigo con engranajes dorados.',
-        cost: 380000,
-        currency: 'puddings',
-        ppsBonus: 650,
-        clickBonus: 420
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: chistera índigo VIP con engranajes dorados.',
+        cost: 8,
+        currency: 'golden',
+        ppsBonus: 150000,
+        clickBonus: 1200
       },
       {
         id: 'top_star_cloak',
@@ -2821,12 +2856,12 @@
         reqWins: 3,
         name: 'Capa Guardián del Tiempo',
         icon: '🕰️',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: capa astronómica con broche reloj de arena.',
-        cost: 750000,
-        currency: 'puddings',
-        ppsBonus: 1350,
-        clickBonus: 780
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: capa astronómica VIP con broche reloj de arena.',
+        cost: 12,
+        currency: 'golden',
+        ppsBonus: 340000,
+        clickBonus: 2500
       },
       {
         id: 'shoes_time_boots',
@@ -2836,12 +2871,12 @@
         reqWins: 3,
         name: 'Botas Cronos Doradas',
         icon: '✨',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: botines estelares con hebillas de reloj.',
-        cost: 520000,
-        currency: 'puddings',
-        ppsBonus: 920,
-        clickBonus: 560
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: botines estelares VIP con hebillas de reloj.',
+        cost: 8,
+        currency: 'golden',
+        ppsBonus: 150000,
+        clickBonus: 1200
       },
       {
         id: 'head_clover_beret',
@@ -2851,12 +2886,12 @@
         reqWins: 3,
         name: 'Boina Trébol de la Suerte',
         icon: '🍀',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: boina verde menta con trébol dorado.',
-        cost: 18000,
-        currency: 'puddings',
-        ppsBonus: 48,
-        clickBonus: 46
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: boina verde menta VIP con trébol dorado.',
+        cost: 5,
+        currency: 'golden',
+        ppsBonus: 8500,
+        clickBonus: 190
       },
       {
         id: 'top_lucky_cardigan',
@@ -2866,12 +2901,12 @@
         reqWins: 3,
         name: 'Cárdigan Bingo Fortuna',
         icon: '🎱',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: cárdigan crema y esmeralda con rombos dorados.',
-        cost: 34000,
-        currency: 'puddings',
-        ppsBonus: 92,
-        clickBonus: 80
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: cárdigan crema y esmeralda VIP con rombos dorados.',
+        cost: 7,
+        currency: 'golden',
+        ppsBonus: 20000,
+        clickBonus: 420
       },
       {
         id: 'shoes_lucky_sneakers',
@@ -2881,12 +2916,12 @@
         reqWins: 3,
         name: 'Zapatillas Trébol Doradas',
         icon: '✨',
-        style: 'Minijuego 🎮',
-        desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: deportivas redondeadas menta con broche trébol.',
-        cost: 24000,
-        currency: 'puddings',
-        ppsBonus: 65,
-        clickBonus: 58
+        style: 'Minijuego 🎮🌟',
+        desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: deportivas redondeadas menta VIP con broche trébol.',
+        cost: 5,
+        currency: 'golden',
+        ppsBonus: 8500,
+        clickBonus: 190
       }
     ];
 
@@ -3120,10 +3155,10 @@
         id: 'set_master_chef',
         name: 'Traje Maestro Pastelero',
         icon: '🍰',
-        desc: 'Desbloqueado con 3 victorias en Atrapa-Pudines: el máximo honor culinario de la casa.',
+        desc: 'Exclusivo 🌟 (3 victorias en Atrapa-Pudines): +55% puesto y +5,5% pasivo permanente en tu armario.',
         pieces: { head: 'head_berry_toque', top: 'top_pastry_vest', shoes: 'shoes_chef_clogs' },
-        bonusMult: 0.25,
-        exclusive: false,
+        bonusMult: 0.55,
+        exclusive: true,
         reqMinigame: 'catcher',
         reqWins: 3,
         speechLines: [
@@ -3136,10 +3171,10 @@
         id: 'set_cyber_idol',
         name: 'Traje Cyber Idol Neón',
         icon: '⚡',
-        desc: 'Desbloqueado con 3 victorias en Ritmo K-Pop: estilo futurista de concierto digital.',
+        desc: 'Exclusivo 🌟 (3 victorias en Ritmo K-Pop): +75% puesto y +7,5% pasivo permanente en tu armario.',
         pieces: { head: 'head_cyber_visor', top: 'top_cyber_jacket', shoes: 'shoes_cyber_kicks' },
-        bonusMult: 0.34,
-        exclusive: false,
+        bonusMult: 0.75,
+        exclusive: true,
         reqMinigame: 'rhythm',
         reqWins: 3,
         speechLines: [
@@ -3152,10 +3187,10 @@
         id: 'set_time_mage',
         name: 'Traje Guardián del Tiempo',
         icon: '⏳',
-        desc: 'Desbloqueado con 3 victorias en Memoria Dulce: controla el compás del caramelo.',
+        desc: 'Exclusivo 🌟 (3 victorias en Memoria Dulce): +90% puesto y +9% pasivo permanente en tu armario.',
         pieces: { head: 'head_clock_hat', top: 'top_star_cloak', shoes: 'shoes_time_boots' },
-        bonusMult: 0.44,
-        exclusive: false,
+        bonusMult: 0.90,
+        exclusive: true,
         reqMinigame: 'memory',
         reqWins: 3,
         speechLines: [
@@ -3168,10 +3203,10 @@
         id: 'set_lucky_bingo',
         name: 'Traje Suerte de Caramelo',
         icon: '🍀',
-        desc: 'Desbloqueado con 3 victorias en Bingo Dulce: ¡la buena fortuna siempre sonríe a tu cafetería!',
+        desc: 'Exclusivo 🌟 (3 victorias en Bingo Dulce): +65% puesto y +6,5% pasivo permanente en tu armario.',
         pieces: { head: 'head_clover_beret', top: 'top_lucky_cardigan', shoes: 'shoes_lucky_sneakers' },
-        bonusMult: 0.30,
-        exclusive: false,
+        bonusMult: 0.65,
+        exclusive: true,
         reqMinigame: 'bingo',
         reqWins: 3,
         speechLines: [
@@ -3904,6 +3939,27 @@
       }
     }
 
+    // Los trajes de minijuegos otorgan un 10% de su multiplicador de conjunto de forma pasiva y acumulable aunque NO se lleven puestos
+    const MINIGAME_PASSIVE_RATIO = 0.10;
+    function getMinigamePassiveBonusInfo(s = state) {
+      const activeSet = getActiveOutfitSet(s);
+      let totalPassiveMult = 0;
+      const ownedSets = [];
+      const activePassiveSets = [];
+      OUTFIT_SETS.forEach(set => {
+        if (!set.reqMinigame) return;
+        const pieces = Object.values(set.pieces);
+        if (pieces.every(pid => s.ownedClothes.includes(pid))) {
+          ownedSets.push(set);
+          if (!activeSet || activeSet.id !== set.id) {
+            totalPassiveMult += set.bonusMult * MINIGAME_PASSIVE_RATIO;
+            activePassiveSets.push(set);
+          }
+        }
+      });
+      return { totalPassiveMult, ownedSets, activePassiveSets };
+    }
+
     // Ganancias por toque escalan MÁS RÁPIDO que las pasivas para premiar el juego activo
     function getPetPower() {
       const whiskLvl = state.upgrades.whisk || 0;
@@ -3923,8 +3979,9 @@
       const rankMult = getCafeRank().ppsMult;
       const activeSet = getActiveOutfitSet();
       const setMult = activeSet ? (1 + activeSet.bonusMult) : 1;
+      const passiveMgMult = 1 + getMinigamePassiveBonusInfo().totalPassiveMult;
       const feverMult = feverTimeLeft > 0 ? 2.5 : 1.0;
-      return Math.max(2, Math.round((base + ppsSynergy) * getMoodTier().mult * rankMult * setMult * feverMult));
+      return Math.max(2, Math.round((base + ppsSynergy) * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult));
     }
 
     function getBasePPS() {
@@ -3956,8 +4013,9 @@
       const rankMult = getCafeRank().ppsMult;
       const activeSet = getActiveOutfitSet();
       const setMult = activeSet ? (1 + activeSet.bonusMult) : 1;
+      const passiveMgMult = 1 + getMinigamePassiveBonusInfo().totalPassiveMult;
       const feverMult = feverTimeLeft > 0 ? 2.5 : 1.0;
-      let pps = getBasePPS() * getMoodTier().mult * rankMult * setMult * feverMult;
+      let pps = getBasePPS() * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult;
       if (state.isNapping) {
         const pillowBonus = 1.30 + (state.upgrades.pillow || 0) * 0.20;
         pps *= pillowBonus;
@@ -9025,6 +9083,443 @@
       stepType();
     }
 
+    // =========================================================================
+    // SISTEMA DE SUEÑOS AL DORMIR (Nube con mini-escenas animadas + frases)
+    // =========================================================================
+    const elDreamBubble = document.getElementById('dream-bubble');
+    const elDreamTitle = document.getElementById('dream-title');
+    const elDreamQuote = document.getElementById('dream-quote');
+    const elDreamCanvas = document.getElementById('dream-canvas');
+    const dreamCtx = elDreamCanvas ? elDreamCanvas.getContext('2d') : null;
+
+    const DREAMS_CATALOG = [
+      {
+        id: 'pudding_rain',
+        title: '🍮 Lluvia de Pudines',
+        quotes: [
+          'Zzz... llueven pudines gigantes en paracaídas... ñam...',
+          'Mmm... atrapo uno de caramelo con la boina... zzz...',
+          'Zzz... ¡el cielo está lleno de flanes calentitos!...'
+        ]
+      },
+      {
+        id: 'cloud_flight',
+        title: '☁️ Volando en Nata',
+        quotes: [
+          'Zzz... esta nube sabe a nata montada... qué blandita...',
+          'Mmm... vuelo despacito entre estrellitas de azúcar... zzz...',
+          'Zzz... mis orejitas me sirven de alas... fiuuu...'
+        ]
+      },
+      {
+        id: 'moon_rocket',
+        title: '🚀 Luna de Flan',
+        quotes: [
+          'Zzz... despegando hacia la Luna de flan de huevo... 3, 2, 1...',
+          'Mmm... en el espacio los planetas son galletitas... zzz...',
+          'Zzz... capitán {name} aterrizando en el Mar de Caramelo...'
+        ]
+      },
+      {
+        id: 'kpop_stage',
+        title: '🎤 Concierto en las Nubes',
+        quotes: [
+          'Zzz... gracias público... ¡otra canción de caramelo!... ♪',
+          'Mmm... las luces brillan al ritmo de mis patitas... zzz...',
+          'Zzz... ¡baila conmigo bajo los focos pastel!... ✨'
+        ]
+      },
+      {
+        id: 'macaron_picnic',
+        title: '🎀 Picnic con Macaron',
+        quotes: [
+          'Zzz... qué rica la merienda en el prado con Macaron... 💕',
+          'Mmm... compartimos el último trocito de tarta... zzz...',
+          'Zzz... flores, té calentito y una siesta al sol... 🌸'
+        ]
+      },
+      {
+        id: 'caramel_castle',
+        title: '🏰 Castillo de Caramelo',
+        quotes: [
+          'Zzz... soy el rey del castillo de barquillo y miel... 👑',
+          'Mmm... el puente levadizo es de bizcocho tierno... zzz...',
+          'Zzz... bajo el arcoíris hay un cofre de pudines dorados...'
+        ]
+      },
+      {
+        id: 'golden_river',
+        title: '⛵ Río de Sirope Dorado',
+        quotes: [
+          'Zzz... remando despacito en mi barquito de galleta... ⛵',
+          'Mmm... las olas son de caramelo tibio y dulce... zzz...',
+          'Zzz... brisa suave y aroma a vainilla... qué paz...'
+        ]
+      },
+      {
+        id: 'bingo_jackpot',
+        title: '🎱 ¡BINGO Galáctico!',
+        quotes: [
+          'Zzz... ¡el 7! ¡el 14! ¡BINGO de pudin gigante!... 🍀',
+          'Mmm... todas las bolitas tienen dibujada mi boina... zzz...',
+          'Zzz... ¡premio gordo de siestas infinitas!... ✨'
+        ]
+      }
+    ];
+
+    const dreamState = {
+      active: false,
+      dreamIdx: 0,
+      switchTimer: 0,
+      renderAcc: 0,
+      whisperTimer: 6
+    };
+
+    function pickNextDream(playSoftCue = false) {
+      let nextIdx = Math.floor(Math.random() * DREAMS_CATALOG.length);
+      if (DREAMS_CATALOG.length > 1 && nextIdx === dreamState.dreamIdx) {
+        nextIdx = (nextIdx + 1) % DREAMS_CATALOG.length;
+      }
+      dreamState.dreamIdx = nextIdx;
+      dreamState.switchTimer = 11.5;
+      const d = DREAMS_CATALOG[nextIdx];
+      if (elDreamTitle) elDreamTitle.textContent = `💭 ${d.title}`;
+      const rawQuote = d.quotes[Math.floor(Math.random() * d.quotes.length)];
+      if (elDreamQuote) elDreamQuote.textContent = `"${rawQuote.replaceAll('{name}', getPetName())}"`;
+      if (playSoftCue && typeof audio !== 'undefined' && audio.playVoiceSyllable) {
+        audio.playVoiceSyllable('m', 'nap', 0.35, '');
+      }
+    }
+
+    function hideDreamBubble() {
+      dreamState.active = false;
+      if (elDreamBubble) elDreamBubble.classList.add('hidden');
+    }
+
+    function drawMiniPurinDream(ctx, x, y, s = 1, t = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      // Cuerpo amarillo mantequilla
+      ctx.fillStyle = '#FFE26A';
+      ctx.beginPath();
+      ctx.ellipse(0, 6, 13, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#6E3B23';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      // Orejitas flotantes
+      const earWave = Math.sin(t * 4.5) * 0.14;
+      ctx.save();
+      ctx.translate(-11, -1);
+      ctx.rotate(0.45 + earWave);
+      ctx.fillStyle = '#FFE26A';
+      ctx.beginPath(); ctx.ellipse(-2, 4, 4.2, 8.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      ctx.translate(11, -1);
+      ctx.rotate(-0.45 - earWave);
+      ctx.fillStyle = '#FFE26A';
+      ctx.beginPath(); ctx.ellipse(2, 4, 4.2, 8.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      // Boina marrón
+      ctx.fillStyle = '#6B341E';
+      ctx.beginPath(); ctx.ellipse(0, -6.5, 9.5, 4.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(-1.2, -12, 2.4, 4.5);
+      // Ojitos felices cerrados (^ ^)
+      ctx.strokeStyle = '#4A2618';
+      ctx.lineWidth = 1.7;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(-4.5, 2.5, 2.2, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.beginPath(); ctx.arc(4.5, 2.5, 2.2, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      // Mejillas rositas
+      ctx.fillStyle = 'rgba(255, 145, 165, 0.72)';
+      ctx.beginPath(); ctx.ellipse(-7.5, 5.5, 2.5, 1.6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(7.5, 5.5, 2.5, 1.6, 0, 0, Math.PI * 2); ctx.fill();
+      // Boquita :3
+      ctx.beginPath();
+      ctx.moveTo(-2.5, 5.2); ctx.quadraticCurveTo(-1.2, 7.2, 0, 5.5);
+      ctx.quadraticCurveTo(1.2, 7.2, 2.5, 5.2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawMiniPuddingDream(ctx, x, y, s = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      ctx.fillStyle = '#FFD966';
+      ctx.beginPath();
+      ctx.moveTo(-9, 7); ctx.lineTo(-6.5, -5); ctx.lineTo(6.5, -5); ctx.lineTo(9, 7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#7A3E1D';
+      ctx.beginPath();
+      ctx.ellipse(0, -4.8, 6.8, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawDreamScene(dreamId, t) {
+      if (!dreamCtx || !elDreamCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = elDreamCanvas.clientWidth || 232;
+      const cssH = elDreamCanvas.clientHeight || 104;
+      const targetW = Math.round(cssW * dpr);
+      const targetH = Math.round(cssH * dpr);
+      if (elDreamCanvas.width !== targetW || elDreamCanvas.height !== targetH) {
+        elDreamCanvas.width = targetW;
+        elDreamCanvas.height = targetH;
+      }
+      const ctx = dreamCtx;
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = cssW;
+      const H = cssH;
+
+      if (dreamId === 'pudding_rain') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#DCEEFF'); g.addColorStop(1, '#FFF5DF');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // Nubes suaves
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        for (let i = 0; i < 3; i++) {
+          const cx = ((t * 14 + i * 85) % (W + 60)) - 30;
+          const cy = 18 + (i % 2) * 14;
+          ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.arc(cx + 12, cy - 3, 14, 0, Math.PI * 2); ctx.arc(cx + 24, cy, 11, 0, Math.PI * 2); ctx.fill();
+        }
+        // Pudines cayendo en paracaídas
+        for (let i = 0; i < 4; i++) {
+          const px = 28 + i * 56 + Math.sin(t * 2 + i) * 8;
+          const py = ((t * 24 + i * 29) % (H + 28)) - 14;
+          ctx.strokeStyle = '#B87A4B'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(px - 8, py - 14); ctx.lineTo(px - 3, py - 4); ctx.moveTo(px + 8, py - 14); ctx.lineTo(px + 3, py - 4); ctx.stroke();
+          ctx.fillStyle = i % 2 === 0 ? '#FF9EBE' : '#A8E6CF';
+          ctx.beginPath(); ctx.arc(px, py - 14, 9, Math.PI, 0); ctx.fill();
+          drawMiniPuddingDream(ctx, px, py, 0.78);
+        }
+        drawMiniPurinDream(ctx, W * 0.5 + Math.sin(t * 2.2) * 16, H - 20 + Math.abs(Math.sin(t * 4)) * -4, 0.92, t);
+      } else if (dreamId === 'cloud_flight') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#E8D9FF'); g.addColorStop(0.55, '#FFDCEB'); g.addColorStop(1, '#FFF3D6');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // Estrellitas fugaces
+        for (let i = 0; i < 7; i++) {
+          const sx = (i * 37 + t * 22) % W;
+          const sy = 12 + (i * 19) % 45;
+          ctx.fillStyle = `rgba(255, 240, 145, ${0.5 + 0.5 * Math.sin(t * 5 + i)})`;
+          ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+        // Nube grande donde vuela Purin
+        const bob = Math.sin(t * 2.6) * 6;
+        const cx = W * 0.5;
+        const cy = H * 0.64 + bob;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(cx - 26, cy + 6, 16, 0, Math.PI * 2);
+        ctx.arc(cx - 6, cy + 2, 20, 0, Math.PI * 2);
+        ctx.arc(cx + 18, cy + 4, 18, 0, Math.PI * 2);
+        ctx.arc(cx + 34, cy + 8, 13, 0, Math.PI * 2);
+        ctx.fill();
+        drawMiniPurinDream(ctx, cx, cy - 12, 1.0, t);
+      } else if (dreamId === 'moon_rocket') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#1D184A'); g.addColorStop(1, '#433582');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // Estrellas
+        for (let i = 0; i < 18; i++) {
+          const sx = (i * 41) % W;
+          const sy = (i * 29) % H;
+          ctx.fillStyle = `rgba(255, 250, 210, ${0.35 + 0.65 * Math.abs(Math.sin(t * 3 + i))})`;
+          ctx.beginPath(); ctx.arc(sx, sy, (i % 2) ? 1.7 : 1.1, 0, Math.PI * 2); ctx.fill();
+        }
+        // Luna de flan gigante a la derecha
+        ctx.fillStyle = '#FFE484';
+        ctx.beginPath(); ctx.arc(W - 36, 36, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#8C431C';
+        ctx.beginPath(); ctx.arc(W - 36, 26, 22, Math.PI * 1.12, Math.PI * 1.88); ctx.fill();
+        // Cohete con Purin
+        const rx = 58 + Math.sin(t * 2) * 14;
+        const ry = H * 0.56 + Math.cos(t * 2.5) * 8;
+        ctx.save();
+        ctx.translate(rx, ry);
+        ctx.rotate(-0.35);
+        // Llama
+        ctx.fillStyle = (Math.floor(t * 12) % 2 === 0) ? '#FF9F43' : '#FFE066';
+        ctx.beginPath(); ctx.moveTo(-18, -5); ctx.lineTo(-32 - Math.sin(t * 25) * 4, 0); ctx.lineTo(-18, 5); ctx.closePath(); ctx.fill();
+        // Fuselaje
+        ctx.fillStyle = '#FFF9EC'; ctx.strokeStyle = '#6E3B23'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(0, 0, 20, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FF7EA5';
+        ctx.beginPath(); ctx.moveTo(14, -8); ctx.lineTo(26, 0); ctx.lineTo(14, 8); ctx.closePath(); ctx.fill();
+        // Ventanilla con Purin
+        ctx.fillStyle = '#A8E4FF'; ctx.beginPath(); ctx.arc(2, 0, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        drawMiniPurinDream(ctx, 2, 0, 0.36, t);
+        ctx.restore();
+      } else if (dreamId === 'kpop_stage') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#2B1B4D'); g.addColorStop(1, '#68348A');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // Focos cruzados
+        const a1 = Math.sin(t * 2.2) * 0.35;
+        ctx.save(); ctx.globalAlpha = 0.25;
+        ctx.fillStyle = '#FF7EC8';
+        ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(W * 0.5 + a1 * 80, H); ctx.lineTo(W * 0.5 + a1 * 80 + 40, H); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#6CF2FF';
+        ctx.beginPath(); ctx.moveTo(W - 22, 0); ctx.lineTo(W * 0.5 - a1 * 80 - 40, H); ctx.lineTo(W * 0.5 - a1 * 80, H); ctx.closePath(); ctx.fill();
+        ctx.restore();
+        // Escenario
+        ctx.fillStyle = '#FFE47A'; ctx.fillRect(24, H - 16, W - 48, 16);
+        ctx.fillStyle = '#FF90C8'; ctx.fillRect(24, H - 18, W - 48, 4);
+        // Notas musicales flotando
+        ctx.font = 'bold 14px sans-serif';
+        ['♪', '♫', '✨', '♪'].forEach((sym, i) => {
+          const nx = 34 + i * 52 + Math.sin(t * 3 + i) * 6;
+          const ny = 24 + Math.cos(t * 3.5 + i) * 8;
+          ctx.fillStyle = i % 2 === 0 ? '#FFE87A' : '#9BF6FF';
+          ctx.fillText(sym, nx, ny);
+        });
+        drawMiniPurinDream(ctx, W * 0.5, H - 31 - Math.abs(Math.sin(t * 5.2)) * 8, 0.95, t * 1.6);
+      } else if (dreamId === 'macaron_picnic') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#DFF6FF'); g.addColorStop(0.58, '#FFF9E3'); g.addColorStop(0.58, '#B8E994'); g.addColorStop(1, '#98D977');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // Mantel de cuadros rosa
+        ctx.fillStyle = '#FFE8F0'; ctx.fillRect(36, H - 30, W - 72, 22);
+        ctx.fillStyle = '#FFB6D0';
+        for (let x = 36; x < W - 36; x += 16) ctx.fillRect(x, H - 30, 8, 22);
+        // Purin + Macaron (conejita crema con lazo rosa)
+        drawMiniPurinDream(ctx, W * 0.36, H - 38, 0.85, t);
+        // Mini Macaron
+        ctx.save();
+        ctx.translate(W * 0.65, H - 36);
+        ctx.fillStyle = '#FFF3E4'; ctx.strokeStyle = '#7A4C38'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.ellipse(-5, -13, 3.2, 7, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(5, -13, 3.2, 7, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(0, 2, 10, 9.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FF7FA8';
+        ctx.beginPath(); ctx.arc(0, -7, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#4A2618';
+        ctx.beginPath(); ctx.arc(-3.5, 1, 1.3, 0, Math.PI * 2); ctx.arc(3.5, 1, 1.3, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        // Corazón flotando en medio
+        const hy = 26 + Math.sin(t * 3.2) * 5;
+        ctx.font = '16px sans-serif';
+        ctx.fillText('💖', W * 0.5 - 8, hy);
+        drawMiniPuddingDream(ctx, W * 0.5, H - 22, 0.72);
+      } else if (dreamId === 'caramel_castle') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#E3F2FF'); g.addColorStop(1, '#FFEBF4');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // Arcoíris pastel
+        const colors = ['#FF9AA2', '#FFD6A5', '#FDFFB6', '#CAFFBF', '#A0C4FF'];
+        colors.forEach((col, i) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(W * 0.5, H + 8, 86 - i * 4.2, Math.PI, 0); ctx.stroke();
+        });
+        // Castillo de caramelo flotante
+        const cy = Math.sin(t * 2) * 3;
+        ctx.save(); ctx.translate(W * 0.5, H * 0.62 + cy);
+        ctx.fillStyle = '#FFE4A3'; ctx.strokeStyle = '#8C5229'; ctx.lineWidth = 1.5;
+        ctx.fillRect(-30, -14, 60, 28); ctx.strokeRect(-30, -14, 60, 28);
+        ctx.fillRect(-40, -24, 16, 38); ctx.strokeRect(-40, -24, 16, 38);
+        ctx.fillRect(24, -24, 16, 38); ctx.strokeRect(24, -24, 16, 38);
+        ctx.fillStyle = '#FF8FB8';
+        ctx.beginPath(); ctx.moveTo(-42, -24); ctx.lineTo(-32, -40); ctx.lineTo(-22, -24); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(22, -24); ctx.lineTo(32, -40); ctx.lineTo(42, -24); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-14, -14); ctx.lineTo(0, -34); ctx.lineTo(14, -14); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#7A3E1D';
+        ctx.beginPath(); ctx.arc(0, 14, 9, Math.PI, 0); ctx.fill();
+        ctx.restore();
+      } else if (dreamId === 'golden_river') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#FFF1D6'); g.addColorStop(0.55, '#FFDAA3'); g.addColorStop(0.55, '#E89B3C'); g.addColorStop(1, '#C46D1B');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // Olas de caramelo
+        ctx.strokeStyle = 'rgba(255, 245, 200, 0.55)'; ctx.lineWidth = 2;
+        for (let r = 0; r < 3; r++) {
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 12) {
+            const y = H * 0.62 + r * 13 + Math.sin(x * 0.08 + t * 3 + r) * 3;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        // Barquito de galleta con Purin
+        const bx = W * 0.5 + Math.sin(t * 1.4) * 18;
+        const by = H * 0.58 + Math.sin(t * 3.2) * 3.5;
+        drawMiniPurinDream(ctx, bx, by - 14, 0.85, t);
+        ctx.fillStyle = '#D98C45'; ctx.strokeStyle = '#6E3B23'; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(bx - 28, by - 2); ctx.lineTo(bx + 28, by - 2); ctx.lineTo(bx + 18, by + 11); ctx.lineTo(bx - 18, by + 11);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        // bingo_jackpot
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#EEFDF4'); g.addColorStop(1, '#FFF6D6');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        const ballColors = ['#FF7EA5', '#6EC6FF', '#FFD166', '#8AE6A2', '#C59BFF'];
+        const nums = ['7', '14', '21', '9', '30'];
+        for (let i = 0; i < 5; i++) {
+          const bx = 28 + i * 44;
+          const by = H * 0.56 + Math.sin(t * 4.2 + i * 1.1) * 14;
+          ctx.fillStyle = ballColors[i];
+          ctx.beginPath(); ctx.arc(bx, by, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.arc(bx, by, 7.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#4A2618'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(nums[i], bx, by + 0.5);
+        }
+        ctx.fillStyle = '#2E7D32'; ctx.font = 'bold 14px Fredoka, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🍀 ¡BINGO DE CARAMELO! 🍀', W * 0.5, 20);
+      }
+      ctx.restore();
+    }
+
+    function updateDreamSystem(dt, elapsedSec) {
+      if (!elDreamBubble) return;
+      if (!state.isNapping) {
+        if (dreamState.active) hideDreamBubble();
+        return;
+      }
+      if (!dreamState.active) {
+        dreamState.active = true;
+        pickNextDream(false);
+        elDreamBubble.classList.remove('hidden');
+      }
+      dreamState.switchTimer -= dt;
+      if (dreamState.switchTimer <= 0) {
+        pickNextDream(true);
+      }
+      // Posicionar nube sobre y ligeramente a un lado de la cabecita sin tapar el HUD superior
+      const headPt = worldToScreen(new THREE.Vector3(purinRoot.position.x, purinRoot.position.y + 2.55, purinRoot.position.z));
+      const halfW = (elDreamBubble.offsetWidth || 240) * 0.5;
+      const bubbleH = elDreamBubble.offsetHeight || 175;
+      const safeX = Math.max(halfW + 10, Math.min(window.innerWidth - halfW - 10, headPt.x));
+      const minTop = window.innerWidth < 640 ? 118 : 92;
+      const safeY = Math.max(minTop, Math.min(window.innerHeight - bubbleH - 125, headPt.y - bubbleH - 18));
+      elDreamBubble.style.left = `${safeX}px`;
+      elDreamBubble.style.top = `${safeY}px`;
+
+      // Dibujar escena animada (~30fps)
+      dreamState.renderAcc += dt;
+      if (dreamState.renderAcc >= 0.033) {
+        dreamState.renderAcc = 0;
+        const d = DREAMS_CATALOG[dreamState.dreamIdx] || DREAMS_CATALOG[0];
+        drawDreamScene(d.id, elapsedSec);
+      }
+    }
+
+    if (elDreamBubble) {
+      elDreamBubble.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!state.isNapping) return;
+        pickNextDream(true);
+        state.mood = Math.min(100, state.mood + 1.5);
+        spawnFloatingPopup('💭✨', e.clientX, e.clientY - 10, '#6A45A3', 'text-base');
+      });
+    }
+
     function triggerPurinJoyHop(strength = 1.0) {
       purinAnim.squashVel = -8.0 * strength;
       purinAnim.hopVel = Math.max(purinAnim.hopVel, 4.35 * strength);
@@ -9428,6 +9923,7 @@
         showToast('🌙', `¡Dulces sueños, ${getPetName()}!`, 'Descansando suavemente para recuperar energía poco a poco...');
         checkAchievements();
       } else {
+        hideDreamBubble();
         audio.playWake();
         triggerPurinJoyHop(0.9);
         showPurinSpeech('wake');
@@ -10605,6 +11101,26 @@
         renderOutfitPreviewStrip();
 
         if (currentWardrobeFilter === 'sets') {
+          const mgPassiveInfo = getMinigamePassiveBonusInfo();
+          const totalMgSets = OUTFIT_SETS.filter(s => s.reqMinigame).length;
+          const passivePctText = (mgPassiveInfo.totalPassiveMult * 100).toFixed(1).replace('.', ',').replace(',0', '');
+          const passiveBanner = document.createElement('div');
+          passiveBanner.className = 'rounded-2xl border-2 border-[#D4C2F8] bg-gradient-to-r from-[#F5F0FF] via-[#FFF8E6] to-[#EEF8FF] p-2.5 flex items-center justify-between gap-2 shadow-sm';
+          passiveBanner.innerHTML = `
+            <div class="min-w-0">
+              <div class="font-display font-bold text-xs text-[#4C3285] flex items-center gap-1">
+                <span>🏆</span> Colección VIP de Minijuegos (${mgPassiveInfo.ownedSets.length}/${totalMgSets})
+              </div>
+              <p class="text-[10px] font-bold text-[#6E538D] leading-snug mt-0.5">
+                Los trajes de minijuegos (🌟) otorgan un <b>10% de su bono de forma pasiva</b> aunque no los lleves puestos.
+              </p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-xl ${mgPassiveInfo.totalPassiveMult > 0 ? 'bg-[#E3F9E5] text-[#1F6B2A] border border-[#9FE0A6]' : 'bg-white/80 text-[#7A6399] border border-[#DDD0F7]'} font-display font-bold text-[11px]">
+              ${mgPassiveInfo.totalPassiveMult > 0 ? `+${passivePctText}% pasivo ✨` : '+0% pasivo'}
+            </span>
+          `;
+          elShopList.appendChild(passiveBanner);
+
           OUTFIT_SETS.forEach(set => {
             const pHead = CLOTHES_CATALOG.find(c => c.id === set.pieces.head);
             const pTop = CLOTHES_CATALOG.find(c => c.id === set.pieces.top);
@@ -10620,14 +11136,15 @@
             const mgObj = set.reqMinigame ? MINIGAMES_CATALOG.find(m => m.id === set.reqMinigame) : null;
             const mgWins = set.reqMinigame ? ((state.minigameWins && state.minigameWins[set.reqMinigame]) || 0) : 99;
             const mgLocked = Boolean(set.reqMinigame) && mgWins < (set.reqWins || 3);
+            const setPassivePct = set.reqMinigame ? (set.bonusMult * MINIGAME_PASSIVE_RATIO * 100).toFixed(1).replace('.', ',').replace(',0', '') : null;
 
             const card = document.createElement('div');
             card.className = `border-2 rounded-2xl p-3 flex flex-col gap-2 shadow-sm ${
               isEquipped
                 ? 'bg-gradient-to-br from-[#FFF5F9] via-[#FFF9E3] to-[#F3F6FF] border-[#E8A5C2]'
-                : set.exclusive
-                  ? 'bg-gradient-to-br from-[#FFFDF2] to-[#FFF2C9] border-[#E8B949]'
-                  : (set.reqMinigame ? 'bg-gradient-to-br from-[#F4F8FF] to-[#F8F1FF] border-[#C4B5FD]' : 'bg-[#FFFDF7] border-[#EFE0C5]')
+                : set.reqMinigame
+                  ? 'bg-gradient-to-br from-[#F6F2FF] via-[#FFFBF0] to-[#FFF2C9] border-[#C9A8F5]'
+                  : (set.exclusive ? 'bg-gradient-to-br from-[#FFFDF2] to-[#FFF2C9] border-[#E8B949]' : 'bg-[#FFFDF7] border-[#EFE0C5]')
             }`;
 
             const piecesHtml = list.map(piece => {
@@ -10667,7 +11184,8 @@
                       <span class="font-display font-bold text-sm text-[#4A2618] leading-tight">${set.name}</span>
                       ${set.exclusive ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 Exclusivo</span>` : ''}
                       ${mgObj ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EDE7FF] text-[#4C3285] text-[9px] font-extrabold">🎮 ${mgObj.name} (${Math.min(mgWins, set.reqWins || 3)}/${set.reqWins || 3})</span>` : ''}
-                      <span class="px-1.5 py-0.5 rounded-md bg-[#FFE6F2] text-[#A62865] text-[9px] font-extrabold">+${Math.round(set.bonusMult * 100)}% 🍮/s</span>
+                      <span class="px-1.5 py-0.5 rounded-md bg-[#FFE6F2] text-[#A62865] text-[9px] font-extrabold">+${Math.round(set.bonusMult * 100)}% puesto</span>
+                      ${setPassivePct ? `<span class="px-1.5 py-0.5 rounded-md ${allOwned && !isEquipped ? 'bg-[#DFF9E3] text-[#1E6B29]' : 'bg-[#EFE7FF] text-[#5B3B96]'} text-[9px] font-extrabold">${allOwned && !isEquipped ? '✨ ' : ''}+${setPassivePct}% pasivo</span>` : ''}
                     </div>
                     <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${set.desc}</p>
                   </div>
@@ -13019,6 +13537,9 @@
           elSpeechBubble.classList.add('hidden');
         }
       }
+
+      // Nube de sueños animada mientras duerme
+      updateDreamSystem(dt, elapsed);
 
       // 5. Animación de comer pudin a bocaditos o mover la boquita al hablar
       if (activeFeedPudding) {
