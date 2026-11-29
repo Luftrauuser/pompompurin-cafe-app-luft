@@ -10650,32 +10650,42 @@
       if (code === 'unavailable' || code === 'auth/network-request-failed') {
         return 'No se pudo contactar con Firebase por un problema de red. Guardado local activo.';
       }
-      return 'No se pudo sincronizar con Firebase en este momento. Tu progreso sigue seguro en este dispositivo.';
+      const codeSuffix = code ? ` (${code})` : '';
+      return `No se pudo sincronizar con Firebase en este momento${codeSuffix}. Tu progreso sigue seguro en este dispositivo.`;
     }
 
     function serializeStateForSave() {
       const now = Date.now();
       state.lastSavedAt = now;
+
+      const cleanLayout = {};
+      if (state.roomLayout && typeof state.roomLayout === 'object') {
+        Object.keys(state.roomLayout).forEach((k) => {
+          const v = state.roomLayout[k];
+          if (v && Number.isFinite(Number(v.x)) && Number.isFinite(Number(v.z))) {
+            cleanLayout[k] = {
+              x: Number(v.x),
+              z: Number(v.z),
+              ry: Number.isFinite(Number(v.ry)) ? Number(v.ry) : 0
+            };
+          }
+        });
+      }
+
+      const rawDaily = (state.daily && typeof state.daily === 'object') ? state.daily : createDefaultState().daily;
+      const cleanMissionProg = {};
+      if (rawDaily.missionProgress && typeof rawDaily.missionProgress === 'object') {
+        Object.keys(rawDaily.missionProgress).forEach((k) => {
+          cleanMissionProg[k] = Math.max(0, Math.floor(Number(rawDaily.missionProgress[k]) || 0));
+        });
+      }
+
       return {
         petName: typeof state.petName === 'string' ? state.petName.trim().slice(0, 18) : '',
         puddings: Number.isFinite(state.puddings) ? state.puddings : 0,
         totalEarned: Number.isFinite(state.totalEarned) ? state.totalEarned : 0,
         goldenCurrency: Math.max(0, Math.floor(Number(state.goldenCurrency) || 0)),
         totalGoldenCurrencyEarned: Math.max(0, Math.floor(Number(state.totalGoldenCurrencyEarned) || 0)),
-        diamondCurrency: Math.max(0, Math.floor(Number(state.diamondCurrency) || 0)),
-        totalDiamondCurrencyEarned: Math.max(0, Math.floor(Number(state.totalDiamondCurrencyEarned) || 0)),
-        cheatDiamondGiven: Boolean(state.cheatDiamondGiven),
-        lampOn: state.lampOn !== false,
-        neonOn: state.neonOn !== false,
-        roomLayout: (state.roomLayout && typeof state.roomLayout === 'object') ? { ...state.roomLayout } : {},
-        daily: (state.daily && typeof state.daily === 'object') ? {
-          streak: Math.max(0, Math.floor(Number(state.daily.streak) || 0)),
-          lastLoginClaimDate: typeof state.daily.lastLoginClaimDate === 'string' ? state.daily.lastLoginClaimDate : '',
-          missionDate: typeof state.daily.missionDate === 'string' ? state.daily.missionDate : '',
-          missionProgress: (state.daily.missionProgress && typeof state.daily.missionProgress === 'object') ? { ...state.daily.missionProgress } : {},
-          missionClaimed: Array.isArray(state.daily.missionClaimed) ? [...state.daily.missionClaimed] : [],
-          allBonusClaimed: Boolean(state.daily.allBonusClaimed)
-        } : createDefaultState().daily,
         claimedRankLevel: Math.max(1, Math.floor(Number(state.claimedRankLevel) || 1)),
         feverProgress: Math.max(0, Math.min(99, Math.floor(Number(state.feverProgress) || 0))),
         totalPets: Math.floor(Number(state.totalPets) || 0),
@@ -10735,7 +10745,23 @@
           memory: Math.max(0, Math.floor(Number(state.minigameWins?.memory) || 0)),
           bingo: Math.max(0, Math.floor(Number(state.minigameWins?.bingo) || 0))
         },
-        debugInfinite: Boolean(state.debugInfinite),
+        extras: {
+          diamondCurrency: Math.max(0, Math.floor(Number(state.diamondCurrency) || 0)),
+          totalDiamondCurrencyEarned: Math.max(0, Math.floor(Number(state.totalDiamondCurrencyEarned) || 0)),
+          cheatDiamondGiven: Boolean(state.cheatDiamondGiven),
+          lampOn: state.lampOn !== false,
+          neonOn: state.neonOn !== false,
+          roomLayout: cleanLayout,
+          daily: {
+            streak: Math.max(0, Math.floor(Number(rawDaily.streak) || 0)),
+            lastLoginClaimDate: typeof rawDaily.lastLoginClaimDate === 'string' ? rawDaily.lastLoginClaimDate : '',
+            missionDate: typeof rawDaily.missionDate === 'string' ? rawDaily.missionDate : '',
+            missionProgress: cleanMissionProg,
+            missionClaimed: Array.isArray(rawDaily.missionClaimed) ? rawDaily.missionClaimed.map(String) : [],
+            allBonusClaimed: Boolean(rawDaily.allBonusClaimed)
+          },
+          debugInfinite: Boolean(state.debugInfinite)
+        },
         lastSavedAt: now
       };
     }
@@ -11095,6 +11121,20 @@
 
       const rawMg = (parsed.minigameWins && typeof parsed.minigameWins === 'object') ? parsed.minigameWins : {};
 
+      const rawExtras = (parsed.extras && typeof parsed.extras === 'object') ? parsed.extras : {};
+      const srcDiamond = rawExtras.diamondCurrency !== undefined ? rawExtras.diamondCurrency : parsed.diamondCurrency;
+      const srcTotalDiamond = rawExtras.totalDiamondCurrencyEarned !== undefined ? rawExtras.totalDiamondCurrencyEarned : parsed.totalDiamondCurrencyEarned;
+      const srcCheatDiamond = rawExtras.cheatDiamondGiven !== undefined ? rawExtras.cheatDiamondGiven : parsed.cheatDiamondGiven;
+      const srcLampOn = rawExtras.lampOn !== undefined ? rawExtras.lampOn : parsed.lampOn;
+      const srcNeonOn = rawExtras.neonOn !== undefined ? rawExtras.neonOn : parsed.neonOn;
+      const srcLayout = (rawExtras.roomLayout && typeof rawExtras.roomLayout === 'object')
+        ? rawExtras.roomLayout
+        : ((parsed.roomLayout && typeof parsed.roomLayout === 'object') ? parsed.roomLayout : {});
+      const srcDaily = (rawExtras.daily && typeof rawExtras.daily === 'object')
+        ? rawExtras.daily
+        : ((parsed.daily && typeof parsed.daily === 'object') ? parsed.daily : null);
+      const srcDebug = rawExtras.debugInfinite !== undefined ? rawExtras.debugInfinite : parsed.debugInfinite;
+
       state = {
         ...defaults,
         petName: typeof parsed.petName === 'string' ? parsed.petName.trim().slice(0, 18) : '',
@@ -11102,19 +11142,19 @@
         totalEarned,
         goldenCurrency,
         totalGoldenCurrencyEarned,
-        diamondCurrency: Math.max(0, Math.floor(Number(parsed.diamondCurrency) || 0)),
-        totalDiamondCurrencyEarned: Math.max(0, Math.floor(Number(parsed.totalDiamondCurrencyEarned) || Number(parsed.diamondCurrency) || 0)),
-        cheatDiamondGiven: Boolean(parsed.cheatDiamondGiven),
-        lampOn: parsed.lampOn !== false,
-        neonOn: parsed.neonOn !== false,
-        roomLayout: (parsed.roomLayout && typeof parsed.roomLayout === 'object') ? { ...parsed.roomLayout } : {},
-        daily: (parsed.daily && typeof parsed.daily === 'object') ? {
-          streak: Math.max(0, Math.floor(Number(parsed.daily.streak) || 0)),
-          lastLoginClaimDate: typeof parsed.daily.lastLoginClaimDate === 'string' ? parsed.daily.lastLoginClaimDate : '',
-          missionDate: typeof parsed.daily.missionDate === 'string' ? parsed.daily.missionDate : '',
-          missionProgress: (parsed.daily.missionProgress && typeof parsed.daily.missionProgress === 'object') ? { ...parsed.daily.missionProgress } : {},
-          missionClaimed: Array.isArray(parsed.daily.missionClaimed) ? [...parsed.daily.missionClaimed] : [],
-          allBonusClaimed: Boolean(parsed.daily.allBonusClaimed)
+        diamondCurrency: Math.max(0, Math.floor(Number(srcDiamond) || 0)),
+        totalDiamondCurrencyEarned: Math.max(0, Math.floor(Number(srcTotalDiamond) || Number(srcDiamond) || 0)),
+        cheatDiamondGiven: Boolean(srcCheatDiamond),
+        lampOn: srcLampOn !== false,
+        neonOn: srcNeonOn !== false,
+        roomLayout: { ...srcLayout },
+        daily: srcDaily ? {
+          streak: Math.max(0, Math.floor(Number(srcDaily.streak) || 0)),
+          lastLoginClaimDate: typeof srcDaily.lastLoginClaimDate === 'string' ? srcDaily.lastLoginClaimDate : '',
+          missionDate: typeof srcDaily.missionDate === 'string' ? srcDaily.missionDate : '',
+          missionProgress: (srcDaily.missionProgress && typeof srcDaily.missionProgress === 'object') ? { ...srcDaily.missionProgress } : {},
+          missionClaimed: Array.isArray(srcDaily.missionClaimed) ? [...srcDaily.missionClaimed] : [],
+          allBonusClaimed: Boolean(srcDaily.allBonusClaimed)
         } : defaults.daily,
         claimedRankLevel: Math.max(1, Math.floor(Number(parsed.claimedRankLevel) || 1)),
         feverProgress: Math.max(0, Math.min(99, Math.floor(Number(parsed.feverProgress) || 0))),
@@ -11175,7 +11215,7 @@
           memory: Math.max(0, Math.floor(Number(rawMg.memory) || 0)),
           bingo: Math.max(0, Math.floor(Number(rawMg.bingo) || 0))
         },
-        debugInfinite: Boolean(parsed.debugInfinite),
+        debugInfinite: Boolean(srcDebug),
         lastSavedAt: loadedTs
       };
 
