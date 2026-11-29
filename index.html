@@ -351,20 +351,26 @@
   <div id="speech-bubble" class="hidden speech-bubble fixed z-30 pointer-events-none cozy-panel rounded-2xl px-3.5 py-1.5 text-xs sm:text-sm font-extrabold text-[#4A2618] max-w-[230px] text-center shadow-md">
     <span id="speech-text"></span>
   </div>
-  <!-- Nube de sueños animada mientras Pompompurin duerme -->
-  <div id="dream-bubble" class="hidden dream-bubble fixed z-20 pointer-events-auto cursor-pointer rounded-[28px] p-2.5 w-[230px] sm:w-[258px] select-none" title="Toca la nube para espiar otro sueño de tu mascota">
-    <div class="flex items-center justify-between gap-1.5 px-1 mb-1.5">
-      <span id="dream-title" class="font-display font-bold text-[11px] sm:text-xs text-[#543782] truncate">💭 Soñando...</span>
-      <span class="px-1.5 py-0.5 rounded-full bg-[#EFE7FF] text-[#6A45A3] text-[9px] font-extrabold shrink-0">✨ Zzz</span>
+  <!-- Nube de sueños animada mientras Pompompurin duerme (compacta y ocultable) -->
+  <div id="dream-bubble" class="hidden dream-bubble fixed z-20 pointer-events-auto cursor-pointer rounded-[24px] p-2 w-[192px] sm:w-[228px] select-none" title="Toca la nube para espiar otro sueño de tu mascota">
+    <div class="flex items-center justify-between gap-1 px-1 mb-1">
+      <span id="dream-title" class="font-display font-bold text-[10px] sm:text-[11px] text-[#543782] truncate">💭 Soñando...</span>
+      <button id="btn-hide-dream" type="button" class="w-5 h-5 rounded-full bg-[#EFE7FF] hover:bg-[#E0D2FF] text-[#5B3B96] text-[10px] font-extrabold flex items-center justify-center shrink-0" title="Ocultar nube de sueño">✕</button>
     </div>
-    <div class="rounded-2xl overflow-hidden border-2 border-[#E4D7FA] bg-[#FFFDF8] shadow-inner">
-      <canvas id="dream-canvas" width="232" height="104" class="block w-full h-[92px] sm:h-[104px]"></canvas>
+    <div class="rounded-xl overflow-hidden border-2 border-[#E4D7FA] bg-[#FFFDF8] shadow-inner">
+      <canvas id="dream-canvas" width="212" height="84" class="block w-full h-[72px] sm:h-[86px]"></canvas>
     </div>
-    <p id="dream-quote" class="mt-1.5 px-1 text-[11px] font-extrabold text-[#5D3B6E] text-center leading-snug italic"></p>
-    <!-- Bolitas de nube de pensamiento -->
-    <div class="dream-thought-dot absolute -bottom-3 left-1/2 -translate-x-5 w-3.5 h-3.5 rounded-full pointer-events-none"></div>
-    <div class="dream-thought-dot absolute -bottom-6 left-1/2 -translate-x-8 w-2.5 h-2.5 rounded-full pointer-events-none"></div>
+    <p id="dream-quote" class="mt-1 px-0.5 text-[10px] font-extrabold text-[#5D3B6E] text-center leading-tight italic"></p>
+    <!-- Bolitas de nube de pensamiento (se ocultan cuando va anclada abajo) -->
+    <div id="dream-dots-wrap" class="pointer-events-none">
+      <div class="dream-thought-dot absolute -bottom-2.5 left-1/2 -translate-x-4 w-3 h-3 rounded-full"></div>
+      <div class="dream-thought-dot absolute -bottom-5 left-1/2 -translate-x-7 w-2 h-2 rounded-full"></div>
+    </div>
   </div>
+  <!-- Píldora discreta para volver a mostrar el sueño si el jugador lo ocultó -->
+  <button id="dream-restore-pill" type="button" class="hidden fixed bottom-36 sm:bottom-40 right-3 z-20 cozy-panel rounded-full px-3 py-1.5 border-2 border-[#D4C2F8] bg-[#F7F2FF]/95 text-[#543782] font-display font-bold text-[11px] shadow-md flex items-center gap-1 hover:scale-105 transition">
+    <span>💭</span><span>Ver sueño</span>
+  </button>
   <!-- Contenedor de notificaciones Toast y Logros -->
   <div id="toast-container" class="fixed top-28 sm:top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
 
@@ -9438,6 +9444,7 @@
       });
 
       syncBuilderFurnitureVisual();
+      if (typeof syncTabletopHeights === 'function') syncTabletopHeights();
     }
 
     // =========================================================================
@@ -10011,28 +10018,62 @@
       ctx.restore();
     }
 
+    const elDreamRestorePill = document.getElementById('dream-restore-pill');
+    const elDreamDotsWrap = document.getElementById('dream-dots-wrap');
+    const elBtnHideDream = document.getElementById('btn-hide-dream');
+    const elTopHeader = document.querySelector('header');
+    let dreamHiddenByUser = false;
+
     function updateDreamSystem(dt, elapsedSec) {
       if (!elDreamBubble) return;
       if (!state.isNapping) {
         if (dreamState.active) hideDreamBubble();
+        if (elDreamRestorePill) elDreamRestorePill.classList.add('hidden');
         return;
       }
       if (!dreamState.active) {
         dreamState.active = true;
         pickNextDream(false);
-        elDreamBubble.classList.remove('hidden');
       }
+      if (dreamHiddenByUser) {
+        elDreamBubble.classList.add('hidden');
+        if (elDreamRestorePill) elDreamRestorePill.classList.remove('hidden');
+        return;
+      }
+      if (elDreamRestorePill) elDreamRestorePill.classList.add('hidden');
+      elDreamBubble.classList.remove('hidden');
+
       dreamState.switchTimer -= dt;
       if (dreamState.switchTimer <= 0) {
         pickNextDream(true);
       }
-      // Posicionar nube sobre y ligeramente a un lado de la cabecita sin tapar el HUD superior
-      const headPt = worldToScreen(new THREE.Vector3(purinRoot.position.x, purinRoot.position.y + 2.55, purinRoot.position.z));
-      const halfW = (elDreamBubble.offsetWidth || 240) * 0.5;
-      const bubbleH = elDreamBubble.offsetHeight || 175;
-      const safeX = Math.max(halfW + 10, Math.min(window.innerWidth - halfW - 10, headPt.x));
-      const minTop = window.innerWidth < 640 ? 118 : 92;
-      const safeY = Math.max(minTop, Math.min(window.innerHeight - bubbleH - 125, headPt.y - bubbleH - 18));
+
+      // Evitar SIEMPRE solapar el HUD superior (necesidades) y la barra inferior
+      const headerBottom = elTopHeader ? Math.ceil(elTopHeader.getBoundingClientRect().bottom) : 160;
+      const halfW = (elDreamBubble.offsetWidth || 200) * 0.5;
+      const bubbleH = elDreamBubble.offsetHeight || 142;
+      const bottomSafeLimit = window.innerHeight - bubbleH - 148;
+      const headPt = worldToScreen(new THREE.Vector3(purinRoot.position.x, purinRoot.position.y + 2.45, purinRoot.position.z));
+      const idealTop = headPt.y - bubbleH - 16;
+
+      let safeX = Math.max(halfW + 10, Math.min(window.innerWidth - halfW - 10, headPt.x));
+      let safeY = idealTop;
+      let dockedBottom = false;
+
+      if (idealTop < headerBottom + 8) {
+        // Si en móvil no cabe por encima sin pisar las barras de necesidades, anclar limpia abajo
+        if (bottomSafeLimit >= headerBottom + 8) {
+          safeX = window.innerWidth < 640 ? (window.innerWidth - halfW - 10) : safeX;
+          safeY = bottomSafeLimit;
+          dockedBottom = true;
+        } else {
+          safeY = Math.max(headerBottom + 8, Math.min(bottomSafeLimit, idealTop));
+        }
+      } else {
+        safeY = Math.min(bottomSafeLimit, idealTop);
+      }
+
+      if (elDreamDotsWrap) elDreamDotsWrap.classList.toggle('hidden', dockedBottom);
       elDreamBubble.style.left = `${safeX}px`;
       elDreamBubble.style.top = `${safeY}px`;
 
@@ -10045,8 +10086,27 @@
       }
     }
 
+    if (elBtnHideDream) {
+      elBtnHideDream.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dreamHiddenByUser = true;
+        if (elDreamBubble) elDreamBubble.classList.add('hidden');
+        if (state.isNapping && elDreamRestorePill) elDreamRestorePill.classList.remove('hidden');
+        audio.playUiClick();
+      });
+    }
+    if (elDreamRestorePill) {
+      elDreamRestorePill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dreamHiddenByUser = false;
+        elDreamRestorePill.classList.add('hidden');
+        if (state.isNapping && elDreamBubble) elDreamBubble.classList.remove('hidden');
+        audio.playUiClick();
+      });
+    }
     if (elDreamBubble) {
       elDreamBubble.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('#btn-hide-dream')) return;
         e.stopPropagation();
         if (!state.isNapping) return;
         pickNextDream(true);
@@ -10548,6 +10608,40 @@
       return list;
     }
 
+    function resolveTabletopSurfaceY(x, z) {
+      let bestY = 0.02;
+      // 1. Mesita Café clásica
+      if (tableGroup && tableGroup.visible) {
+        if (Math.hypot(x - tableGroup.position.x, z - tableGroup.position.z) <= 0.78) {
+          bestY = Math.max(bestY, 0.73);
+        }
+      }
+      // 2. Superficies construibles (encimeras, mesas, isla, escritorio, mesillas)
+      const surfaceDefs = {
+        k_dining_table: { r: 0.85, y: 0.83 },
+        k_counter: { r: 0.58, y: 0.98 },
+        k_island: { r: 0.94, y: 1.01 },
+        l_coffee_table: { r: 0.65, y: 0.46 },
+        d_desk: { r: 0.72, y: 0.83 },
+        d_nightstand: { r: 0.38, y: 0.60 }
+      };
+      for (const entry of placedBuilderMeshes.values()) {
+        if (!entry.obj || !entry.obj.visible) continue;
+        const surf = surfaceDefs[entry.itemId];
+        if (!surf) continue;
+        if (Math.hypot(x - entry.obj.position.x, z - entry.obj.position.z) <= surf.r) {
+          bestY = Math.max(bestY, surf.y);
+        }
+      }
+      return bestY;
+    }
+
+    function syncTabletopHeights() {
+      if (giantPudding && giantPudding.visible) {
+        giantPudding.position.y = resolveTabletopSurfaceY(giantPudding.position.x, giantPudding.position.z);
+      }
+    }
+
     function applyRoomLayout() {
       ensureHouseDefaults();
       const tier = getRoomExpansionTier();
@@ -10573,6 +10667,7 @@
         roomLampShadeMat.emissiveIntensity = state.lampOn !== false ? 0.72 : 0.04;
       }
       syncUnlockablesVisual();
+      syncTabletopHeights();
     }
 
     const INTERACTIVE_FRIENDS = [
@@ -11091,6 +11186,7 @@
           if (rad > maxR) { nx = (nx / rad) * maxR; nz = (nz / rad) * maxR; }
           draggingFurniture.obj.position.x = nx;
           draggingFurniture.obj.position.z = nz;
+          syncTabletopHeights();
         }
         return;
       }
