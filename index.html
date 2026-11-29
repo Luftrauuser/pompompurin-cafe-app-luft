@@ -983,7 +983,7 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between gap-2">
           <span class="font-display font-bold text-sm text-[#4A2618]">✨ 3 Misiones de Hoy</span>
-          <span id="daily-all-bonus-pill" class="px-2.5 py-0.5 rounded-full bg-[#E3F5FF] text-[#174A85] border border-[#96CCF8] text-[10px] font-extrabold">3/3 = +2 💎 extra</span>
+          <span id="daily-all-bonus-pill" class="px-2.5 py-0.5 rounded-full bg-[#E3F5FF] text-[#174A85] border border-[#96CCF8] text-[10px] font-extrabold">3/3 = +1 💎</span>
         </div>
         <div id="daily-missions-list" class="space-y-2"></div>
       </div>
@@ -2014,7 +2014,7 @@
         name: 'Lámpara Araña Imperial',
         icon: '👑',
         desc: 'Exclusiva de Pudines Dorados: araña dorada con cristales flotantes. (+45k 🍮/s)',
-        cost: 12,
+        cost: 28,
         currency: 'golden',
         ppsBonus: 45000
       },
@@ -2023,7 +2023,7 @@
         name: 'Macaron, la Novia de Purin 💕',
         icon: '💖',
         desc: 'Compañera VIP exclusiva: acompaña a tu mascota con corazoncitos 3D y reduce un 55% la pérdida de Energía mientras no juegas (+85k 🍮/s).',
-        cost: 35,
+        cost: 75,
         currency: 'golden',
         ppsBonus: 85000,
         offlineEnergyMult: 0.45
@@ -2037,7 +2037,7 @@
       { id: 'music_musicbox', name: 'Cajita de Música Dulce', icon: '🎠', desc: 'Vals tierno de campanitas para siestas y noches acogedoras.', cost: 14000, currency: 'puddings' },
       { id: 'music_kpop', name: 'Seúl Pop & Dance K-Pop', icon: '🎤', desc: 'Ritmo energético con bajo pop y sintetizador brillante de escenario.', cost: 120000, currency: 'puddings' },
       { id: 'music_retro', name: 'Arcade 8-Bit Chiptune', icon: '🕹️', desc: 'Melodía retro chispeante inspirada en recreativas clásicas.', cost: 1200000, currency: 'puddings' },
-      { id: 'music_royal', name: 'Vals Real del Caramelo VIP', icon: '👑', desc: 'Edición exclusiva de Pudines Dorados: arpa y cuerdas majestuosas.', cost: 6, currency: 'golden' }
+      { id: 'music_royal', name: 'Vals Real del Caramelo VIP', icon: '👑', desc: 'Edición exclusiva de Pudines Dorados: arpa y cuerdas majestuosas.', cost: 15, currency: 'golden' }
     ];
 
     // Fondos Editables 3D: Papel de Pared, Suelo y Ventana
@@ -2047,7 +2047,7 @@
       { id: 'wall_matcha', name: 'Té Matcha & Cuadros', icon: '🍵', desc: 'Cuadros vichy verde matcha con molduras de madera cálida.', cost: 18000, currency: 'puddings', bg: '#E7F3D8', stripe: '#D3E8BC', accent: '#A8CC86', pattern: 'gingham', curtain: '#F6E7C8', trim: '#5B6E43' },
       { id: 'wall_sky', name: 'Nubes de Algodón', icon: '☁️', desc: 'Cielo azul pastel lleno de nubecitas esponjosas.', cost: 140000, currency: 'puddings', bg: '#DFF2FF', stripe: '#C6E6FF', accent: '#FFFFFF', pattern: 'clouds', curtain: '#FFF4C7', trim: '#4F779E' },
       { id: 'wall_kpop', name: 'Estudio Neón Seúl', icon: '🎤', desc: 'Papel lila estrellado con destellos pop para conciertos.', cost: 1600000, currency: 'puddings', bg: '#EAE0FF', stripe: '#D8C5FF', accent: '#FF70C6', pattern: 'stars', curtain: '#C59BFF', trim: '#5C3A8C' },
-      { id: 'wall_royal', name: 'Salón Real Dorado VIP', icon: '👑', desc: 'Exclusivo 🌟: papel marfil con rombos y destellos de oro.', cost: 7, currency: 'golden', bg: '#FFF7E0', stripe: '#F8E3A3', accent: '#E6AF2E', pattern: 'diamonds', curtain: '#D94B6A', trim: '#9B6514' }
+      { id: 'wall_royal', name: 'Salón Real Dorado VIP', icon: '👑', desc: 'Exclusivo 🌟: papel marfil con rombos y destellos de oro.', cost: 18, currency: 'golden', bg: '#FFF7E0', stripe: '#F8E3A3', accent: '#E6AF2E', pattern: 'diamonds', curtain: '#D94B6A', trim: '#9B6514' }
     ];
 
     const FLOOR_CATALOG = [
@@ -2055,7 +2055,7 @@
       { id: 'floor_checker', name: 'Damero Cafetería Retro', icon: '🏁', desc: 'Baldosas crema y caramelo estilo pastelería clásica.', cost: 2800, currency: 'puddings', c1: '#FFF3DC', c2: '#D9A77A', line: '#C49062', pattern: 'checker' },
       { id: 'floor_pinkwood', name: 'Madera Cerezo Pastel', icon: '🌸', desc: 'Tablones suaves rosados con veta satinada.', cost: 35000, currency: 'puddings', c1: '#F4C6D2', c2: '#E7B1C0', line: '#D193A5', pattern: 'planks' },
       { id: 'floor_tatami', name: 'Tatami Japonés Zen', icon: '🎋', desc: 'Esteras de tatami tradicional con ribete verde bosque.', cost: 320000, currency: 'puddings', c1: '#DCE3B3', c2: '#CED7A0', line: '#566E45', pattern: 'tatami' },
-      { id: 'floor_marble', name: 'Mármol Blanco y Oro VIP', icon: '✨', desc: 'Exclusivo 🌟: baldosas de mármol brillante con vetas doradas.', cost: 6, currency: 'golden', c1: '#FFFDF8', c2: '#F6EFE0', line: '#E2BA58', pattern: 'marble' }
+      { id: 'floor_marble', name: 'Mármol Blanco y Oro VIP', icon: '✨', desc: 'Exclusivo 🌟: baldosas de mármol brillante con vetas doradas.', cost: 16, currency: 'golden', c1: '#FFFDF8', c2: '#F6EFE0', line: '#E2BA58', pattern: 'marble' }
     ];
 
     const WINDOW_CATALOG = [
@@ -2063,7 +2063,7 @@
       { id: 'win_sunset', name: 'Atardecer Caramelo', icon: '🌇', desc: 'Cielo melocotón y rosado con sol poniente dorado.', cost: 3500, currency: 'puddings', theme: 'sunset' },
       { id: 'win_sakura', name: 'Parque de Cerezos', icon: '🌸', desc: 'Vista a un jardín de cerezos en flor con pétalos al viento.', cost: 48000, currency: 'puddings', theme: 'sakura' },
       { id: 'win_starry', name: 'Noche Estrellada y Luna', icon: '🌙', desc: 'Cielo nocturno añil lleno de estrellas y media luna brillante.', cost: 450000, currency: 'puddings', theme: 'starry' },
-      { id: 'win_aurora', name: 'Aurora Boreal Mágica VIP', icon: '🌌', desc: 'Exclusivo 🌟: cortinas luminosas turquesa y violeta en el cielo.', cost: 7, currency: 'golden', theme: 'aurora' }
+      { id: 'win_aurora', name: 'Aurora Boreal Mágica VIP', icon: '🌌', desc: 'Exclusivo 🌟: cortinas luminosas turquesa y violeta en el cielo.', cost: 18, currency: 'golden', theme: 'aurora' }
     ];
 
     // 4 Minijuegos Jugables (Vencer 3 veces cada uno desbloquea un Traje Completo en el Armario)
@@ -2713,7 +2713,7 @@
         icon: '🦊',
         style: 'Exclusivo 🌟',
         desc: 'Máscara tradicional japonesa ladeada con borlas rojas y flor sakura 3D.',
-        cost: 3,
+        cost: 8,
         currency: 'golden',
         ppsBonus: 450.0,
         clickBonus: 18
@@ -2726,7 +2726,7 @@
         icon: '🩴',
         style: 'Exclusivo 🌟',
         desc: 'Geta artesanales de madera clara con tiras carmesí y calcetín tabi.',
-        cost: 3,
+        cost: 8,
         currency: 'golden',
         ppsBonus: 450.0,
         clickBonus: 18
@@ -2739,7 +2739,7 @@
         icon: '🌸',
         style: 'Exclusivo 🌟',
         desc: 'Yukata rosa pastel estampado con flores de cerezo y faja obi dorada.',
-        cost: 5,
+        cost: 12,
         currency: 'golden',
         ppsBonus: 1100.0,
         clickBonus: 35
@@ -2752,7 +2752,7 @@
         icon: '🌟',
         style: 'Exclusivo 🌟',
         desc: 'Diadema holográfica con estrellitas y headset dorado de gira mundial.',
-        cost: 5,
+        cost: 12,
         currency: 'golden',
         ppsBonus: 3500.0,
         clickBonus: 80
@@ -2765,7 +2765,7 @@
         icon: '⚡',
         style: 'Exclusivo 🌟',
         desc: 'Botines blancos y holográficos con suela neón cian y fucsia brillante.',
-        cost: 5,
+        cost: 12,
         currency: 'golden',
         ppsBonus: 3500.0,
         clickBonus: 80
@@ -2778,7 +2778,7 @@
         icon: '🎤',
         style: 'Exclusivo 🌟',
         desc: 'Blazer K-Pop iridiscente con medallas doradas, lazo satén y brillo de estadio.',
-        cost: 7,
+        cost: 18,
         currency: 'golden',
         ppsBonus: 9000.0,
         clickBonus: 160
@@ -2791,7 +2791,7 @@
         icon: '🦋',
         style: 'Exclusivo 🌟',
         desc: 'Corona élfica dorada con flores luminosas y mariposita brillante.',
-        cost: 7,
+        cost: 18,
         currency: 'golden',
         ppsBonus: 45000.0,
         clickBonus: 420
@@ -2804,7 +2804,7 @@
         icon: '✨',
         style: 'Exclusivo 🌟',
         desc: 'Sandalias doradas con cintas pastel y destellos de polvo de hadas.',
-        cost: 7,
+        cost: 18,
         currency: 'golden',
         ppsBonus: 45000.0,
         clickBonus: 420
@@ -2817,7 +2817,7 @@
         icon: '🧚',
         style: 'Exclusivo 🌟',
         desc: 'Vestido nacarado de ensueño con grandes alas translúcidas de hada 3D.',
-        cost: 10,
+        cost: 26,
         currency: 'golden',
         ppsBonus: 120000.0,
         clickBonus: 950
@@ -2834,7 +2834,7 @@
         icon: '🍰',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: gorro maestro VIP con fresa glaseada.',
-        cost: 4,
+        cost: 10,
         currency: 'golden',
         ppsBonus: 1800,
         clickBonus: 65
@@ -2849,7 +2849,7 @@
         icon: '🧁',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: chaquetilla crema VIP con botones dorados.',
-        cost: 6,
+        cost: 15,
         currency: 'golden',
         ppsBonus: 4200,
         clickBonus: 140
@@ -2864,7 +2864,7 @@
         icon: '🍮',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: zuecos redondeados caramelo VIP con brillo.',
-        cost: 4,
+        cost: 10,
         currency: 'golden',
         ppsBonus: 1800,
         clickBonus: 65
@@ -2879,7 +2879,7 @@
         icon: '🎧',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: visor holográfico VIP con antenitas LED.',
-        cost: 6,
+        cost: 15,
         currency: 'golden',
         ppsBonus: 32000,
         clickBonus: 480
@@ -2894,7 +2894,7 @@
         icon: '⚡',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: chaqueta futurista VIP cian y magenta.',
-        cost: 9,
+        cost: 22,
         currency: 'golden',
         ppsBonus: 78000,
         clickBonus: 980
@@ -2909,7 +2909,7 @@
         icon: '👟',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: zapatillas aerodinámicas VIP con halo LED.',
-        cost: 6,
+        cost: 15,
         currency: 'golden',
         ppsBonus: 32000,
         clickBonus: 480
@@ -2924,7 +2924,7 @@
         icon: '⏳',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: chistera índigo VIP con engranajes dorados.',
-        cost: 8,
+        cost: 20,
         currency: 'golden',
         ppsBonus: 150000,
         clickBonus: 1200
@@ -2939,7 +2939,7 @@
         icon: '🕰️',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: capa astronómica VIP con broche reloj de arena.',
-        cost: 12,
+        cost: 30,
         currency: 'golden',
         ppsBonus: 340000,
         clickBonus: 2500
@@ -2954,7 +2954,7 @@
         icon: '✨',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: botines estelares VIP con hebillas de reloj.',
-        cost: 8,
+        cost: 20,
         currency: 'golden',
         ppsBonus: 150000,
         clickBonus: 1200
@@ -2969,7 +2969,7 @@
         icon: '🍀',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: boina verde menta VIP con trébol dorado.',
-        cost: 5,
+        cost: 12,
         currency: 'golden',
         ppsBonus: 8500,
         clickBonus: 190
@@ -2984,7 +2984,7 @@
         icon: '🎱',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: cárdigan crema y esmeralda VIP con rombos dorados.',
-        cost: 7,
+        cost: 18,
         currency: 'golden',
         ppsBonus: 20000,
         clickBonus: 420
@@ -2999,7 +2999,7 @@
         icon: '✨',
         style: 'Minijuego 🎮🌟',
         desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: deportivas redondeadas menta VIP con broche trébol.',
-        cost: 5,
+        cost: 12,
         currency: 'golden',
         ppsBonus: 8500,
         clickBonus: 190
@@ -3014,7 +3014,7 @@
         icon: '💎',
         style: 'Diamante 💎',
         desc: 'Exclusiva de Pudines de Diamante: corona facetada de cristal celeste con halo prismático.',
-        cost: 4,
+        cost: 12,
         currency: 'diamond',
         ppsBonus: 420000,
         clickBonus: 3200
@@ -3027,7 +3027,7 @@
         icon: '💠',
         style: 'Diamante 💎',
         desc: 'Exclusivo de Pudines de Diamante: manto real zafiro con cuello de armiño brillante y broche cristal.',
-        cost: 6,
+        cost: 20,
         currency: 'diamond',
         ppsBonus: 880000,
         clickBonus: 6500
@@ -3040,7 +3040,7 @@
         icon: '❄️',
         style: 'Diamante 💎',
         desc: 'Exclusivos de Pudines de Diamante: botines de cristal hielo con destellos estelares y suela celeste.',
-        cost: 4,
+        cost: 14,
         currency: 'diamond',
         ppsBonus: 420000,
         clickBonus: 3200
@@ -3544,7 +3544,7 @@
         icon: '🎤',
         desc: 'Acabado perla pop con notas y destellos fucsia/cian girando al ritmo.',
         effectLabel: '🎤 Aura K-Pop Neón 3D',
-        cost: 5,
+        cost: 14,
         currency: 'golden',
         ppsBonus: 1800,
         bodyColor: '#FFF5FB',
@@ -3564,7 +3564,7 @@
         icon: '☁️',
         desc: 'Azul cielo ensueño con boina malvavisco y nubecitas pastel flotando.',
         effectLabel: '☁️ Nubes y corazones 3D',
-        cost: 8,
+        cost: 20,
         currency: 'golden',
         ppsBonus: 6500,
         bodyColor: '#D6F0FF',
@@ -3584,7 +3584,7 @@
         icon: '🌌',
         desc: 'Verde menta polar tornasolado rodeado de anillos y destellos boreales 3D.',
         effectLabel: '🌈 Luces Boreales 3D',
-        cost: 11,
+        cost: 28,
         currency: 'golden',
         ppsBonus: 24000,
         bodyColor: '#A8F5E8',
@@ -3604,7 +3604,7 @@
         icon: '💎',
         desc: 'Brillo de cristal celeste pulido rodeado de diamantes prismáticos en 3D.',
         effectLabel: '💎 Gemas prismáticas 3D',
-        cost: 14,
+        cost: 36,
         currency: 'golden',
         ppsBonus: 78000,
         bodyColor: '#B8F2FF',
@@ -3624,7 +3624,7 @@
         icon: '🌹',
         desc: 'Lujo metálico oro rosa con aros dorados y pétalos brillantes girando.',
         effectLabel: '🌹 Aros Oro Rosa 3D',
-        cost: 17,
+        cost: 45,
         currency: 'golden',
         ppsBonus: 220000,
         bodyColor: '#F7C6C7',
@@ -3644,7 +3644,7 @@
         icon: '☀️',
         desc: 'Oro blanco divino con anillos celestiales dorados girando a su alrededor.',
         effectLabel: '☀️ Halo y anillos solares 3D',
-        cost: 22,
+        cost: 60,
         currency: 'golden',
         ppsBonus: 650000,
         bodyColor: '#FFF6D1',
@@ -4248,10 +4248,10 @@
     const DAY_BG = new THREE.Color('#FFF4DA');
     const NIGHT_BG = new THREE.Color('#27203B');
     scene.background = DAY_BG.clone();
-    scene.fog = new THREE.FogExp2('#FFF4DA', 0.026);
+    scene.fog = new THREE.FogExp2('#FFF4DA', 0.014);
 
-    const camera = new THREE.PerspectiveCamera(39, window.innerWidth / window.innerHeight, 0.1, 60);
-    camera.position.set(0.2, 3.15, 5.95);
+    const camera = new THREE.PerspectiveCamera(39, window.innerWidth / window.innerHeight, 0.1, 95);
+    camera.position.set(0.25, 3.65, 7.25);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -4263,15 +4263,15 @@
     renderer.toneMappingExposure = 1.04;
     container.appendChild(renderer.domElement);
 
-    // OrbitControls 360° con amortiguación suave
+    // OrbitControls 360° con amortiguación suave y amplio rango de zoom
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, 0.95, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.065;
     controls.enablePan = false;
-    controls.minDistance = 3.4;
-    controls.maxDistance = 9.5;
-    controls.minPolarAngle = 0.28;
+    controls.minDistance = 3.2;
+    controls.maxDistance = 18.5;
+    controls.minPolarAngle = 0.24;
     controls.maxPolarAngle = Math.PI / 2 - 0.08;
     controls.update();
 
@@ -4280,13 +4280,13 @@
     scene.add(hemiLight);
 
     const sunLight = new THREE.DirectionalLight('#FFF7E2', 1.38);
-    sunLight.position.set(3.5, 7.2, 5.0);
+    sunLight.position.set(4.5, 8.8, 6.2);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
     sunLight.shadow.mapSize.height = 2048;
     sunLight.shadow.camera.near = 1;
-    sunLight.shadow.camera.far = 20;
-    const d = 4.6;
+    sunLight.shadow.camera.far = 28;
+    const d = 7.2;
     sunLight.shadow.camera.left = -d;
     sunLight.shadow.camera.right = d;
     sunLight.shadow.camera.top = d;
@@ -4625,10 +4625,10 @@
     const roomGroup = new THREE.Group();
     scene.add(roomGroup);
 
-    // Base circular de madera clara (suelo editable)
+    // Base circular amplia de madera clara (suelo editable)
     const floorBaseMat = new THREE.MeshStandardMaterial({ map: createWoodFloorTexture(), roughness: 0.72 });
     const floorBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(3.38, 3.48, 0.34, 64),
+      new THREE.CylinderGeometry(5.20, 5.32, 0.34, 72),
       floorBaseMat
     );
     floorBase.position.y = -0.17;
@@ -4636,16 +4636,16 @@
     roomGroup.add(floorBase);
 
     const trimMat = new THREE.MeshStandardMaterial({ color: '#B57B4C', roughness: 0.58 });
-    const floorTrim = new THREE.Mesh(new THREE.TorusGeometry(3.39, 0.12, 16, 64), trimMat);
+    const floorTrim = new THREE.Mesh(new THREE.TorusGeometry(5.22, 0.13, 16, 72), trimMat);
     floorTrim.rotation.x = Math.PI / 2;
     floorTrim.position.y = -0.02;
     floorTrim.receiveShadow = true;
     roomGroup.add(floorTrim);
 
-    // Alfombra festoneada crema/caramelo
+    // Alfombra festoneada crema/caramelo más amplia
     const rugGroup = new THREE.Group();
     const rugMain = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.55, 1.58, 0.04, 48),
+      new THREE.CylinderGeometry(2.05, 2.08, 0.04, 56),
       new THREE.MeshStandardMaterial({ map: createRugTexture(), roughness: 0.92 })
     );
     rugMain.position.y = 0.02;
@@ -4653,10 +4653,10 @@
     rugGroup.add(rugMain);
 
     const scallopMat = new THREE.MeshStandardMaterial({ color: '#FFF5DC', roughness: 0.92 });
-    for (let i = 0; i < 24; i++) {
-      const ang = (i / 24) * Math.PI * 2;
-      const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.038, 16), scallopMat);
-      sc.position.set(Math.cos(ang) * 1.53, 0.019, Math.sin(ang) * 1.53);
+    for (let i = 0; i < 28; i++) {
+      const ang = (i / 28) * Math.PI * 2;
+      const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.038, 16), scallopMat);
+      sc.position.set(Math.cos(ang) * 2.03, 0.019, Math.sin(ang) * 2.03);
       sc.receiveShadow = true;
       rugGroup.add(sc);
     }
@@ -4668,22 +4668,22 @@
 
     const backWallMat = new THREE.MeshStandardMaterial({ map: createWallTexture(), roughness: 0.85, side: THREE.BackSide });
     const backWall = new THREE.Mesh(
-      new THREE.CylinderGeometry(3.28, 3.28, 3.1, 48, 1, true, Math.PI * 0.68, Math.PI * 0.64),
+      new THREE.CylinderGeometry(5.08, 5.08, 3.85, 56, 1, true, Math.PI * 0.68, Math.PI * 0.64),
       backWallMat
     );
-    backWall.position.y = 1.52;
+    backWall.position.y = 1.90;
     backWall.receiveShadow = true;
     backBackdropGroup.add(backWall);
 
-    const molding = new THREE.Mesh(new THREE.TorusGeometry(3.28, 0.08, 12, 48, Math.PI * 0.64), trimMat);
+    const molding = new THREE.Mesh(new THREE.TorusGeometry(5.08, 0.09, 12, 56, Math.PI * 0.64), trimMat);
     molding.rotation.x = Math.PI / 2;
     molding.rotation.z = Math.PI * 0.18 + Math.PI;
-    molding.position.y = 3.07;
+    molding.position.y = 3.82;
     backBackdropGroup.add(molding);
 
     // Ventana luminosa con paisaje editable y estrellas nocturnas
     const windowGroup = new THREE.Group();
-    windowGroup.position.set(0, 1.85, -3.16);
+    windowGroup.position.set(0, 2.05, -4.92);
     backBackdropGroup.add(windowGroup);
 
     const winFrameMat = new THREE.MeshStandardMaterial({ color: '#FFF9EE', roughness: 0.55 });
@@ -8555,10 +8555,10 @@
         const t = i / (bulbCount - 1);
         const angle = Math.PI * 0.72 + t * Math.PI * 0.56;
         const droop = Math.sin(t * Math.PI * 3) * 0.14;
-        const r = 3.14;
+        const r = 4.94;
         const x = Math.sin(angle) * r;
         const z = Math.cos(angle) * r;
-        const y = 2.75 - Math.abs(droop);
+        const y = 3.45 - Math.abs(droop);
         wirePoints.push(new THREE.Vector3(x, y, z));
 
         const bulb = new THREE.Mesh(
@@ -8857,7 +8857,7 @@
 
     // 10. Letrero Neón "SMORS CAFE" sobre la ventana
     const neonSignGroup = new THREE.Group();
-    neonSignGroup.position.set(0, 2.74, -2.98);
+    neonSignGroup.position.set(0, 3.18, -4.74);
     {
       const neonPink = new THREE.MeshStandardMaterial({ color: '#FF85C8', emissive: '#FF2E97', emissiveIntensity: 1.35, roughness: 0.2 });
       const neonGold = new THREE.MeshStandardMaterial({ color: '#FFE66D', emissive: '#FFB703', emissiveIntensity: 1.3, roughness: 0.2 });
@@ -10326,8 +10326,12 @@
         const def = DEFAULT_FURNITURE_LAYOUT[f.key];
         const saved = lay[f.key];
         if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.z)) {
-          f.obj.position.x = Math.max(-2.85, Math.min(2.85, saved.x));
-          f.obj.position.z = Math.max(-2.35, Math.min(2.55, saved.z));
+          let nx = Math.max(-4.45, Math.min(4.45, saved.x));
+          let nz = Math.max(-4.35, Math.min(4.45, saved.z));
+          const rad = Math.hypot(nx, nz);
+          if (rad > 4.45) { nx = (nx / rad) * 4.45; nz = (nz / rad) * 4.45; }
+          f.obj.position.x = nx;
+          f.obj.position.z = nz;
           f.obj.rotation.y = Number.isFinite(saved.ry) ? saved.ry : def.ry;
         } else {
           f.obj.position.set(def.x, def.y, def.z);
@@ -10543,8 +10547,12 @@
         getPointerNDC(e.clientX, e.clientY);
         raycaster.setFromCamera(pointer, camera);
         if (raycaster.ray.intersectPlane(floorDragPlane, floorHitPoint)) {
-          draggingFurniture.obj.position.x = Math.max(-2.85, Math.min(2.85, floorHitPoint.x));
-          draggingFurniture.obj.position.z = Math.max(-2.35, Math.min(2.55, floorHitPoint.z));
+          let nx = Math.max(-4.45, Math.min(4.45, floorHitPoint.x));
+          let nz = Math.max(-4.35, Math.min(4.45, floorHitPoint.z));
+          const rad = Math.hypot(nx, nz);
+          if (rad > 4.45) { nx = (nx / rad) * 4.45; nz = (nz / rad) * 4.45; }
+          draggingFurniture.obj.position.x = nx;
+          draggingFurniture.obj.position.z = nz;
         }
         return;
       }
@@ -13583,22 +13591,22 @@
 
     const DAILY_STREAK_REWARDS = [
       { day: 1, icon: '🍮', label: '+1 🌟', puddings: 350, golden: 1, diamond: 0 },
-      { day: 2, icon: '💎', label: '+1 💎', puddings: 600, golden: 0, diamond: 1 },
+      { day: 2, icon: '🌟', label: '+1 🌟', puddings: 600, golden: 1, diamond: 0 },
       { day: 3, icon: '🌟', label: '+2 🌟', puddings: 1200, golden: 2, diamond: 0 },
       { day: 4, icon: '💎', label: '+1 💎', puddings: 2000, golden: 1, diamond: 1 },
-      { day: 5, icon: '✨', label: '+2 🌟 +1 💎', puddings: 3500, golden: 2, diamond: 1 },
-      { day: 6, icon: '💎', label: '+2 💎', puddings: 5500, golden: 1, diamond: 2 },
-      { day: 7, icon: '🎁', label: 'Cofre 5💎', puddings: 12000, golden: 5, diamond: 5 }
+      { day: 5, icon: '✨', label: '+2 🌟', puddings: 3500, golden: 2, diamond: 0 },
+      { day: 6, icon: '🌟', label: '+3 🌟', puddings: 5500, golden: 3, diamond: 0 },
+      { day: 7, icon: '🎁', label: 'Cofre 3💎', puddings: 12000, golden: 4, diamond: 3 }
     ];
 
     const DAILY_MISSIONS_POOL = [
-      { id: 'pet_35', type: 'pet', icon: '🤚', title: 'Mimos del Día', desc: 'Acaricia a {name} 35 veces.', target: 35, puddings: 450, golden: 1, diamond: 1 },
-      { id: 'feed_3', type: 'feed', icon: '🍮', title: 'Merienda Dulce', desc: 'Alimenta a {name} 3 veces.', target: 3, puddings: 400, golden: 1, diamond: 1 },
-      { id: 'play_3', type: 'play', icon: '👟', title: 'Hora de Jugar', desc: 'Juega 3 veces con el zapatito.', target: 3, puddings: 400, golden: 1, diamond: 1 },
-      { id: 'minigame_1', type: 'minigameWin', icon: '🎮', title: 'Campeón Diario', desc: 'Gana 1 partida en cualquier minijuego.', target: 1, puddings: 750, golden: 2, diamond: 1 },
-      { id: 'nap_1', type: 'nap', icon: '🌙', title: 'Siesta Reparadora', desc: 'Pon a {name} a dormir la siesta 1 vez.', target: 1, puddings: 350, golden: 1, diamond: 1 },
-      { id: 'room_3', type: 'roomInteract', icon: '💡', title: 'Cafetería Viva', desc: 'Toca 3 veces a tus amigos, lámpara o neón en 3D.', target: 3, puddings: 500, golden: 1, diamond: 1 },
-      { id: 'golden_1', type: 'golden', icon: '🌟', title: 'Cazador Dorado', desc: 'Atrapa 1 Pudin Dorado volador.', target: 1, puddings: 900, golden: 2, diamond: 2 }
+      { id: 'pet_35', type: 'pet', icon: '🤚', title: 'Mimos del Día', desc: 'Acaricia a {name} 35 veces.', target: 35, puddings: 450, golden: 1, diamond: 0 },
+      { id: 'feed_3', type: 'feed', icon: '🍮', title: 'Merienda Dulce', desc: 'Alimenta a {name} 3 veces.', target: 3, puddings: 400, golden: 1, diamond: 0 },
+      { id: 'play_3', type: 'play', icon: '👟', title: 'Hora de Jugar', desc: 'Juega 3 veces con el zapatito.', target: 3, puddings: 400, golden: 1, diamond: 0 },
+      { id: 'minigame_1', type: 'minigameWin', icon: '🎮', title: 'Campeón Diario', desc: 'Gana 1 partida en cualquier minijuego.', target: 1, puddings: 750, golden: 2, diamond: 0 },
+      { id: 'nap_1', type: 'nap', icon: '🌙', title: 'Siesta Reparadora', desc: 'Pon a {name} a dormir la siesta 1 vez.', target: 1, puddings: 350, golden: 1, diamond: 0 },
+      { id: 'room_3', type: 'roomInteract', icon: '💡', title: 'Cafetería Viva', desc: 'Toca 3 veces a tus amigos, lámpara o neón en 3D.', target: 3, puddings: 500, golden: 1, diamond: 0 },
+      { id: 'golden_1', type: 'golden', icon: '🌟', title: 'Cazador Dorado', desc: 'Atrapa 1 Pudin Dorado volador.', target: 1, puddings: 900, golden: 2, diamond: 0 }
     ];
 
     function getLocalDateKey(offsetDays = 0) {
@@ -13724,8 +13732,8 @@
       const claimedCount = missions.filter(m => state.daily.missionClaimed.includes(m.id)).length;
       if (elDailyAllBonusPill) {
         elDailyAllBonusPill.textContent = state.daily.allBonusClaimed
-          ? '3/3 ¡Bonus +2 💎 recibido! ✓'
-          : `${claimedCount}/3 • Completa las 3 = +2 💎 extra`;
+          ? '3/3 ¡+1 💎 recibido hoy! ✓'
+          : `${claimedCount}/3 • Completa las 3 = +1 💎`;
       }
 
       if (elDailyMissionsList) {
@@ -13826,8 +13834,8 @@
         let bonusText = '';
         if (!state.daily.allBonusClaimed && missions.every(x => state.daily.missionClaimed.includes(x.id))) {
           state.daily.allBonusClaimed = true;
-          addDiamondCurrency(2);
-          bonusText = ' • ¡3/3 completadas: +2 💎 extra!';
+          addDiamondCurrency(1);
+          bonusText = ' • ¡3/3 completadas: +1 💎!';
         }
 
         audio.playGolden();
