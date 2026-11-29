@@ -408,6 +408,7 @@
                 <span id="pps-rate">+0,0 🍮/s</span>
                 <span id="nap-bonus-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#EAE4FF] text-[#554485] text-[10px] font-extrabold">💤 Sueño</span>
                 <span id="fever-active-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFE4C4] text-[#B84500] text-[10px] font-extrabold animate-pulse">🔥 x2.5</span>
+                <span id="food-buff-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFEAF2] text-[#A62865] text-[10px] font-extrabold animate-pulse">🍰 +25%</span>
                 <span id="active-set-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFE6F2] text-[#A62865] text-[10px] font-extrabold">✨ Traje</span>
                 <span id="debug-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#E6FFFA] text-[#234E52] text-[10px] font-extrabold">🐞 DEBUG</span>
               </div>
@@ -505,6 +506,16 @@
       <!-- Derecha: Botones Rápidos (Minijuegos, Gramola, Logros, Nube, Día/Noche, Música, Sonido) -->
       <div class="pointer-events-auto flex flex-col items-end gap-1.5">
         <div class="flex items-center flex-wrap justify-end gap-1 sm:gap-1.5">
+          <!-- Botón Menú de Cocina / Recetas 3D -->
+          <button id="btn-kitchen" class="tama-btn bg-[#FFF4E8] border-[#F0C8A0] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Menú de Cocina: desbloquea y cocina recetas 3D con efectos especiales" aria-label="Cocina">
+            🍰
+          </button>
+
+          <!-- Botón Modo Foto / Estudio Kawaii -->
+          <button id="btn-photo-mode" class="tama-btn bg-[#FFF0F7] border-[#F0B8D4] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Modo Foto / Estudio Kawaii: poses, fondos, marcos y captura PNG" aria-label="Modo Foto">
+            📸
+          </button>
+
           <!-- Botón Misiones Diarias y Racha de 7 días -->
           <button id="btn-daily" class="tama-btn bg-[#EEF9FF] border-[#9AD2F8] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Misiones Diarias y Racha de 7 días: ¡gana 🍮, 🌟 y 💎 Pudines de Diamante!" aria-label="Misiones diarias">
             📅
@@ -1045,6 +1056,56 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL MENÚ DE COCINA / RECETAS 3D (🍰) ==================== -->
+  <div id="kitchen-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="cozy-panel rounded-[30px] max-w-lg w-full p-4 sm:p-6 flex flex-col gap-3 max-h-[90vh] overflow-y-auto cozy-scroll">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🍰</span>
+          <div>
+            <h3 class="font-display text-xl font-bold text-[#4A2618] leading-tight">Menú de Cocina SMORS</h3>
+            <p class="text-xs font-bold text-[#8D5B3C]">Desbloquea recetas y cocínalas en la Cocina Dulce para efectos especiales</p>
+          </div>
+        </div>
+        <button id="btn-close-kitchen" class="w-8 h-8 rounded-full bg-[#F3E2C6] hover:bg-[#E8CFA8] text-[#4A2618] font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div id="kitchen-status-banner" class="rounded-2xl border-2 p-2.5 text-xs font-bold flex items-center justify-between gap-2"></div>
+      <div id="kitchen-recipes-list" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODO FOTO / ESTUDIO KAWAII (📸) ==================== -->
+  <canvas id="photo-overlay-canvas" class="hidden fixed inset-0 z-20 pointer-events-none w-full h-full"></canvas>
+  <div id="photo-studio-panel" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[96%] max-w-xl pointer-events-auto">
+    <div class="cozy-panel rounded-3xl p-3 border-2 border-[#F0B8D4] bg-[#FFF9FC]/95 shadow-2xl flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-lg">📸</span>
+          <span class="font-display font-bold text-xs sm:text-sm text-[#4A2618] truncate">Estudio Kawaii</span>
+          <span class="hidden sm:inline text-[10px] font-bold text-[#8D5B3C]">• Gira y haz zoom libremente</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-photo-capture" type="button" class="tama-btn tama-btn-gold px-3 py-1.5 rounded-xl font-display font-bold text-xs flex items-center gap-1">
+            <span>📸</span><span>Guardar PNG</span>
+          </button>
+          <button id="btn-photo-exit" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#4A2618] font-display font-bold text-xs">Salir ✕</button>
+        </div>
+      </div>
+
+      <!-- Pestañas del Estudio (Pose / Fondo / Marco / Filtro / Pegatinas) -->
+      <div class="grid grid-cols-5 gap-1">
+        <button data-ptab="pose" class="ptab-btn py-1 px-1 rounded-xl font-display text-[10px] font-bold bg-[#4A2618] text-[#FFFDF5]">😊 Pose</button>
+        <button data-ptab="bg" class="ptab-btn py-1 px-1 rounded-xl font-display text-[10px] font-bold bg-[#F7EBD5] text-[#6E3B23]">🎨 Fondo</button>
+        <button data-ptab="frame" class="ptab-btn py-1 px-1 rounded-xl font-display text-[10px] font-bold bg-[#F7EBD5] text-[#6E3B23]">🖼️ Marco</button>
+        <button data-ptab="filter" class="ptab-btn py-1 px-1 rounded-xl font-display text-[10px] font-bold bg-[#F7EBD5] text-[#6E3B23]">✨ Filtro</button>
+        <button data-ptab="stickers" class="ptab-btn py-1 px-1 rounded-xl font-display text-[10px] font-bold bg-[#F7EBD5] text-[#6E3B23]">🎀 Stick.</button>
+      </div>
+
+      <!-- Tira de opciones -->
+      <div id="photo-options-strip" class="flex items-center gap-1.5 overflow-x-auto cozy-scroll pb-0.5 min-h-[46px]"></div>
+    </div>
+  </div>
+
   <!-- ==================== MOTOR THREE.JS, LOGROS Y GUARDADO EN LA NUBE ==================== -->
   <script type="module">
     import * as THREE from 'three';
@@ -1053,6 +1114,7 @@
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
     import { HOUSE_ROOMS_CATALOG, ROOM_EXPANSION_TIERS, BUILDER_FURNITURE_CATALOG, createBuilderFurnitureMesh } from './house-furniture.js';
+    import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, createFoodDishMesh, drawPhotoOverlayOnCanvas } from './kitchen-photo.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -3980,6 +4042,14 @@
           storedClassicIds: [],
           classicItemRooms: {}
         },
+        cooking: {
+          unlockedRecipes: ['recipe_flan']
+        },
+        photo: {
+          ownedPoses: ['pose_normal', 'pose_wave'],
+          ownedBgs: ['bg_room'],
+          ownedFrames: ['frame_none', 'frame_polaroid']
+        },
         daily: {
           streak: 0,
           lastLoginClaimDate: '',
@@ -4207,6 +4277,11 @@
       return { totalPassiveMult, ownedSets, activePassiveSets };
     }
 
+    // Buff temporal de recetas cocinadas en la Cocina Dulce
+    let foodBuffMult = 0;
+    let foodBuffTimeLeft = 0;
+    let foodBuffIcon = '🍰';
+
     // Ganancias por toque escalan MÁS RÁPIDO que las pasivas para premiar el juego activo
     function getPetPower() {
       const whiskLvl = state.upgrades.whisk || 0;
@@ -4228,7 +4303,8 @@
       const setMult = activeSet ? (1 + activeSet.bonusMult) : 1;
       const passiveMgMult = 1 + getMinigamePassiveBonusInfo().totalPassiveMult;
       const feverMult = feverTimeLeft > 0 ? 2.5 : 1.0;
-      return Math.max(2, Math.round((base + ppsSynergy) * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult));
+      const recipeMult = foodBuffTimeLeft > 0 ? (1 + foodBuffMult) : 1.0;
+      return Math.max(2, Math.round((base + ppsSynergy) * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult * recipeMult));
     }
 
     function getBasePPS() {
@@ -4271,7 +4347,8 @@
       const setMult = activeSet ? (1 + activeSet.bonusMult) : 1;
       const passiveMgMult = 1 + getMinigamePassiveBonusInfo().totalPassiveMult;
       const feverMult = feverTimeLeft > 0 ? 2.5 : 1.0;
-      let pps = getBasePPS() * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult;
+      const recipeMult = foodBuffTimeLeft > 0 ? (1 + foodBuffMult) : 1.0;
+      let pps = getBasePPS() * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult * recipeMult;
       if (state.isNapping) {
         const pillowBonus = 1.30 + (state.upgrades.pillow || 0) * 0.20;
         pps *= pillowBonus;
@@ -4330,7 +4407,7 @@
     const camera = new THREE.PerspectiveCamera(39, window.innerWidth / window.innerHeight, 0.1, 95);
     camera.position.set(0.25, 3.65, 7.25);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
@@ -10430,38 +10507,53 @@
       updateHUD();
     }
 
-    function feedPurin() {
+    function feedPurin(recipeId = 'recipe_flan') {
       if (state.isNapping) toggleNap(false);
       if (activeFeedPudding) {
-        showPurinSpeech('feed', '¡Espera, todavía estoy saboreando este pudin! 🍮');
-        return;
+        showPurinSpeech('feed', '¡Espera, todavía estoy saboreando este platito! 🍮');
+        return false;
       }
 
-      const pudding = createCaramelPuddingMesh(0.88, true);
-      pudding.position.set(0, 0, 1.24);
-      roomGroup.add(pudding);
-      activeFeedPudding = pudding;
+      const recipe = RECIPES_CATALOG.find(r => r.id === recipeId) || RECIPES_CATALOG[0];
+      const dish = recipe.id === 'recipe_flan'
+        ? createCaramelPuddingMesh(0.88, true)
+        : createFoodDishMesh(THREE, recipe.id);
+      dish.position.set(0, 0, 1.24);
+      roomGroup.add(dish);
+      activeFeedPudding = dish;
       feedTimer = FEED_DURATION;
 
-      const bonus = Math.max(4, Math.round(getPetPower() * 2.2));
+      const bonusMult = recipe.id === 'recipe_flan' ? 2.2 : (3.5 + (recipe.buffMult || 0) * 6);
+      const bonus = Math.max(4, Math.round(getPetPower() * bonusMult));
       addPuddings(bonus);
       state.totalFeeds++;
       if (typeof trackDailyProgress === 'function') trackDailyProgress('feed', 1);
-      // Recuperación más lenta y gradual de hambre y alegría
-      state.tummy = Math.min(100, state.tummy + 11);
-      state.mood = Math.min(100, state.mood + 3.2);
+
+      state.tummy = Math.min(100, state.tummy + (recipe.tummy || 11));
+      state.mood = Math.min(100, state.mood + (recipe.mood || 3.2));
+      if (recipe.energy) {
+        state.energy = Math.min(100, state.energy + recipe.energy);
+      }
+
+      if (recipe.buffMult > 0 && recipe.buffDuration > 0) {
+        foodBuffMult = Math.max(foodBuffMult, recipe.buffMult);
+        foodBuffTimeLeft = recipe.buffDuration;
+        foodBuffIcon = recipe.icon;
+      }
 
       audio.playFeed();
-      triggerPurinJoyHop(0.95);
-      purinAnim.happyTimer = 2.6;
-      showPurinSpeech('feed');
+      triggerPurinJoyHop(recipe.id === 'recipe_flan' ? 0.95 : 1.18);
+      purinAnim.happyTimer = 3.0;
+      showPurinSpeech('feed', recipe.id === 'recipe_flan' ? null : recipe.speech);
 
       const pt = worldToScreen(new THREE.Vector3(0, 1.65, 0.8));
-      spawnFloatingPopup(`¡Qué rico! +${formatNum(bonus)} 🍮`, pt.x, pt.y, '#7A3129', 'text-lg');
-      advanceFever(6, pt.x, pt.y - 26);
+      const buffTag = recipe.buffMult > 0 ? ` • +${Math.round(recipe.buffMult * 100)}% 🍮/s` : '';
+      spawnFloatingPopup(`${recipe.icon} +${formatNum(bonus)} 🍮${buffTag}`, pt.x, pt.y, '#7A3129', 'text-lg');
+      advanceFever(recipe.id === 'recipe_flan' ? 6 : 12, pt.x, pt.y - 26);
       checkAchievements();
       saveGame();
       updateHUD();
+      return true;
     }
 
     function playWithPurin() {
@@ -11459,7 +11551,23 @@
               storedClassicIds: Array.isArray(h.storedClassicIds) ? [...new Set(h.storedClassicIds.map(String))] : [],
               classicItemRooms: cleanClassicRooms
             };
-          })()
+          })(),
+          cooking: {
+            unlockedRecipes: Array.isArray(state.cooking?.unlockedRecipes)
+              ? [...new Set(['recipe_flan', ...state.cooking.unlockedRecipes.map(String)])]
+              : ['recipe_flan']
+          },
+          photo: {
+            ownedPoses: Array.isArray(state.photo?.ownedPoses)
+              ? [...new Set(['pose_normal', 'pose_wave', ...state.photo.ownedPoses.map(String)])]
+              : ['pose_normal', 'pose_wave'],
+            ownedBgs: Array.isArray(state.photo?.ownedBgs)
+              ? [...new Set(['bg_room', ...state.photo.ownedBgs.map(String)])]
+              : ['bg_room'],
+            ownedFrames: Array.isArray(state.photo?.ownedFrames)
+              ? [...new Set(['frame_none', 'frame_polaroid', ...state.photo.ownedFrames.map(String)])]
+              : ['frame_none', 'frame_polaroid']
+          }
         },
         lastSavedAt: now
       };
@@ -11867,6 +11975,22 @@
         neonOn: srcNeonOn !== false,
         roomLayout: { ...srcLayout },
         house: restoredHouse,
+        cooking: {
+          unlockedRecipes: Array.isArray(rawExtras.cooking?.unlockedRecipes)
+            ? [...new Set(['recipe_flan', ...rawExtras.cooking.unlockedRecipes.map(String)])]
+            : ['recipe_flan']
+        },
+        photo: {
+          ownedPoses: Array.isArray(rawExtras.photo?.ownedPoses)
+            ? [...new Set(['pose_normal', 'pose_wave', ...rawExtras.photo.ownedPoses.map(String)])]
+            : ['pose_normal', 'pose_wave'],
+          ownedBgs: Array.isArray(rawExtras.photo?.ownedBgs)
+            ? [...new Set(['bg_room', ...rawExtras.photo.ownedBgs.map(String)])]
+            : ['bg_room'],
+          ownedFrames: Array.isArray(rawExtras.photo?.ownedFrames)
+            ? [...new Set(['frame_none', 'frame_polaroid', ...rawExtras.photo.ownedFrames.map(String)])]
+            : ['frame_none', 'frame_polaroid']
+        },
         daily: srcDaily ? {
           streak: Math.max(0, Math.floor(Number(srcDaily.streak) || 0)),
           lastLoginClaimDate: typeof srcDaily.lastLoginClaimDate === 'string' ? srcDaily.lastLoginClaimDate : '',
@@ -12187,6 +12311,15 @@
           elFeverActivePill.classList.remove('hidden');
         } else {
           elFeverActivePill.classList.add('hidden');
+        }
+      }
+      const elFoodBuffPill = document.getElementById('food-buff-hud-pill');
+      if (elFoodBuffPill) {
+        if (foodBuffTimeLeft > 0 && foodBuffMult > 0) {
+          elFoodBuffPill.textContent = `${foodBuffIcon} +${Math.round(foodBuffMult * 100)}% (${Math.ceil(foodBuffTimeLeft)}s)`;
+          elFoodBuffPill.classList.remove('hidden');
+        } else {
+          elFoodBuffPill.classList.add('hidden');
         }
       }
 
@@ -14816,6 +14949,460 @@
         if (e.target === elDailyModal) elDailyModal.classList.add('hidden');
       });
     }
+
+    // === SISTEMA DE COCINA / MENÚ DE COMIDAS (🍰 REQUIERE COCINA DULCE 🍳) ===
+    const elKitchenModal = document.getElementById('kitchen-modal');
+    const elKitchenStatusBanner = document.getElementById('kitchen-status-banner');
+    const elKitchenRecipesList = document.getElementById('kitchen-recipes-list');
+
+    function ensureCookingDefaults() {
+      if (!state.cooking || typeof state.cooking !== 'object') {
+        state.cooking = { unlockedRecipes: ['recipe_flan'] };
+      }
+      if (!Array.isArray(state.cooking.unlockedRecipes)) {
+        state.cooking.unlockedRecipes = ['recipe_flan'];
+      }
+      if (!state.cooking.unlockedRecipes.includes('recipe_flan')) {
+        state.cooking.unlockedRecipes.unshift('recipe_flan');
+      }
+    }
+
+    function renderKitchenModal() {
+      ensureHouseDefaults();
+      ensureCookingDefaults();
+      const hasKitchenRoom = state.house.unlockedRooms.includes('kitchen');
+      const inKitchen = getCurrentRoomId() === 'kitchen';
+
+      if (elKitchenStatusBanner) {
+        if (!hasKitchenRoom) {
+          elKitchenStatusBanner.className = 'rounded-2xl border-2 p-2.5 text-xs font-bold flex items-center justify-between gap-2 bg-[#FFF1F3] border-[#F0A8B8] text-[#8F243A]';
+          elKitchenStatusBanner.innerHTML = `
+            <span class="leading-snug">🔒 Necesitas desbloquear la <b>🍳 Cocina Dulce</b> para cocinar recetas especiales.</span>
+            <button type="button" id="btn-kitchen-unlock-room" class="tama-btn tama-btn-gold shrink-0 px-2.5 py-1.5 rounded-xl font-display text-[11px] text-[#4A2618]">Ir a Salas 🏠</button>
+          `;
+          const btnU = document.getElementById('btn-kitchen-unlock-room');
+          if (btnU) {
+            btnU.addEventListener('click', () => {
+              elKitchenModal.classList.add('hidden');
+              openRoomShopFilter('rooms');
+            });
+          }
+        } else if (!inKitchen) {
+          elKitchenStatusBanner.className = 'rounded-2xl border-2 p-2.5 text-xs font-bold flex items-center justify-between gap-2 bg-[#FFF8DF] border-[#E8BE54] text-[#6B3B00]';
+          elKitchenStatusBanner.innerHTML = `
+            <span class="leading-snug">🍳 Las recetas solo se pueden cocinar dentro de la <b>Cocina Dulce</b>.</span>
+            <button type="button" id="btn-kitchen-go-room" class="tama-btn tama-btn-gold shrink-0 px-2.5 py-1.5 rounded-xl font-display text-[11px] text-[#4A2618]">Ir a Cocina →</button>
+          `;
+          const btnG = document.getElementById('btn-kitchen-go-room');
+          if (btnG) {
+            btnG.addEventListener('click', () => {
+              switchHouseRoom('kitchen');
+              renderKitchenModal();
+            });
+          }
+        } else {
+          elKitchenStatusBanner.className = 'rounded-2xl border-2 p-2.5 text-xs font-bold flex items-center justify-between gap-2 bg-[#E9FAEB] border-[#96DE9F] text-[#1F6B2A]';
+          elKitchenStatusBanner.innerHTML = `
+            <span>🍳 Estás en la <b>Cocina Dulce</b> ¡Lista para cocinar!</span>
+            ${foodBuffTimeLeft > 0 ? `<span class="px-2 py-0.5 rounded-full bg-white text-[#A62865] text-[10px] font-extrabold">${foodBuffIcon} +${Math.round(foodBuffMult * 100)}% (${Math.ceil(foodBuffTimeLeft)}s)</span>` : `<span class="text-[10px]">👨‍🍳 Chef listo</span>`}
+          `;
+        }
+      }
+
+      if (!elKitchenRecipesList) return;
+      elKitchenRecipesList.innerHTML = '';
+
+      RECIPES_CATALOG.forEach(r => {
+        const unlocked = state.cooking.unlockedRecipes.includes(r.id);
+        const isGoldUnlock = r.unlockCurrency === 'golden';
+        const canUnlock = state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= r.unlockCost) : (state.puddings >= r.unlockCost));
+        const canCookCost = state.debugInfinite || (state.puddings >= r.cookCost);
+        const kitchenReady = !r.requiresKitchen || (hasKitchenRoom && inKitchen);
+
+        const effects = [];
+        if (r.tummy) effects.push(`🍰 +${r.tummy}%`);
+        if (r.mood) effects.push(`💖 +${r.mood}%`);
+        if (r.energy) effects.push(`⚡ +${r.energy}%`);
+        if (r.buffMult) effects.push(`🔥 +${Math.round(r.buffMult * 100)}% (${r.buffDuration}s)`);
+
+        let btnHtml = '';
+        if (!unlocked) {
+          btnHtml = `<button type="button" data-unlock-recipe="${r.id}" class="shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
+            canUnlock
+              ? (isGoldUnlock ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')
+              : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+          }">Desbloquear<br><span class="text-[10px]">${formatNum(r.unlockCost)} ${isGoldUnlock ? '🌟' : '🍮'}</span></button>`;
+        } else if (!kitchenReady) {
+          btnHtml = `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] font-display font-bold text-[10px] text-center">🔒 Solo en<br>Cocina 🍳</span>`;
+        } else {
+          btnHtml = `<button type="button" data-cook-recipe="${r.id}" class="shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
+            canCookCost ? 'tama-btn tama-btn-gold' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+          }">Cocinar<br><span class="text-[10px]">${r.cookCost > 0 ? `${formatNum(r.cookCost)} 🍮` : 'Gratis ✨'}</span></button>`;
+        }
+
+        const card = document.createElement('div');
+        card.className = `border-2 rounded-2xl p-3 flex items-center gap-3 shadow-sm ${
+          unlocked
+            ? 'bg-[#FFFDF7] border-[#E8CFA8]'
+            : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF5EB] border-[#E6D7BE]')
+        }`;
+        card.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl ${isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]'} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0">${r.icon}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center flex-wrap gap-1">
+              <span class="font-display font-bold text-sm text-[#4A2618]">${r.name}</span>
+              ${isGoldUnlock ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 VIP</span>` : ''}
+            </div>
+            <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${r.desc}</p>
+            <div class="text-[10px] font-extrabold text-[#2F7538] mt-0.5">${effects.join(' • ')}</div>
+          </div>
+          ${btnHtml}
+        `;
+        elKitchenRecipesList.appendChild(card);
+      });
+    }
+
+    if (elKitchenRecipesList) {
+      elKitchenRecipesList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        ensureHouseDefaults();
+        ensureCookingDefaults();
+        if (btn.dataset.unlockRecipe) {
+          const r = RECIPES_CATALOG.find(x => x.id === btn.dataset.unlockRecipe);
+          if (!r || state.cooking.unlockedRecipes.includes(r.id)) return;
+          const isGold = r.unlockCurrency === 'golden';
+          const canPay = state.debugInfinite || (isGold ? ((state.goldenCurrency || 0) >= r.unlockCost) : (state.puddings >= r.unlockCost));
+          if (!canPay) return;
+          if (!state.debugInfinite) {
+            if (isGold) state.goldenCurrency -= r.unlockCost;
+            else state.puddings -= r.unlockCost;
+          }
+          state.cooking.unlockedRecipes.push(r.id);
+          if (isGold) audio.playGolden(); else audio.playBuy();
+          showToast(r.icon, `¡Receta "${r.name}" desbloqueada!`, 'Ve a la Cocina Dulce 🍳 para cocinarla cuando quieras.');
+          renderKitchenModal();
+          updateHUD();
+          saveGame();
+        } else if (btn.dataset.cookRecipe) {
+          const r = RECIPES_CATALOG.find(x => x.id === btn.dataset.cookRecipe);
+          if (!r || !state.cooking.unlockedRecipes.includes(r.id)) return;
+          if (r.requiresKitchen && (!state.house.unlockedRooms.includes('kitchen') || getCurrentRoomId() !== 'kitchen')) {
+            showToast('🍳', 'Necesitas estar en la Cocina Dulce', 'Desbloquea y entra en la Cocina para cocinar esta receta.');
+            return;
+          }
+          if (!state.debugInfinite && state.puddings < r.cookCost) return;
+          if (activeFeedPudding) {
+            showToast('🍮', 'Espera un segundito', `${getPetName()} aún está terminando su plato actual.`);
+            return;
+          }
+          if (!state.debugInfinite && r.cookCost > 0) state.puddings -= r.cookCost;
+          elKitchenModal.classList.add('hidden');
+          feedPurin(r.id);
+        }
+      });
+    }
+
+    const elBtnKitchen = document.getElementById('btn-kitchen');
+    if (elBtnKitchen) {
+      elBtnKitchen.addEventListener('click', () => {
+        audio.init();
+        audio.playUiClick();
+        renderKitchenModal();
+        elKitchenModal.classList.remove('hidden');
+      });
+    }
+    const elBtnCloseKitchen = document.getElementById('btn-close-kitchen');
+    if (elBtnCloseKitchen) elBtnCloseKitchen.addEventListener('click', () => elKitchenModal.classList.add('hidden'));
+    if (elKitchenModal) {
+      elKitchenModal.addEventListener('click', (e) => {
+        if (e.target === elKitchenModal) elKitchenModal.classList.add('hidden');
+      });
+    }
+
+    // === MODO FOTO / ESTUDIO KAWAII (📸 POSES, FONDOS, MARCOS, FILTROS Y CAPTURA PNG) ===
+    const elPhotoOverlayCanvas = document.getElementById('photo-overlay-canvas');
+    const elPhotoStudioPanel = document.getElementById('photo-studio-panel');
+    const elPhotoOptionsStrip = document.getElementById('photo-options-strip');
+    const elMainHeader = document.querySelector('header');
+    const elBottomNav = document.querySelector('nav');
+    const elPetHintBox = document.getElementById('pet-hint');
+
+    // Prop 3D de pudin abrazable exclusivo para la pose "Abrazando Pudin"
+    const hugPuddingProp = createCaramelPuddingMesh(0.55, false);
+    hugPuddingProp.position.set(0, 0.42, 0.72);
+    hugPuddingProp.visible = false;
+    purinPivot.add(hugPuddingProp);
+
+    const photoStudio = {
+      active: false,
+      tab: 'pose',
+      poseId: 'pose_normal',
+      bgId: 'bg_room',
+      frameId: 'frame_polaroid',
+      filterId: 'none',
+      stickers: ['stk_pudding', 'stk_sparkle']
+    };
+
+    function ensurePhotoDefaults() {
+      if (!state.photo || typeof state.photo !== 'object') {
+        state.photo = { ownedPoses: ['pose_normal', 'pose_wave'], ownedBgs: ['bg_room'], ownedFrames: ['frame_none', 'frame_polaroid'] };
+      }
+      if (!Array.isArray(state.photo.ownedPoses)) state.photo.ownedPoses = ['pose_normal', 'pose_wave'];
+      if (!Array.isArray(state.photo.ownedBgs)) state.photo.ownedBgs = ['bg_room'];
+      if (!Array.isArray(state.photo.ownedFrames)) state.photo.ownedFrames = ['frame_none', 'frame_polaroid'];
+    }
+
+    function applyPhotoFilterCSS() {
+      const f = PHOTO_FILTERS_CATALOG.find(x => x.id === photoStudio.filterId) || PHOTO_FILTERS_CATALOG[0];
+      renderer.domElement.style.filter = photoStudio.active ? (f.css || 'none') : 'none';
+    }
+
+    function renderPhotoOverlayLive() {
+      if (!elPhotoOverlayCanvas || !photoStudio.active) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(window.innerWidth * dpr));
+      const h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (elPhotoOverlayCanvas.width !== w || elPhotoOverlayCanvas.height !== h) {
+        elPhotoOverlayCanvas.width = w;
+        elPhotoOverlayCanvas.height = h;
+      }
+      const ctx = elPhotoOverlayCanvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+      drawPhotoOverlayOnCanvas(ctx, w, h, photoStudio.frameId, getPetName(), photoStudio.stickers);
+    }
+
+    function renderPhotoStudioOptions() {
+      if (!elPhotoOptionsStrip) return;
+      ensurePhotoDefaults();
+      elPhotoOptionsStrip.innerHTML = '';
+
+      document.querySelectorAll('.ptab-btn').forEach(b => {
+        const active = b.dataset.ptab === photoStudio.tab;
+        b.className = active
+          ? 'ptab-btn py-1 px-1 rounded-xl font-display text-[10px] font-bold bg-[#4A2618] text-[#FFFDF5]'
+          : 'ptab-btn py-1 px-1 rounded-xl font-display text-[10px] font-bold bg-[#F7EBD5] text-[#6E3B23]';
+      });
+
+      const makeChip = ({ icon, label, active, lockedCost, lockedCurrency, onClick }) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isGold = lockedCurrency === 'golden';
+        btn.className = `shrink-0 px-2.5 py-1.5 rounded-2xl border-2 flex items-center gap-1.5 font-display font-bold text-[11px] transition active:scale-95 ${
+          active
+            ? 'bg-[#FFE57F] border-[#DFB03B] text-[#4A2618]'
+            : (lockedCost !== null
+                ? (isGold ? 'bg-[#FFF6D6] border-[#E5B43B] text-[#6B3B00]' : 'bg-[#FAF4E8] border-[#DFCFAF] text-[#6E3B23]')
+                : 'bg-white hover:bg-[#FFF5E0] border-[#EBD3AE] text-[#4A2618]')
+        }`;
+        btn.innerHTML = `
+          <span class="text-sm leading-none">${icon}</span>
+          <span>${label}</span>
+          ${lockedCost !== null ? `<span class="px-1.5 py-0.5 rounded-lg ${isGold ? 'bg-[#FFE07A] text-[#5C3104]' : 'bg-[#EFE2C8] text-[#5C3419]'} text-[9px] font-extrabold">🔒 ${formatNum(lockedCost)} ${isGold ? '🌟' : '🍮'}</span>` : ''}
+        `;
+        btn.addEventListener('click', onClick);
+        elPhotoOptionsStrip.appendChild(btn);
+      };
+
+      const buyPhotoUnlock = (item, ownedArr, onSuccess) => {
+        const isGold = item.currency === 'golden';
+        const afford = state.debugInfinite || (isGold ? ((state.goldenCurrency || 0) >= item.cost) : (state.puddings >= item.cost));
+        if (!afford) {
+          audio.playMinigameMiss();
+          showToast('🔒', `Te faltan ${isGold ? '🌟 Pudines Dorados' : '🍮 Pudines'}`, `Cuesta ${formatNum(item.cost)} ${isGold ? '🌟' : '🍮'}.`);
+          return;
+        }
+        if (!state.debugInfinite) {
+          if (isGold) state.goldenCurrency -= item.cost;
+          else state.puddings -= item.cost;
+        }
+        ownedArr.push(item.id);
+        if (isGold) audio.playGolden(); else audio.playBuy();
+        showToast(item.icon, `¡${item.name} desbloqueado!`, 'Ya disponible en tu Estudio Kawaii 📸');
+        onSuccess();
+        updateHUD();
+        saveGame();
+      };
+
+      if (photoStudio.tab === 'pose') {
+        PHOTO_POSES_CATALOG.forEach(p => {
+          const owned = state.photo.ownedPoses.includes(p.id);
+          makeChip({
+            icon: p.icon,
+            label: p.name,
+            active: owned && photoStudio.poseId === p.id,
+            lockedCost: owned ? null : p.cost,
+            lockedCurrency: p.currency,
+            onClick: () => {
+              if (!owned) {
+                buyPhotoUnlock(p, state.photo.ownedPoses, () => {
+                  photoStudio.poseId = p.id;
+                  renderPhotoStudioOptions();
+                });
+              } else {
+                photoStudio.poseId = p.id;
+                audio.playUiClick();
+                renderPhotoStudioOptions();
+              }
+            }
+          });
+        });
+      } else if (photoStudio.tab === 'bg') {
+        PHOTO_BGS_CATALOG.forEach(bg => {
+          const owned = state.photo.ownedBgs.includes(bg.id);
+          makeChip({
+            icon: bg.icon,
+            label: bg.name,
+            active: owned && photoStudio.bgId === bg.id,
+            lockedCost: owned ? null : bg.cost,
+            lockedCurrency: bg.currency,
+            onClick: () => {
+              if (!owned) {
+                buyPhotoUnlock(bg, state.photo.ownedBgs, () => {
+                  photoStudio.bgId = bg.id;
+                  renderPhotoStudioOptions();
+                });
+              } else {
+                photoStudio.bgId = bg.id;
+                audio.playUiClick();
+                renderPhotoStudioOptions();
+              }
+            }
+          });
+        });
+      } else if (photoStudio.tab === 'frame') {
+        PHOTO_FRAMES_CATALOG.forEach(fr => {
+          const owned = state.photo.ownedFrames.includes(fr.id);
+          makeChip({
+            icon: fr.icon,
+            label: fr.name,
+            active: owned && photoStudio.frameId === fr.id,
+            lockedCost: owned ? null : fr.cost,
+            lockedCurrency: fr.currency,
+            onClick: () => {
+              if (!owned) {
+                buyPhotoUnlock(fr, state.photo.ownedFrames, () => {
+                  photoStudio.frameId = fr.id;
+                  renderPhotoOverlayLive();
+                  renderPhotoStudioOptions();
+                });
+              } else {
+                photoStudio.frameId = fr.id;
+                audio.playUiClick();
+                renderPhotoOverlayLive();
+                renderPhotoStudioOptions();
+              }
+            }
+          });
+        });
+      } else if (photoStudio.tab === 'filter') {
+        PHOTO_FILTERS_CATALOG.forEach(flt => {
+          makeChip({
+            icon: '✨',
+            label: flt.name,
+            active: photoStudio.filterId === flt.id,
+            lockedCost: null,
+            lockedCurrency: 'puddings',
+            onClick: () => {
+              photoStudio.filterId = flt.id;
+              audio.playUiClick();
+              applyPhotoFilterCSS();
+              renderPhotoStudioOptions();
+            }
+          });
+        });
+      } else if (photoStudio.tab === 'stickers') {
+        PHOTO_STICKERS_CATALOG.forEach(st => {
+          const on = photoStudio.stickers.includes(st.id);
+          makeChip({
+            icon: st.emoji,
+            label: on ? 'Puesto' : 'Añadir',
+            active: on,
+            lockedCost: null,
+            lockedCurrency: 'puddings',
+            onClick: () => {
+              if (on) photoStudio.stickers = photoStudio.stickers.filter(id => id !== st.id);
+              else photoStudio.stickers.push(st.id);
+              audio.playUiClick();
+              renderPhotoOverlayLive();
+              renderPhotoStudioOptions();
+            }
+          });
+        });
+      }
+    }
+
+    function setPhotoMode(active) {
+      if (active && arrangeMode) setArrangeMode(false);
+      if (active && shopOpen) setShopOpen(false);
+      if (active && state.isNapping) toggleNap(false);
+      photoStudio.active = Boolean(active);
+
+      if (elMainHeader) elMainHeader.classList.toggle('hidden', photoStudio.active);
+      if (elBottomNav) elBottomNav.classList.toggle('hidden', photoStudio.active);
+      if (elRoomSwitcherBar) elRoomSwitcherBar.classList.toggle('hidden', photoStudio.active);
+      if (elPetHintBox) elPetHintBox.classList.toggle('hidden', photoStudio.active);
+      if (elPhotoStudioPanel) elPhotoStudioPanel.classList.toggle('hidden', !photoStudio.active);
+      if (elPhotoOverlayCanvas) elPhotoOverlayCanvas.classList.toggle('hidden', !photoStudio.active);
+
+      if (!photoStudio.active) {
+        roomGroup.visible = true;
+        hugPuddingProp.visible = false;
+        renderer.domElement.style.filter = 'none';
+      } else {
+        audio.playUiClick();
+        applyPhotoFilterCSS();
+        renderPhotoStudioOptions();
+        renderPhotoOverlayLive();
+      }
+    }
+
+    function captureKawaiiPhotoPng() {
+      try {
+        renderer.render(scene, camera);
+        const src = renderer.domElement;
+        const out = document.createElement('canvas');
+        out.width = src.width;
+        out.height = src.height;
+        const ctx = out.getContext('2d');
+        const flt = PHOTO_FILTERS_CATALOG.find(x => x.id === photoStudio.filterId);
+        if (flt && flt.css && flt.css !== 'none') ctx.filter = flt.css;
+        ctx.drawImage(src, 0, 0, out.width, out.height);
+        ctx.filter = 'none';
+        drawPhotoOverlayOnCanvas(ctx, out.width, out.height, photoStudio.frameId, getPetName(), photoStudio.stickers);
+
+        const url = out.toDataURL('image/png');
+        const a = document.createElement('a');
+        const safeName = getPetName().toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'purin';
+        a.href = url;
+        a.download = `smors-cafe-${safeName}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        audio.playGolden();
+        showToast('📸', '¡Foto guardada en PNG!', `Captura descargada con ${getPetName()} ✨`, true);
+      } catch (err) {
+        console.warn('Error al capturar foto PNG:', err);
+        showToast('⚠️', 'No se pudo descargar la foto', 'Prueba de nuevo en un instante.');
+      }
+    }
+
+    const elBtnPhotoMode = document.getElementById('btn-photo-mode');
+    if (elBtnPhotoMode) elBtnPhotoMode.addEventListener('click', () => { audio.init(); setPhotoMode(true); });
+    const elBtnPhotoExit = document.getElementById('btn-photo-exit');
+    if (elBtnPhotoExit) elBtnPhotoExit.addEventListener('click', () => setPhotoMode(false));
+    const elBtnPhotoCapture = document.getElementById('btn-photo-capture');
+    if (elBtnPhotoCapture) elBtnPhotoCapture.addEventListener('click', () => captureKawaiiPhotoPng());
+    document.querySelectorAll('.ptab-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        photoStudio.tab = b.dataset.ptab;
+        audio.playUiClick();
+        renderPhotoStudioOptions();
+      });
+    });
+    window.addEventListener('resize', () => {
+      if (photoStudio.active) renderPhotoOverlayLive();
+    });
     elMgHub.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-start-mg]');
       if (!btn) return;
@@ -15066,6 +15653,10 @@
       if (feverTimeLeft > 0) {
         feverTimeLeft = Math.max(0, feverTimeLeft - dt);
       }
+      if (foodBuffTimeLeft > 0) {
+        foodBuffTimeLeft = Math.max(0, foodBuffTimeLeft - dt);
+        if (foodBuffTimeLeft <= 0) foodBuffMult = 0;
+      }
 
       addPuddings(getEffectivePPS() * dt);
 
@@ -15145,8 +15736,21 @@
       const wantNight = (state.isNapping || state.manualNight) ? 1 : 0;
       nightFactor += (wantNight - nightFactor) * Math.min(1, dt * 2.5);
 
-      scene.background.lerpColors(DAY_BG, NIGHT_BG, nightFactor);
-      scene.fog.color.copy(scene.background);
+      if (photoStudio.active) {
+        const bgObj = PHOTO_BGS_CATALOG.find(b => b.id === photoStudio.bgId) || PHOTO_BGS_CATALOG[0];
+        roomGroup.visible = !bgObj.hideRoom;
+        if (bgObj.color) {
+          scene.background.set(bgObj.color);
+          scene.fog.color.copy(scene.background);
+        } else {
+          scene.background.lerpColors(DAY_BG, NIGHT_BG, nightFactor);
+          scene.fog.color.copy(scene.background);
+        }
+      } else {
+        if (!roomGroup.visible) roomGroup.visible = true;
+        scene.background.lerpColors(DAY_BG, NIGHT_BG, nightFactor);
+        scene.fog.color.copy(scene.background);
+      }
 
       hemiLight.color.lerpColors(dayHemiSky, nightHemiSky, nightFactor);
       hemiLight.intensity = THREE.MathUtils.lerp(1.32, 0.52, nightFactor);
@@ -15282,6 +15886,30 @@
       const armWave = purinAnim.happyTimer > 0 ? Math.sin(elapsed * 14) * 0.32 : Math.sin(elapsed * (isTired ? 1.2 : 2.3)) * 0.04;
       leftArm.rotation.z = -ARM_REST_ANGLE - armWave;
       rightArm.rotation.z = ARM_REST_ANGLE + armWave;
+
+      // Poses 3D en vivo durante el Modo Foto / Estudio Kawaii
+      hugPuddingProp.visible = photoStudio.active && photoStudio.poseId === 'pose_hug_pudding';
+      if (photoStudio.active) {
+        if (photoStudio.poseId === 'pose_wave') {
+          rightArm.rotation.z = -0.85 + Math.sin(elapsed * 8.0) * 0.28;
+          purinPivot.rotation.z = -0.08;
+        } else if (photoStudio.poseId === 'pose_wink') {
+          purinPivot.rotation.z = 0.10;
+          rightArm.rotation.z = -0.45;
+        } else if (photoStudio.poseId === 'pose_jump') {
+          purinPivot.position.y += 0.42 + Math.sin(elapsed * 4.5) * 0.08;
+          leftArm.rotation.z = 0.72;
+          rightArm.rotation.z = -0.72;
+        } else if (photoStudio.poseId === 'pose_hug_pudding') {
+          leftArm.rotation.z = -0.25;
+          rightArm.rotation.z = 0.25;
+          hugPuddingProp.position.y = 0.42 + Math.sin(elapsed * 4.0) * 0.025;
+        } else if (photoStudio.poseId === 'pose_idol') {
+          purinPivot.rotation.z = Math.sin(elapsed * 3.0) * 0.10 - 0.06;
+          leftArm.rotation.z = 0.55;
+          rightArm.rotation.z = -0.95;
+        }
+      }
 
       // Patitas y zapatillas acompañando los saltitos y la alegría
       const footKick = purinAnim.hopY > 0.03 ? Math.sin(elapsed * 22) * 0.20 : (purinAnim.happyTimer > 0 ? Math.sin(elapsed * 12) * 0.07 : 0);
@@ -15481,6 +16109,28 @@
         const eyeYScale = purinAnim.isBlinking ? 0.12 : 1.0;
         leftEyeObj.mesh.scale.y = eyeYScale;
         rightEyeObj.mesh.scale.y = eyeYScale;
+      }
+
+      if (photoStudio.active) {
+        if (photoStudio.poseId === 'pose_wink' || photoStudio.poseId === 'pose_idol') {
+          normalEyesGroup.visible = true;
+          happyEyesGroup.visible = false;
+          sleepyEyesGroup.visible = false;
+          hungryEyesGroup.visible = false;
+          tiredEyesGroup.visible = false;
+          boredEyesGroup.visible = false;
+          leftEyeObj.mesh.scale.y = 1.0;
+          rightEyeObj.mesh.scale.y = 0.14;
+          blushMat.opacity = 0.72;
+        } else if (photoStudio.poseId === 'pose_wave' || photoStudio.poseId === 'pose_jump' || photoStudio.poseId === 'pose_hug_pudding') {
+          normalEyesGroup.visible = false;
+          happyEyesGroup.visible = true;
+          sleepyEyesGroup.visible = false;
+          hungryEyesGroup.visible = false;
+          tiredEyesGroup.visible = false;
+          boredEyesGroup.visible = false;
+          blushMat.opacity = 0.72;
+        }
       }
 
       // Posicionar burbuja de diálogo sobre la cabecita más alta
