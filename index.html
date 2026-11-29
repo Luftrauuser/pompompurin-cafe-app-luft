@@ -4856,13 +4856,17 @@
     {
       const baseWood = new THREE.MeshStandardMaterial({ color: '#A86D3E', roughness: 0.65 });
       const caramelCap = new THREE.MeshStandardMaterial({ color: '#7A3E1D', roughness: 0.55 });
-      const base = createOutlinedMesh(new THREE.CylinderGeometry(0.24, 0.28, 0.08, 18), baseWood, outlineThinMat);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.08, 18), baseWood);
       base.position.y = 0.04;
-      const pole = createOutlinedMesh(new THREE.CylinderGeometry(0.04, 0.045, 1.05, 12), baseWood, outlineThinMat);
+      base.castShadow = true;
+      base.receiveShadow = true;
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 1.05, 12), baseWood);
       pole.position.y = 0.58;
-      const shade = createOutlinedMesh(new THREE.CylinderGeometry(0.22, 0.34, 0.36, 20), roomLampShadeMat, outlineThinMat);
+      pole.castShadow = true;
+      const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 0.36, 20), roomLampShadeMat);
       shade.position.y = 1.18;
-      const topCap = createOutlinedMesh(new THREE.SphereGeometry(0.225, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.48), caramelCap, outlineThinMat);
+      shade.castShadow = true;
+      const topCap = new THREE.Mesh(new THREE.SphereGeometry(0.225, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.48), caramelCap);
       topCap.position.y = 1.32;
       roomLampGroup.add(base, pole, shade, topCap);
     }
@@ -7523,17 +7527,17 @@
       const sapphireMat = new THREE.MeshStandardMaterial({ color: '#1F5FC9', emissive: '#0F3480', emissiveIntensity: 0.25, roughness: 0.38, metalness: 0.28, side: THREE.DoubleSide });
       const furMat = new THREE.MeshStandardMaterial({ color: '#F6FBFF', emissive: '#C5E8FF', emissiveIntensity: 0.16, roughness: 0.72 });
       const crystalMat = new THREE.MeshStandardMaterial({ color: '#B8F0FF', emissive: '#4DC4FF', emissiveIntensity: 0.55, roughness: 0.12, metalness: 0.85 });
-      const mantle = createGarmentShell(0.50, 1.30, 0.056, sapphireMat);
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(getBodyRadiusAtY(1.27) + 0.068, 0.085, 12, 32), furMat);
+      const mantle = createOutlinedMesh(createTorsoShellGeometry(0.26, 0.96, 0.048, 24), sapphireMat, outlineThinMat);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(getBodyRadiusAtY(0.95) + 0.056, 0.068, 12, 32), furMat);
       collar.rotation.x = Math.PI / 2;
       collar.scale.set(BODY_SCALE_X, BODY_SCALE_Z, 1.0);
-      collar.position.y = 1.27 * BODY_SCALE_Y;
-      const hem = new THREE.Mesh(new THREE.TorusGeometry(getBodyRadiusAtY(0.51) + 0.065, 0.052, 10, 34), furMat);
+      collar.position.y = 0.95 * BODY_SCALE_Y;
+      const hem = new THREE.Mesh(new THREE.TorusGeometry(getBodyRadiusAtY(0.28) + 0.056, 0.046, 10, 34), furMat);
       hem.rotation.x = Math.PI / 2;
       hem.scale.set(BODY_SCALE_X, BODY_SCALE_Z, 1.0);
-      hem.position.y = 0.51 * BODY_SCALE_Y;
-      const broach = new THREE.Mesh(new THREE.OctahedronGeometry(0.115, 0), crystalMat);
-      broach.position.copy(getSurfacePoint(0, 1.20, 0.11));
+      hem.position.y = 0.28 * BODY_SCALE_Y;
+      const broach = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), crystalMat);
+      broach.position.copy(getSurfacePoint(0, 0.85, 0.092));
       g.add(mantle, collar, hem, broach);
       addArmSleeves('top_diamond_cape', '#1F5FC9', '#B8F0FF', 0.74);
       g.visible = false;
