@@ -7,17 +7,18 @@ export const RECIPES_CATALOG = [
     id: 'recipe_flan',
     name: 'Flan Clásico de Caramelo',
     icon: '🍮',
-    desc: 'La receta tradicional de la casa: suave, dulce y siempre disponible.',
+    desc: 'La receta tradicional de la casa: suave, dulce y con caramelo brillante. +12% 🍮/s durante 35s al cocinarlo.',
     unlockCost: 0,
     unlockCurrency: 'puddings',
     cookCost: 0,
-    tummy: 12,
-    mood: 4,
-    energy: 0,
-    buffMult: 0,
-    buffDuration: 0,
-    requiresKitchen: false,
-    speech: '¡Mmm, el flan clásico de siempre nunca falla! 🍮💛'
+    difficulty: 1,
+    tummy: 14,
+    mood: 6,
+    energy: 2,
+    buffMult: 0.12,
+    buffDuration: 35,
+    requiresKitchen: true,
+    speech: '¡Mmm, el flan clásico recién hecho en la cocina nunca falla! 🍮💛'
   },
   {
     id: 'recipe_pancake',
@@ -27,6 +28,7 @@ export const RECIPES_CATALOG = [
     unlockCost: 12000,
     unlockCurrency: 'puddings',
     cookCost: 1800,
+    difficulty: 1,
     tummy: 24,
     mood: 12,
     energy: 4,
@@ -36,6 +38,23 @@ export const RECIPES_CATALOG = [
     speech: '¡Tortitas calentitas con fresas! ¡Qué delicia! 🥞🍓'
   },
   {
+    id: 'recipe_macarons',
+    name: 'Macarons Pastel',
+    icon: '🧁',
+    desc: 'Trío parisino de macarons crujientes de fresa, menta y lavanda con crema suave. +30% 🍮/s durante 70s.',
+    unlockCost: 28000,
+    unlockCurrency: 'puddings',
+    cookCost: 3500,
+    difficulty: 2,
+    tummy: 22,
+    mood: 18,
+    energy: 8,
+    buffMult: 0.30,
+    buffDuration: 70,
+    requiresKitchen: true,
+    speech: '¡Crujientes por fuera y cremositos por dentro! ¡Qué macarons tan finos! 🧁✨'
+  },
+  {
     id: 'recipe_matcha',
     name: 'Matcha Latte Cremoso',
     icon: '🍵',
@@ -43,6 +62,7 @@ export const RECIPES_CATALOG = [
     unlockCost: 45000,
     unlockCurrency: 'puddings',
     cookCost: 5200,
+    difficulty: 2,
     tummy: 16,
     mood: 10,
     energy: 24,
@@ -52,6 +72,23 @@ export const RECIPES_CATALOG = [
     speech: '¡Aaaah! ¡Este Matcha Latte me devuelve toda la energía! 🍵⚡'
   },
   {
+    id: 'recipe_choco_strawberries',
+    name: 'Fresas con Chocolate',
+    icon: '🍓',
+    desc: 'Fresas frescas bañadas en chocolate fundido y virutas dulces — las favoritas de la cochina. +45% 🍮/s durante 85s.',
+    unlockCost: 85000,
+    unlockCurrency: 'puddings',
+    cookCost: 9500,
+    difficulty: 3,
+    tummy: 30,
+    mood: 28,
+    energy: 10,
+    buffMult: 0.45,
+    buffDuration: 85,
+    requiresKitchen: true,
+    speech: '¡Fresas con chocolate! ¡Las favoritas de la cochina, qué ricas están! 🍓🍫💖'
+  },
+  {
     id: 'recipe_parfait',
     name: 'Parfait Real de Caramelo',
     icon: '🍨',
@@ -59,6 +96,7 @@ export const RECIPES_CATALOG = [
     unlockCost: 150000,
     unlockCurrency: 'puddings',
     cookCost: 16000,
+    difficulty: 3,
     tummy: 36,
     mood: 22,
     energy: 12,
@@ -75,6 +113,7 @@ export const RECIPES_CATALOG = [
     unlockCost: 10,
     unlockCurrency: 'golden',
     cookCost: 32000,
+    difficulty: 4,
     tummy: 50,
     mood: 35,
     energy: 18,
@@ -84,6 +123,23 @@ export const RECIPES_CATALOG = [
     speech: '¡Tarta Arcoíris! ¡Cada bocado sabe a nube y magia! 🎂🌈✨'
   },
   {
+    id: 'recipe_haagen_oreo',
+    name: 'Helado de Häagen-Dazs de Oreo',
+    icon: '🍦',
+    desc: 'Receta Exclusiva 🌟: tarrina cremosa de vainilla con trocitos crujientes de Oreo — para las mejores ocasiones. +85% 🍮/s durante 135s.',
+    unlockCost: 15,
+    unlockCurrency: 'golden',
+    cookCost: 48000,
+    difficulty: 4,
+    tummy: 56,
+    mood: 42,
+    energy: 25,
+    buffMult: 0.85,
+    buffDuration: 135,
+    requiresKitchen: true,
+    speech: '¡Helado de Häagen-Dazs de Oreo! ¡Esto sí que es para las mejores ocasiones! 🍦🍪👑'
+  },
+  {
     id: 'recipe_golden_souffle',
     name: 'Soufflé Dorado VIP',
     icon: '✨',
@@ -91,6 +147,7 @@ export const RECIPES_CATALOG = [
     unlockCost: 22,
     unlockCurrency: 'golden',
     cookCost: 75000,
+    difficulty: 5,
     tummy: 68,
     mood: 45,
     energy: 32,
@@ -100,6 +157,110 @@ export const RECIPES_CATALOG = [
     speech: '¡Soufflé Dorado! ¡El manjar más lujoso de SMORS CAFE! ✨🍮👑'
   }
 ];
+
+// Configuración de dificultad del minijuego de cocina según el nivel/precio de la receta
+export function getCookingMinigameConfig(recipe) {
+  const diff = Math.max(1, Math.min(5, recipe?.difficulty || 1));
+  const configs = {
+    1: {
+      difficulty: 1,
+      label: 'Fácil ⭐',
+      steps: ['Batir ingredientes 🥣', 'Verter con cariño 🍮', 'Toque dulce ✨'],
+      speed: 0.92,
+      goodWidth: 0.34,
+      perfectWidth: 0.14,
+      movingTarget: false,
+      wobble: 0
+    },
+    2: {
+      difficulty: 2,
+      label: 'Media ⭐⭐',
+      steps: ['Tamizar y mezclar 🥄', 'Controlar el horno 🔥', 'Decorar con mimo 🎀'],
+      speed: 1.28,
+      goodWidth: 0.27,
+      perfectWidth: 0.11,
+      movingTarget: false,
+      wobble: 0.12
+    },
+    3: {
+      difficulty: 3,
+      label: 'Chef ⭐⭐⭐',
+      steps: ['Preparar ingredientes 🍓', 'Templar al punto 🍫', 'Montar con arte 🍨', 'Acabado gourmet ✨'],
+      speed: 1.62,
+      goodWidth: 0.22,
+      perfectWidth: 0.088,
+      movingTarget: true,
+      wobble: 0.22
+    },
+    4: {
+      difficulty: 4,
+      label: 'Maestro ⭐⭐⭐⭐',
+      steps: ['Mezcla cremosa 🍦', 'Batido rápido ⚡', 'Punto exacto ❄️', 'Topping exclusivo 🌟', 'Emplatado VIP 👑'],
+      speed: 1.98,
+      goodWidth: 0.175,
+      perfectWidth: 0.072,
+      movingTarget: true,
+      wobble: 0.34
+    },
+    5: {
+      difficulty: 5,
+      label: 'Supremo ⭐⭐⭐⭐⭐',
+      steps: ['Montar claras 🥚', 'Infusión dorada ✨', 'Subida en horno 🔥', 'Calor milimétrico 🌡️', 'Baño de oro 🌟', 'Firma del Chef 👑'],
+      speed: 2.35,
+      goodWidth: 0.145,
+      perfectWidth: 0.060,
+      movingTarget: true,
+      wobble: 0.45
+    }
+  };
+  return configs[diff];
+}
+
+// Escala los resultados de buff, duración y recuperación según la precisión del jugador
+export function evaluateCookingQuality(avgScore) {
+  if (avgScore >= 90) {
+    return {
+      id: 'masterpiece',
+      badge: '👑 ¡Obra Maestra!',
+      buffScale: 1.5,
+      durationScale: 1.35,
+      statScale: 1.25,
+      color: '#B45309',
+      speechSuffix: ' ¡Te ha quedado de 5 estrellas! 👑✨'
+    };
+  }
+  if (avgScore >= 70) {
+    return {
+      id: 'great',
+      badge: '🌟 ¡Delicia del Chef!',
+      buffScale: 1.25,
+      durationScale: 1.15,
+      statScale: 1.12,
+      color: '#1F6B2A',
+      speechSuffix: ' ¡Qué buena mano tienes en la cocina! 🌟'
+    };
+  }
+  if (avgScore >= 45) {
+    return {
+      id: 'good',
+      badge: '😋 ¡Rico y Casero!',
+      buffScale: 1.0,
+      durationScale: 1.0,
+      statScale: 1.0,
+      color: '#7A3E1D',
+      speechSuffix: ''
+    };
+  }
+  return {
+    id: 'burnt',
+    badge: '🔥 ¡Un poco pasadito!',
+    buffScale: 0.65,
+    durationScale: 0.75,
+    statScale: 0.8,
+    color: '#9A3412',
+    speechSuffix: ' ¡Un pelín tostadito pero me lo como igual con amor! 😅💛'
+  };
+}
 
 export const PHOTO_POSES_CATALOG = [
   { id: 'pose_normal', name: 'Natural', icon: '😊', cost: 0, currency: 'puddings' },
@@ -253,6 +414,135 @@ export function createFoodDishMesh(THREE, recipeId) {
     const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.09, 0), mat('#FFE066', 0.2, 0.65, '#FFB703', 0.45));
     star.position.y = 0.56;
     jp.add(star);
+  } else if (recipeId === 'recipe_macarons') {
+    const creamMat = mat('#FFFDF6', 0.65);
+    const macColors = [
+      { col: '#FFA8C8', pos: [-0.14, 0.08, 0.08], rotZ: 0.04 },
+      { col: '#A6ECC8', pos: [0.15, 0.08, 0.06], rotZ: -0.05 },
+      { col: '#CDB8FF', pos: [0.0, 0.08, -0.15], rotZ: 0.02 },
+      { col: '#FFE08A', pos: [0.01, 0.24, 0.01], rotZ: -0.06 }
+    ];
+    macColors.forEach(({ col, pos, rotZ }) => {
+      const mGroup = new THREE.Group();
+      const shellMat = mat(col, 0.36);
+      const botShell = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.052, 22), shellMat);
+      botShell.position.y = -0.045;
+      botShell.castShadow = true;
+      const filling = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.045, 22), creamMat);
+      filling.position.y = 0;
+      const topShell = new THREE.Mesh(new THREE.SphereGeometry(0.142, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), shellMat);
+      topShell.scale.set(1, 0.62, 1);
+      topShell.position.y = 0.022;
+      topShell.castShadow = true;
+      mGroup.add(botShell, filling, topShell);
+      mGroup.position.set(pos[0], pos[1], pos[2]);
+      mGroup.rotation.z = rotZ;
+      jp.add(mGroup);
+    });
+    const goldSpec = new THREE.Mesh(new THREE.OctahedronGeometry(0.032, 0), mat('#FFE373', 0.2, 0.85, '#FFBA08', 0.45));
+    goldSpec.position.set(0.01, 0.35, 0.01);
+    jp.add(goldSpec);
+  } else if (recipeId === 'recipe_choco_strawberries') {
+    const berryMat = mat('#E62645', 0.34);
+    const chocoMat = mat('#3A1B0E', 0.18, 0.12);
+    const whiteDrizzleMat = mat('#FFF4E4', 0.45);
+    const leafMat = mat('#3E9B47', 0.6);
+    const coords = [
+      [-0.16, 0.11, 0.10, 0.28, 0.2],
+      [0.16, 0.11, 0.10, -0.25, -0.2],
+      [-0.14, 0.11, -0.14, 0.22, -0.25],
+      [0.14, 0.11, -0.14, -0.22, 0.25],
+      [0, 0.22, 0, 0.08, 0.05]
+    ];
+    coords.forEach(([x, y, z, rx, rz]) => {
+      const s = new THREE.Group();
+      // Fresa invertida con punta arriba
+      const berry = new THREE.Mesh(new THREE.ConeGeometry(0.105, 0.22, 16), berryMat);
+      berry.position.y = 0.05;
+      berry.castShadow = true;
+      // Baño de chocolate en la mitad inferior/media
+      const chocoDip = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.106, 0.12, 16), chocoMat);
+      chocoDip.position.y = -0.01;
+      chocoDip.castShadow = true;
+      // Hilos de chocolate blanco
+      const drizzle1 = new THREE.Mesh(new THREE.TorusGeometry(0.101, 0.009, 6, 18), whiteDrizzleMat);
+      drizzle1.rotation.x = Math.PI / 2 + 0.18;
+      drizzle1.position.y = 0.01;
+      const drizzle2 = new THREE.Mesh(new THREE.TorusGeometry(0.104, 0.008, 6, 18), whiteDrizzleMat);
+      drizzle2.rotation.x = Math.PI / 2 - 0.16;
+      drizzle2.position.y = -0.03;
+      // Coronita de hojas verdes
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.02, 0.03, 6), leafMat);
+      crown.position.y = 0.15;
+      s.add(berry, chocoDip, drizzle1, drizzle2, crown);
+      s.position.set(x, y, z);
+      s.rotation.set(rx, 0, rz);
+      jp.add(s);
+    });
+  } else if (recipeId === 'recipe_haagen_oreo') {
+    // Tarrina estilo Häagen-Dazs (burdeos, dorado y banda crema)
+    const tubMat = mat('#6B1228', 0.32, 0.08);
+    const goldMat = mat('#E6B94D', 0.24, 0.65);
+    const labelMat = mat('#FFF9EE', 0.45);
+    const creamMat = mat('#FFFDF6', 0.72);
+    const oreoCookieMat = mat('#231B1A', 0.8);
+    const oreoCreamMat = mat('#FFFFFF', 0.6);
+    const spoonMat = mat('#DDE6EE', 0.18, 0.88);
+
+    const tub = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.22, 0.36, 26), tubMat);
+    tub.position.y = 0.18;
+    tub.castShadow = true;
+    const labelBand = new THREE.Mesh(new THREE.CylinderGeometry(0.258, 0.240, 0.14, 26), labelMat);
+    labelBand.position.y = 0.19;
+    const goldRimTop = new THREE.Mesh(new THREE.TorusGeometry(0.272, 0.016, 10, 28), goldMat);
+    goldRimTop.rotation.x = Math.PI / 2;
+    goldRimTop.position.y = 0.36;
+    const goldRimBot = new THREE.Mesh(new THREE.TorusGeometry(0.225, 0.014, 8, 26), goldMat);
+    goldRimBot.rotation.x = Math.PI / 2;
+    goldRimBot.position.y = 0.04;
+
+    // Montaña de helado de vainilla cremosa
+    const scoopMain = new THREE.Mesh(new THREE.SphereGeometry(0.23, 20, 16), creamMat);
+    scoopMain.scale.set(1, 0.85, 1);
+    scoopMain.position.y = 0.42;
+    scoopMain.castShadow = true;
+    const scoopTop = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), creamMat);
+    scoopTop.position.set(-0.04, 0.56, 0.02);
+
+    // Trocitos crujientes de Oreo repartidos en el helado
+    [
+      [-0.14, 0.47, 0.12], [0.15, 0.45, 0.09], [0.02, 0.49, 0.18],
+      [-0.10, 0.54, -0.09], [0.08, 0.57, -0.06], [-0.04, 0.64, 0.08],
+      [0.12, 0.42, -0.14], [-0.16, 0.43, -0.04]
+    ].forEach(([cx, cy, cz]) => {
+      const crumb = new THREE.Mesh(new THREE.DodecahedronGeometry(0.028, 0), oreoCookieMat);
+      crumb.position.set(cx, cy, cz);
+      crumb.rotation.set(cx * 8, cy * 5, cz * 7);
+      jp.add(crumb);
+    });
+
+    // Dos mini galletas Oreo completas clavadas en el helado
+    const makeMiniOreo = (x, y, z, rx, ry, rz) => {
+      const og = new THREE.Group();
+      const w1 = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.018, 18), oreoCookieMat);
+      w1.position.y = 0.018;
+      const cr = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.018, 18), oreoCreamMat);
+      const w2 = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.018, 18), oreoCookieMat);
+      w2.position.y = -0.018;
+      og.add(w1, cr, w2);
+      og.position.set(x, y, z);
+      og.rotation.set(rx, ry, rz);
+      return og;
+    };
+    const oreo1 = makeMiniOreo(0.13, 0.59, 0.04, 0.85, 0.3, -0.45);
+    const oreo2 = makeMiniOreo(-0.14, 0.55, -0.06, 0.72, -0.5, 0.52);
+
+    // Cucharilla plateada elegante
+    const spoon = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.010, 0.32, 10), spoonMat);
+    spoon.position.set(0.04, 0.65, -0.12);
+    spoon.rotation.set(-0.35, 0, -0.25);
+
+    jp.add(tub, labelBand, goldRimTop, goldRimBot, scoopMain, scoopTop, oreo1, oreo2, spoon);
   } else if (recipeId === 'recipe_golden_souffle') {
     const ramekin = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.28, 24), mat('#FFF9EB', 0.3));
     ramekin.position.y = 0.14;

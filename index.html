@@ -1074,6 +1074,53 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL MINIJUEGO DE COCINA (👨‍🍳 ¡A LOS FOGONES!) ==================== -->
+  <div id="cooking-minigame-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="cozy-panel rounded-[30px] max-w-md w-full p-4 sm:p-5 flex flex-col gap-3 shadow-2xl border-2 border-[#E8C07A]">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="cook-mg-icon" class="w-11 h-11 rounded-2xl bg-[#FFF3D4] border-2 border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0">🍳</div>
+          <div class="min-w-0">
+            <h3 id="cook-mg-title" class="font-display text-base sm:text-lg font-bold text-[#4A2618] truncate">Cocinando...</h3>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="cook-mg-diff" class="px-2 py-0.5 rounded-full bg-[#FFE7A3] text-[#6B3B00] text-[10px] font-extrabold">Fácil ⭐</span>
+              <span id="cook-mg-step-count" class="text-[11px] font-bold text-[#8D5B3C]">Paso 1 / 3</span>
+            </div>
+          </div>
+        </div>
+        <button id="btn-cook-mg-cancel" type="button" class="w-8 h-8 rounded-full bg-[#F3E2C6] hover:bg-[#E8CFA8] text-[#4A2618] font-bold flex items-center justify-center shrink-0" title="Cancelar y recuperar pudines">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-[#FFF9ED] border-2 border-[#EAD4AE] p-3 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="cook-mg-step-label" class="font-display font-bold text-sm text-[#4A2618]">Batir ingredientes 🥣</span>
+          <span id="cook-mg-feedback" class="text-xs font-extrabold text-[#B45309] min-h-[18px]">¡Para en la zona dorada!</span>
+        </div>
+
+        <!-- Barra de precisión culinaria -->
+        <div id="cook-mg-track" class="relative w-full h-11 rounded-2xl bg-gradient-to-r from-[#F9D8C8] via-[#FCEAD8] to-[#F9D8C8] border-2 border-[#D9B682] overflow-hidden select-none cursor-pointer shadow-inner">
+          <div id="cook-mg-good-zone" class="absolute top-0 bottom-0 bg-[#9EE6A8]/85 border-x-2 border-[#4BAE5B] transition-all duration-150" style="left: 33%; width: 34%;"></div>
+          <div id="cook-mg-perfect-zone" class="absolute top-0 bottom-0 bg-gradient-to-b from-[#FFE66D] to-[#FFB703] border-x-2 border-[#D97706] shadow-sm transition-all duration-150" style="left: 43%; width: 14%;"></div>
+          <div id="cook-mg-cursor" class="absolute top-0.5 bottom-0.5 w-3 -ml-1.5 rounded-full bg-[#4A2618] border-2 border-white shadow-md pointer-events-none" style="left: 50%;"></div>
+        </div>
+
+        <!-- Indicadores de pasos -->
+        <div id="cook-mg-pips" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
+
+        <!-- Resumen de calidad y buff estimado -->
+        <div class="flex items-center justify-between text-[11px] font-bold text-[#7A4B2A] pt-1 border-t border-[#EFE0C6]">
+          <span id="cook-mg-grade-preview">Calidad: 😋 Rico y Casero</span>
+          <span id="cook-mg-buff-preview" class="font-extrabold text-[#1F6B2A]">Buff: +25% (60s)</span>
+        </div>
+      </div>
+
+      <button id="btn-cook-mg-hit" type="button" class="tama-btn tama-btn-gold w-full py-3.5 rounded-2xl font-display font-bold text-base text-[#4A2618] shadow-md active:scale-95 transition">
+        🍳 ¡AL PUNTO! (Toca o Espacio)
+      </button>
+      <p class="text-center text-[10px] font-bold text-[#9C6C49] -mt-1">🌟 Zona dorada = hasta ×1.5 de buff y +35% duración • ✅ Zona verde = bien • 🔥 Fuera = pasadito</p>
+    </div>
+  </div>
+
   <!-- ==================== MODO FOTO / ESTUDIO KAWAII (📸) ==================== -->
   <canvas id="photo-overlay-canvas" class="hidden fixed inset-0 z-20 pointer-events-none w-full h-full"></canvas>
   <div id="photo-studio-panel" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[96%] max-w-xl pointer-events-auto">
@@ -1114,7 +1161,7 @@
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
     import { HOUSE_ROOMS_CATALOG, ROOM_EXPANSION_TIERS, BUILDER_FURNITURE_CATALOG, createBuilderFurnitureMesh } from './house-furniture.js';
-    import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, createFoodDishMesh, drawPhotoOverlayOnCanvas } from './kitchen-photo.js';
+    import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas } from './kitchen-photo.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -10507,7 +10554,7 @@
       updateHUD();
     }
 
-    function feedPurin(recipeId = 'recipe_flan') {
+    function feedPurin(recipeId = 'recipe_flan', opts = {}) {
       if (state.isNapping) toggleNap(false);
       if (activeFeedPudding) {
         showPurinSpeech('feed', '¡Espera, todavía estoy saboreando este platito! 🍮');
@@ -10515,6 +10562,12 @@
       }
 
       const recipe = RECIPES_CATALOG.find(r => r.id === recipeId) || RECIPES_CATALOG[0];
+      const quickSnack = Boolean(opts && opts.quickSnack);
+      const quality = (!quickSnack && opts && opts.cookQuality) ? opts.cookQuality : null;
+      const buffScale = quality ? quality.buffScale : 1;
+      const durationScale = quality ? quality.durationScale : 1;
+      const statScale = quality ? quality.statScale : 1;
+
       const dish = recipe.id === 'recipe_flan'
         ? createCaramelPuddingMesh(0.88, true)
         : createFoodDishMesh(THREE, recipe.id);
@@ -10523,33 +10576,47 @@
       activeFeedPudding = dish;
       feedTimer = FEED_DURATION;
 
-      const bonusMult = recipe.id === 'recipe_flan' ? 2.2 : (3.5 + (recipe.buffMult || 0) * 6);
+      const effectiveBuffMult = quickSnack ? 0 : Math.round((recipe.buffMult || 0) * buffScale * 100) / 100;
+      const effectiveBuffDur = quickSnack ? 0 : Math.round((recipe.buffDuration || 0) * durationScale);
+
+      const bonusMult = quickSnack ? 2.2 : (3.5 + effectiveBuffMult * 6.5);
       const bonus = Math.max(4, Math.round(getPetPower() * bonusMult));
       addPuddings(bonus);
       state.totalFeeds++;
       if (typeof trackDailyProgress === 'function') trackDailyProgress('feed', 1);
 
-      state.tummy = Math.min(100, state.tummy + (recipe.tummy || 11));
-      state.mood = Math.min(100, state.mood + (recipe.mood || 3.2));
+      state.tummy = Math.min(100, state.tummy + Math.round((recipe.tummy || 11) * statScale));
+      state.mood = Math.min(100, state.mood + Math.round((recipe.mood || 3.2) * statScale));
       if (recipe.energy) {
-        state.energy = Math.min(100, state.energy + recipe.energy);
+        state.energy = Math.min(100, state.energy + Math.round(recipe.energy * statScale));
       }
 
-      if (recipe.buffMult > 0 && recipe.buffDuration > 0) {
-        foodBuffMult = Math.max(foodBuffMult, recipe.buffMult);
-        foodBuffTimeLeft = recipe.buffDuration;
-        foodBuffIcon = recipe.icon;
+      if (effectiveBuffMult > 0 && effectiveBuffDur > 0) {
+        if (effectiveBuffMult >= foodBuffMult || foodBuffTimeLeft <= 0) {
+          foodBuffMult = effectiveBuffMult;
+          foodBuffTimeLeft = effectiveBuffDur;
+          foodBuffIcon = recipe.icon;
+        } else {
+          // Si ya hay un buff aún más fuerte activo, alarga ligeramente su duración
+          foodBuffTimeLeft = Math.max(foodBuffTimeLeft, effectiveBuffDur);
+        }
       }
 
-      audio.playFeed();
-      triggerPurinJoyHop(recipe.id === 'recipe_flan' ? 0.95 : 1.18);
-      purinAnim.happyTimer = 3.0;
-      showPurinSpeech('feed', recipe.id === 'recipe_flan' ? null : recipe.speech);
+      if (quality && quality.id === 'masterpiece') audio.playGolden();
+      else audio.playFeed();
+      triggerPurinJoyHop(quickSnack ? 0.95 : (quality && quality.id === 'masterpiece' ? 1.32 : 1.18));
+      purinAnim.happyTimer = quality && quality.id === 'masterpiece' ? 4.0 : 3.0;
+      const fullSpeech = quickSnack ? null : `${recipe.speech}${quality?.speechSuffix || ''}`;
+      showPurinSpeech('feed', fullSpeech);
 
       const pt = worldToScreen(new THREE.Vector3(0, 1.65, 0.8));
-      const buffTag = recipe.buffMult > 0 ? ` • +${Math.round(recipe.buffMult * 100)}% 🍮/s` : '';
-      spawnFloatingPopup(`${recipe.icon} +${formatNum(bonus)} 🍮${buffTag}`, pt.x, pt.y, '#7A3129', 'text-lg');
-      advanceFever(recipe.id === 'recipe_flan' ? 6 : 12, pt.x, pt.y - 26);
+      const buffTag = effectiveBuffMult > 0 ? ` • +${Math.round(effectiveBuffMult * 100)}% 🍮/s` : '';
+      const gradeTag = quality ? `${quality.badge} ` : '';
+      spawnFloatingPopup(`${gradeTag}${recipe.icon} +${formatNum(bonus)} 🍮${buffTag}`, pt.x, pt.y, quality?.color || '#7A3129', 'text-lg');
+      if (quality) {
+        showToast(recipe.icon, `${quality.badge} — ${recipe.name}`, `Buff activo: +${Math.round(effectiveBuffMult * 100)}% 🍮/s durante ${effectiveBuffDur}s`, quality.id === 'masterpiece');
+      }
+      advanceFever(quickSnack ? 6 : (quality && quality.id === 'masterpiece' ? 18 : 12), pt.x, pt.y - 26);
       checkAchievements();
       saveGame();
       updateHUD();
@@ -13422,7 +13489,7 @@
 
     // Eventos de botones principales
     document.getElementById('action-pet').addEventListener('click', () => petPurin());
-    document.getElementById('action-feed').addEventListener('click', () => feedPurin());
+    document.getElementById('action-feed').addEventListener('click', () => feedPurin('recipe_flan', { quickSnack: true }));
     document.getElementById('action-play').addEventListener('click', () => playWithPurin());
     document.getElementById('action-nap').addEventListener('click', () => toggleNap());
 
@@ -14977,7 +15044,7 @@
         if (!hasKitchenRoom) {
           elKitchenStatusBanner.className = 'rounded-2xl border-2 p-2.5 text-xs font-bold flex items-center justify-between gap-2 bg-[#FFF1F3] border-[#F0A8B8] text-[#8F243A]';
           elKitchenStatusBanner.innerHTML = `
-            <span class="leading-snug">🔒 Necesitas desbloquear la <b>🍳 Cocina Dulce</b> para cocinar recetas especiales.</span>
+            <span class="leading-snug">🔒 Necesitas desbloquear la <b>🍳 Cocina Dulce</b> para poder cocinar recetas.</span>
             <button type="button" id="btn-kitchen-unlock-room" class="tama-btn tama-btn-gold shrink-0 px-2.5 py-1.5 rounded-xl font-display text-[11px] text-[#4A2618]">Ir a Salas 🏠</button>
           `;
           const btnU = document.getElementById('btn-kitchen-unlock-room');
@@ -14990,8 +15057,8 @@
         } else if (!inKitchen) {
           elKitchenStatusBanner.className = 'rounded-2xl border-2 p-2.5 text-xs font-bold flex items-center justify-between gap-2 bg-[#FFF8DF] border-[#E8BE54] text-[#6B3B00]';
           elKitchenStatusBanner.innerHTML = `
-            <span class="leading-snug">🍳 Las recetas solo se pueden cocinar dentro de la <b>Cocina Dulce</b>.</span>
-            <button type="button" id="btn-kitchen-go-room" class="tama-btn tama-btn-gold shrink-0 px-2.5 py-1.5 rounded-xl font-display text-[11px] text-[#4A2618]">Ir a Cocina →</button>
+            <span class="leading-snug">🍳 Al cocinar te teletransportarás automáticamente a la <b>Cocina Dulce</b>.</span>
+            <button type="button" id="btn-kitchen-go-room" class="tama-btn tama-btn-gold shrink-0 px-2.5 py-1.5 rounded-xl font-display text-[11px] text-[#4A2618]">Ir ahora →</button>
           `;
           const btnG = document.getElementById('btn-kitchen-go-room');
           if (btnG) {
@@ -15017,13 +15084,14 @@
         const isGoldUnlock = r.unlockCurrency === 'golden';
         const canUnlock = state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= r.unlockCost) : (state.puddings >= r.unlockCost));
         const canCookCost = state.debugInfinite || (state.puddings >= r.cookCost);
-        const kitchenReady = !r.requiresKitchen || (hasKitchenRoom && inKitchen);
+        const kitchenReady = !r.requiresKitchen || hasKitchenRoom;
+        const mgCfg = getCookingMinigameConfig(r);
 
         const effects = [];
         if (r.tummy) effects.push(`🍰 +${r.tummy}%`);
         if (r.mood) effects.push(`💖 +${r.mood}%`);
         if (r.energy) effects.push(`⚡ +${r.energy}%`);
-        if (r.buffMult) effects.push(`🔥 +${Math.round(r.buffMult * 100)}% (${r.buffDuration}s)`);
+        if (r.buffMult) effects.push(`🔥 +${Math.round(r.buffMult * 100)}%→+${Math.round(r.buffMult * 150)}% (${r.buffDuration}s)`);
 
         let btnHtml = '';
         if (!unlocked) {
@@ -15033,11 +15101,11 @@
               : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
           }">Desbloquear<br><span class="text-[10px]">${formatNum(r.unlockCost)} ${isGoldUnlock ? '🌟' : '🍮'}</span></button>`;
         } else if (!kitchenReady) {
-          btnHtml = `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] font-display font-bold text-[10px] text-center">🔒 Solo en<br>Cocina 🍳</span>`;
+          btnHtml = `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] font-display font-bold text-[10px] text-center">🔒 Requiere<br>Cocina 🍳</span>`;
         } else {
           btnHtml = `<button type="button" data-cook-recipe="${r.id}" class="shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
             canCookCost ? 'tama-btn tama-btn-gold' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
-          }">Cocinar<br><span class="text-[10px]">${r.cookCost > 0 ? `${formatNum(r.cookCost)} 🍮` : 'Gratis ✨'}</span></button>`;
+          }">Cocinar 🍳<br><span class="text-[10px]">${r.cookCost > 0 ? `${formatNum(r.cookCost)} 🍮` : 'Gratis ✨'}</span></button>`;
         }
 
         const card = document.createElement('div');
@@ -15052,6 +15120,7 @@
             <div class="flex items-center flex-wrap gap-1">
               <span class="font-display font-bold text-sm text-[#4A2618]">${r.name}</span>
               ${isGoldUnlock ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 VIP</span>` : ''}
+              <span class="px-1.5 py-0.5 rounded-md bg-[#F6E8CE] text-[#7A4B2A] text-[9px] font-extrabold">${mgCfg.label}</span>
             </div>
             <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${r.desc}</p>
             <div class="text-[10px] font-extrabold text-[#2F7538] mt-0.5">${effects.join(' • ')}</div>
@@ -15061,6 +15130,243 @@
         elKitchenRecipesList.appendChild(card);
       });
     }
+
+    // === MINIJUEGO DE COCINA (👨‍🍳 DIFICULTAD SEGÚN PRECIO Y BUFF SEGÚN PRECISIÓN) ===
+    const elCookMgModal = document.getElementById('cooking-minigame-modal');
+    const elCookMgIcon = document.getElementById('cook-mg-icon');
+    const elCookMgTitle = document.getElementById('cook-mg-title');
+    const elCookMgDiff = document.getElementById('cook-mg-diff');
+    const elCookMgStepCount = document.getElementById('cook-mg-step-count');
+    const elCookMgStepLabel = document.getElementById('cook-mg-step-label');
+    const elCookMgFeedback = document.getElementById('cook-mg-feedback');
+    const elCookMgTrack = document.getElementById('cook-mg-track');
+    const elCookMgGoodZone = document.getElementById('cook-mg-good-zone');
+    const elCookMgPerfectZone = document.getElementById('cook-mg-perfect-zone');
+    const elCookMgCursor = document.getElementById('cook-mg-cursor');
+    const elCookMgPips = document.getElementById('cook-mg-pips');
+    const elCookMgGradePreview = document.getElementById('cook-mg-grade-preview');
+    const elCookMgBuffPreview = document.getElementById('cook-mg-buff-preview');
+    const elBtnCookMgHit = document.getElementById('btn-cook-mg-hit');
+    const elBtnCookMgCancel = document.getElementById('btn-cook-mg-cancel');
+
+    const cookMg = {
+      active: false,
+      recipe: null,
+      cfg: null,
+      paidCost: 0,
+      stepIdx: 0,
+      scores: [],
+      cursorPos: 0.12,
+      dir: 1,
+      targetCenter: 0.5,
+      elapsed: 0,
+      lastTs: 0,
+      rafId: 0,
+      finishing: false
+    };
+
+    function updateCookingMinigameHUD() {
+      if (!cookMg.recipe || !cookMg.cfg) return;
+      const totalSteps = cookMg.cfg.steps.length;
+      const curStep = Math.min(cookMg.stepIdx + 1, totalSteps);
+      if (elCookMgStepCount) elCookMgStepCount.textContent = `Paso ${curStep} / ${totalSteps}`;
+      if (elCookMgStepLabel) elCookMgStepLabel.textContent = cookMg.cfg.steps[Math.min(cookMg.stepIdx, totalSteps - 1)];
+
+      const halfGood = cookMg.cfg.goodWidth / 2;
+      const halfPerf = cookMg.cfg.perfectWidth / 2;
+      if (elCookMgGoodZone) {
+        elCookMgGoodZone.style.left = `${(cookMg.targetCenter - halfGood) * 100}%`;
+        elCookMgGoodZone.style.width = `${cookMg.cfg.goodWidth * 100}%`;
+      }
+      if (elCookMgPerfectZone) {
+        elCookMgPerfectZone.style.left = `${(cookMg.targetCenter - halfPerf) * 100}%`;
+        elCookMgPerfectZone.style.width = `${cookMg.cfg.perfectWidth * 100}%`;
+      }
+
+      if (elCookMgPips) {
+        elCookMgPips.innerHTML = '';
+        for (let i = 0; i < totalSteps; i++) {
+          const pip = document.createElement('span');
+          const sc = cookMg.scores[i];
+          if (sc === undefined) {
+            pip.className = `px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${
+              i === cookMg.stepIdx ? 'bg-[#FFE78A] border-[#D99B26] text-[#4A2618]' : 'bg-[#F3E9D8] border-[#DFCFAF] text-[#9C7A58]'
+            }`;
+            pip.textContent = `${i + 1}`;
+          } else if (sc >= 95) {
+            pip.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFE47A] border border-[#D97706] text-[#6B3B00]';
+            pip.textContent = '🌟';
+          } else if (sc >= 60) {
+            pip.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#D8F8DD] border border-[#4BAE5B] text-[#1F6B2A]';
+            pip.textContent = '✅';
+          } else {
+            pip.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FDE4D4] border border-[#E07A47] text-[#9A3412]';
+            pip.textContent = '🔥';
+          }
+          elCookMgPips.appendChild(pip);
+        }
+      }
+
+      const avg = cookMg.scores.length > 0
+        ? cookMg.scores.reduce((a, b) => a + b, 0) / cookMg.scores.length
+        : 60;
+      const q = evaluateCookingQuality(avg);
+      const estBuff = Math.round((cookMg.recipe.buffMult || 0) * q.buffScale * 100);
+      const estDur = Math.round((cookMg.recipe.buffDuration || 0) * q.durationScale);
+      if (elCookMgGradePreview) elCookMgGradePreview.textContent = `Calidad: ${q.badge}`;
+      if (elCookMgBuffPreview) elCookMgBuffPreview.textContent = `Buff: +${estBuff}% (${estDur}s)`;
+    }
+
+    function cookingMinigameTick(ts) {
+      if (!cookMg.active || cookMg.finishing) return;
+      if (!cookMg.lastTs) cookMg.lastTs = ts;
+      const dt = Math.min(0.05, (ts - cookMg.lastTs) / 1000);
+      cookMg.lastTs = ts;
+      cookMg.elapsed += dt;
+
+      // Velocidad base escalada + ligera modulación de ritmo en recetas más caras
+      const wobbleMult = cookMg.cfg.wobble > 0
+        ? (1 + Math.sin(cookMg.elapsed * (3.2 + cookMg.cfg.difficulty * 0.6)) * cookMg.cfg.wobble)
+        : 1;
+      cookMg.cursorPos += cookMg.dir * cookMg.cfg.speed * wobbleMult * dt;
+      if (cookMg.cursorPos >= 0.97) {
+        cookMg.cursorPos = 0.97;
+        cookMg.dir = -1;
+      } else if (cookMg.cursorPos <= 0.03) {
+        cookMg.cursorPos = 0.03;
+        cookMg.dir = 1;
+      }
+      if (elCookMgCursor) {
+        elCookMgCursor.style.left = `${cookMg.cursorPos * 100}%`;
+      }
+      cookMg.rafId = requestAnimationFrame(cookingMinigameTick);
+    }
+
+    function stopCookingMinigame(refund = false) {
+      if (cookMg.rafId) cancelAnimationFrame(cookMg.rafId);
+      cookMg.rafId = 0;
+      if (refund && cookMg.active && !cookMg.finishing && cookMg.paidCost > 0) {
+        state.puddings += cookMg.paidCost;
+        updateHUD();
+        saveGame();
+        showToast('🍮', 'Cocinado cancelado', `Se han devuelto ${formatNum(cookMg.paidCost)} 🍮.`);
+      }
+      cookMg.active = false;
+      cookMg.finishing = false;
+      cookMg.recipe = null;
+      cookMg.cfg = null;
+      cookMg.paidCost = 0;
+      if (elCookMgModal) elCookMgModal.classList.add('hidden');
+    }
+
+    function startCookingMinigame(recipe, paidCost = 0) {
+      if (cookMg.active) stopCookingMinigame(true);
+      const cfg = getCookingMinigameConfig(recipe);
+      cookMg.active = true;
+      cookMg.finishing = false;
+      cookMg.recipe = recipe;
+      cookMg.cfg = cfg;
+      cookMg.paidCost = paidCost;
+      cookMg.stepIdx = 0;
+      cookMg.scores = [];
+      cookMg.cursorPos = 0.08;
+      cookMg.dir = 1;
+      cookMg.elapsed = 0;
+      cookMg.lastTs = 0;
+      cookMg.targetCenter = cfg.movingTarget ? (0.28 + Math.random() * 0.44) : 0.5;
+
+      if (elCookMgIcon) elCookMgIcon.textContent = recipe.icon;
+      if (elCookMgTitle) elCookMgTitle.textContent = recipe.name;
+      if (elCookMgDiff) elCookMgDiff.textContent = cfg.label;
+      if (elCookMgFeedback) {
+        elCookMgFeedback.textContent = '¡Para en la zona dorada!';
+        elCookMgFeedback.style.color = '#B45309';
+      }
+      if (elBtnCookMgHit) elBtnCookMgHit.disabled = false;
+      if (elCookMgCursor) elCookMgCursor.style.left = `${cookMg.cursorPos * 100}%`;
+      updateCookingMinigameHUD();
+
+      if (elCookMgModal) elCookMgModal.classList.remove('hidden');
+      cookMg.rafId = requestAnimationFrame(cookingMinigameTick);
+    }
+
+    function hitCookingMinigame() {
+      if (!cookMg.active || cookMg.finishing || !cookMg.cfg || !cookMg.recipe) return;
+      const dist = Math.abs(cookMg.cursorPos - cookMg.targetCenter);
+      let score = 25;
+      if (dist <= cookMg.cfg.perfectWidth / 2) {
+        score = 100;
+        audio.playGolden();
+        if (elCookMgFeedback) {
+          elCookMgFeedback.textContent = '🌟 ¡PERFECTO!';
+          elCookMgFeedback.style.color = '#B45309';
+        }
+      } else if (dist <= cookMg.cfg.goodWidth / 2) {
+        score = 65;
+        audio.playBuy();
+        if (elCookMgFeedback) {
+          elCookMgFeedback.textContent = '✅ ¡GENIAL!';
+          elCookMgFeedback.style.color = '#1F6B2A';
+        }
+      } else {
+        score = 25;
+        audio.playMinigameMiss();
+        if (elCookMgFeedback) {
+          elCookMgFeedback.textContent = '🔥 ¡Uff, un poco pasado!';
+          elCookMgFeedback.style.color = '#9A3412';
+        }
+      }
+
+      cookMg.scores.push(score);
+      cookMg.stepIdx++;
+
+      if (cookMg.stepIdx >= cookMg.cfg.steps.length) {
+        cookMg.finishing = true;
+        if (cookMg.rafId) cancelAnimationFrame(cookMg.rafId);
+        cookMg.rafId = 0;
+        if (elBtnCookMgHit) elBtnCookMgHit.disabled = true;
+
+        const avgScore = cookMg.scores.reduce((a, b) => a + b, 0) / cookMg.scores.length;
+        const quality = evaluateCookingQuality(avgScore);
+        const finishedRecipe = cookMg.recipe;
+        updateCookingMinigameHUD();
+        if (elCookMgFeedback) {
+          elCookMgFeedback.textContent = `${quality.badge}`;
+          elCookMgFeedback.style.color = quality.color;
+        }
+
+        setTimeout(() => {
+          stopCookingMinigame(false);
+          // Garantizar que el jugador está en la Cocina Dulce al servir el plato
+          if (state.house.unlockedRooms.includes('kitchen') && getCurrentRoomId() !== 'kitchen') {
+            switchHouseRoom('kitchen');
+          }
+          feedPurin(finishedRecipe.id, { cookQuality: quality });
+        }, 420);
+      } else {
+        if (cookMg.cfg.movingTarget) {
+          const minC = Math.max(0.22, cookMg.cfg.goodWidth / 2 + 0.08);
+          const maxC = 1 - minC;
+          cookMg.targetCenter = minC + Math.random() * (maxC - minC);
+        }
+        // Cambiar sentido para dar ritmo dinámico entre pasos
+        cookMg.dir = -cookMg.dir;
+        updateCookingMinigameHUD();
+      }
+    }
+
+    if (elBtnCookMgHit) elBtnCookMgHit.addEventListener('click', () => hitCookingMinigame());
+    if (elCookMgTrack) elCookMgTrack.addEventListener('pointerdown', (e) => { e.preventDefault(); hitCookingMinigame(); });
+    if (elBtnCookMgCancel) elBtnCookMgCancel.addEventListener('click', () => stopCookingMinigame(true));
+    window.addEventListener('keydown', (e) => {
+      if (!cookMg.active || cookMg.finishing) return;
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        hitCookingMinigame();
+      } else if (e.code === 'Escape') {
+        stopCookingMinigame(true);
+      }
+    });
 
     if (elKitchenRecipesList) {
       elKitchenRecipesList.addEventListener('click', (e) => {
@@ -15080,15 +15386,15 @@
           }
           state.cooking.unlockedRecipes.push(r.id);
           if (isGold) audio.playGolden(); else audio.playBuy();
-          showToast(r.icon, `¡Receta "${r.name}" desbloqueada!`, 'Ve a la Cocina Dulce 🍳 para cocinarla cuando quieras.');
+          showToast(r.icon, `¡Receta "${r.name}" desbloqueada!`, 'Al cocinarla irás directo a la Cocina Dulce 🍳.');
           renderKitchenModal();
           updateHUD();
           saveGame();
         } else if (btn.dataset.cookRecipe) {
           const r = RECIPES_CATALOG.find(x => x.id === btn.dataset.cookRecipe);
           if (!r || !state.cooking.unlockedRecipes.includes(r.id)) return;
-          if (r.requiresKitchen && (!state.house.unlockedRooms.includes('kitchen') || getCurrentRoomId() !== 'kitchen')) {
-            showToast('🍳', 'Necesitas estar en la Cocina Dulce', 'Desbloquea y entra en la Cocina para cocinar esta receta.');
+          if (r.requiresKitchen && !state.house.unlockedRooms.includes('kitchen')) {
+            showToast('🍳', 'Necesitas la Cocina Dulce', 'Desbloquea la sala Cocina Dulce para poder cocinar recetas.');
             return;
           }
           if (!state.debugInfinite && state.puddings < r.cookCost) return;
@@ -15096,9 +15402,17 @@
             showToast('🍮', 'Espera un segundito', `${getPetName()} aún está terminando su plato actual.`);
             return;
           }
-          if (!state.debugInfinite && r.cookCost > 0) state.puddings -= r.cookCost;
+          const paidCost = (!state.debugInfinite && r.cookCost > 0) ? r.cookCost : 0;
+          if (paidCost > 0) state.puddings -= paidCost;
+
+          // Siempre teletransporta a la Cocina Dulce al empezar a cocinar
+          if (state.house.unlockedRooms.includes('kitchen') && getCurrentRoomId() !== 'kitchen') {
+            switchHouseRoom('kitchen');
+          }
           elKitchenModal.classList.add('hidden');
-          feedPurin(r.id);
+          updateHUD();
+          saveGame();
+          startCookingMinigame(r, paidCost);
         }
       });
     }
