@@ -981,40 +981,49 @@
     <div id="room-switcher-pills" class="cozy-panel rounded-full px-2 py-1 flex items-center gap-1 overflow-x-auto cozy-scroll shadow-md"></div>
   </div>
 
-  <!-- Panel flotante del Editor de Sala 3D (Mover, Girar, Cuadrícula y Almacén de Muebles) -->
-  <div id="arrange-banner" class="hidden fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-30 w-[96%] max-w-xl pointer-events-auto">
-    <div class="cozy-panel rounded-3xl p-3 border-2 border-[#E0A948] bg-[#FFF9EB]/95 shadow-xl flex flex-col gap-2">
-      <div class="flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="font-display font-bold text-xs sm:text-sm text-[#4A2618] flex items-center gap-1.5">
-            <span>🛋️ Editor de Sala</span>
-            <span id="editor-room-badge" class="px-2 py-0.5 rounded-full bg-[#F3E2C6] text-[#6E3B23] text-[10px] font-extrabold">🏠 Salón • Nv.1</span>
-          </div>
-          <p class="text-[10px] font-bold text-[#8D5B3C] leading-tight">Arrastra muebles • Toca uno para girarlo o guardarlo en el almacén</p>
-        </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button id="btn-grid-snap" type="button" class="px-2 py-1.5 rounded-xl bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#5C3419] font-display font-bold text-[10px]" title="Activar o desactivar ajuste a cuadrícula">🧲 Rejilla</button>
-          <button id="btn-reset-layout" type="button" class="px-2 py-1.5 rounded-xl bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#5C3419] font-display font-bold text-[10px]">Reset</button>
-          <button id="btn-done-arrange" type="button" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px]">Listo ✓</button>
-        </div>
+  <!-- Barra superior minimalista del Editor de Sala (solo visible en modo colocación; oculta necesidades y ganancias) -->
+  <div id="editor-top-bar" class="hidden fixed top-0 left-0 right-0 z-30 safe-top-hud px-2.5 pt-2 pointer-events-none">
+    <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-1.5 pointer-events-auto">
+      <div id="editor-room-pills" class="cozy-panel rounded-full px-1.5 py-1 flex items-center gap-1 overflow-x-auto cozy-scroll max-w-full shadow-md"></div>
+      <div class="cozy-panel rounded-full px-1.5 py-1 flex items-center gap-1 shadow-md shrink-0">
+        <button id="btn-editor-cam-view" type="button" class="px-2.5 py-1.5 rounded-full bg-[#FFE58A] border border-[#D99B16] text-[#4A2618] font-display font-bold text-[11px] flex items-center gap-1 transition active:scale-95" title="Alternar entre Vista Aérea y Vista 3D">🦅 Aérea</button>
+        <button id="btn-grid-snap" type="button" class="px-2.5 py-1.5 rounded-full bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#5C3419] font-display font-bold text-[11px] transition active:scale-95" title="Ajustar muebles a la cuadrícula del suelo">🧲 Rejilla</button>
+        <button id="btn-done-arrange" type="button" class="tama-btn tama-btn-gold px-3 py-1.5 rounded-full font-display font-bold text-[11px] text-[#4A2618]">Listo ✓</button>
       </div>
+    </div>
+  </div>
 
+  <!-- Panel inferior compacto del Editor de Sala 3D (anclado abajo al ocultar la barra de acciones) -->
+  <div id="arrange-banner" class="hidden fixed bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 w-[96%] max-w-xl pointer-events-auto">
+    <div class="cozy-panel rounded-3xl p-2.5 sm:p-3 border-2 border-[#E0A948] bg-[#FFF9EB]/95 shadow-2xl flex flex-col gap-2">
       <!-- Barra contextual del mueble seleccionado -->
-      <div id="editor-selected-bar" class="hidden rounded-2xl bg-[#FFF2CC] border border-[#E6B84C] px-2.5 py-1.5 flex items-center justify-between gap-2">
+      <div id="editor-selected-bar" class="hidden rounded-2xl bg-[#FFF2CC] border-2 border-[#E6B84C] px-2.5 py-1.5 flex items-center justify-between gap-2">
         <span id="editor-selected-label" class="font-display font-bold text-xs text-[#4A2618] truncate">Mueble seleccionado</span>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-editor-rotate" type="button" class="px-2.5 py-1 rounded-xl bg-white hover:bg-[#FFF9E8] border border-[#DFC28C] text-[#4A2618] font-display font-bold text-[11px]">🔄 Girar</button>
-          <button id="btn-editor-store" type="button" class="px-2.5 py-1 rounded-xl bg-[#FFE3E8] hover:bg-[#FFD0D8] border border-[#F0A3B2] text-[#8F243A] font-display font-bold text-[11px]">📦 Guardar</button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btn-editor-rotate-left" type="button" class="px-2 py-1 rounded-xl bg-white hover:bg-[#FFF9E8] border border-[#DFC28C] text-[#4A2618] font-display font-bold text-xs" title="Girar 45° a la izquierda">↺</button>
+          <button id="btn-editor-rotate" type="button" class="px-2 py-1 rounded-xl bg-white hover:bg-[#FFF9E8] border border-[#DFC28C] text-[#4A2618] font-display font-bold text-xs" title="Girar 45° a la derecha">↻ Girar</button>
+          <button id="btn-editor-store" type="button" class="px-2 py-1 rounded-xl bg-[#FFE3E8] hover:bg-[#FFD0D8] border border-[#F0A3B2] text-[#8F243A] font-display font-bold text-[11px]">📦 Guardar</button>
+          <button id="btn-editor-deselect" type="button" class="w-7 h-7 rounded-xl bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#4A2618] font-bold text-xs flex items-center justify-center" title="Deseleccionar">✕</button>
         </div>
       </div>
 
-      <!-- Almacén de muebles (sacar a la sala actual) -->
-      <div class="flex flex-col gap-1">
-        <div class="flex items-center justify-between text-[10px] font-extrabold text-[#7D4B2A] px-0.5">
-          <span>📦 Almacén (pulsa para sacar a esta estancia)</span>
-          <button id="btn-editor-buy-more" type="button" class="text-[#B86E00] underline">➕ Comprar muebles / ampliar</button>
+      <!-- Cabecera compacta + Almacén plegable -->
+      <div class="flex items-center justify-between gap-2 px-0.5">
+        <button id="btn-editor-toggle-warehouse" type="button" class="flex items-center gap-1.5 font-display font-bold text-xs text-[#4A2618] hover:text-[#9A5B00] transition">
+          <span id="editor-warehouse-title">📦 Almacén</span>
+          <span id="editor-room-badge" class="px-2 py-0.5 rounded-full bg-[#F3E2C6] text-[#6E3B23] text-[10px] font-extrabold">🏠 Salón • Nv.1</span>
+          <span id="editor-warehouse-chevron" class="text-[11px] text-[#8D5B3C]">▾</span>
+        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-editor-buy-more" type="button" class="px-2 py-1 rounded-xl bg-[#FFEBB5] hover:bg-[#FFE08A] text-[#5C310C] font-display font-bold text-[10px]">🛍️ Tienda</button>
+          <button id="btn-reset-layout" type="button" class="px-2 py-1 rounded-xl bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#5C3419] font-display font-bold text-[10px]" title="Restablecer muebles clásicos">Reset</button>
         </div>
-        <div id="editor-warehouse-strip" class="flex items-center gap-1.5 overflow-x-auto cozy-scroll pb-0.5 min-h-[46px]"></div>
+      </div>
+
+      <!-- Tira de muebles guardados/disponibles (plegable para despejar aún más la pantalla) -->
+      <div id="editor-warehouse-wrap" class="flex flex-col gap-1">
+        <div id="editor-warehouse-strip" class="flex items-center gap-1.5 overflow-x-auto cozy-scroll pb-0.5 min-h-[44px]"></div>
+        <p class="text-[10px] font-bold text-[#8D5B3C] text-center leading-tight">Arrastra cualquier mueble para moverlo • Toca para seleccionarlo, girarlo o guardarlo</p>
       </div>
     </div>
   </div>
@@ -10870,10 +10879,17 @@
 
     let arrangeMode = false;
     let gridSnapEnabled = false;
+    let editorAerialView = true;
+    let editorWarehouseCollapsed = false;
     let draggingFurniture = null;
     let selectedFurniture = null;
     const floorDragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
     const floorHitPoint = new THREE.Vector3();
+    const dragOffset = new THREE.Vector3();
+
+    const elEditorTopBar = document.getElementById('editor-top-bar');
+    const elEditorRoomPills = document.getElementById('editor-room-pills');
+    const elBtnEditorCamView = document.getElementById('btn-editor-cam-view');
     const elArrangeBanner = document.getElementById('arrange-banner');
     const elRoomSwitcherBar = document.getElementById('room-switcher-bar');
     const elRoomSwitcherPills = document.getElementById('room-switcher-pills');
@@ -10881,8 +10897,113 @@
     const elEditorSelectedBar = document.getElementById('editor-selected-bar');
     const elEditorSelectedLabel = document.getElementById('editor-selected-label');
     const elEditorWarehouseStrip = document.getElementById('editor-warehouse-strip');
+    const elEditorWarehouseWrap = document.getElementById('editor-warehouse-wrap');
+    const elEditorWarehouseTitle = document.getElementById('editor-warehouse-title');
+    const elEditorWarehouseChevron = document.getElementById('editor-warehouse-chevron');
     const elBtnArrange = document.getElementById('btn-arrange-mode');
     const elBtnGridSnap = document.getElementById('btn-grid-snap');
+    const elHudHeaderRef = document.querySelector('header');
+    const elHudNavRef = document.querySelector('nav');
+    const elHudPetHintRef = document.getElementById('pet-hint');
+
+    // Ayudas visuales 3D del Editor: cuadrícula suave en el suelo y anillo luminoso de selección
+    const editorFloorGrid = new THREE.GridHelper(10.4, 20, '#D99B26', '#E5C691');
+    editorFloorGrid.position.y = 0.018;
+    editorFloorGrid.visible = false;
+    if (Array.isArray(editorFloorGrid.material)) {
+      editorFloorGrid.material.forEach(m => { m.transparent = true; m.opacity = 0.34; });
+    } else if (editorFloorGrid.material) {
+      editorFloorGrid.material.transparent = true;
+      editorFloorGrid.material.opacity = 0.34;
+    }
+    roomGroup.add(editorFloorGrid);
+
+    const editorSelectionRing = new THREE.Group();
+    const selRingMesh = new THREE.Mesh(
+      new THREE.RingGeometry(0.68, 0.86, 36),
+      new THREE.MeshBasicMaterial({ color: '#FFB703', side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
+    );
+    selRingMesh.rotation.x = -Math.PI / 2;
+    const selArrowMesh = new THREE.Mesh(
+      new THREE.ConeGeometry(0.16, 0.34, 4),
+      new THREE.MeshBasicMaterial({ color: '#FF7B00' })
+    );
+    selArrowMesh.rotation.x = Math.PI / 2;
+    selArrowMesh.position.set(0, 0.04, 1.02);
+    editorSelectionRing.add(selRingMesh, selArrowMesh);
+    editorSelectionRing.position.y = 0.032;
+    editorSelectionRing.visible = false;
+    roomGroup.add(editorSelectionRing);
+
+    // Transición suave de cámara para Vista Aérea <-> Vista 3D normal
+    const savedNormalCamPos = camera.position.clone();
+    const savedNormalCamTarget = controls.target.clone();
+    const cameraTransition = {
+      active: false,
+      startPos: new THREE.Vector3(),
+      endPos: new THREE.Vector3(),
+      startTarget: new THREE.Vector3(),
+      endTarget: new THREE.Vector3(),
+      t: 0,
+      duration: 0.45
+    };
+
+    function startCameraTransition(endPos, endTarget, duration = 0.45) {
+      cameraTransition.startPos.copy(camera.position);
+      cameraTransition.endPos.copy(endPos);
+      cameraTransition.startTarget.copy(controls.target);
+      cameraTransition.endTarget.copy(endTarget);
+      cameraTransition.t = 0;
+      cameraTransition.duration = duration;
+      cameraTransition.active = true;
+    }
+
+    function getAerialCameraGoal() {
+      const r = getRoomExpansionTier().radius || 5.2;
+      return {
+        pos: new THREE.Vector3(0, Math.max(10.8, r * 2.15), Math.max(2.3, r * 0.40)),
+        target: new THREE.Vector3(0, 0.15, 0)
+      };
+    }
+
+    function applyEditorCameraView(aerial, instant = false) {
+      editorAerialView = Boolean(aerial);
+      if (elBtnEditorCamView) {
+        elBtnEditorCamView.textContent = editorAerialView ? '🦅 Aérea' : '🎥 3D';
+        elBtnEditorCamView.classList.toggle('bg-[#FFE58A]', editorAerialView);
+        elBtnEditorCamView.classList.toggle('border', editorAerialView);
+        elBtnEditorCamView.classList.toggle('border-[#D99B16]', editorAerialView);
+        elBtnEditorCamView.classList.toggle('bg-[#F3E2C6]', !editorAerialView);
+      }
+      const goal = editorAerialView
+        ? getAerialCameraGoal()
+        : { pos: savedNormalCamPos.clone(), target: savedNormalCamTarget.clone() };
+      if (instant) {
+        cameraTransition.active = false;
+        camera.position.copy(goal.pos);
+        controls.target.copy(goal.target);
+        controls.update();
+      } else {
+        startCameraTransition(goal.pos, goal.target, 0.42);
+      }
+    }
+
+    function syncEditorFloorGrid() {
+      const tier = getRoomExpansionTier();
+      const s = (tier.radius || 5.2) / 5.2;
+      editorFloorGrid.scale.set(s, 1, s);
+      editorFloorGrid.visible = arrangeMode;
+      const op = gridSnapEnabled ? 0.58 : 0.28;
+      if (Array.isArray(editorFloorGrid.material)) {
+        editorFloorGrid.material.forEach(m => { m.opacity = op; });
+      } else if (editorFloorGrid.material) {
+        editorFloorGrid.material.opacity = op;
+      }
+    }
+
+    controls.addEventListener('start', () => {
+      cameraTransition.active = false;
+    });
 
     function renderRoomSwitcherBar() {
       if (!elRoomSwitcherPills) return;
@@ -10896,6 +11017,7 @@
         const active = rm.id === cur;
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.dataset.switchRoom = rm.id;
         btn.className = `px-2.5 py-1 rounded-full font-display font-bold text-[11px] shrink-0 transition flex items-center gap-1 ${
           active
             ? 'bg-[#4A2618] text-[#FFFDF5] shadow-sm'
@@ -10923,7 +11045,11 @@
       applyRoomTheme();
       applyRoomLayout();
       renderRoomSwitcherBar();
-      if (arrangeMode) renderEditorUI();
+      if (arrangeMode) {
+        syncEditorFloorGrid();
+        if (editorAerialView) applyEditorCameraView(true);
+        renderEditorUI();
+      }
       if (shopOpen && currentShopTab === 'room') renderShop();
       if (!silent) {
         const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === roomId);
@@ -10937,10 +11063,14 @@
       if (!elEditorSelectedBar || !elEditorSelectedLabel) return;
       if (!arrangeMode || !selectedFurniture || !selectedFurniture.obj || !selectedFurniture.obj.visible) {
         elEditorSelectedBar.classList.add('hidden');
+        editorSelectionRing.visible = false;
         return;
       }
       elEditorSelectedLabel.textContent = `${selectedFurniture.icon || '🛋️'} ${selectedFurniture.label}`;
       elEditorSelectedBar.classList.remove('hidden');
+      editorSelectionRing.position.set(selectedFurniture.obj.position.x, 0.032, selectedFurniture.obj.position.z);
+      editorSelectionRing.rotation.y = selectedFurniture.obj.rotation.y;
+      editorSelectionRing.visible = true;
     }
 
     function getPlacedCountForBuilderItem(itemId) {
@@ -11033,18 +11163,64 @@
       saveGame();
     }
 
+    function rotateSelectedFurniture(deltaRad) {
+      if (!selectedFurniture || !selectedFurniture.obj) return;
+      selectedFurniture.obj.rotation.y = (selectedFurniture.obj.rotation.y + deltaRad + Math.PI * 2) % (Math.PI * 2);
+      if (selectedFurniture.isBuilder) {
+        const inst = state.house.placedBuilderItems.find(p => p.uid === selectedFurniture.uid);
+        if (inst) inst.ry = Number(selectedFurniture.obj.rotation.y.toFixed(3));
+      } else {
+        if (!state.roomLayout || typeof state.roomLayout !== 'object') state.roomLayout = {};
+        state.roomLayout[selectedFurniture.key] = {
+          x: Number(selectedFurniture.obj.position.x.toFixed(3)),
+          z: Number(selectedFurniture.obj.position.z.toFixed(3)),
+          ry: Number(selectedFurniture.obj.rotation.y.toFixed(3))
+        };
+      }
+      updateEditorSelectedBar();
+      audio.playUiClick();
+      saveGame();
+    }
+
     function renderEditorUI() {
       ensureHouseDefaults();
       const curRoom = getCurrentRoomId();
       const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === curRoom) || HOUSE_ROOMS_CATALOG[0];
       const tier = getRoomExpansionTier(curRoom);
       if (elEditorRoomBadge) elEditorRoomBadge.textContent = `${rm.icon} ${rm.shortName} • Nv.${tier.level}`;
+
+      // Selector de salas integrado en la barra superior del editor
+      if (elEditorRoomPills) {
+        elEditorRoomPills.innerHTML = '';
+        HOUSE_ROOMS_CATALOG.forEach(roomDef => {
+          if (!state.house.unlockedRooms.includes(roomDef.id)) return;
+          const active = roomDef.id === curRoom;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.editorRoom = roomDef.id;
+          b.className = `px-2.5 py-1 rounded-full font-display font-bold text-[11px] shrink-0 transition flex items-center gap-1 ${
+            active
+              ? 'bg-[#4A2618] text-[#FFFDF5] shadow-sm'
+              : 'bg-[#FFF5DF] hover:bg-[#F5E3BE] text-[#6E3B23]'
+          }`;
+          b.innerHTML = `<span>${roomDef.icon}</span><span>${roomDef.shortName}</span>`;
+          b.addEventListener('click', () => switchHouseRoom(roomDef.id));
+          elEditorRoomPills.appendChild(b);
+        });
+      }
+
       if (elBtnGridSnap) {
         elBtnGridSnap.classList.toggle('bg-[#FFE58A]', gridSnapEnabled);
         elBtnGridSnap.classList.toggle('border', gridSnapEnabled);
         elBtnGridSnap.classList.toggle('border-[#D99B16]', gridSnapEnabled);
+        elBtnGridSnap.classList.toggle('bg-[#F3E2C6]', !gridSnapEnabled);
       }
+      syncEditorFloorGrid();
       updateEditorSelectedBar();
+
+      if (elEditorWarehouseWrap) elEditorWarehouseWrap.classList.toggle('hidden', editorWarehouseCollapsed);
+      if (elEditorWarehouseChevron) elEditorWarehouseChevron.textContent = editorWarehouseCollapsed ? '▴' : '▾';
+
       if (!elEditorWarehouseStrip) return;
       elEditorWarehouseStrip.innerHTML = '';
 
@@ -11097,10 +11273,14 @@
         }
       });
 
+      if (elEditorWarehouseTitle) {
+        elEditorWarehouseTitle.textContent = `📦 Almacén (${chips.length})`;
+      }
+
       if (!chips.length) {
         const empty = document.createElement('div');
         empty.className = 'text-[11px] font-bold text-[#8D5B3C] px-2 py-1';
-        empty.textContent = 'Todos tus muebles están colocados. Toca cualquiera en 3D para guardarlo o compra más en la Tienda.';
+        empty.textContent = 'Todos tus muebles están colocados. Toca uno para guardarlo o compra más en la Tienda.';
         elEditorWarehouseStrip.appendChild(empty);
         return;
       }
@@ -11120,25 +11300,57 @@
     }
 
     function setArrangeMode(active) {
-      arrangeMode = Boolean(active);
+      const next = Boolean(active);
+      if (next === arrangeMode) return;
+      if (next && shopOpen) setShopOpen(false);
+      arrangeMode = next;
       draggingFurniture = null;
       selectedFurniture = null;
       controls.enabled = true;
-      if (elArrangeBanner) elArrangeBanner.classList.toggle('hidden', !arrangeMode);
+
+      // Ocultar necesidades, ganancias, botones superiores y barra inferior para maximizar la vista de la sala
+      if (elHudHeaderRef) elHudHeaderRef.classList.toggle('hidden', arrangeMode);
+      if (elHudNavRef) elHudNavRef.classList.toggle('hidden', arrangeMode);
+      if (elHudPetHintRef) elHudPetHintRef.classList.toggle('hidden', arrangeMode);
       if (elRoomSwitcherBar) elRoomSwitcherBar.classList.toggle('hidden', arrangeMode);
+      if (elDreamBubble && arrangeMode) elDreamBubble.classList.add('hidden');
+      if (elDreamRestorePill && arrangeMode) elDreamRestorePill.classList.add('hidden');
+
+      if (elEditorTopBar) elEditorTopBar.classList.toggle('hidden', !arrangeMode);
+      if (elArrangeBanner) elArrangeBanner.classList.toggle('hidden', !arrangeMode);
       if (elBtnArrange) {
         elBtnArrange.classList.toggle('bg-[#FFE58A]', arrangeMode);
         elBtnArrange.classList.toggle('border-[#D99B16]', arrangeMode);
       }
+
       if (arrangeMode) {
+        savedNormalCamPos.copy(camera.position);
+        savedNormalCamTarget.copy(controls.target);
+        controls.minPolarAngle = 0.06;
+        controls.enablePan = true;
         audio.playUiClick();
         renderEditorUI();
+        applyEditorCameraView(true);
+      } else {
+        editorFloorGrid.visible = false;
+        editorSelectionRing.visible = false;
+        controls.minPolarAngle = 0.24;
+        controls.enablePan = false;
+        audio.playUiClick();
+        startCameraTransition(savedNormalCamPos, savedNormalCamTarget, 0.42);
+        if (state.isNapping) syncDreamBubbleVisibility();
       }
     }
 
     if (elBtnArrange) elBtnArrange.addEventListener('click', () => setArrangeMode(!arrangeMode));
     const elBtnDoneArrange = document.getElementById('btn-done-arrange');
     if (elBtnDoneArrange) elBtnDoneArrange.addEventListener('click', () => setArrangeMode(false));
+    if (elBtnEditorCamView) {
+      elBtnEditorCamView.addEventListener('click', () => {
+        audio.playUiClick();
+        applyEditorCameraView(!editorAerialView);
+      });
+    }
     if (elBtnGridSnap) {
       elBtnGridSnap.addEventListener('click', () => {
         gridSnapEnabled = !gridSnapEnabled;
@@ -11146,28 +11358,28 @@
         renderEditorUI();
       });
     }
-    const elBtnEditorRotate = document.getElementById('btn-editor-rotate');
-    if (elBtnEditorRotate) {
-      elBtnEditorRotate.addEventListener('click', () => {
-        if (!selectedFurniture || !selectedFurniture.obj) return;
-        selectedFurniture.obj.rotation.y = (selectedFurniture.obj.rotation.y + Math.PI / 4) % (Math.PI * 2);
-        if (selectedFurniture.isBuilder) {
-          const inst = state.house.placedBuilderItems.find(p => p.uid === selectedFurniture.uid);
-          if (inst) inst.ry = Number(selectedFurniture.obj.rotation.y.toFixed(3));
-        } else {
-          if (!state.roomLayout || typeof state.roomLayout !== 'object') state.roomLayout = {};
-          state.roomLayout[selectedFurniture.key] = {
-            x: Number(selectedFurniture.obj.position.x.toFixed(3)),
-            z: Number(selectedFurniture.obj.position.z.toFixed(3)),
-            ry: Number(selectedFurniture.obj.rotation.y.toFixed(3))
-          };
-        }
+    const elBtnEditorToggleWarehouse = document.getElementById('btn-editor-toggle-warehouse');
+    if (elBtnEditorToggleWarehouse) {
+      elBtnEditorToggleWarehouse.addEventListener('click', () => {
+        editorWarehouseCollapsed = !editorWarehouseCollapsed;
         audio.playUiClick();
-        saveGame();
+        renderEditorUI();
       });
     }
+    const elBtnEditorRotateLeft = document.getElementById('btn-editor-rotate-left');
+    if (elBtnEditorRotateLeft) elBtnEditorRotateLeft.addEventListener('click', () => rotateSelectedFurniture(-Math.PI / 4));
+    const elBtnEditorRotate = document.getElementById('btn-editor-rotate');
+    if (elBtnEditorRotate) elBtnEditorRotate.addEventListener('click', () => rotateSelectedFurniture(Math.PI / 4));
     const elBtnEditorStore = document.getElementById('btn-editor-store');
     if (elBtnEditorStore) elBtnEditorStore.addEventListener('click', () => storeSelectedFurniture());
+    const elBtnEditorDeselect = document.getElementById('btn-editor-deselect');
+    if (elBtnEditorDeselect) {
+      elBtnEditorDeselect.addEventListener('click', () => {
+        selectedFurniture = null;
+        audio.playUiClick();
+        updateEditorSelectedBar();
+      });
+    }
     const elBtnEditorBuyMore = document.getElementById('btn-editor-buy-more');
     if (elBtnEditorBuyMore) {
       elBtnEditorBuyMore.addEventListener('click', () => {
@@ -11195,16 +11407,29 @@
         raycaster.setFromCamera(pointer, camera);
         const allFurn = getAllEditableFurnitures();
         let hitFurn = null;
+        let closestDist = Infinity;
         for (const furn of allFurn) {
           if (!furn.obj || !furn.obj.visible) continue;
-          if (raycaster.intersectObject(furn.obj, true).length > 0) {
+          const hits = raycaster.intersectObject(furn.obj, true);
+          if (hits.length > 0 && hits[0].distance < closestDist) {
+            closestDist = hits[0].distance;
             hitFurn = furn;
-            break;
           }
         }
         if (hitFurn) {
+          cameraTransition.active = false;
           draggingFurniture = hitFurn;
           selectedFurniture = hitFurn;
+          // Guardar desplazamiento respecto al punto tocado para evitar saltos bruscos al empezar a arrastrar
+          if (raycaster.ray.intersectPlane(floorDragPlane, floorHitPoint)) {
+            dragOffset.set(
+              hitFurn.obj.position.x - floorHitPoint.x,
+              0,
+              hitFurn.obj.position.z - floorHitPoint.z
+            );
+          } else {
+            dragOffset.set(0, 0, 0);
+          }
           updateEditorSelectedBar();
           controls.enabled = false;
           renderer.domElement.style.cursor = 'grabbing';
@@ -11221,31 +11446,40 @@
         controls.enabled = true;
         renderer.domElement.style.cursor = 'grab';
         if (dist <= 9) {
-          furn.obj.rotation.y = (furn.obj.rotation.y + Math.PI / 4) % (Math.PI * 2);
+          // Toque corto: solo selecciona suavemente (ya no gira por accidente)
           audio.playUiClick();
-          spawnFloatingPopup(`🔄 ${furn.label}`, e.clientX, e.clientY - 12, '#6E3B23', 'text-xs');
-        }
-        if (furn.isBuilder) {
-          const inst = state.house.placedBuilderItems.find(p => p.uid === furn.uid);
-          if (inst) {
-            inst.x = Number(furn.obj.position.x.toFixed(3));
-            inst.z = Number(furn.obj.position.z.toFixed(3));
-            inst.ry = Number(furn.obj.rotation.y.toFixed(3));
-          }
         } else {
-          if (!state.roomLayout || typeof state.roomLayout !== 'object') state.roomLayout = {};
-          state.roomLayout[furn.key] = {
-            x: Number(furn.obj.position.x.toFixed(3)),
-            z: Number(furn.obj.position.z.toFixed(3)),
-            ry: Number(furn.obj.rotation.y.toFixed(3))
-          };
+          if (furn.isBuilder) {
+            const inst = state.house.placedBuilderItems.find(p => p.uid === furn.uid);
+            if (inst) {
+              inst.x = Number(furn.obj.position.x.toFixed(3));
+              inst.z = Number(furn.obj.position.z.toFixed(3));
+              inst.ry = Number(furn.obj.rotation.y.toFixed(3));
+            }
+          } else {
+            if (!state.roomLayout || typeof state.roomLayout !== 'object') state.roomLayout = {};
+            state.roomLayout[furn.key] = {
+              x: Number(furn.obj.position.x.toFixed(3)),
+              z: Number(furn.obj.position.z.toFixed(3)),
+              ry: Number(furn.obj.rotation.y.toFixed(3))
+            };
+          }
+          saveGame();
         }
         updateEditorSelectedBar();
-        saveGame();
         return;
       }
 
-      if (arrangeMode || dist > 9) return;
+      // En modo edición, tocar el suelo vacío deselecciona el mueble actual
+      if (arrangeMode) {
+        if (dist <= 9 && selectedFurniture) {
+          selectedFurniture = null;
+          updateEditorSelectedBar();
+        }
+        return;
+      }
+
+      if (dist > 9) return;
 
       getPointerNDC(e.clientX, e.clientY);
       raycaster.setFromCamera(pointer, camera);
@@ -11333,8 +11567,8 @@
         raycaster.setFromCamera(pointer, camera);
         if (raycaster.ray.intersectPlane(floorDragPlane, floorHitPoint)) {
           const maxR = getRoomExpansionTier().dragRadius;
-          let nx = floorHitPoint.x;
-          let nz = floorHitPoint.z;
+          let nx = floorHitPoint.x + dragOffset.x;
+          let nz = floorHitPoint.z + dragOffset.z;
           if (gridSnapEnabled) {
             nx = Math.round(nx * 2) / 2;
             nz = Math.round(nz * 2) / 2;
@@ -11346,6 +11580,7 @@
           draggingFurniture.obj.position.x = nx;
           draggingFurniture.obj.position.z = nz;
           syncTabletopHeights();
+          editorSelectionRing.position.set(nx, 0.032, nz);
         }
         return;
       }
@@ -16639,6 +16874,26 @@
 
       motes.rotation.y += dt * 0.04;
       motes.position.y = Math.sin(elapsed * 0.7) * 0.08;
+
+      // Transición suave de cámara (Vista Aérea <-> Vista 3D normal)
+      if (cameraTransition.active) {
+        cameraTransition.t = Math.min(1, cameraTransition.t + dt / Math.max(0.05, cameraTransition.duration));
+        const ease = 1 - Math.pow(1 - cameraTransition.t, 3);
+        camera.position.lerpVectors(cameraTransition.startPos, cameraTransition.endPos, ease);
+        controls.target.lerpVectors(cameraTransition.startTarget, cameraTransition.endTarget, ease);
+        if (cameraTransition.t >= 1) cameraTransition.active = false;
+      }
+
+      // Pulso suave en el anillo de selección 3D del Editor de Sala
+      if (arrangeMode && selectedFurniture && selectedFurniture.obj && selectedFurniture.obj.visible) {
+        editorSelectionRing.visible = true;
+        editorSelectionRing.position.set(selectedFurniture.obj.position.x, 0.032, selectedFurniture.obj.position.z);
+        editorSelectionRing.rotation.y = selectedFurniture.obj.rotation.y;
+        const pulse = 1 + Math.sin(elapsed * 5.2) * 0.06;
+        editorSelectionRing.scale.set(pulse, 1, pulse);
+      } else if (editorSelectionRing.visible) {
+        editorSelectionRing.visible = false;
+      }
 
       controls.update();
       renderer.render(scene, camera);
