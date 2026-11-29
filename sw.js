@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smors-cafe-v12';
+const CACHE_NAME = 'smors-cafe-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -29,8 +29,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const isHtml = event.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+  const fetchPromise = isHtml
+    ? fetch(event.request, { cache: 'no-cache' })
+    : fetch(event.request);
+
   event.respondWith(
-    fetch(event.request)
+    fetchPromise
       .then((response) => {
         const clone = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
