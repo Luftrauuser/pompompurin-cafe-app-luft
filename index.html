@@ -638,11 +638,31 @@
       </button>
     </div>
 
-    <!-- Sub-filtros de Sala 3D (Objetos 3D, Papel de Pared, Suelo, Ventana) -->
-    <div id="room-toolbar" class="hidden px-3 pt-2.5 pb-2 bg-[#FFF9EB]/90 border-b border-[#EFE0C5]">
-      <div class="grid grid-cols-4 gap-1">
+    <!-- Sub-filtros de Sala 3D (Estancias, Camas, Cocina, Baño, Dormitorio, Salón, Clásicos, Pared, Suelo, Ventana) -->
+    <div id="room-toolbar" class="hidden px-3 pt-2.5 pb-2 bg-[#FFF9EB]/90 border-b border-[#EFE0C5] flex flex-col gap-1">
+      <div class="grid grid-cols-5 gap-1">
+        <button data-rfilter="rooms" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
+          🏠 Salas
+        </button>
+        <button data-rfilter="beds" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
+          🛏️ Camas
+        </button>
+        <button data-rfilter="kitchen" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
+          🍳 Cocina
+        </button>
+        <button data-rfilter="bathroom" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
+          🛁 Baño
+        </button>
+        <button data-rfilter="bedroom" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
+          🛌 Dorm.
+        </button>
+      </div>
+      <div class="grid grid-cols-5 gap-1">
+        <button data-rfilter="living" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
+          🛋️ Salón
+        </button>
         <button data-rfilter="props" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#4A2618] text-[#FFFDF5]">
-          🛋️ Objetos
+          ✨ Clás.
         </button>
         <button data-rfilter="wall" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
           🖼️ Pared
@@ -651,7 +671,7 @@
           🪵 Suelo
         </button>
         <button data-rfilter="window" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
-          🪟 Ventana
+          🪟 Vent.
         </button>
       </div>
     </div>
@@ -939,16 +959,45 @@
     </div>
   </div>
 
-  <!-- Banner flotante de Modo Reorganizar Muebles 3D -->
-  <div id="arrange-banner" class="hidden fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-md pointer-events-auto">
-    <div class="cozy-panel rounded-2xl px-3.5 py-2.5 border-2 border-[#E0A948] bg-[#FFF9EB]/95 shadow-lg flex items-center justify-between gap-2">
-      <div class="min-w-0">
-        <div class="font-display font-bold text-xs sm:text-sm text-[#4A2618]">🛋️ Modo Mover Muebles</div>
-        <p class="text-[10px] sm:text-[11px] font-bold text-[#8D5B3C] leading-tight">Arrastra muebles por el suelo • Toca rápido un mueble para girarlo 45°</p>
+  <!-- Selector rápido de Estancias de la Casa (Salón, Cocina, Dormitorio, Baño, Terraza) -->
+  <div id="room-switcher-bar" class="fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-20 max-w-[95vw] pointer-events-auto">
+    <div id="room-switcher-pills" class="cozy-panel rounded-full px-2 py-1 flex items-center gap-1 overflow-x-auto cozy-scroll shadow-md"></div>
+  </div>
+
+  <!-- Panel flotante del Editor de Sala 3D (Mover, Girar, Cuadrícula y Almacén de Muebles) -->
+  <div id="arrange-banner" class="hidden fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-30 w-[96%] max-w-xl pointer-events-auto">
+    <div class="cozy-panel rounded-3xl p-3 border-2 border-[#E0A948] bg-[#FFF9EB]/95 shadow-xl flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="font-display font-bold text-xs sm:text-sm text-[#4A2618] flex items-center gap-1.5">
+            <span>🛋️ Editor de Sala</span>
+            <span id="editor-room-badge" class="px-2 py-0.5 rounded-full bg-[#F3E2C6] text-[#6E3B23] text-[10px] font-extrabold">🏠 Salón • Nv.1</span>
+          </div>
+          <p class="text-[10px] font-bold text-[#8D5B3C] leading-tight">Arrastra muebles • Toca uno para girarlo o guardarlo en el almacén</p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btn-grid-snap" type="button" class="px-2 py-1.5 rounded-xl bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#5C3419] font-display font-bold text-[10px]" title="Activar o desactivar ajuste a cuadrícula">🧲 Rejilla</button>
+          <button id="btn-reset-layout" type="button" class="px-2 py-1.5 rounded-xl bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#5C3419] font-display font-bold text-[10px]">Reset</button>
+          <button id="btn-done-arrange" type="button" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px]">Listo ✓</button>
+        </div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-reset-layout" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#5C3419] font-display font-bold text-[11px]">Reset</button>
-        <button id="btn-done-arrange" type="button" class="tama-btn tama-btn-gold px-3 py-1.5 rounded-xl font-display font-bold text-[11px]">Listo ✓</button>
+
+      <!-- Barra contextual del mueble seleccionado -->
+      <div id="editor-selected-bar" class="hidden rounded-2xl bg-[#FFF2CC] border border-[#E6B84C] px-2.5 py-1.5 flex items-center justify-between gap-2">
+        <span id="editor-selected-label" class="font-display font-bold text-xs text-[#4A2618] truncate">Mueble seleccionado</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-editor-rotate" type="button" class="px-2.5 py-1 rounded-xl bg-white hover:bg-[#FFF9E8] border border-[#DFC28C] text-[#4A2618] font-display font-bold text-[11px]">🔄 Girar</button>
+          <button id="btn-editor-store" type="button" class="px-2.5 py-1 rounded-xl bg-[#FFE3E8] hover:bg-[#FFD0D8] border border-[#F0A3B2] text-[#8F243A] font-display font-bold text-[11px]">📦 Guardar</button>
+        </div>
+      </div>
+
+      <!-- Almacén de muebles (sacar a la sala actual) -->
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center justify-between text-[10px] font-extrabold text-[#7D4B2A] px-0.5">
+          <span>📦 Almacén (pulsa para sacar a esta estancia)</span>
+          <button id="btn-editor-buy-more" type="button" class="text-[#B86E00] underline">➕ Comprar muebles / ampliar</button>
+        </div>
+        <div id="editor-warehouse-strip" class="flex items-center gap-1.5 overflow-x-auto cozy-scroll pb-0.5 min-h-[46px]"></div>
       </div>
     </div>
   </div>
@@ -997,6 +1046,7 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { HOUSE_ROOMS_CATALOG, ROOM_EXPANSION_TIERS, BUILDER_FURNITURE_CATALOG, createBuilderFurnitureMesh } from './house-furniture.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -3912,6 +3962,18 @@
         lampOn: true,
         neonOn: true,
         roomLayout: {},
+        house: {
+          currentRoom: 'main',
+          unlockedRooms: ['main'],
+          roomSizes: { main: 1, kitchen: 1, bedroom: 1, bathroom: 1, garden: 1 },
+          roomThemes: {},
+          furnitureInventory: { bed_classic: 1 },
+          placedBuilderItems: [
+            { uid: 'bed_init', itemId: 'bed_classic', room: 'main', x: -1.75, z: -0.82, ry: 0 }
+          ],
+          storedClassicIds: [],
+          classicItemRooms: {}
+        },
         daily: {
           streak: 0,
           lastLoginClaimDate: '',
@@ -4185,6 +4247,15 @@
           pps += skin.ppsBonus;
         }
       });
+      const inv = state.house && state.house.furnitureInventory;
+      if (inv && typeof inv === 'object') {
+        BUILDER_FURNITURE_CATALOG.forEach(item => {
+          const qty = Math.max(0, Math.floor(Number(inv[item.id]) || 0));
+          if (qty > 0 && item.ppsBonus) {
+            pps += qty * item.ppsBonus;
+          }
+        });
+      }
       return pps;
     }
 
@@ -4721,10 +4792,56 @@
       windowGroup.add(curt);
     });
 
+    function getCurrentRoomId() {
+      const r = state.house && state.house.currentRoom;
+      return HOUSE_ROOMS_CATALOG.some(rm => rm.id === r) ? r : 'main';
+    }
+
+    function getRoomExpansionTier(roomId = getCurrentRoomId()) {
+      const lvl = Math.max(1, Math.min(3, Math.floor(Number(state.house?.roomSizes?.[roomId]) || 1)));
+      return ROOM_EXPANSION_TIERS[lvl - 1] || ROOM_EXPANSION_TIERS[0];
+    }
+
+    function getRoomThemeIds(roomId = getCurrentRoomId()) {
+      if (roomId === 'main') {
+        return {
+          wall: state.equippedWallpaper || 'wall_cream',
+          floor: state.equippedFloor || 'floor_oak',
+          win: state.equippedWindow || 'win_sunny'
+        };
+      }
+      const roomDef = HOUSE_ROOMS_CATALOG.find(r => r.id === roomId) || HOUSE_ROOMS_CATALOG[0];
+      const saved = state.house?.roomThemes?.[roomId] || {};
+      return {
+        wall: saved.wall || roomDef.defaultWall || 'wall_cream',
+        floor: saved.floor || roomDef.defaultFloor || 'floor_oak',
+        win: saved.win || roomDef.defaultWin || 'win_sunny'
+      };
+    }
+
+    function applyHouseRoomSize() {
+      const tier = getRoomExpansionTier();
+      const s = tier.radius / 5.20;
+      floorBase.scale.set(s, 1, s);
+      floorTrim.scale.set(s, s, 1);
+      backWall.scale.set(s, 1, s);
+      molding.scale.set(s, s, 1);
+      windowGroup.position.set(0, 2.05, -4.92 * s);
+      if (typeof fairyLightsGroup !== 'undefined' && fairyLightsGroup) {
+        fairyLightsGroup.scale.set(s, 1, s);
+      }
+      if (typeof neonSignGroup !== 'undefined' && neonSignGroup) {
+        neonSignGroup.position.set(0, 3.18, -4.74 * s);
+      }
+      const maxZoom = Math.max(18.5, tier.radius * 3.4);
+      controls.maxDistance = maxZoom;
+    }
+
     function applyRoomTheme() {
-      const wallObj = WALLPAPER_CATALOG.find(w => w.id === state.equippedWallpaper) || WALLPAPER_CATALOG[0];
-      const floorObj = FLOOR_CATALOG.find(f => f.id === state.equippedFloor) || FLOOR_CATALOG[0];
-      const winObj = WINDOW_CATALOG.find(w => w.id === state.equippedWindow) || WINDOW_CATALOG[0];
+      const themeIds = getRoomThemeIds();
+      const wallObj = WALLPAPER_CATALOG.find(w => w.id === themeIds.wall) || WALLPAPER_CATALOG[0];
+      const floorObj = FLOOR_CATALOG.find(f => f.id === themeIds.floor) || FLOOR_CATALOG[0];
+      const winObj = WINDOW_CATALOG.find(w => w.id === themeIds.win) || WINDOW_CATALOG[0];
 
       if (backWallMat.map) backWallMat.map.dispose();
       backWallMat.map = createWallTexture(wallObj);
@@ -4739,6 +4856,8 @@
       if (winGlassMat.map) winGlassMat.map.dispose();
       winGlassMat.map = createWindowTexture(winObj);
       winGlassMat.needsUpdate = true;
+
+      applyHouseRoomSize();
     }
 
     const sunbeamMat = new THREE.MeshBasicMaterial({
@@ -4753,10 +4872,11 @@
     sunbeam.rotation.x = -0.58;
     backBackdropGroup.add(sunbeam);
 
-    // Cojín mullido para la siesta (izquierda) — alturas separadas para evitar z-fighting/parpadeo
+    // Cojín base oculto (reemplazado por el sistema unificado de Cama Única de Pompompurin en house.placedBuilderItems)
     const bedPos = new THREE.Vector3(-1.75, 0, -0.82);
     const bedGroup = new THREE.Group();
     bedGroup.position.copy(bedPos);
+    bedGroup.visible = false;
     roomGroup.add(bedGroup);
 
     const bedOuter = new THREE.Mesh(
@@ -9215,12 +9335,109 @@
     roomGroup.add(girlfriendGroup);
     unlockable3D.purinGirlfriend = girlfriendGroup;
 
+    // Contenedor 3D para muebles construibles (Cocina, Baño, Dormitorio, Salón y Camas)
+    const builderFurnitureGroup = new THREE.Group();
+    roomGroup.add(builderFurnitureGroup);
+    const placedBuilderMeshes = new Map(); // uid -> { uid, itemId, room, label, obj }
+
+    function ensureHouseDefaults() {
+      if (!state.house || typeof state.house !== 'object') {
+        state.house = createDefaultState().house;
+      }
+      if (!Array.isArray(state.house.unlockedRooms) || !state.house.unlockedRooms.includes('main')) {
+        state.house.unlockedRooms = ['main'];
+      }
+      if (!state.house.unlockedRooms.includes(state.house.currentRoom)) {
+        state.house.currentRoom = 'main';
+      }
+      if (!state.house.roomSizes || typeof state.house.roomSizes !== 'object') {
+        state.house.roomSizes = { main: 1, kitchen: 1, bedroom: 1, bathroom: 1, garden: 1 };
+      }
+      if (!state.house.roomThemes || typeof state.house.roomThemes !== 'object') {
+        state.house.roomThemes = {};
+      }
+      if (!state.house.furnitureInventory || typeof state.house.furnitureInventory !== 'object') {
+        state.house.furnitureInventory = { bed_classic: 1 };
+      }
+      if (!state.house.furnitureInventory.bed_classic) {
+        state.house.furnitureInventory.bed_classic = 1;
+      }
+      if (!Array.isArray(state.house.placedBuilderItems)) {
+        state.house.placedBuilderItems = [
+          { uid: 'bed_init', itemId: 'bed_classic', room: 'main', x: -1.75, z: -0.82, ry: 0 }
+        ];
+      }
+      if (!Array.isArray(state.house.storedClassicIds)) state.house.storedClassicIds = [];
+      if (!state.house.classicItemRooms || typeof state.house.classicItemRooms !== 'object') {
+        state.house.classicItemRooms = {};
+      }
+    }
+
+    function getActiveBedInstance() {
+      ensureHouseDefaults();
+      return state.house.placedBuilderItems.find(p => {
+        const def = BUILDER_FURNITURE_CATALOG.find(c => c.id === p.itemId);
+        return def && def.uniqueGroup === 'bed';
+      }) || null;
+    }
+
+    function syncBuilderFurnitureVisual() {
+      ensureHouseDefaults();
+      const curRoom = getCurrentRoomId();
+      const tier = getRoomExpansionTier(curRoom);
+      const maxR = tier.dragRadius;
+      const validUids = new Set();
+
+      state.house.placedBuilderItems.forEach((inst) => {
+        const def = BUILDER_FURNITURE_CATALOG.find(c => c.id === inst.itemId);
+        if (!def) return;
+        validUids.add(inst.uid);
+        let entry = placedBuilderMeshes.get(inst.uid);
+        if (!entry) {
+          const obj = createBuilderFurnitureMesh(THREE, inst.itemId);
+          builderFurnitureGroup.add(obj);
+          entry = { uid: inst.uid, itemId: inst.itemId, label: def.name, icon: def.icon, isBuilder: true, obj };
+          placedBuilderMeshes.set(inst.uid, entry);
+        }
+        entry.room = inst.room || 'main';
+        entry.obj.visible = entry.room === curRoom;
+        let nx = Number.isFinite(Number(inst.x)) ? Number(inst.x) : 0;
+        let nz = Number.isFinite(Number(inst.z)) ? Number(inst.z) : 0;
+        const rad = Math.hypot(nx, nz);
+        if (rad > maxR) { nx = (nx / rad) * maxR; nz = (nz / rad) * maxR; }
+        entry.obj.position.set(nx, 0, nz);
+        entry.obj.rotation.y = Number.isFinite(Number(inst.ry)) ? Number(inst.ry) : 0;
+      });
+
+      for (const [uid, entry] of placedBuilderMeshes.entries()) {
+        if (!validUids.has(uid)) {
+          builderFurnitureGroup.remove(entry.obj);
+          placedBuilderMeshes.delete(uid);
+        }
+      }
+    }
+
     function syncUnlockablesVisual() {
+      ensureHouseDefaults();
+      const curRoom = getCurrentRoomId();
+      const stored = state.house.storedClassicIds;
+      const roomMap = state.house.classicItemRooms;
+
+      // Mesita base y Lámpara Pudin base (también se pueden guardar/sacar por estancia)
+      if (tableGroup) tableGroup.visible = !stored.includes('table') && (roomMap.table || 'main') === curRoom;
+      if (roomLampGroup) roomLampGroup.visible = !stored.includes('roomLamp') && (roomMap.roomLamp || 'main') === curRoom;
+
       ROOM_ITEMS_CATALOG.forEach(item => {
         if (unlockable3D[item.id]) {
-          unlockable3D[item.id].visible = state.ownedRoom.includes(item.id);
+          const owned = state.ownedRoom.includes(item.id);
+          const itemRoom = roomMap[item.id] || 'main';
+          const isStored = stored.includes(item.id);
+          // Elementos de techo/pared trasera se muestran en su estancia asignada
+          unlockable3D[item.id].visible = owned && !isStored && itemRoom === curRoom;
         }
       });
+
+      syncBuilderFurnitureVisual();
     }
 
     // =========================================================================
@@ -10254,6 +10471,10 @@
       state.isNapping = next;
 
       if (state.isNapping) {
+        const activeBed = getActiveBedInstance();
+        if (activeBed && activeBed.room && activeBed.room !== getCurrentRoomId() && typeof switchHouseRoom === 'function') {
+          switchHouseRoom(activeBed.room, true);
+        }
         state.totalNaps++;
         if (typeof trackDailyProgress === 'function') trackDailyProgress('nap', 1);
         purinAnim.airTimeStreak = 0;
@@ -10287,27 +10508,26 @@
       pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     }
 
-    // === INTERACCIÓN 3D DIRECTA (AMIGOS, LÁMPARA, NEÓN Y MODO MOVER MUEBLES 🛋️) ===
+    // === INTERACCIÓN 3D DIRECTA, MULTI-ESTANCIAS Y EDITOR DE SALA CON ALMACÉN 🛋️ ===
     const MOVABLE_FURNITURE = [
-      { key: 'bed', obj: bedGroup, label: 'Cama' },
-      { key: 'table', obj: tableGroup, label: 'Mesita' },
-      { key: 'roomLamp', obj: roomLampGroup, label: 'Lámpara Pudin' },
-      { key: 'muffin', obj: muffinGroup, label: 'Muffin' },
-      { key: 'sconeFriend', obj: sconeGroup, label: 'Scone' },
-      { key: 'macaronFriend', obj: macaronGroup, label: 'Macaron' },
-      { key: 'purinGirlfriend', obj: girlfriendGroup, label: 'Macaron VIP' },
-      { key: 'giantPudding', obj: giantPudding, label: 'Pudin Gigante' },
-      { key: 'shoeBasket', obj: shoeBasketGroup, label: 'Cesta Zapatos' },
-      { key: 'plant', obj: plantGroup, label: 'Planta' },
-      { key: 'recordPlayer', obj: recordGroup, label: 'Tocadiscos' },
-      { key: 'espressoMachine', obj: espressoGroup, label: 'Cafetera' },
-      { key: 'kpopStage', obj: kpopStageGroup, label: 'Escenario K-Pop' },
-      { key: 'catTower', obj: catTowerGroup, label: 'Torre Peluche' },
-      { key: 'puddingShowcase', obj: showcaseGroup, label: 'Vitrina' },
-      { key: 'bookshelfCafe', obj: bookshelfGroup, label: 'Estantería' },
-      { key: 'bobaCounter', obj: bobaGroup, label: 'Barra Boba' },
-      { key: 'cherryTree', obj: cherryTreeGroup, label: 'Árbol Sakura' },
-      { key: 'arcadeCabinet', obj: arcadeGroup, label: 'Recreativa' }
+      { key: 'table', obj: tableGroup, label: 'Mesita Café', icon: '☕', isBaseClassic: true },
+      { key: 'roomLamp', obj: roomLampGroup, label: 'Lámpara Pudin', icon: '💡', isBaseClassic: true },
+      { key: 'muffin', obj: muffinGroup, label: 'Muffin', icon: '🐹' },
+      { key: 'sconeFriend', obj: sconeGroup, label: 'Scone', icon: '🐭' },
+      { key: 'macaronFriend', obj: macaronGroup, label: 'Macaron', icon: '🎀' },
+      { key: 'purinGirlfriend', obj: girlfriendGroup, label: 'Macaron VIP', icon: '💕' },
+      { key: 'giantPudding', obj: giantPudding, label: 'Pudin Gigante', icon: '🍮' },
+      { key: 'shoeBasket', obj: shoeBasketGroup, label: 'Cesta Zapatos', icon: '👟' },
+      { key: 'plant', obj: plantGroup, label: 'Planta', icon: '🪴' },
+      { key: 'recordPlayer', obj: recordGroup, label: 'Tocadiscos', icon: '🎵' },
+      { key: 'espressoMachine', obj: espressoGroup, label: 'Cafetera', icon: '☕' },
+      { key: 'kpopStage', obj: kpopStageGroup, label: 'Escenario K-Pop', icon: '🎤' },
+      { key: 'catTower', obj: catTowerGroup, label: 'Torre Peluche', icon: '🧸' },
+      { key: 'puddingShowcase', obj: showcaseGroup, label: 'Vitrina', icon: '🍰' },
+      { key: 'bookshelfCafe', obj: bookshelfGroup, label: 'Estantería', icon: '📚' },
+      { key: 'bobaCounter', obj: bobaGroup, label: 'Barra Boba', icon: '🧋' },
+      { key: 'cherryTree', obj: cherryTreeGroup, label: 'Árbol Sakura', icon: '🌸' },
+      { key: 'arcadeCabinet', obj: arcadeGroup, label: 'Recreativa', icon: '🕹️' }
     ].filter(f => f.obj);
 
     const DEFAULT_FURNITURE_LAYOUT = {};
@@ -10320,16 +10540,27 @@
       };
     });
 
+    function getAllEditableFurnitures() {
+      const list = [...MOVABLE_FURNITURE];
+      for (const entry of placedBuilderMeshes.values()) {
+        list.push(entry);
+      }
+      return list;
+    }
+
     function applyRoomLayout() {
+      ensureHouseDefaults();
+      const tier = getRoomExpansionTier();
+      const maxR = tier.dragRadius;
       const lay = (state.roomLayout && typeof state.roomLayout === 'object') ? state.roomLayout : {};
       MOVABLE_FURNITURE.forEach(f => {
         const def = DEFAULT_FURNITURE_LAYOUT[f.key];
         const saved = lay[f.key];
         if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.z)) {
-          let nx = Math.max(-4.45, Math.min(4.45, saved.x));
-          let nz = Math.max(-4.35, Math.min(4.45, saved.z));
+          let nx = Math.max(-maxR, Math.min(maxR, saved.x));
+          let nz = Math.max(-maxR, Math.min(maxR, saved.z));
           const rad = Math.hypot(nx, nz);
-          if (rad > 4.45) { nx = (nx / rad) * 4.45; nz = (nz / rad) * 4.45; }
+          if (rad > maxR) { nx = (nx / rad) * maxR; nz = (nz / rad) * maxR; }
           f.obj.position.x = nx;
           f.obj.position.z = nz;
           f.obj.rotation.y = Number.isFinite(saved.ry) ? saved.ry : def.ry;
@@ -10341,6 +10572,7 @@
       if (roomLampShadeMat) {
         roomLampShadeMat.emissiveIntensity = state.lampOn !== false ? 0.72 : 0.04;
       }
+      syncUnlockablesVisual();
     }
 
     const INTERACTIVE_FRIENDS = [
@@ -10383,37 +10615,319 @@
     const friendHopAnim = { muffin: 0, sconeFriend: 0, macaronFriend: 0, purinGirlfriend: 0 };
 
     let arrangeMode = false;
+    let gridSnapEnabled = false;
     let draggingFurniture = null;
+    let selectedFurniture = null;
     const floorDragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
     const floorHitPoint = new THREE.Vector3();
     const elArrangeBanner = document.getElementById('arrange-banner');
+    const elRoomSwitcherBar = document.getElementById('room-switcher-bar');
+    const elRoomSwitcherPills = document.getElementById('room-switcher-pills');
+    const elEditorRoomBadge = document.getElementById('editor-room-badge');
+    const elEditorSelectedBar = document.getElementById('editor-selected-bar');
+    const elEditorSelectedLabel = document.getElementById('editor-selected-label');
+    const elEditorWarehouseStrip = document.getElementById('editor-warehouse-strip');
     const elBtnArrange = document.getElementById('btn-arrange-mode');
+    const elBtnGridSnap = document.getElementById('btn-grid-snap');
+
+    function renderRoomSwitcherBar() {
+      if (!elRoomSwitcherPills) return;
+      ensureHouseDefaults();
+      const cur = getCurrentRoomId();
+      const unlocked = state.house.unlockedRooms;
+      elRoomSwitcherPills.innerHTML = '';
+
+      HOUSE_ROOMS_CATALOG.forEach((rm) => {
+        if (!unlocked.includes(rm.id)) return;
+        const active = rm.id === cur;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-2.5 py-1 rounded-full font-display font-bold text-[11px] shrink-0 transition flex items-center gap-1 ${
+          active
+            ? 'bg-[#4A2618] text-[#FFFDF5] shadow-sm'
+            : 'bg-[#FFF5DF] hover:bg-[#F5E3BE] text-[#6E3B23]'
+        }`;
+        btn.innerHTML = `<span>${rm.icon}</span><span>${rm.shortName}</span>`;
+        btn.addEventListener('click', () => switchHouseRoom(rm.id));
+        elRoomSwitcherPills.appendChild(btn);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'px-2.5 py-1 rounded-full bg-[#FFE89E] hover:bg-[#FFD966] text-[#5C310C] font-display font-bold text-[11px] shrink-0 transition';
+      addBtn.textContent = unlocked.length < HOUSE_ROOMS_CATALOG.length ? '➕ Salas' : '📐 Ampliar';
+      addBtn.addEventListener('click', () => openRoomShopFilter('rooms'));
+      elRoomSwitcherPills.appendChild(addBtn);
+    }
+
+    function switchHouseRoom(roomId, silent = false) {
+      ensureHouseDefaults();
+      if (!state.house.unlockedRooms.includes(roomId)) return;
+      state.house.currentRoom = roomId;
+      selectedFurniture = null;
+      draggingFurniture = null;
+      applyRoomTheme();
+      applyRoomLayout();
+      renderRoomSwitcherBar();
+      if (arrangeMode) renderEditorUI();
+      if (shopOpen && currentShopTab === 'room') renderShop();
+      if (!silent) {
+        const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === roomId);
+        audio.playUiClick();
+        if (rm) showToast(rm.icon, `Estancia: ${rm.name}`, `Nivel ${getRoomExpansionTier(roomId).level} (${getRoomExpansionTier(roomId).name})`);
+      }
+      saveGame();
+    }
+
+    function updateEditorSelectedBar() {
+      if (!elEditorSelectedBar || !elEditorSelectedLabel) return;
+      if (!arrangeMode || !selectedFurniture || !selectedFurniture.obj || !selectedFurniture.obj.visible) {
+        elEditorSelectedBar.classList.add('hidden');
+        return;
+      }
+      elEditorSelectedLabel.textContent = `${selectedFurniture.icon || '🛋️'} ${selectedFurniture.label}`;
+      elEditorSelectedBar.classList.remove('hidden');
+    }
+
+    function getPlacedCountForBuilderItem(itemId) {
+      ensureHouseDefaults();
+      return state.house.placedBuilderItems.filter(p => p.itemId === itemId).length;
+    }
+
+    function placeBuilderFurnitureInCurrentRoom(itemId) {
+      ensureHouseDefaults();
+      const def = BUILDER_FURNITURE_CATALOG.find(c => c.id === itemId);
+      if (!def) return false;
+      const ownedQty = Math.max(0, Math.floor(Number(state.house.furnitureInventory[itemId]) || 0));
+      if (ownedQty <= 0) return false;
+      const curRoom = getCurrentRoomId();
+
+      // Si es una cama de Pompompurin (uniqueGroup === 'bed'), reemplazamos la cama activa para que solo haya 1 en toda la casa
+      if (def.uniqueGroup === 'bed') {
+        const prevBed = getActiveBedInstance();
+        const prevX = prevBed && prevBed.room === curRoom ? prevBed.x : -1.75;
+        const prevZ = prevBed && prevBed.room === curRoom ? prevBed.z : -0.82;
+        const prevRy = prevBed ? prevBed.ry : 0;
+        state.house.placedBuilderItems = state.house.placedBuilderItems.filter(p => {
+          const pDef = BUILDER_FURNITURE_CATALOG.find(c => c.id === p.itemId);
+          return !(pDef && pDef.uniqueGroup === 'bed');
+        });
+        const uid = `b_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+        state.house.placedBuilderItems.push({ uid, itemId, room: curRoom, x: prevX, z: prevZ, ry: prevRy });
+        syncUnlockablesVisual();
+        selectedFurniture = placedBuilderMeshes.get(uid) || null;
+        audio.playEquip();
+        const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === curRoom);
+        showToast(def.icon, `Cama activa: ${def.name}`, `Colocada en ${rm ? rm.name : 'esta estancia'}. ¡Arrástrala donde quieras!`);
+        if (arrangeMode) renderEditorUI();
+        saveGame();
+        return true;
+      }
+
+      const placedCount = getPlacedCountForBuilderItem(itemId);
+      if (placedCount >= ownedQty) return false;
+
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 1.6 + Math.random() * 1.4;
+      const uid = `b_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+      state.house.placedBuilderItems.push({
+        uid,
+        itemId,
+        room: curRoom,
+        x: Number((Math.cos(angle) * dist).toFixed(2)),
+        z: Number((Math.sin(angle) * dist).toFixed(2)),
+        ry: 0
+      });
+      syncUnlockablesVisual();
+      selectedFurniture = placedBuilderMeshes.get(uid) || null;
+      audio.playEquip();
+      if (arrangeMode) renderEditorUI();
+      saveGame();
+      return true;
+    }
+
+    function placeClassicFurnitureInCurrentRoom(classicKey) {
+      ensureHouseDefaults();
+      const curRoom = getCurrentRoomId();
+      state.house.storedClassicIds = state.house.storedClassicIds.filter(id => id !== classicKey);
+      state.house.classicItemRooms[classicKey] = curRoom;
+      syncUnlockablesVisual();
+      const entry = MOVABLE_FURNITURE.find(f => f.key === classicKey);
+      selectedFurniture = entry || null;
+      audio.playEquip();
+      if (arrangeMode) renderEditorUI();
+      saveGame();
+    }
+
+    function storeSelectedFurniture() {
+      if (!selectedFurniture) return;
+      ensureHouseDefaults();
+      if (selectedFurniture.isBuilder) {
+        const uid = selectedFurniture.uid;
+        state.house.placedBuilderItems = state.house.placedBuilderItems.filter(p => p.uid !== uid);
+      } else if (selectedFurniture.key) {
+        if (!state.house.storedClassicIds.includes(selectedFurniture.key)) {
+          state.house.storedClassicIds.push(selectedFurniture.key);
+        }
+      }
+      const label = selectedFurniture.label || 'Mueble';
+      selectedFurniture = null;
+      syncUnlockablesVisual();
+      audio.playUiClick();
+      showToast('📦', `${label} guardado en el almacén`, 'Conservas todo su bono de 🍮/s aunque esté guardado.');
+      renderEditorUI();
+      saveGame();
+    }
+
+    function renderEditorUI() {
+      ensureHouseDefaults();
+      const curRoom = getCurrentRoomId();
+      const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === curRoom) || HOUSE_ROOMS_CATALOG[0];
+      const tier = getRoomExpansionTier(curRoom);
+      if (elEditorRoomBadge) elEditorRoomBadge.textContent = `${rm.icon} ${rm.shortName} • Nv.${tier.level}`;
+      if (elBtnGridSnap) {
+        elBtnGridSnap.classList.toggle('bg-[#FFE58A]', gridSnapEnabled);
+        elBtnGridSnap.classList.toggle('border', gridSnapEnabled);
+        elBtnGridSnap.classList.toggle('border-[#D99B16]', gridSnapEnabled);
+      }
+      updateEditorSelectedBar();
+      if (!elEditorWarehouseStrip) return;
+      elEditorWarehouseStrip.innerHTML = '';
+
+      const chips = [];
+      // 1. Camas compradas (siempre aparecen si no son la cama colocada aquí, para cambiar o traer la cama)
+      const activeBed = getActiveBedInstance();
+      BUILDER_FURNITURE_CATALOG.forEach(item => {
+        const ownedQty = Math.max(0, Math.floor(Number(state.house.furnitureInventory[item.id]) || 0));
+        if (ownedQty <= 0) return;
+        if (item.uniqueGroup === 'bed') {
+          const isHere = activeBed && activeBed.itemId === item.id && activeBed.room === curRoom;
+          if (!isHere) {
+            chips.push({
+              icon: item.icon,
+              label: item.name.replace('Cama ', ''),
+              badge: '🛏️ Poner',
+              onClick: () => placeBuilderFurnitureInCurrentRoom(item.id)
+            });
+          }
+          return;
+        }
+        const avail = ownedQty - getPlacedCountForBuilderItem(item.id);
+        if (avail > 0) {
+          chips.push({
+            icon: item.icon,
+            label: item.name,
+            badge: `x${avail}`,
+            onClick: () => placeBuilderFurnitureInCurrentRoom(item.id)
+          });
+        }
+      });
+
+      // 2. Artículos clásicos guardados o colocados en otra estancia (puedes traerlos aquí)
+      const classicPool = [
+        { key: 'table', icon: '☕', name: 'Mesita Café', owned: true },
+        { key: 'roomLamp', icon: '💡', name: 'Lámpara Pudin', owned: true },
+        ...ROOM_ITEMS_CATALOG.map(r => ({ key: r.id, icon: r.icon, name: r.name, owned: state.ownedRoom.includes(r.id) }))
+      ];
+      classicPool.forEach(c => {
+        if (!c.owned) return;
+        const isStored = state.house.storedClassicIds.includes(c.key);
+        const otherRoom = (state.house.classicItemRooms[c.key] || 'main') !== curRoom;
+        if (isStored || otherRoom) {
+          chips.push({
+            icon: c.icon,
+            label: c.name,
+            badge: isStored ? '📦 Sacar' : '➡️ Traer',
+            onClick: () => placeClassicFurnitureInCurrentRoom(c.key)
+          });
+        }
+      });
+
+      if (!chips.length) {
+        const empty = document.createElement('div');
+        empty.className = 'text-[11px] font-bold text-[#8D5B3C] px-2 py-1';
+        empty.textContent = 'Todos tus muebles están colocados. Toca cualquiera en 3D para guardarlo o compra más en la Tienda.';
+        elEditorWarehouseStrip.appendChild(empty);
+        return;
+      }
+
+      chips.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shrink-0 px-2.5 py-1.5 rounded-2xl bg-white hover:bg-[#FFF5D9] border-2 border-[#EBD3AE] flex items-center gap-1.5 text-left transition active:scale-95';
+        btn.innerHTML = `
+          <span class="text-base leading-none">${ch.icon}</span>
+          <span class="text-[11px] font-extrabold text-[#4A2618] max-w-[110px] truncate">${ch.label}</span>
+          <span class="px-1.5 py-0.5 rounded-lg bg-[#FFF0C2] text-[#7A4400] text-[9px] font-extrabold">${ch.badge}</span>
+        `;
+        btn.addEventListener('click', ch.onClick);
+        elEditorWarehouseStrip.appendChild(btn);
+      });
+    }
 
     function setArrangeMode(active) {
       arrangeMode = Boolean(active);
       draggingFurniture = null;
+      selectedFurniture = null;
       controls.enabled = true;
       if (elArrangeBanner) elArrangeBanner.classList.toggle('hidden', !arrangeMode);
+      if (elRoomSwitcherBar) elRoomSwitcherBar.classList.toggle('hidden', arrangeMode);
       if (elBtnArrange) {
         elBtnArrange.classList.toggle('bg-[#FFE58A]', arrangeMode);
         elBtnArrange.classList.toggle('border-[#D99B16]', arrangeMode);
       }
       if (arrangeMode) {
         audio.playUiClick();
-        showToast('🛋️', 'Modo Mover Muebles activo', 'Arrastra cualquier mueble por el suelo o tócalo para girarlo.');
+        renderEditorUI();
       }
     }
 
     if (elBtnArrange) elBtnArrange.addEventListener('click', () => setArrangeMode(!arrangeMode));
     const elBtnDoneArrange = document.getElementById('btn-done-arrange');
     if (elBtnDoneArrange) elBtnDoneArrange.addEventListener('click', () => setArrangeMode(false));
+    if (elBtnGridSnap) {
+      elBtnGridSnap.addEventListener('click', () => {
+        gridSnapEnabled = !gridSnapEnabled;
+        audio.playUiClick();
+        renderEditorUI();
+      });
+    }
+    const elBtnEditorRotate = document.getElementById('btn-editor-rotate');
+    if (elBtnEditorRotate) {
+      elBtnEditorRotate.addEventListener('click', () => {
+        if (!selectedFurniture || !selectedFurniture.obj) return;
+        selectedFurniture.obj.rotation.y = (selectedFurniture.obj.rotation.y + Math.PI / 4) % (Math.PI * 2);
+        if (selectedFurniture.isBuilder) {
+          const inst = state.house.placedBuilderItems.find(p => p.uid === selectedFurniture.uid);
+          if (inst) inst.ry = Number(selectedFurniture.obj.rotation.y.toFixed(3));
+        } else {
+          if (!state.roomLayout || typeof state.roomLayout !== 'object') state.roomLayout = {};
+          state.roomLayout[selectedFurniture.key] = {
+            x: Number(selectedFurniture.obj.position.x.toFixed(3)),
+            z: Number(selectedFurniture.obj.position.z.toFixed(3)),
+            ry: Number(selectedFurniture.obj.rotation.y.toFixed(3))
+          };
+        }
+        audio.playUiClick();
+        saveGame();
+      });
+    }
+    const elBtnEditorStore = document.getElementById('btn-editor-store');
+    if (elBtnEditorStore) elBtnEditorStore.addEventListener('click', () => storeSelectedFurniture());
+    const elBtnEditorBuyMore = document.getElementById('btn-editor-buy-more');
+    if (elBtnEditorBuyMore) {
+      elBtnEditorBuyMore.addEventListener('click', () => {
+        setArrangeMode(false);
+        openRoomShopFilter('kitchen');
+      });
+    }
     const elBtnResetLayout = document.getElementById('btn-reset-layout');
     if (elBtnResetLayout) {
       elBtnResetLayout.addEventListener('click', () => {
         state.roomLayout = {};
         applyRoomLayout();
         audio.playUiClick();
-        showToast('🛋️', 'Distribución restablecida', 'Todos los muebles han vuelto a su sitio original.');
+        showToast('🛋️', 'Posiciones clásicas restablecidas', 'Los muebles clásicos han vuelto a su sitio original.');
         saveGame();
       });
     }
@@ -10425,14 +10939,21 @@
       if (arrangeMode) {
         getPointerNDC(e.clientX, e.clientY);
         raycaster.setFromCamera(pointer, camera);
-        for (const furn of MOVABLE_FURNITURE) {
-          if (!furn.obj.visible) continue;
+        const allFurn = getAllEditableFurnitures();
+        let hitFurn = null;
+        for (const furn of allFurn) {
+          if (!furn.obj || !furn.obj.visible) continue;
           if (raycaster.intersectObject(furn.obj, true).length > 0) {
-            draggingFurniture = furn;
-            controls.enabled = false;
-            renderer.domElement.style.cursor = 'grabbing';
+            hitFurn = furn;
             break;
           }
+        }
+        if (hitFurn) {
+          draggingFurniture = hitFurn;
+          selectedFurniture = hitFurn;
+          updateEditorSelectedBar();
+          controls.enabled = false;
+          renderer.domElement.style.cursor = 'grabbing';
         }
       }
     });
@@ -10450,12 +10971,22 @@
           audio.playUiClick();
           spawnFloatingPopup(`🔄 ${furn.label}`, e.clientX, e.clientY - 12, '#6E3B23', 'text-xs');
         }
-        if (!state.roomLayout || typeof state.roomLayout !== 'object') state.roomLayout = {};
-        state.roomLayout[furn.key] = {
-          x: Number(furn.obj.position.x.toFixed(3)),
-          z: Number(furn.obj.position.z.toFixed(3)),
-          ry: Number(furn.obj.rotation.y.toFixed(3))
-        };
+        if (furn.isBuilder) {
+          const inst = state.house.placedBuilderItems.find(p => p.uid === furn.uid);
+          if (inst) {
+            inst.x = Number(furn.obj.position.x.toFixed(3));
+            inst.z = Number(furn.obj.position.z.toFixed(3));
+            inst.ry = Number(furn.obj.rotation.y.toFixed(3));
+          }
+        } else {
+          if (!state.roomLayout || typeof state.roomLayout !== 'object') state.roomLayout = {};
+          state.roomLayout[furn.key] = {
+            x: Number(furn.obj.position.x.toFixed(3)),
+            z: Number(furn.obj.position.z.toFixed(3)),
+            ry: Number(furn.obj.rotation.y.toFixed(3))
+          };
+        }
+        updateEditorSelectedBar();
         saveGame();
         return;
       }
@@ -10547,10 +11078,17 @@
         getPointerNDC(e.clientX, e.clientY);
         raycaster.setFromCamera(pointer, camera);
         if (raycaster.ray.intersectPlane(floorDragPlane, floorHitPoint)) {
-          let nx = Math.max(-4.45, Math.min(4.45, floorHitPoint.x));
-          let nz = Math.max(-4.35, Math.min(4.45, floorHitPoint.z));
+          const maxR = getRoomExpansionTier().dragRadius;
+          let nx = floorHitPoint.x;
+          let nz = floorHitPoint.z;
+          if (gridSnapEnabled) {
+            nx = Math.round(nx * 2) / 2;
+            nz = Math.round(nz * 2) / 2;
+          }
+          nx = Math.max(-maxR, Math.min(maxR, nx));
+          nz = Math.max(-maxR, Math.min(maxR, nz));
           const rad = Math.hypot(nx, nz);
-          if (rad > 4.45) { nx = (nx / rad) * 4.45; nz = (nz / rad) * 4.45; }
+          if (rad > maxR) { nx = (nx / rad) * maxR; nz = (nz / rad) * maxR; }
           draggingFurniture.obj.position.x = nx;
           draggingFurniture.obj.position.z = nz;
         }
@@ -10562,7 +11100,7 @@
 
       let interactive = false;
       if (arrangeMode) {
-        interactive = MOVABLE_FURNITURE.some(f => f.obj.visible && raycaster.intersectObject(f.obj, true).length > 0);
+        interactive = getAllEditableFurnitures().some(f => f.obj && f.obj.visible && raycaster.intersectObject(f.obj, true).length > 0);
       } else if (goldenPudding && raycaster.intersectObject(goldenPudding, true).length > 0) {
         interactive = true;
       } else if (raycaster.intersectObject(purinPivot, true).length > 0) {
@@ -10772,7 +11310,60 @@
             missionClaimed: Array.isArray(rawDaily.missionClaimed) ? rawDaily.missionClaimed.map(String) : [],
             allBonusClaimed: Boolean(rawDaily.allBonusClaimed)
           },
-          debugInfinite: Boolean(state.debugInfinite)
+          debugInfinite: Boolean(state.debugInfinite),
+          house: (() => {
+            ensureHouseDefaults();
+            const h = state.house;
+            const cleanSizes = {};
+            HOUSE_ROOMS_CATALOG.forEach(rm => {
+              cleanSizes[rm.id] = Math.max(1, Math.min(3, Math.floor(Number(h.roomSizes?.[rm.id]) || 1)));
+            });
+            const cleanThemes = {};
+            if (h.roomThemes && typeof h.roomThemes === 'object') {
+              Object.keys(h.roomThemes).forEach(rk => {
+                const t = h.roomThemes[rk];
+                if (t && typeof t === 'object') {
+                  cleanThemes[rk] = {
+                    wall: typeof t.wall === 'string' ? t.wall : '',
+                    floor: typeof t.floor === 'string' ? t.floor : '',
+                    win: typeof t.win === 'string' ? t.win : ''
+                  };
+                }
+              });
+            }
+            const cleanInv = { bed_classic: 1 };
+            BUILDER_FURNITURE_CATALOG.forEach(item => {
+              const q = Math.max(0, Math.min(item.maxOwned || 8, Math.floor(Number(h.furnitureInventory?.[item.id]) || 0)));
+              if (q > 0) cleanInv[item.id] = q;
+            });
+            const cleanPlaced = (Array.isArray(h.placedBuilderItems) ? h.placedBuilderItems : [])
+              .filter(p => p && typeof p.uid === 'string' && typeof p.itemId === 'string')
+              .slice(0, 140)
+              .map(p => ({
+                uid: String(p.uid).slice(0, 32),
+                itemId: String(p.itemId),
+                room: typeof p.room === 'string' ? p.room : 'main',
+                x: Number.isFinite(Number(p.x)) ? Number(Number(p.x).toFixed(3)) : 0,
+                z: Number.isFinite(Number(p.z)) ? Number(Number(p.z).toFixed(3)) : 0,
+                ry: Number.isFinite(Number(p.ry)) ? Number(Number(p.ry).toFixed(3)) : 0
+              }));
+            const cleanClassicRooms = {};
+            if (h.classicItemRooms && typeof h.classicItemRooms === 'object') {
+              Object.keys(h.classicItemRooms).forEach(k => {
+                if (typeof h.classicItemRooms[k] === 'string') cleanClassicRooms[k] = h.classicItemRooms[k];
+              });
+            }
+            return {
+              currentRoom: typeof h.currentRoom === 'string' ? h.currentRoom : 'main',
+              unlockedRooms: Array.isArray(h.unlockedRooms) ? [...new Set(['main', ...h.unlockedRooms.map(String)])] : ['main'],
+              roomSizes: cleanSizes,
+              roomThemes: cleanThemes,
+              furnitureInventory: cleanInv,
+              placedBuilderItems: cleanPlaced,
+              storedClassicIds: Array.isArray(h.storedClassicIds) ? [...new Set(h.storedClassicIds.map(String))] : [],
+              classicItemRooms: cleanClassicRooms
+            };
+          })()
         },
         lastSavedAt: now
       };
@@ -11146,6 +11737,25 @@
         ? rawExtras.daily
         : ((parsed.daily && typeof parsed.daily === 'object') ? parsed.daily : null);
       const srcDebug = rawExtras.debugInfinite !== undefined ? rawExtras.debugInfinite : parsed.debugInfinite;
+      const srcHouse = (rawExtras.house && typeof rawExtras.house === 'object') ? rawExtras.house : null;
+      const legacyBedPos = (srcLayout && srcLayout.bed && Number.isFinite(Number(srcLayout.bed.x)) && Number.isFinite(Number(srcLayout.bed.z)))
+        ? { x: Number(srcLayout.bed.x), z: Number(srcLayout.bed.z), ry: Number(srcLayout.bed.ry) || 0 }
+        : { x: -1.75, z: -0.82, ry: 0 };
+      const restoredHouse = srcHouse ? {
+        currentRoom: typeof srcHouse.currentRoom === 'string' ? srcHouse.currentRoom : 'main',
+        unlockedRooms: Array.isArray(srcHouse.unlockedRooms) ? [...new Set(['main', ...srcHouse.unlockedRooms.map(String)])] : ['main'],
+        roomSizes: (srcHouse.roomSizes && typeof srcHouse.roomSizes === 'object') ? { main: 1, kitchen: 1, bedroom: 1, bathroom: 1, garden: 1, ...srcHouse.roomSizes } : { main: 1, kitchen: 1, bedroom: 1, bathroom: 1, garden: 1 },
+        roomThemes: (srcHouse.roomThemes && typeof srcHouse.roomThemes === 'object') ? { ...srcHouse.roomThemes } : {},
+        furnitureInventory: (srcHouse.furnitureInventory && typeof srcHouse.furnitureInventory === 'object') ? { bed_classic: 1, ...srcHouse.furnitureInventory } : { bed_classic: 1 },
+        placedBuilderItems: Array.isArray(srcHouse.placedBuilderItems)
+          ? srcHouse.placedBuilderItems.filter(p => p && p.uid && p.itemId).map(p => ({ ...p }))
+          : [{ uid: 'bed_init', itemId: 'bed_classic', room: 'main', ...legacyBedPos }],
+        storedClassicIds: Array.isArray(srcHouse.storedClassicIds) ? [...new Set(srcHouse.storedClassicIds.map(String))] : [],
+        classicItemRooms: (srcHouse.classicItemRooms && typeof srcHouse.classicItemRooms === 'object') ? { ...srcHouse.classicItemRooms } : {}
+      } : {
+        ...defaults.house,
+        placedBuilderItems: [{ uid: 'bed_init', itemId: 'bed_classic', room: 'main', ...legacyBedPos }]
+      };
 
       state = {
         ...defaults,
@@ -11160,6 +11770,7 @@
         lampOn: srcLampOn !== false,
         neonOn: srcNeonOn !== false,
         roomLayout: { ...srcLayout },
+        house: restoredHouse,
         daily: srcDaily ? {
           streak: Math.max(0, Math.floor(Number(srcDaily.streak) || 0)),
           lastLoginClaimDate: typeof srcDaily.lastLoginClaimDate === 'string' ? srcDaily.lastLoginClaimDate : '',
@@ -11241,6 +11852,7 @@
       audio.setMusicMuted(state.musicMuted);
       applyRoomTheme();
       applyRoomLayout();
+      if (typeof renderRoomSwitcherBar === 'function') renderRoomSwitcherBar();
       checkRankUp(true);
       updateAchievementBadgeUI();
       if (typeof updateDailyBadgeUI === 'function') updateDailyBadgeUI();
@@ -11698,16 +12310,164 @@
           elShopList.appendChild(card);
         });
       } else if (currentShopTab === 'room') {
+        ensureHouseDefaults();
+        const curRoomId = getCurrentRoomId();
+        const curTheme = getRoomThemeIds(curRoomId);
+
         if (currentRoomFilter === 'wall') {
-          renderThemeList(WALLPAPER_CATALOG, state.ownedWallpapers, state.equippedWallpaper, 'data-buy-wall', 'data-equip-wall');
+          renderThemeList(WALLPAPER_CATALOG, state.ownedWallpapers, curTheme.wall, 'data-buy-wall', 'data-equip-wall');
           return;
         }
         if (currentRoomFilter === 'floor') {
-          renderThemeList(FLOOR_CATALOG, state.ownedFloors, state.equippedFloor, 'data-buy-floor', 'data-equip-floor');
+          renderThemeList(FLOOR_CATALOG, state.ownedFloors, curTheme.floor, 'data-buy-floor', 'data-equip-floor');
           return;
         }
         if (currentRoomFilter === 'window') {
-          renderThemeList(WINDOW_CATALOG, state.ownedWindows, state.equippedWindow, 'data-buy-window', 'data-equip-window');
+          renderThemeList(WINDOW_CATALOG, state.ownedWindows, curTheme.win, 'data-buy-window', 'data-equip-window');
+          return;
+        }
+
+        if (currentRoomFilter === 'rooms') {
+          // 1. Ampliación de la estancia actual
+          const curRoomDef = HOUSE_ROOMS_CATALOG.find(r => r.id === curRoomId) || HOUSE_ROOMS_CATALOG[0];
+          const curTier = getRoomExpansionTier(curRoomId);
+          const nextTier = ROOM_EXPANSION_TIERS.find(t => t.level === curTier.level + 1);
+          const expCard = document.createElement('div');
+          expCard.className = 'border-2 rounded-2xl p-3 bg-gradient-to-br from-[#FFF9E6] via-[#FFFDF7] to-[#F3EEFF] border-[#D9B45A] shadow-sm flex flex-col gap-2';
+          if (nextTier) {
+            const isGold = nextTier.currency === 'golden';
+            const affordExp = canAffordItem(nextTier);
+            expCard.innerHTML = `
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-display font-bold text-sm text-[#4A2618]">📐 Ampliar ${curRoomDef.icon} ${curRoomDef.name}</div>
+                  <p class="text-[11px] font-bold text-[#8D5B3C]">Tamaño actual: <b>Nv.${curTier.level} (${curTier.name})</b> → Siguiente: <b>Nv.${nextTier.level} (${nextTier.name})</b> (+más espacio para muebles).</p>
+                </div>
+                <button data-expand-room="${curRoomId}" data-cost="${nextTier.cost}" data-currency="${nextTier.currency}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
+                  affordExp
+                    ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')
+                    : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+                }">${formatNum(nextTier.cost)} ${isGold ? '🌟' : '🍮'}</button>
+              </div>
+            `;
+          } else {
+            expCard.innerHTML = `
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-display font-bold text-sm text-[#4A2618]">📐 ${curRoomDef.icon} ${curRoomDef.name}</div>
+                  <p class="text-[11px] font-bold text-[#3B7A43]">¡Tamaño máximo alcanzado (Nv.3 Mansión)! ✨</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-[#DDF2D2] text-[#2F7538] font-display font-bold text-xs">MAX ✓</span>
+              </div>
+            `;
+          }
+          elShopList.appendChild(expCard);
+
+          // 2. Desbloquear y cambiar entre estancias
+          HOUSE_ROOMS_CATALOG.forEach(rm => {
+            const unlocked = state.house.unlockedRooms.includes(rm.id);
+            const active = rm.id === curRoomId;
+            const isGold = rm.currency === 'golden';
+            const afford = canAffordItem(rm);
+            const rmTier = getRoomExpansionTier(rm.id);
+            const card = document.createElement('div');
+            card.className = `border-2 rounded-2xl p-3 flex items-center gap-3 shadow-sm ${
+              active
+                ? 'bg-[#FFF6DA] border-[#E8BE54]'
+                : (unlocked ? 'bg-[#F5FBEF] border-[#CBE5BE]' : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FFFDF7] border-[#EFE0C5]'))
+            }`;
+            card.innerHTML = `
+              <div class="w-11 h-11 rounded-2xl ${unlocked ? 'bg-[#E3F5D8]' : 'bg-[#FFF3D4]'} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0">${rm.icon}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center flex-wrap gap-1">
+                  <span class="font-display font-bold text-sm text-[#4A2618]">${rm.name}</span>
+                  ${unlocked ? `<span class="px-1.5 py-0.5 rounded-md bg-[#E6F4FF] text-[#1D538F] text-[9px] font-extrabold">Nv.${rmTier.level} ${rmTier.name}</span>` : ''}
+                  ${isGold && !unlocked ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 VIP</span>` : ''}
+                </div>
+                <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${rm.desc}</p>
+              </div>
+              ${
+                active
+                  ? `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#FFE57F] text-[#4A2618] border border-[#DFB03B] font-display font-bold text-xs">Aquí ✨</span>`
+                  : unlocked
+                    ? `<button data-visit-room="${rm.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">Ir →</button>`
+                    : `<button data-buy-house-room="${rm.id}" data-cost="${rm.cost}" data-currency="${rm.currency}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
+                        afford
+                          ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')
+                          : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+                      }">${formatNum(rm.cost)} ${isGold ? '🌟' : '🍮'}</button>`
+              }
+            `;
+            elShopList.appendChild(card);
+          });
+          return;
+        }
+
+        if (['beds', 'kitchen', 'bathroom', 'bedroom', 'living'].includes(currentRoomFilter)) {
+          const catItems = BUILDER_FURNITURE_CATALOG.filter(f => f.cat === currentRoomFilter);
+          const activeBed = getActiveBedInstance();
+
+          if (currentRoomFilter === 'beds') {
+            const info = document.createElement('div');
+            info.className = 'rounded-2xl border-2 border-[#EBD3AE] bg-[#FFF8E6] p-2.5 text-[11px] font-bold text-[#6E3B23]';
+            info.innerHTML = `🛏️ <b>Cama Única de ${getPetName()}:</b> solo puede haber <b>1 cama colocada</b> en toda la casa (donde irá a dormir). Elige el modelo que quieras y muévelo a cualquier estancia con el editor 🛋️.`;
+            elShopList.appendChild(info);
+          }
+
+          catItems.forEach(item => {
+            const ownedQty = Math.max(0, Math.floor(Number(state.house.furnitureInventory[item.id]) || 0));
+            const placedQty = getPlacedCountForBuilderItem(item.id);
+            const maxOwned = item.maxOwned || 1;
+            const atMax = ownedQty >= maxOwned;
+            const isGold = item.currency === 'golden';
+            const isDiamond = item.currency === 'diamond';
+            const currIcon = isDiamond ? '💎' : (isGold ? '🌟' : '🍮');
+            const activeCls = isDiamond ? 'tama-btn tama-btn-diamond' : (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold');
+            const afford = canAffordItem(item);
+            const isActiveBed = item.uniqueGroup === 'bed' && activeBed && activeBed.itemId === item.id;
+
+            let actionHtml = '';
+            if (item.uniqueGroup === 'bed' && ownedQty > 0) {
+              actionHtml = isActiveBed && activeBed.room === curRoomId
+                ? `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#FFE57F] text-[#4A2618] border border-[#DFB03B] font-display font-bold text-xs">Activa ✨</span>`
+                : `<button data-place-builder="${item.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-2.5 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">Poner aquí</button>`;
+            } else if (atMax) {
+              actionHtml = placedQty < ownedQty
+                ? `<button data-place-builder="${item.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-2.5 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">Sacar (${ownedQty - placedQty})</button>`
+                : `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#DDF2D2] text-[#2F7538] font-display font-bold text-xs">Máx ${ownedQty}/${maxOwned} ✓</span>`;
+            } else {
+              actionHtml = `<button data-buy-builder="${item.id}" data-cost="${item.cost}" data-currency="${item.currency || 'puddings'}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
+                afford
+                  ? activeCls
+                  : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+              }">${formatNum(item.cost)} ${currIcon}</button>`;
+            }
+
+            const card = document.createElement('div');
+            card.className = `border-2 rounded-2xl p-3 flex items-center gap-3 shadow-sm ${
+              isActiveBed
+                ? 'bg-[#FFF6DA] border-[#E8BE54]'
+                : (ownedQty > 0
+                    ? 'bg-[#F7FCF4] border-[#CBE5BE]'
+                    : (isDiamond ? 'bg-gradient-to-r from-[#EDF9FF] to-[#E2EEFF] border-[#66AFF5]' : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FFFDF7] border-[#EFE0C5]')))
+            }`;
+            card.innerHTML = `
+              <div class="w-11 h-11 rounded-2xl ${isDiamond ? 'bg-[#D6F1FF]' : (isGold ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0">${item.icon}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center flex-wrap gap-1">
+                  <span class="font-display font-bold text-sm text-[#4A2618] leading-tight">${item.name}</span>
+                  ${item.repeatable ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EFE7FF] text-[#4C3285] text-[9px] font-extrabold">${ownedQty}/${maxOwned}</span>` : `<span class="px-1.5 py-0.5 rounded-md bg-[#FFF0D4] text-[#7A4400] text-[9px] font-extrabold">Único</span>`}
+                  ${item.ppsBonus ? `<span class="px-1.5 py-0.5 rounded-md bg-[#E3F7E5] text-[#226B2C] text-[9px] font-extrabold">+${formatPPS(item.ppsBonus)}/s</span>` : ''}
+                </div>
+                <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${item.desc}</p>
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0">
+                ${actionHtml}
+                ${!atMax && ownedQty > placedQty && item.uniqueGroup !== 'bed' ? `<button data-place-builder="${item.id}" class="text-[10px] font-extrabold text-[#6E3B23] underline">Sacar (${ownedQty - placedQty})</button>` : ''}
+              </div>
+            `;
+            elShopList.appendChild(card);
+          });
           return;
         }
 
@@ -12066,6 +12826,66 @@
         renderShop();
         saveGame();
         updateHUD();
+      } else if (btn.dataset.buyHouseRoom) {
+        const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === btn.dataset.buyHouseRoom);
+        if (!rm || state.house.unlockedRooms.includes(rm.id) || !canAffordItem(rm)) return;
+        if (!state.debugInfinite) {
+          if (rm.currency === 'golden') state.goldenCurrency -= rm.cost;
+          else state.puddings -= rm.cost;
+        }
+        state.house.unlockedRooms.push(rm.id);
+        audio.playRankUp();
+        triggerPurinJoyHop(1.2);
+        switchHouseRoom(rm.id, true);
+        showToast(rm.icon, `¡Nueva estancia desbloqueada: ${rm.name}!`, 'Ya puedes decorarla con muebles y temas propios ✨', true);
+        renderShop();
+        saveGame();
+        updateHUD();
+      } else if (btn.dataset.visitRoom) {
+        switchHouseRoom(btn.dataset.visitRoom);
+        renderShop();
+      } else if (btn.dataset.expandRoom) {
+        const rmId = btn.dataset.expandRoom;
+        const curTier = getRoomExpansionTier(rmId);
+        const nextTier = ROOM_EXPANSION_TIERS.find(t => t.level === curTier.level + 1);
+        if (!nextTier || !canAffordItem(nextTier)) return;
+        if (!state.debugInfinite) {
+          if (nextTier.currency === 'golden') state.goldenCurrency -= nextTier.cost;
+          else state.puddings -= nextTier.cost;
+        }
+        state.house.roomSizes[rmId] = nextTier.level;
+        applyHouseRoomSize();
+        renderRoomSwitcherBar();
+        if (arrangeMode) renderEditorUI();
+        audio.playRankUp();
+        triggerPurinJoyHop(1.15);
+        showToast('📐', `¡Sala ampliada a ${nextTier.name} (Nv.${nextTier.level})!`, 'Ahora tienes mucho más espacio para construir zonas ✨', true);
+        renderShop();
+        saveGame();
+        updateHUD();
+      } else if (btn.dataset.buyBuilder) {
+        const item = BUILDER_FURNITURE_CATALOG.find(f => f.id === btn.dataset.buyBuilder);
+        if (!item || !canAffordItem(item)) return;
+        ensureHouseDefaults();
+        const curQty = Math.max(0, Math.floor(Number(state.house.furnitureInventory[item.id]) || 0));
+        if (curQty >= (item.maxOwned || 1)) return;
+        if (item.currency === 'diamond') {
+          state.diamondCurrency -= item.cost;
+        } else if (!state.debugInfinite) {
+          if (item.currency === 'golden') state.goldenCurrency -= item.cost;
+          else state.puddings -= item.cost;
+        }
+        state.house.furnitureInventory[item.id] = curQty + 1;
+        placeBuilderFurnitureInCurrentRoom(item.id);
+        if (item.currency === 'golden' || item.currency === 'diamond') audio.playGolden(); else audio.playBuy();
+        triggerPurinJoyHop(1.0);
+        showToast(item.icon, `¡${item.name} comprado y colocado!`, `Usa 🛋️ Editor para moverlo, girarlo o guardarlo en el almacén.`);
+        renderShop();
+        saveGame();
+        updateHUD();
+      } else if (btn.dataset.placeBuilder) {
+        placeBuilderFurnitureInCurrentRoom(btn.dataset.placeBuilder);
+        renderShop();
       } else if (btn.dataset.buyRoom) {
         const item = ROOM_ITEMS_CATALOG.find(i => i.id === btn.dataset.buyRoom);
         if (!item || state.ownedRoom.includes(item.id) || !canAffordItem(item)) return;
@@ -12074,6 +12894,9 @@
           else state.puddings -= item.cost;
         }
         state.ownedRoom.push(item.id);
+        ensureHouseDefaults();
+        state.house.classicItemRooms[item.id] = getCurrentRoomId();
+        state.house.storedClassicIds = state.house.storedClassicIds.filter(id => id !== item.id);
         syncUnlockablesVisual();
         if (item.currency === 'golden') audio.playGolden(); else audio.playBuy();
         triggerPurinJoyHop(1.1);
@@ -12081,7 +12904,7 @@
           showPurinSpeech('girlfriend');
           showToast('💕', '¡Macaron llegó a la cafetería!', '¡Tu mascota perderá un 55% menos de Energía cuando no juegues!', true);
         } else {
-          showToast(item.icon, `¡${item.name} añadido!`, `Colocado en la sala 3D (+${formatPPS(item.ppsBonus)} 🍮/s)`);
+          showToast(item.icon, `¡${item.name} añadido!`, `Colocado en esta estancia (+${formatPPS(item.ppsBonus)} 🍮/s)`);
         }
         checkAchievements();
         renderShop();
@@ -12104,7 +12927,12 @@
           if (!state.ownedWallpapers.includes(id)) return;
           audio.playEquip();
         }
-        state.equippedWallpaper = id;
+        const rId = getCurrentRoomId();
+        if (rId === 'main') state.equippedWallpaper = id;
+        else {
+          if (!state.house.roomThemes[rId]) state.house.roomThemes[rId] = {};
+          state.house.roomThemes[rId].wall = id;
+        }
         applyRoomTheme();
         renderShop();
         saveGame();
@@ -12126,7 +12954,12 @@
           if (!state.ownedFloors.includes(id)) return;
           audio.playEquip();
         }
-        state.equippedFloor = id;
+        const rId = getCurrentRoomId();
+        if (rId === 'main') state.equippedFloor = id;
+        else {
+          if (!state.house.roomThemes[rId]) state.house.roomThemes[rId] = {};
+          state.house.roomThemes[rId].floor = id;
+        }
         applyRoomTheme();
         renderShop();
         saveGame();
@@ -12148,7 +12981,12 @@
           if (!state.ownedWindows.includes(id)) return;
           audio.playEquip();
         }
-        state.equippedWindow = id;
+        const rId = getCurrentRoomId();
+        if (rId === 'main') state.equippedWindow = id;
+        else {
+          if (!state.house.roomThemes[rId]) state.house.roomThemes[rId] = {};
+          state.house.roomThemes[rId].win = id;
+        }
         applyRoomTheme();
         renderShop();
         saveGame();
@@ -12262,6 +13100,24 @@
         renderShop();
       });
     });
+
+    function openRoomShopFilter(filter = 'rooms') {
+      currentShopTab = 'room';
+      currentRoomFilter = filter;
+      document.querySelectorAll('.shop-tab').forEach(b => {
+        const active = b.dataset.tab === 'room';
+        b.className = active
+          ? 'shop-tab py-2 px-1 rounded-2xl font-display text-[11px] sm:text-xs font-semibold transition bg-[#4A2618] text-[#FFFDF5]'
+          : 'shop-tab py-2 px-1 rounded-2xl font-display text-[11px] sm:text-xs font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]';
+      });
+      document.querySelectorAll('.rfilter-btn').forEach(b => {
+        const active = b.dataset.rfilter === currentRoomFilter;
+        b.className = active
+          ? 'rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#4A2618] text-[#FFFDF5]'
+          : 'rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]';
+      });
+      setShopOpen(true);
+    }
 
     document.getElementById('btn-copy-save-code').addEventListener('click', () => {
       copyTextFallback(activeSaveCode);
@@ -14225,8 +15081,15 @@
       const isBored = !state.isNapping && !isHungry && !isTired && state.mood < 35;
 
       if (state.isNapping) {
-        purinAnim.targetPos.set(bedPos.x, 0.26, bedPos.z);
-        purinAnim.targetRotY = 0.52;
+        const activeBed = getActiveBedInstance();
+        if (activeBed && activeBed.room === getCurrentRoomId()) {
+          const bedY = activeBed.itemId === 'bed_classic' ? 0.26 : 0.48;
+          purinAnim.targetPos.set(activeBed.x, bedY, activeBed.z);
+          purinAnim.targetRotY = activeBed.ry || 0;
+        } else {
+          purinAnim.targetPos.set(0, 0.04, 0);
+          purinAnim.targetRotY = 0;
+        }
       } else {
         purinAnim.targetPos.set(0, 0, 0);
         const swaySpeed = isTired ? 0.30 : (isBored ? 0.22 : 0.55);
@@ -14745,6 +15608,7 @@
       applySkinVisual();
       applyRoomTheme();
       applyRoomLayout();
+      renderRoomSwitcherBar();
       updateDailyBadgeUI();
       updateEquippedOutfitVisual();
       updateNapButtonUI();
