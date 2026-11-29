@@ -996,6 +996,12 @@
   <!-- Panel inferior compacto del Editor de Sala 3D (anclado abajo al ocultar la barra de acciones) -->
   <div id="arrange-banner" class="hidden fixed bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 w-[96%] max-w-xl pointer-events-auto">
     <div class="cozy-panel rounded-3xl p-2.5 sm:p-3 border-2 border-[#E0A948] bg-[#FFF9EB]/95 shadow-2xl flex flex-col gap-2">
+      <!-- Asa para arrastrar hacia arriba y abrir el selector completo -->
+      <div id="editor-sheet-handle" class="-mt-1 flex flex-col items-center gap-0.5 cursor-grab select-none touch-none" style="touch-action:none">
+        <div class="w-10 h-1.5 rounded-full bg-[#D9B77A]"></div>
+        <span id="editor-sheet-chevron" class="text-[9px] font-bold text-[#8D5B3C]">⌃ Desliza o toca para abrir el selector</span>
+      </div>
+
       <!-- Barra contextual del mueble seleccionado -->
       <div id="editor-selected-bar" class="hidden rounded-2xl bg-[#FFF2CC] border-2 border-[#E6B84C] px-2.5 py-1.5 flex items-center justify-between gap-2">
         <span id="editor-selected-label" class="font-display font-bold text-xs text-[#4A2618] truncate">Mueble seleccionado</span>
@@ -1022,6 +1028,7 @@
 
       <!-- Tira de muebles guardados/disponibles (plegable para despejar aún más la pantalla) -->
       <div id="editor-warehouse-wrap" class="flex flex-col gap-1">
+        <div id="editor-warehouse-filters" class="flex items-center gap-1 overflow-x-auto cozy-scroll"></div>
         <div id="editor-warehouse-strip" class="flex items-center gap-1.5 overflow-x-auto cozy-scroll pb-0.5 min-h-[44px]"></div>
         <p class="text-[10px] font-bold text-[#8D5B3C] text-center leading-tight">Arrastra cualquier mueble para moverlo • Toca para seleccionarlo, girarlo o guardarlo</p>
       </div>
@@ -10881,6 +10888,8 @@
     let gridSnapEnabled = false;
     let editorAerialView = true;
     let editorWarehouseCollapsed = false;
+    let editorWarehouseFilter = 'all';
+    let editorSheetOpen = false;
     let draggingFurniture = null;
     let selectedFurniture = null;
     const floorDragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -10897,6 +10906,9 @@
     const elEditorSelectedBar = document.getElementById('editor-selected-bar');
     const elEditorSelectedLabel = document.getElementById('editor-selected-label');
     const elEditorWarehouseStrip = document.getElementById('editor-warehouse-strip');
+    const elEditorWarehouseFilters = document.getElementById('editor-warehouse-filters');
+    const elEditorSheetChevron = document.getElementById('editor-sheet-chevron');
+    const elEditorSheetHandle = document.getElementById('editor-sheet-handle');
     const elEditorWarehouseWrap = document.getElementById('editor-warehouse-wrap');
     const elEditorWarehouseTitle = document.getElementById('editor-warehouse-title');
     const elEditorWarehouseChevron = document.getElementById('editor-warehouse-chevron');
@@ -11085,6 +11097,7 @@
       const ownedQty = Math.max(0, Math.floor(Number(state.house.furnitureInventory[itemId]) || 0));
       if (ownedQty <= 0) return false;
       const curRoom = getCurrentRoomId();
+      if (def.uniqueGroup !== 'bed' && ownedQty - getPlacedCountForBuilderItem(itemId) <= 0) return false;
 
       // Si es una cama de Pompompurin (uniqueGroup === 'bed'), reemplazamos la cama activa para que solo haya 1 en toda la casa
       if (def.uniqueGroup === 'bed') {
@@ -11133,6 +11146,7 @@
     function placeClassicFurnitureInCurrentRoom(classicKey) {
       ensureHouseDefaults();
       const curRoom = getCurrentRoomId();
+      if (!state.house.storedClassicIds.includes(classicKey)) return; // colocado en otra sala: no está guardado
       state.house.storedClassicIds = state.house.storedClassicIds.filter(id => id !== classicKey);
       state.house.classicItemRooms[classicKey] = curRoom;
       syncUnlockablesVisual();
@@ -11224,36 +11238,35 @@
       if (!elEditorWarehouseStrip) return;
       elEditorWarehouseStrip.innerHTML = '';
 
+      const roomNameOf = id => { const r = HOUSE_ROOMS_CATALOG.find(x => x.id === id); return r ? `${r.icon} ${r.shortName}` : id; };
+      const catToRoom = c => ({ living: 'main', kitchen: 'kitchen', bedroom: 'bedroom', beds: 'bedroom', bathroom: 'bathroom', garden: 'garden' }[c] || 'main');
       const chips = [];
-      // 1. Camas compradas (siempre aparecen si no son la cama colocada aquí, para cambiar o traer la cama)
       const activeBed = getActiveBedInstance();
       BUILDER_FURNITURE_CATALOG.forEach(item => {
         const ownedQty = Math.max(0, Math.floor(Number(state.house.furnitureInventory[item.id]) || 0));
         if (ownedQty <= 0) return;
+        const base = { id: item.id, builderId: item.id, icon: item.icon, cat: catToRoom(item.cat) };
         if (item.uniqueGroup === 'bed') {
-          const isHere = activeBed && activeBed.itemId === item.id && activeBed.room === curRoom;
-          if (!isHere) {
-            chips.push({
-              icon: item.icon,
-              label: item.name.replace('Cama ', ''),
-              badge: '🛏️ Poner',
-              onClick: () => placeBuilderFurnitureInCurrentRoom(item.id)
-            });
+          const label = item.name.replace('Cama ', '');
+          if (activeBed && activeBed.room !== curRoom) {
+            chips.push({ ...base, label, locked: `📍 En ${roomNameOf(activeBed.room)}` });
+          } else if (activeBed && activeBed.itemId === item.id) {
+            // ya está colocada aquí
+          } else {
+            chips.push({ ...base, label, badge: activeBed ? '🔄 Cambiar' : '🛏️ Poner', onClick: () => placeBuilderFurnitureInCurrentRoom(item.id) });
           }
           return;
         }
-        const avail = ownedQty - getPlacedCountForBuilderItem(item.id);
+        const placed = state.house.placedBuilderItems.filter(p => p.itemId === item.id);
+        const avail = ownedQty - placed.length;
         if (avail > 0) {
-          chips.push({
-            icon: item.icon,
-            label: item.name,
-            badge: `x${avail}`,
-            onClick: () => placeBuilderFurnitureInCurrentRoom(item.id)
-          });
+          chips.push({ ...base, label: item.name, badge: `x${avail}`, onClick: () => placeBuilderFurnitureInCurrentRoom(item.id) });
+        } else {
+          const other = placed.find(p => p.room !== curRoom);
+          if (other) chips.push({ ...base, label: item.name, locked: `📍 En ${roomNameOf(other.room)}` });
         }
       });
 
-      // 2. Artículos clásicos guardados o colocados en otra estancia (puedes traerlos aquí)
       const classicPool = [
         { key: 'table', icon: '☕', name: 'Mesita Café', owned: true },
         { key: 'roomLamp', icon: '💡', name: 'Lámpara Pudin', owned: true },
@@ -11262,41 +11275,114 @@
       classicPool.forEach(c => {
         if (!c.owned) return;
         const isStored = state.house.storedClassicIds.includes(c.key);
-        const otherRoom = (state.house.classicItemRooms[c.key] || 'main') !== curRoom;
-        if (isStored || otherRoom) {
-          chips.push({
-            icon: c.icon,
-            label: c.name,
-            badge: isStored ? '📦 Sacar' : '➡️ Traer',
-            onClick: () => placeClassicFurnitureInCurrentRoom(c.key)
-          });
+        const where = state.house.classicItemRooms[c.key] || 'main';
+        if (isStored) {
+          chips.push({ id: c.key, icon: c.icon, label: c.name, cat: 'main', badge: '📦 Sacar', onClick: () => placeClassicFurnitureInCurrentRoom(c.key) });
+        } else if (where !== curRoom) {
+          chips.push({ id: c.key, icon: c.icon, label: c.name, cat: 'main', locked: `📍 En ${roomNameOf(where)}` });
         }
       });
 
-      if (elEditorWarehouseTitle) {
-        elEditorWarehouseTitle.textContent = `📦 Almacén (${chips.length})`;
+      const filterTabs = [{ id: 'all', icon: '📦', name: 'Todos' }, ...HOUSE_ROOMS_CATALOG.filter(r => r.id !== 'garden' || chips.some(c => c.cat === 'garden')).map(r => ({ id: r.id, icon: r.icon, name: r.shortName }))];
+      if (!filterTabs.some(t => t.id === editorWarehouseFilter)) editorWarehouseFilter = 'all';
+      const actionable = chips.filter(c => !c.locked);
+      if (elEditorWarehouseTitle) elEditorWarehouseTitle.textContent = `📦 Almacén (${actionable.length})`;
+
+      if (elEditorWarehouseFilters) {
+        elEditorWarehouseFilters.innerHTML = '';
+        filterTabs.forEach(t => {
+          const n = chips.filter(c => (t.id === 'all' || c.cat === t.id) && !c.locked).length;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.whFilter = t.id;
+          b.className = `shrink-0 px-2 py-0.5 rounded-full font-display font-bold text-[10px] transition ${editorWarehouseFilter === t.id ? 'bg-[#4A2618] text-[#FFFDF5]' : 'bg-[#FFF0C2] text-[#6E3B23] hover:bg-[#FFE58A]'}`;
+          b.textContent = `${t.icon} ${t.name} ${n}`;
+          b.addEventListener('click', () => { editorWarehouseFilter = t.id; renderEditorUI(); });
+          elEditorWarehouseFilters.appendChild(b);
+        });
       }
 
-      if (!chips.length) {
+      const shown = chips.filter(c => editorWarehouseFilter === 'all' || c.cat === editorWarehouseFilter)
+        .filter(c => editorSheetOpen || !c.locked);
+      shown.sort((x, y) => (x.locked ? 1 : 0) - (y.locked ? 1 : 0));
+
+      if (elEditorWarehouseWrap) elEditorWarehouseWrap.classList.toggle('hidden', editorWarehouseCollapsed && !editorSheetOpen);
+      elEditorWarehouseStrip.className = editorSheetOpen
+        ? 'grid grid-cols-3 sm:grid-cols-4 gap-2 overflow-y-auto cozy-scroll max-h-[42vh] pb-1'
+        : 'flex items-center gap-1.5 overflow-x-auto cozy-scroll pb-0.5 min-h-[44px]';
+      if (elEditorSheetChevron) elEditorSheetChevron.textContent = editorSheetOpen ? '⌄ Cerrar selector' : '⌃ Desliza o toca para abrir el selector';
+
+      if (!shown.length) {
         const empty = document.createElement('div');
-        empty.className = 'text-[11px] font-bold text-[#8D5B3C] px-2 py-1';
-        empty.textContent = 'Todos tus muebles están colocados. Toca uno para guardarlo o compra más en la Tienda.';
+        empty.className = 'text-[11px] font-bold text-[#8D5B3C] px-2 py-1 col-span-full';
+        empty.textContent = 'No hay muebles guardados aquí. Toca uno colocado para guardarlo o compra más en la Tienda.';
         elEditorWarehouseStrip.appendChild(empty);
         return;
       }
 
-      chips.forEach(ch => {
+      shown.forEach(ch => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'shrink-0 px-2.5 py-1.5 rounded-2xl bg-white hover:bg-[#FFF5D9] border-2 border-[#EBD3AE] flex items-center gap-1.5 text-left transition active:scale-95';
-        btn.innerHTML = `
-          <span class="text-base leading-none">${ch.icon}</span>
-          <span class="text-[11px] font-extrabold text-[#4A2618] max-w-[110px] truncate">${ch.label}</span>
-          <span class="px-1.5 py-0.5 rounded-lg bg-[#FFF0C2] text-[#7A4400] text-[9px] font-extrabold">${ch.badge}</span>
-        `;
-        btn.addEventListener('click', ch.onClick);
+        btn.disabled = !!ch.locked;
+        if (editorSheetOpen) {
+          btn.className = `rounded-2xl border-2 p-1.5 flex flex-col items-center gap-0.5 text-center transition ${ch.locked ? 'bg-[#F1EADB] border-[#DDD0B8] opacity-60 cursor-not-allowed' : 'bg-white hover:bg-[#FFF5D9] border-[#EBD3AE] active:scale-95'}`;
+          btn.innerHTML = `
+            <span class="w-14 h-14 rounded-xl bg-[#FFF5DF] flex items-center justify-center text-2xl overflow-hidden" data-thumb="${ch.id}">${ch.icon}</span>
+            <span class="text-[10px] font-extrabold text-[#4A2618] leading-tight line-clamp-2">${ch.label}</span>
+            <span class="px-1.5 py-0.5 rounded-lg bg-[#FFF0C2] text-[#7A4400] text-[9px] font-extrabold">${ch.locked || ch.badge}</span>`;
+          const th = btn.querySelector('[data-thumb]');
+          const url = ch.builderId ? getFurnitureThumb(ch.builderId) : null;
+          if (url && th) th.innerHTML = `<img src="${url}" alt="" class="w-full h-full object-contain">`;
+        } else {
+          btn.className = 'shrink-0 px-2.5 py-1.5 rounded-2xl bg-white hover:bg-[#FFF5D9] border-2 border-[#EBD3AE] flex items-center gap-1.5 text-left transition active:scale-95';
+          btn.innerHTML = `
+            <span class="text-base leading-none">${ch.icon}</span>
+            <span class="text-[11px] font-extrabold text-[#4A2618] max-w-[110px] truncate">${ch.label}</span>
+            <span class="px-1.5 py-0.5 rounded-lg bg-[#FFF0C2] text-[#7A4400] text-[9px] font-extrabold">${ch.badge}</span>`;
+        }
+        if (!ch.locked) btn.addEventListener('click', () => { ch.onClick(); if (editorSheetOpen) { editorSheetOpen = false; renderEditorUI(); } });
         elEditorWarehouseStrip.appendChild(btn);
       });
+    }
+
+    const furnitureThumbCache = new Map();
+    let thumbRenderer = null;
+    function getFurnitureThumb(itemId) {
+      if (furnitureThumbCache.has(itemId)) return furnitureThumbCache.get(itemId);
+      let url = null;
+      try {
+        const S = 112;
+        if (!thumbRenderer) {
+          thumbRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+          thumbRenderer.setSize(S, S);
+          thumbRenderer.setPixelRatio(1);
+        }
+        const sc = new THREE.Scene();
+        sc.add(new THREE.HemisphereLight(0xffffff, 0xd9b98a, 1.1));
+        const dl = new THREE.DirectionalLight(0xffffff, 1.2); dl.position.set(3, 5, 4); sc.add(dl);
+        const mesh = createBuilderFurnitureMesh(THREE, itemId);
+        if (!mesh) throw new Error('no mesh');
+        sc.add(mesh);
+        const box = new THREE.Box3().setFromObject(mesh);
+        const size = box.getSize(new THREE.Vector3());
+        const ctr = box.getCenter(new THREE.Vector3());
+        const r = Math.max(size.x, size.y, size.z, 0.1);
+        const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+        const d = r * 2.1;
+        cam.position.set(ctr.x + d * 0.7, ctr.y + d * 0.55, ctr.z + d * 0.8);
+        cam.lookAt(ctr);
+        thumbRenderer.render(sc, cam);
+        url = thumbRenderer.domElement.toDataURL('image/png');
+        sc.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+      } catch (e) { url = null; }
+      furnitureThumbCache.set(itemId, url);
+      return url;
+    }
+
+    function setEditorSheetOpen(open) {
+      editorSheetOpen = !!open;
+      if (open) editorWarehouseCollapsed = false;
+      renderEditorUI();
     }
 
     function setArrangeMode(active) {
@@ -11304,6 +11390,7 @@
       if (next === arrangeMode) return;
       if (next && shopOpen) setShopOpen(false);
       arrangeMode = next;
+      editorSheetOpen = false;
       draggingFurniture = null;
       selectedFurniture = null;
       controls.enabled = true;
@@ -11365,6 +11452,23 @@
         audio.playUiClick();
         renderEditorUI();
       });
+    }
+    if (elEditorSheetHandle) {
+      let hy = null;
+      elEditorSheetHandle.addEventListener('pointerdown', e => {
+        hy = e.clientY;
+        try { elEditorSheetHandle.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      elEditorSheetHandle.addEventListener('pointerup', e => {
+        if (hy === null) return;
+        const dy = e.clientY - hy;
+        hy = null;
+        if (dy < -20) setEditorSheetOpen(true);
+        else if (dy > 20) setEditorSheetOpen(false);
+        else setEditorSheetOpen(!editorSheetOpen);
+        audio.playUiClick();
+      });
+      elEditorSheetHandle.addEventListener('pointercancel', () => { hy = null; });
     }
     const elBtnEditorRotateLeft = document.getElementById('btn-editor-rotate-left');
     if (elBtnEditorRotateLeft) elBtnEditorRotateLeft.addEventListener('click', () => rotateSelectedFurniture(-Math.PI / 4));
