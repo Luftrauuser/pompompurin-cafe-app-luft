@@ -1254,6 +1254,7 @@
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
     import { HOUSE_ROOMS_CATALOG, ROOM_EXPANSION_TIERS, BUILDER_FURNITURE_CATALOG, createBuilderFurnitureMesh } from './house-furniture.js';
+    import { MIDI_TRACKS } from './midi-tracks.js';
     import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas, MAX_DINING_TABLES, DINING_TABLES_CONFIG, CAFE_CUSTOMERS_CATALOG, VIP_CUSTOMERS_CATALOG, calculateCafeOrderReward, createDiningTableMesh, createCustomerMesh } from './kitchen-photo.js';
 
     // =========================================================================
@@ -1380,6 +1381,71 @@
 
       startMusic() {
         if (this.bgmTimer || this.musicMuted || this.isBackgrounded) return;
+
+        // Reproductor MIDI exacto con lookahead de Web Audio (fiel nota a nota a los archivos de musica/)
+        const midiTrack = MIDI_TRACKS[this.currentTrack];
+        if (midiTrack && Array.isArray(midiTrack.events) && midiTrack.events.length) {
+          this.midiOriginTime = (this.ctx ? this.ctx.currentTime : 0) + 0.08;
+          this.midiCursor = 0;
+          const durSec = Math.max(2, (midiTrack.durationMs || 60000) / 1000);
+          const evs = midiTrack.events;
+
+          const pumpMidi = () => {
+            if (this.musicMuted || this.isBackgrounded || !this.ctx || this.ctx.state !== 'running') return;
+            if (typeof document !== 'undefined' && document.hidden) {
+              this.pauseForBackground();
+              return;
+            }
+            const now = this.ctx.currentTime;
+            const horizon = now + 0.18;
+            const cozyNight = (typeof state !== 'undefined') && (state.isNapping || state.manualNight);
+            const volScale = cozyNight ? 0.62 : 1.0;
+
+            // Si la pestaña se quedó atrás, resincronizamos al tiempo actual
+            if (now - this.midiOriginTime > durSec + 0.5) {
+              this.midiOriginTime = now + 0.05;
+              this.midiCursor = 0;
+            }
+
+            let safety = 0;
+            while (safety++ < 64) {
+              if (this.midiCursor >= evs.length) {
+                if (now >= this.midiOriginTime + durSec - 0.15) {
+                  this.midiOriginTime += durSec;
+                  this.midiCursor = 0;
+                } else {
+                  break;
+                }
+              }
+              const ev = evs[this.midiCursor];
+              const evTime = this.midiOriginTime + ev[0] / 1000;
+              if (evTime > horizon) break;
+              this.midiCursor++;
+              if (evTime < now - 0.06) continue;
+
+              const delay = Math.max(0, evTime - now);
+              const midiNote = ev[1];
+              const freq = 440 * Math.pow(2, (midiNote - 69) / 12);
+              const noteDur = Math.max(0.10, Math.min(2.2, ev[2] / 1000));
+              const role = ev[3] || 0;
+
+              // Timbre cálido estilo cafetería/acústico acorde al resto de la Gramola
+              if (role === 2) {
+                this._playMusicVoice(freq, noteDur * 1.05, 0.046 * volScale, delay, 'sine', 520, false);
+              } else if (role === 1) {
+                const highAtten = midiNote > 74 ? 0.78 : 1.0;
+                this._playMusicVoice(freq, noteDur * 1.15, 0.042 * volScale * highAtten, delay, 'triangle', 2100, true);
+              } else {
+                const highAtten = midiNote > 72 ? 0.80 : 1.0;
+                this._playMusicVoice(freq, noteDur * 1.08, 0.032 * volScale * highAtten, delay, 'triangle', 1350, false);
+              }
+            }
+            this.bgmTimer = setTimeout(pumpMidi, 70);
+          };
+          this.bgmTimer = setTimeout(pumpMidi, 60);
+          return;
+        }
+
         const TRACKS = {
           music_lofi: {
             tempo: 520,

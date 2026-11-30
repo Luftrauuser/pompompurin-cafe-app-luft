@@ -1,9 +1,10 @@
-const CACHE_NAME = 'smors-cafe-v29';
+const CACHE_NAME = 'smors-cafe-v30';
 const ASSETS = [
   './',
   './index.html',
   './house-furniture.js',
   './kitchen-photo.js',
+  './midi-tracks.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
