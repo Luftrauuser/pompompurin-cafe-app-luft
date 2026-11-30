@@ -1180,7 +1180,7 @@
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
     import { HOUSE_ROOMS_CATALOG, ROOM_EXPANSION_TIERS, BUILDER_FURNITURE_CATALOG, createBuilderFurnitureMesh } from './house-furniture.js';
-    import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas, MAX_DINING_TABLES, DINING_TABLES_CONFIG, CAFE_CUSTOMERS_CATALOG, calculateCafeOrderReward, createDiningTableMesh, createCustomerMesh } from './kitchen-photo.js';
+    import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas, MAX_DINING_TABLES, DINING_TABLES_CONFIG, CAFE_CUSTOMERS_CATALOG, VIP_CUSTOMERS_CATALOG, calculateCafeOrderReward, createDiningTableMesh, createCustomerMesh } from './kitchen-photo.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -11047,8 +11047,9 @@
             ? 'bg-[#4A2618] text-[#FFFDF5] shadow-sm'
             : 'bg-[#FFF5DF] hover:bg-[#F5E3BE] text-[#6E3B23]'
         }`;
-        const orderPill = (rm.id === 'dining' && typeof cafeOrders !== 'undefined' && cafeOrders.length > 0)
-          ? `<span class="px-1.5 py-0.2 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold">🛎️ ${cafeOrders.length}</span>`
+        const waitingCnt = (rm.id === 'dining' && typeof cafeOrders !== 'undefined') ? cafeOrders.filter(o => o.status === 'waiting').length : 0;
+        const orderPill = waitingCnt > 0
+          ? `<span class="px-1.5 py-0.2 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold">🛎️ ${waitingCnt}</span>`
           : '';
         btn.innerHTML = `<span>${rm.icon}</span><span>${rm.shortName}</span>${orderPill}`;
         btn.addEventListener('click', () => switchHouseRoom(rm.id));
@@ -15467,9 +15468,13 @@
 
     let cafeOrders = [];
     let cafeOrderSpawnTimer = 9;
-    let cafeOrderUiAccum = 0;
     let cafeOrderNextId = 1;
+    let cafeSpawnsSinceVip = 0;
     let diningCustomerMeshes = [];
+
+    function getWaitingCafeOrders() {
+      return cafeOrders.filter(o => o.status === 'waiting');
+    }
 
     function formatOrderTime(sec) {
       const s = Math.max(0, Math.ceil(sec));
@@ -15495,9 +15500,11 @@
 
     function updateKitchenOrderBadge() {
       if (!elKitchenOrderBadge) return;
-      const count = cafeOrders.length;
+      const waiting = getWaitingCafeOrders();
+      const count = waiting.length;
+      const hasVip = waiting.some(o => o.isVip);
       elKitchenOrderBadge.classList.toggle('hidden', count <= 0);
-      elKitchenOrderBadge.textContent = '!';
+      elKitchenOrderBadge.textContent = hasVip ? '👑' : '!';
       if (elBtnKitchen) {
         elBtnKitchen.title = count > 0
           ? `¡${count} pedido${count > 1 ? 's' : ''} de cliente${count > 1 ? 's' : ''} esperando en el Comedor!`
@@ -15515,6 +15522,12 @@
       diningCustomerMeshes = [];
       if (!inDining) return;
 
+      const dishOffsetsByCount = {
+        1: [[0, -0.08]],
+        2: [[-0.20, -0.06], [0.16, -0.02]],
+        3: [[-0.22, -0.10], [0.18, -0.08], [-0.02, 0.14]]
+      };
+
       const tableCount = Math.max(1, Math.min(MAX_DINING_TABLES, state.house.diningTables || 1));
       for (let i = 0; i < tableCount; i++) {
         const cfg = DINING_TABLES_CONFIG[i];
@@ -15526,10 +15539,25 @@
 
         const order = cafeOrders.find(o => o.tableIndex === i);
         if (order) {
-          const custMesh = createCustomerMesh(THREE, order.customer);
-          custMesh.position.set(0, 0, -0.78);
+          const custMesh = createCustomerMesh(THREE, order.customer, order.status);
+          custMesh.position.set(0, 0, -0.82);
           tbl.add(custMesh);
-          diningCustomerMeshes.push({ mesh: custMesh, phase: i * 1.4 });
+          diningCustomerMeshes.push({ mesh: custMesh, phase: i * 1.4, eating: order.status === 'eating' });
+
+          // Mostrar los platos 3D ya servidos sobre la mesa mientras esperan más platos o comen
+          const servedItems = (order.items || []).filter(it => it.served);
+          if (servedItems.length > 0) {
+            const slots = dishOffsetsByCount[Math.min(3, servedItems.length)] || dishOffsetsByCount[1];
+            servedItems.slice(0, 3).forEach((it, idx) => {
+              const dish = createFoodDishMesh(THREE, it.recipeId);
+              if (dish) {
+                dish.scale.setScalar(0.62);
+                const [dx, dz] = slots[idx] || [0, 0];
+                dish.position.set(dx, 0.76, dz);
+                tbl.add(dish);
+              }
+            });
+          }
         }
       }
     }
@@ -15543,17 +15571,19 @@
 
       const isOpen = state.house.diningOpen !== false;
       const tblCount = state.house.diningTables || 1;
+      const waitingCnt = getWaitingCafeOrders().length;
+      const eatingCnt = cafeOrders.filter(o => o.status === 'eating').length;
       const nextTbl = DINING_TABLES_CONFIG[tblCount];
       const canBuyTbl = nextTbl && (state.debugInfinite || state.puddings >= nextTbl.cost);
 
       elDiningStatusBar.innerHTML = `
         <button type="button" id="btn-bar-dining-toggle" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] border-2 transition ${isOpen ? 'bg-[#E6FAEA] border-[#6FCF7E] text-[#1F6B2A]' : 'bg-[#FFEAEA] border-[#F09A9A] text-[#9A2222]'}">${isOpen ? '🟢 Comedor Abierto' : '🔴 Comedor Cerrado'}</button>
-        <span class="text-[11px] font-extrabold text-[#5C3419]">🪑 ${tblCount}/${MAX_DINING_TABLES} mesas • 👥 ${cafeOrders.length}/${tblCount}</span>
+        <span class="text-[11px] font-extrabold text-[#5C3419]">🪑 ${tblCount}/${MAX_DINING_TABLES} mesas • 👥 ${cafeOrders.length}/${tblCount}${eatingCnt > 0 ? ` (😋 ${eatingCnt})` : ''}</span>
         ${nextTbl
           ? `<button type="button" id="btn-bar-buy-table" class="px-2 py-1 rounded-full font-display font-bold text-[10px] transition ${canBuyTbl ? 'bg-[#FFE58A] hover:bg-[#FFD85C] text-[#4A2618] border border-[#D99B16]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+ Mesa ${tblCount + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`
           : `<span class="px-2 py-0.5 rounded-full bg-[#FFE78A] text-[#5C310C] text-[10px] font-extrabold">✨ Máx. mesas</span>`
         }
-        ${cafeOrders.length > 0 ? `<button type="button" id="btn-bar-open-orders" class="px-2.5 py-1 rounded-full bg-[#FF5A5F] hover:bg-[#E54349] text-white font-display font-bold text-[10px] shadow-sm">🛎️ Pedidos (${cafeOrders.length})</button>` : ''}
+        ${waitingCnt > 0 ? `<button type="button" id="btn-bar-open-orders" class="px-2.5 py-1 rounded-full bg-[#FF5A5F] hover:bg-[#E54349] text-white font-display font-bold text-[10px] shadow-sm">🛎️ Pedidos (${waitingCnt})</button>` : ''}
       `;
       const btT = document.getElementById('btn-bar-dining-toggle');
       if (btT) btT.addEventListener('click', () => toggleDiningOpen());
@@ -15605,7 +15635,7 @@
       return true;
     }
 
-    function spawnCafeOrder() {
+    function spawnCafeOrder(forceVip = false) {
       ensureHouseDefaults();
       ensureCookingDefaults();
       if (!state.house.unlockedRooms.includes('kitchen') || !state.house.unlockedRooms.includes('dining')) return null;
@@ -15623,41 +15653,83 @@
       const unlockedIds = state.cooking.unlockedRecipes.filter(id => RECIPES_CATALOG.some(r => r.id === id));
       if (!unlockedIds.length) return null;
 
-      const usedCust = new Set(cafeOrders.map(o => o.customer.id));
-      const availCust = CAFE_CUSTOMERS_CATALOG.filter(c => !usedCust.has(c.id));
-      const custPool = availCust.length ? availCust : CAFE_CUSTOMERS_CATALOG;
-      const customer = custPool[Math.floor(Math.random() * custPool.length)];
-      const recipeId = unlockedIds[Math.floor(Math.random() * unlockedIds.length)];
-      const recipe = RECIPES_CATALOG.find(r => r.id === recipeId) || RECIPES_CATALOG[0];
-      const tableIndex = freeTables[Math.floor(Math.random() * freeTables.length)];
-      const maxTime = 115 + ((recipe.difficulty || 1) - 1) * 15;
+      const activeVipCount = cafeOrders.filter(o => o.isVip).length;
+      const rollVip = forceVip || (activeVipCount < 2 && (cafeSpawnsSinceVip >= 3 || Math.random() < 0.30));
 
+      const usedCust = new Set(cafeOrders.map(o => o.customer.id));
+      let customer;
+      if (rollVip) {
+        const availVips = VIP_CUSTOMERS_CATALOG.filter(c => !usedCust.has(c.id));
+        const vipPool = availVips.length ? availVips : VIP_CUSTOMERS_CATALOG;
+        customer = vipPool[Math.floor(Math.random() * vipPool.length)];
+        cafeSpawnsSinceVip = 0;
+      } else {
+        const availCust = CAFE_CUSTOMERS_CATALOG.filter(c => !usedCust.has(c.id));
+        const custPool = availCust.length ? availCust : CAFE_CUSTOMERS_CATALOG;
+        customer = custPool[Math.floor(Math.random() * custPool.length)];
+        cafeSpawnsSinceVip++;
+      }
+
+      const isVip = Boolean(customer.isVip);
+      const dishCount = isVip
+        ? (unlockedIds.length >= 3 && Math.random() < 0.45 ? 3 : 2)
+        : 1;
+
+      const items = [];
+      const shuffled = [...unlockedIds].sort(() => Math.random() - 0.5);
+      for (let k = 0; k < dishCount; k++) {
+        const rId = k < shuffled.length ? shuffled[k] : unlockedIds[Math.floor(Math.random() * unlockedIds.length)];
+        items.push({ recipeId: rId, served: false });
+      }
+
+      const avgDiff = items.reduce((acc, it) => {
+        const r = RECIPES_CATALOG.find(x => x.id === it.recipeId);
+        return acc + (r?.difficulty || 1);
+      }, 0) / items.length;
+
+      const maxTime = isVip
+        ? Math.round(145 + items.length * 45 + (avgDiff - 1) * 12)
+        : Math.round(115 + (avgDiff - 1) * 15);
+
+      const tableIndex = freeTables[Math.floor(Math.random() * freeTables.length)];
       const order = {
         id: `ord_${Date.now()}_${cafeOrderNextId++}`,
         tableIndex,
         customer,
-        recipeId: recipe.id,
+        isVip,
+        items,
+        status: 'waiting',
         timeLeft: maxTime,
-        maxTime
+        maxTime,
+        eatTimeLeft: 0
       };
       cafeOrders.push(order);
       updateKitchenOrderBadge();
       syncDiningRoomVisual();
       renderRoomSwitcherBar();
       if (elKitchenModal && !elKitchenModal.classList.contains('hidden')) renderKitchenModal();
-      showToast('🛎️', `¡${customer.icon} ${customer.name} pide ${recipe.name}!`, `Mesa ${tableIndex + 1} • Abre 🍰 Cocina para servir el pedido antes de ${formatOrderTime(maxTime)}.`);
+
+      const firstRec = RECIPES_CATALOG.find(r => r.id === items[0].recipeId);
+      if (isVip) {
+        audio.playGolden();
+        showToast('👑', `¡Visita VIP! ${customer.icon} ${customer.name} llegó al Comedor`, `Mesa ${tableIndex + 1} • Pide ${items.length} platos con recompensas extra 🍮💎.`, true);
+      } else {
+        showToast('🛎️', `¡${customer.icon} ${customer.name} pide ${firstRec ? firstRec.name : 'un plato'}!`, `Mesa ${tableIndex + 1} • Abre 🍰 Cocina antes de ${formatOrderTime(maxTime)}.`);
+      }
       return order;
     }
 
     function updateCafeOrders(dt) {
-      // Animación sutil de clientes sentados en 3D (corre en el bucle de render)
+      // Animación sutil de clientes sentados en 3D (esperando o comiendo)
       if (diningRoomGroup.visible && diningCustomerMeshes.length) {
         diningCustomerMeshes.forEach(entry => {
-          entry.mesh.position.y = Math.sin(elapsed * 2.6 + entry.phase) * 0.025;
+          const speed = entry.eating ? 4.2 : 2.6;
+          const amp = entry.eating ? 0.035 : 0.022;
+          entry.mesh.position.y = Math.sin(elapsed * speed + entry.phase) * amp;
           const badge = entry.mesh.getObjectByName('orderBadge');
           if (badge) {
-            badge.rotation.y += dt * 2.2;
-            badge.position.y = 1.72 + Math.sin(elapsed * 4 + entry.phase) * 0.05;
+            badge.rotation.y += dt * (entry.eating ? 1.8 : 2.4);
+            badge.position.y = (entry.eating ? 1.78 : 1.75) + Math.sin(elapsed * 4 + entry.phase) * 0.055;
           }
         });
       }
@@ -15668,23 +15740,30 @@
       const diningReady = state.house.unlockedRooms.includes('kitchen') && state.house.unlockedRooms.includes('dining');
       if (!diningReady) return;
 
-      // Temporizador de pedidos activos en tiempo real (pausa el pedido que se está cocinando)
-      let expiredAny = false;
+      let changed = false;
       for (let i = cafeOrders.length - 1; i >= 0; i--) {
         const o = cafeOrders[i];
+        if (o.status === 'eating') {
+          o.eatTimeLeft -= sec;
+          if (o.eatTimeLeft <= 0) {
+            cafeOrders.splice(i, 1);
+            changed = true;
+          }
+          continue;
+        }
+        // Pausa el temporizador del pedido que se está cocinando en el minijuego
         if (cookMg.active && cookMg.serveOrderId === o.id) continue;
         o.timeLeft -= sec;
         if (o.timeLeft <= 0) {
-          const r = RECIPES_CATALOG.find(x => x.id === o.recipeId);
           cafeOrders.splice(i, 1);
           ensureCookingDefaults();
           state.cooking.ordersMissed++;
           state.cooking.serviceStreak = 0;
-          expiredAny = true;
-          showToast('😢', `${o.customer.icon} ${o.customer.name} se marchó...`, `Se acabó el tiempo para su ${r ? r.name : 'pedido'}.`);
+          changed = true;
+          showToast('😢', `${o.customer.icon} ${o.customer.name} se marchó...`, 'Se acabó el tiempo para completar su comanda.');
         }
       }
-      if (expiredAny) {
+      if (changed) {
         updateKitchenOrderBadge();
         syncDiningRoomVisual();
         renderRoomSwitcherBar();
@@ -15705,6 +15784,12 @@
       // Refrescar contadores en vivo si el modal de cocina está abierto
       if (cafeOrders.length > 0 && elKitchenModal && !elKitchenModal.classList.contains('hidden')) {
         cafeOrders.forEach(o => {
+          if (o.status === 'eating') {
+            elKitchenModal.querySelectorAll(`[data-eat-timer="${o.id}"]`).forEach(el => {
+              el.textContent = `😋 ${Math.max(1, Math.ceil(o.eatTimeLeft))}s`;
+            });
+            return;
+          }
           const pct = Math.max(0, Math.min(100, (o.timeLeft / o.maxTime) * 100));
           const txt = formatOrderTime(o.timeLeft);
           elKitchenModal.querySelectorAll(`[data-order-timer="${o.id}"]`).forEach(el => { el.textContent = txt; });
@@ -15719,31 +15804,62 @@
 
     function completeCafeOrderService(orderId, recipe, quality) {
       ensureCookingDefaults();
-      const idx = cafeOrders.findIndex(o => o.id === orderId);
-      const order = idx >= 0 ? cafeOrders[idx] : null;
-      if (idx >= 0) cafeOrders.splice(idx, 1);
+      const order = cafeOrders.find(o => o.id === orderId) || null;
+      const isVip = Boolean(order && order.isVip);
 
       const nextStreak = (quality.id === 'burnt') ? 0 : ((state.cooking.serviceStreak || 0) + 1);
-      const reward = calculateCafeOrderReward(recipe, quality, state.cooking.serviceStreak || 0);
+      const reward = calculateCafeOrderReward(recipe, quality, state.cooking.serviceStreak || 0, isVip);
       state.cooking.ordersServed++;
       state.cooking.serviceStreak = nextStreak;
 
-      addPuddings(reward.puddings);
-      if (reward.diamonds > 0) addDiamondCurrency(reward.diamonds);
-      if (reward.golden > 0) addGoldenCurrency(reward.golden);
+      let totalPuddings = reward.puddings;
+      let totalDiamonds = reward.diamonds;
+      let totalGolden = reward.golden;
+      let finishedAll = true;
+      let servedSoFar = 1;
+      let totalItems = 1;
 
-      if (quality.id === 'perfect' || quality.id === 'great') audio.playGolden();
+      if (order) {
+        const pendingItem = order.items.find(it => !it.served && it.recipeId === recipe.id) || order.items.find(it => !it.served);
+        if (pendingItem) pendingItem.served = true;
+        servedSoFar = order.items.filter(it => it.served).length;
+        totalItems = order.items.length;
+        finishedAll = servedSoFar >= totalItems;
+
+        if (finishedAll) {
+          // El cliente se queda disfrutando de su comida un buen rato en la mesa con sus platos 3D
+          order.status = 'eating';
+          order.eatTimeLeft = isVip ? 28 : 22;
+          if (isVip) {
+            totalPuddings += Math.round(reward.puddings * 0.55);
+            totalDiamonds += 1;
+          }
+        } else {
+          // Aún le faltan platos al cliente VIP: gana algo de paciencia
+          order.timeLeft = Math.min(order.maxTime, order.timeLeft + 25);
+        }
+      }
+
+      addPuddings(totalPuddings);
+      if (totalDiamonds > 0) addDiamondCurrency(totalDiamonds);
+      if (totalGolden > 0) addGoldenCurrency(totalGolden);
+
+      if (isVip || quality.id === 'perfect' || quality.id === 'great') audio.playGolden();
       else audio.playBuy();
-      triggerPurinJoyHop(quality.id === 'perfect' ? 1.4 : 1.0);
+      triggerPurinJoyHop(isVip || quality.id === 'perfect' ? 1.4 : 1.0);
 
       const extrasTxt = [
-        `+${formatNum(reward.puddings)} 🍮`,
-        reward.diamonds > 0 ? `+${reward.diamonds} 💎` : '',
-        reward.golden > 0 ? `+${reward.golden} 🌟` : ''
+        `+${formatNum(totalPuddings)} 🍮`,
+        totalDiamonds > 0 ? `+${totalDiamonds} 💎` : '',
+        totalGolden > 0 ? `+${totalGolden} 🌟` : ''
       ].filter(Boolean).join(' • ');
 
       const custLabel = order ? `${order.customer.icon} ${order.customer.name}` : 'el cliente';
-      showToast('🛎️', `¡Pedido servido a ${custLabel}! (${quality.badge})`, `Recompensa: ${extrasTxt}${nextStreak > 1 ? ` • 🔥 Racha x${nextStreak}` : ''}`, true);
+      if (!finishedAll) {
+        showToast('👑', `¡Plato ${servedSoFar}/${totalItems} servido a ${custLabel}!`, `Propina: ${extrasTxt} • ¡Faltan ${totalItems - servedSoFar} plato(s)!`, true);
+      } else {
+        showToast(isVip ? '👑' : '🛎️', `¡Comanda completa para ${custLabel}! (${quality.badge})`, `Recompensa: ${extrasTxt} • Se queda comiendo en el Comedor 😋`, true);
+      }
 
       updateKitchenOrderBadge();
       syncDiningRoomVisual();
@@ -15795,13 +15911,13 @@
         }
       }
 
-      // Panel de Comedor y Comandas de Clientes
+      // Panel de Comedor y Comandas de Clientes (regulares + VIP + comiendo)
       if (elKitchenOrdersPanel) {
         elKitchenOrdersPanel.innerHTML = '';
         if (hasKitchenRoom && !hasDiningRoom) {
           elKitchenOrdersPanel.innerHTML = `
             <div class="rounded-2xl border-2 border-[#E8C07A] bg-[#FFF9E8] p-2.5 flex items-center justify-between gap-2 text-xs font-bold text-[#6E3B23]">
-              <span>🍽️ Desbloquea el <b>Comedor Cafetería</b> para recibir pedidos de clientes y ganar propinas 🍮💎.</span>
+              <span>🍽️ Desbloquea el <b>Comedor Cafetería</b> para recibir pedidos de clientes y visitas VIP 👑.</span>
               <button type="button" id="btn-kitchen-unlock-dining" class="tama-btn tama-btn-gold shrink-0 px-2.5 py-1.5 rounded-xl font-display text-[11px] text-[#4A2618]">Ver Comedor →</button>
             </div>`;
           const bUD = document.getElementById('btn-kitchen-unlock-dining');
@@ -15817,7 +15933,7 @@
           box.innerHTML = `
             <div class="flex items-center justify-between flex-wrap gap-1.5">
               <div class="flex items-center gap-1.5 text-xs font-extrabold text-[#4A2618]">
-                <span>🛎️ Pedidos del Comedor</span>
+                <span>🛎️ Comedor Cafetería</span>
                 <span class="px-1.5 py-0.5 rounded-full bg-white border border-[#E6CFA6] text-[10px] text-[#7A4B2A]">🪑 ${cafeOrders.length}/${tblCount}</span>
                 ${state.cooking.serviceStreak > 1 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#FFE49A] text-[#7A4400] text-[10px]">🔥 x${state.cooking.serviceStreak}</span>` : ''}
               </div>
@@ -15827,22 +15943,31 @@
               </div>
             </div>
             ${cafeOrders.length === 0
-              ? `<div class="text-[11px] font-bold text-[#8D5B3C]">${isOpen ? '☕ Esperando al próximo cliente... Los pedidos aparecerán aquí y resaltarán su receta abajo.' : '🔒 El Comedor está cerrado. Ábrelo para empezar a recibir clientes.'}</div>`
+              ? `<div class="text-[11px] font-bold text-[#8D5B3C]">${isOpen ? '☕ Esperando al próximo cliente... También llegan invitados VIP (Pochacco, Cinnamoroll, Keroppi, Kuromi, Badtz-Maru).' : '🔒 El Comedor está cerrado. Ábrelo para empezar a recibir clientes.'}</div>`
               : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                   ${cafeOrders.map(o => {
-                    const r = RECIPES_CATALOG.find(x => x.id === o.recipeId);
-                    const pct = Math.max(0, Math.min(100, (o.timeLeft / o.maxTime) * 100));
-                    const barCol = pct > 45 ? 'bg-[#4EB85C]' : (pct > 20 ? 'bg-[#F59E0B]' : 'bg-[#EF4444]');
+                    const isEating = o.status === 'eating';
+                    const pct = isEating ? 100 : Math.max(0, Math.min(100, (o.timeLeft / o.maxTime) * 100));
+                    const barCol = isEating ? 'bg-[#F472B6]' : (pct > 45 ? 'bg-[#4EB85C]' : (pct > 20 ? 'bg-[#F59E0B]' : 'bg-[#EF4444]'));
+                    const dishesHtml = (o.items || []).map(it => {
+                      const r = RECIPES_CATALOG.find(x => x.id === it.recipeId);
+                      return `<span class="${it.served ? 'line-through text-[#2F7538] opacity-80' : 'text-[#4A2618] font-extrabold'}">${it.served ? '✅' : '⏳'} ${r ? `${r.icon} ${r.name}` : it.recipeId}</span>`;
+                    }).join('<br>');
                     return `
-                      <div class="rounded-xl bg-white border border-[#EAD2A5] px-2.5 py-1.5 flex flex-col gap-1">
+                      <div class="rounded-xl border-2 px-2.5 py-1.5 flex flex-col gap-1 ${
+                        o.isVip
+                          ? 'bg-gradient-to-br from-[#FFFDF2] to-[#F6ECFF] border-[#C084FC]'
+                          : 'bg-white border-[#EAD2A5]'
+                      }">
                         <div class="flex items-center justify-between gap-1 text-[11px] font-extrabold text-[#4A2618]">
-                          <span class="truncate">${o.customer.icon} ${o.customer.name} <span class="text-[#8D5B3C] font-bold">(M${o.tableIndex + 1})</span></span>
-                          <span class="shrink-0 text-[#B45309]" data-order-timer="${o.id}">⏱️ ${formatOrderTime(o.timeLeft)}</span>
+                          <span class="truncate">${o.isVip ? '👑 ' : ''}${o.customer.icon} ${o.customer.name} <span class="text-[#8D5B3C] font-bold">(M${o.tableIndex + 1})</span></span>
+                          ${isEating
+                            ? `<span class="shrink-0 text-[#BE185D]" data-eat-timer="${o.id}">😋 ${Math.max(1, Math.ceil(o.eatTimeLeft))}s</span>`
+                            : `<span class="shrink-0 text-[#B45309]" data-order-timer="${o.id}">⏱️ ${formatOrderTime(o.timeLeft)}</span>`
+                          }
                         </div>
-                        <div class="text-[11px] font-bold text-[#6E3B23] truncate">Pide: ${r ? `${r.icon} ${r.name}` : o.recipeId}</div>
-                        <div class="w-full h-1.5 rounded-full bg-[#F3E6D1] overflow-hidden">
-                          <div data-order-bar="${o.id}" class="h-full rounded-full transition-all duration-300 ${barCol}" style="width:${pct}%"></div>
-                        </div>
+                        <div class="text-[10px] font-bold leading-snug">${isEating ? '💖 Disfrutando de su comida en el Comedor' : dishesHtml}</div>
+                        ${!isEating ? `<div class="w-full h-1.5 rounded-full bg-[#F3E6D1] overflow-hidden"><div data-order-bar="${o.id}" class="h-full rounded-full transition-all duration-300 ${barCol}" style="width:${pct}%"></div></div>` : ''}
                       </div>`;
                   }).join('')}
                 </div>`
@@ -15861,6 +15986,7 @@
       if (!elKitchenRecipesList) return;
       elKitchenRecipesList.innerHTML = '';
 
+      const waitingOrders = getWaitingCafeOrders();
       RECIPES_CATALOG.forEach(r => {
         const unlocked = state.cooking.unlockedRecipes.includes(r.id);
         const isGoldUnlock = r.unlockCurrency === 'golden';
@@ -15869,8 +15995,10 @@
         const kitchenReady = !r.requiresKitchen || hasKitchenRoom;
         const mgCfg = getCookingMinigameConfig(r);
 
-        // Buscar si algún cliente pide esta receta (el más urgente primero)
-        const matchingOrders = cafeOrders.filter(o => o.recipeId === r.id).sort((a, b) => a.timeLeft - b.timeLeft);
+        // Buscar si algún cliente en espera pide esta receta (VIP o más urgente primero)
+        const matchingOrders = waitingOrders
+          .filter(o => (o.items || []).some(it => !it.served && it.recipeId === r.id))
+          .sort((a, b) => a.timeLeft - b.timeLeft);
         const urgentOrder = matchingOrders[0] || null;
 
         const effects = [];
@@ -15889,12 +16017,16 @@
         } else if (!kitchenReady) {
           btnHtml = `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] font-display font-bold text-[10px] text-center">🔒 Requiere<br>Cocina 🍳</span>`;
         } else if (urgentOrder) {
-          const estPerfect = calculateCafeOrderReward(r, { id: 'perfect' }, state.cooking.serviceStreak || 0);
+          const estPerfect = calculateCafeOrderReward(r, { id: 'perfect' }, state.cooking.serviceStreak || 0, urgentOrder.isVip);
           btnHtml = `
             <div class="shrink-0 flex flex-col gap-1.5">
-              <button type="button" data-serve-order="${urgentOrder.id}" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] leading-tight transition ${
-                canCookCost ? 'bg-gradient-to-b from-[#49C56B] to-[#2B9949] text-white border-2 border-[#1F7A38] shadow-sm active:scale-95' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
-              }">🛎️ Servir pedido<br><span class="text-[9px] opacity-95">${r.cookCost > 0 ? `${formatNum(r.cookCost)} 🍮` : 'Gratis'} • hasta ${formatNum(estPerfect.puddings)}🍮</span></button>
+              <button type="button" data-serve-order="${urgentOrder.id}" data-serve-recipe="${r.id}" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] leading-tight transition ${
+                canCookCost
+                  ? (urgentOrder.isVip
+                      ? 'bg-gradient-to-b from-[#A855F7] to-[#7E22CE] text-white border-2 border-[#6B21A8] shadow-sm active:scale-95'
+                      : 'bg-gradient-to-b from-[#49C56B] to-[#2B9949] text-white border-2 border-[#1F7A38] shadow-sm active:scale-95')
+                  : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+              }">${urgentOrder.isVip ? '👑 Servir VIP' : '🛎️ Servir pedido'}<br><span class="text-[9px] opacity-95">${r.cookCost > 0 ? `${formatNum(r.cookCost)} 🍮` : 'Gratis'} • hasta ${formatNum(estPerfect.puddings)}🍮</span></button>
               <button type="button" data-cook-recipe="${r.id}" class="px-2.5 py-1 rounded-xl font-display font-bold text-[10px] transition ${
                 canCookCost ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
               }">🍽️ Para comer</button>
@@ -15908,20 +16040,22 @@
         const card = document.createElement('div');
         card.className = `border-2 rounded-2xl p-3 flex items-center gap-3 shadow-sm ${
           urgentOrder
-            ? 'bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] border-[#F59E0B] ring-2 ring-[#FBBF24]/50'
+            ? (urgentOrder.isVip
+                ? 'bg-gradient-to-r from-[#FFFDF2] to-[#F3E8FF] border-[#A855F7] ring-2 ring-[#C084FC]/50'
+                : 'bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] border-[#F59E0B] ring-2 ring-[#FBBF24]/50')
             : (unlocked
                 ? 'bg-[#FFFDF7] border-[#E8CFA8]'
                 : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF5EB] border-[#E6D7BE]'))
         }`;
         card.innerHTML = `
-          <div class="w-12 h-12 rounded-2xl ${urgentOrder ? 'bg-[#FFE082]' : (isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0 relative">
+          <div class="w-12 h-12 rounded-2xl ${urgentOrder ? (urgentOrder.isVip ? 'bg-[#E9D5FF]' : 'bg-[#FFE082]') : (isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0 relative">
             ${r.icon}
-            ${urgentOrder ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#FF5A5F] text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-white shadow">!</span>` : ''}
+            ${urgentOrder ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full ${urgentOrder.isVip ? 'bg-[#9333EA]' : 'bg-[#FF5A5F]'} text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-white shadow">${urgentOrder.isVip ? '👑' : '!'}</span>` : ''}
           </div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1">
               <span class="font-display font-bold text-sm text-[#4A2618]">${r.name}</span>
-              ${urgentOrder ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FF5A5F] text-white text-[9px] font-extrabold">🛎️ Pedido de ${urgentOrder.customer.name} (<span data-order-timer="${urgentOrder.id}">${formatOrderTime(urgentOrder.timeLeft)}</span>)</span>` : ''}
+              ${urgentOrder ? `<span class="px-1.5 py-0.5 rounded-md ${urgentOrder.isVip ? 'bg-[#9333EA]' : 'bg-[#FF5A5F]'} text-white text-[9px] font-extrabold">${urgentOrder.isVip ? '👑 VIP' : '🛎️'} ${urgentOrder.customer.name} (<span data-order-timer="${urgentOrder.id}">${formatOrderTime(urgentOrder.timeLeft)}</span>)</span>` : ''}
               ${isGoldUnlock ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 VIP</span>` : ''}
               <span class="px-1.5 py-0.5 rounded-md bg-[#F6E8CE] text-[#7A4B2A] text-[9px] font-extrabold">${mgCfg.label}</span>
             </div>
@@ -16017,7 +16151,8 @@
       const q = evaluateCookingQuality(avg);
       if (elCookMgGradePreview) elCookMgGradePreview.textContent = `Calidad: ${q.badge}`;
       if (cookMg.serveOrderId) {
-        const estRew = calculateCafeOrderReward(cookMg.recipe, q, state.cooking?.serviceStreak || 0);
+        const srvOrd = cafeOrders.find(o => o.id === cookMg.serveOrderId);
+        const estRew = calculateCafeOrderReward(cookMg.recipe, q, state.cooking?.serviceStreak || 0, Boolean(srvOrd && srvOrd.isVip));
         if (elCookMgBuffPreview) {
           elCookMgBuffPreview.textContent = `Premio: +${formatNum(estRew.puddings)}🍮${estRew.diamonds ? ` +${estRew.diamonds}💎` : ''}${estRew.golden ? ` +${estRew.golden}🌟` : ''}`;
         }
@@ -16210,13 +16345,14 @@
           updateHUD();
           saveGame();
         } else if (btn.dataset.serveOrder) {
-          const order = cafeOrders.find(o => o.id === btn.dataset.serveOrder);
+          const order = cafeOrders.find(o => o.id === btn.dataset.serveOrder && o.status === 'waiting');
           if (!order) {
             showToast('😢', 'Pedido expirado', 'El cliente ya se había marchado.');
             renderKitchenModal();
             return;
           }
-          const r = RECIPES_CATALOG.find(x => x.id === order.recipeId);
+          const targetRecId = btn.dataset.serveRecipe || (order.items.find(it => !it.served)?.recipeId);
+          const r = RECIPES_CATALOG.find(x => x.id === targetRecId);
           if (!r || !state.cooking.unlockedRecipes.includes(r.id)) return;
           if (!state.house.unlockedRooms.includes('kitchen')) {
             showToast('🍳', 'Necesitas la Cocina Dulce', 'Desbloquea la Cocina Dulce para poder cocinar.');
