@@ -1125,16 +1125,22 @@
           </div>
         </div>
 
-        <!-- Fase 2: Batir rápido (stir) -->
-        <div id="cook-mg-stage-stir" class="hidden flex flex-col gap-2 select-none">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span id="cook-mg-whisk" class="text-2xl inline-block transition-transform duration-75">🥣</span>
-              <span id="cook-mg-stir-count" class="font-display font-bold text-xs text-[#4A2618]">0 / 10 toques</span>
-            </div>
-            <span id="cook-mg-stir-time" class="text-xs font-extrabold text-[#B45309]">⏱️ 4.0s</span>
+        <!-- Fase 2: Remover en círculos dentro del bol (stir) -->
+        <div id="cook-mg-stage-stir" class="hidden flex flex-col items-center gap-2 select-none">
+          <div class="w-full flex items-center justify-between gap-2">
+            <span id="cook-mg-stir-count" class="font-display font-bold text-xs text-[#4A2618]">🥣 0.0 / 3.5 vueltas</span>
+            <span id="cook-mg-stir-time" class="text-xs font-extrabold text-[#B45309]">⏱️ 9.0s</span>
           </div>
-          <div class="w-full h-5 rounded-full bg-[#F2E3C9] border-2 border-[#D9B682] overflow-hidden p-0.5">
+          <div id="cook-mg-stir-ring" class="w-36 h-36 rounded-full p-2 flex items-center justify-center shadow-inner transition-all" style="background: conic-gradient(#FFB703 0deg, #F2E3C9 0deg);">
+            <div id="cook-mg-stir-bowl" class="relative w-full h-full rounded-full bg-gradient-to-br from-[#FFF6D6] via-[#FFE9A8] to-[#F7D07A] border-4 border-[#C88A4B] shadow-inner flex items-center justify-center cursor-grab active:cursor-grabbing touch-none" style="touch-action:none;">
+              <div class="w-16 h-16 rounded-full border-2 border-dashed border-[#D99B26]/60 pointer-events-none"></div>
+              <div id="cook-mg-stir-spoon" class="absolute inset-0 flex items-center justify-end pr-3 pointer-events-none" style="transform: rotate(0deg);">
+                <span class="text-2xl drop-shadow">🥄</span>
+              </div>
+              <span class="absolute text-[10px] font-extrabold text-[#8D5B3C] pointer-events-none">↻ Gira</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#F2E3C9] overflow-hidden">
             <div id="cook-mg-stir-bar" class="h-full rounded-full bg-gradient-to-r from-[#FFB703] to-[#FB8500] transition-all duration-75" style="width: 0%;"></div>
           </div>
         </div>
@@ -16153,7 +16159,9 @@
     const elCookMgGoodZone = document.getElementById('cook-mg-good-zone');
     const elCookMgPerfectZone = document.getElementById('cook-mg-perfect-zone');
     const elCookMgCursor = document.getElementById('cook-mg-cursor');
-    const elCookMgWhisk = document.getElementById('cook-mg-whisk');
+    const elCookMgStirRing = document.getElementById('cook-mg-stir-ring');
+    const elCookMgStirBowl = document.getElementById('cook-mg-stir-bowl');
+    const elCookMgStirSpoon = document.getElementById('cook-mg-stir-spoon');
     const elCookMgStirCount = document.getElementById('cook-mg-stir-count');
     const elCookMgStirTime = document.getElementById('cook-mg-stir-time');
     const elCookMgStirBar = document.getElementById('cook-mg-stir-bar');
@@ -16188,10 +16196,15 @@
       lastTs: 0,
       rafId: 0,
       finishing: false,
-      // Stir
-      stirTaps: 0,
-      stirGoal: 10,
-      stirTimeLeft: 4.0,
+      transitioning: false,
+      transitionTimer: 0,
+      // Stir (remover en círculos)
+      stirDragging: false,
+      stirLastAngle: null,
+      stirAngleAcc: 0,
+      stirSoundStep: 0,
+      stirGoalTurns: 3.5,
+      stirTimeLeft: 9.0,
       // Heat
       heatHolding: false,
       heatPos: 0.25,
@@ -16221,10 +16234,25 @@
       elCookMgDecTarget.textContent = DECORATE_ICONS[Math.floor(Math.random() * DECORATE_ICONS.length)];
     }
 
+    function updateStirVisual(degAngle = null) {
+      const turns = cookMg.stirAngleAcc / (Math.PI * 2);
+      const pct = Math.min(100, (turns / Math.max(0.5, cookMg.stirGoalTurns)) * 100);
+      if (elCookMgStirBar) elCookMgStirBar.style.width = `${pct}%`;
+      if (elCookMgStirRing) elCookMgStirRing.style.background = `conic-gradient(#FFB703 ${pct * 3.6}deg, #F2E3C9 ${pct * 3.6}deg)`;
+      if (elCookMgStirCount) elCookMgStirCount.textContent = `🥣 ${Math.min(turns, cookMg.stirGoalTurns).toFixed(1)} / ${cookMg.stirGoalTurns.toFixed(1)} vueltas`;
+      if (degAngle !== null && elCookMgStirSpoon) elCookMgStirSpoon.style.transform = `rotate(${degAngle}deg)`;
+    }
+
     function setupCookStep() {
       const cfg = cookMg.cfg;
       cookMg.stepType = getCurrentCookStepType();
       cookMg.heatHolding = false;
+      cookMg.stirDragging = false;
+      cookMg.stirLastAngle = null;
+      if (elBtnCookMgHit) {
+        elBtnCookMgHit.disabled = false;
+        elBtnCookMgHit.classList.remove('opacity-60');
+      }
 
       if (elCookMgStageTiming) elCookMgStageTiming.classList.toggle('hidden', cookMg.stepType !== 'timing');
       if (elCookMgStageStir) elCookMgStageStir.classList.toggle('hidden', cookMg.stepType !== 'stir');
@@ -16235,17 +16263,23 @@
         cookMg.targetCenter = cfg.movingTarget ? (0.28 + Math.random() * 0.44) : 0.5;
         cookMg.dir = -cookMg.dir;
         if (elCookMgFeedback) { elCookMgFeedback.textContent = '¡Para en la zona dorada!'; elCookMgFeedback.style.color = '#B45309'; }
-        if (elBtnCookMgHit) elBtnCookMgHit.textContent = '🎯 ¡AL PUNTO! (Toca o Espacio)';
+        if (elBtnCookMgHit) {
+          elBtnCookMgHit.classList.remove('hidden');
+          elBtnCookMgHit.textContent = '🎯 ¡AL PUNTO! (Toca o Espacio)';
+        }
       } else if (cookMg.stepType === 'stir') {
-        cookMg.stirTaps = 0;
-        cookMg.stirGoal = cfg.stirTaps || 10;
-        cookMg.stirTimeLeft = cfg.stirTime || 4.2;
-        if (elCookMgStirBar) elCookMgStirBar.style.width = '0%';
-        if (elCookMgStirCount) elCookMgStirCount.textContent = `0 / ${cookMg.stirGoal} toques`;
+        cookMg.stirAngleAcc = 0;
+        cookMg.stirSoundStep = 0;
+        cookMg.stirGoalTurns = cfg.stirTurns || 4.0;
+        cookMg.stirTimeLeft = cfg.stirTime || 8.5;
+        updateStirVisual(0);
         if (elCookMgStirTime) elCookMgStirTime.textContent = `⏱️ ${cookMg.stirTimeLeft.toFixed(1)}s`;
-        if (elCookMgFeedback) { elCookMgFeedback.textContent = '¡Toca rápido para batir!'; elCookMgFeedback.style.color = '#B45309'; }
-        if (elBtnCookMgHit) elBtnCookMgHit.textContent = '🥣 ¡BATIR RÁPIDO! (Toca o Espacio)';
+        if (elCookMgFeedback) { elCookMgFeedback.textContent = '¡Desliza en círculos dentro del bol!'; elCookMgFeedback.style.color = '#B45309'; }
+        if (elBtnCookMgHit) {
+          elBtnCookMgHit.classList.add('hidden');
+        }
       } else if (cookMg.stepType === 'heat') {
+        if (elBtnCookMgHit) elBtnCookMgHit.classList.remove('hidden');
         cookMg.heatPos = 0.22;
         cookMg.heatBandWidth = cfg.heatBand || 0.32;
         cookMg.heatBandCenter = 0.50 + (Math.random() - 0.5) * 0.20;
@@ -16262,6 +16296,7 @@
         if (elCookMgFeedback) { elCookMgFeedback.textContent = '¡Mantén la llama en la zona dorada!'; elCookMgFeedback.style.color = '#9A3412'; }
         if (elBtnCookMgHit) elBtnCookMgHit.textContent = '🔥 MANTÉN PULSADO (o Espacio)';
       } else if (cookMg.stepType === 'decorate') {
+        if (elBtnCookMgHit) elBtnCookMgHit.classList.remove('hidden');
         cookMg.decHits = 0;
         cookMg.decGoal = cfg.decorateCount || 3;
         cookMg.decTimeLeft = cfg.decorateTime || 4.5;
@@ -16275,8 +16310,10 @@
     }
 
     function completeCookStep(score, feedbackMsg, feedbackColor) {
-      if (!cookMg.active || cookMg.finishing) return;
+      if (!cookMg.active || cookMg.finishing || cookMg.transitioning) return;
       cookMg.heatHolding = false;
+      cookMg.stirDragging = false;
+      cookMg.stirLastAngle = null;
       if (score >= 95) audio.playGolden();
       else if (score >= 60) audio.playBuy();
       else audio.playMinigameMiss();
@@ -16318,7 +16355,22 @@
           }
         }, 420);
       } else {
-        setupCookStep();
+        // Pausa de seguridad de 750ms entre pasos para no darle sin querer al siguiente minijuego
+        cookMg.transitioning = true;
+        updateCookingMinigameHUD();
+        if (elBtnCookMgHit) {
+          elBtnCookMgHit.disabled = true;
+          elBtnCookMgHit.classList.add('opacity-60');
+          elBtnCookMgHit.textContent = '✨ ¡Siguiente paso...!';
+        }
+        if (cookMg.transitionTimer) clearTimeout(cookMg.transitionTimer);
+        cookMg.transitionTimer = setTimeout(() => {
+          cookMg.transitionTimer = 0;
+          if (!cookMg.active || cookMg.finishing) return;
+          cookMg.transitioning = false;
+          cookMg.lastTs = 0;
+          setupCookStep();
+        }, 750);
       }
     }
 
@@ -16385,6 +16437,11 @@
 
     function cookingMinigameTick(ts) {
       if (!cookMg.active || cookMg.finishing) return;
+      if (cookMg.transitioning) {
+        cookMg.lastTs = ts;
+        cookMg.rafId = requestAnimationFrame(cookingMinigameTick);
+        return;
+      }
       if (!cookMg.lastTs) cookMg.lastTs = ts;
       const dt = Math.min(0.05, (ts - cookMg.lastTs) / 1000);
       cookMg.lastTs = ts;
@@ -16402,13 +16459,13 @@
         cookMg.stirTimeLeft = Math.max(0, cookMg.stirTimeLeft - dt);
         if (elCookMgStirTime) elCookMgStirTime.textContent = `⏱️ ${cookMg.stirTimeLeft.toFixed(1)}s`;
         if (cookMg.stirTimeLeft <= 0) {
-          const ratio = cookMg.stirTaps / Math.max(1, cookMg.stirGoal);
-          if (ratio >= 0.72) completeCookStep(65, '✅ ¡Bien batido!', '#1F6B2A');
-          else completeCookStep(25, '🔥 ¡Faltó batir un poco!', '#9A3412');
+          const ratio = (cookMg.stirAngleAcc / (Math.PI * 2)) / Math.max(0.5, cookMg.stirGoalTurns);
+          if (ratio >= 0.60) completeCookStep(65, '✅ ¡Bien removido!', '#1F6B2A');
+          else completeCookStep(25, '🔥 ¡Faltó remover un poco!', '#9A3412');
           if (!cookMg.active || cookMg.finishing) return;
         }
       } else if (cookMg.stepType === 'heat') {
-        const grav = cookMg.cfg.heatGravity || 0.45;
+        const grav = cookMg.cfg.heatGravity || 0.38;
         cookMg.heatPos += (cookMg.heatHolding ? grav * 1.45 : -grav) * dt;
         cookMg.heatPos = Math.max(0.04, Math.min(0.96, cookMg.heatPos));
         const inBand = Math.abs(cookMg.heatPos - cookMg.heatBandCenter) <= cookMg.heatBandWidth / 2;
@@ -16416,12 +16473,12 @@
         cookMg.heatTimeLeft = Math.max(0, cookMg.heatTimeLeft - dt);
         if (elCookMgHeatMarker) elCookMgHeatMarker.style.left = `${cookMg.heatPos * 100}%`;
         if (elCookMgHeatTime) elCookMgHeatTime.textContent = `⏱️ ${cookMg.heatTimeLeft.toFixed(1)}s`;
-        const pct = Math.min(100, (cookMg.heatInZoneTime / Math.max(0.5, cookMg.heatMaxTime * 0.72)) * 100);
+        const pct = Math.min(100, (cookMg.heatInZoneTime / Math.max(0.5, cookMg.heatMaxTime * 0.55)) * 100);
         if (elCookMgHeatProg) elCookMgHeatProg.style.width = `${pct}%`;
         if (cookMg.heatTimeLeft <= 0) {
           const ratio = cookMg.heatInZoneTime / Math.max(0.5, cookMg.heatMaxTime);
-          if (ratio >= 0.62) completeCookStep(100, '🌟 ¡Calor perfecto!', '#B45309');
-          else if (ratio >= 0.35) completeCookStep(65, '✅ ¡Buena temperatura!', '#1F6B2A');
+          if (ratio >= 0.52) completeCookStep(100, '🌟 ¡Calor perfecto!', '#B45309');
+          else if (ratio >= 0.28) completeCookStep(65, '✅ ¡Buena temperatura!', '#1F6B2A');
           else completeCookStep(25, '🔥 ¡Temperatura inestable!', '#9A3412');
           if (!cookMg.active || cookMg.finishing) return;
         }
@@ -16430,7 +16487,7 @@
         if (elCookMgDecTime) elCookMgDecTime.textContent = `⏱️ ${cookMg.decTimeLeft.toFixed(1)}s`;
         if (cookMg.decTimeLeft <= 0) {
           const ratio = cookMg.decHits / Math.max(1, cookMg.decGoal);
-          if (ratio >= 0.65) completeCookStep(65, '✅ ¡Decoración bonita!', '#1F6B2A');
+          if (ratio >= 0.55) completeCookStep(65, '✅ ¡Decoración bonita!', '#1F6B2A');
           else completeCookStep(25, '🔥 ¡Faltaron toppings!', '#9A3412');
           if (!cookMg.active || cookMg.finishing) return;
         }
@@ -16442,7 +16499,12 @@
     function stopCookingMinigame(refund = false) {
       if (cookMg.rafId) cancelAnimationFrame(cookMg.rafId);
       cookMg.rafId = 0;
+      if (cookMg.transitionTimer) clearTimeout(cookMg.transitionTimer);
+      cookMg.transitionTimer = 0;
+      cookMg.transitioning = false;
       cookMg.heatHolding = false;
+      cookMg.stirDragging = false;
+      cookMg.stirLastAngle = null;
       if (refund && cookMg.active && !cookMg.finishing && cookMg.paidCost > 0) {
         state.puddings += cookMg.paidCost;
         updateHUD();
@@ -16486,8 +16548,55 @@
       cookMg.rafId = requestAnimationFrame(cookingMinigameTick);
     }
 
+    function addStirAngle(radDelta, degDisplay = null) {
+      if (!cookMg.active || cookMg.finishing || cookMg.transitioning || cookMg.stepType !== 'stir') return;
+      cookMg.stirAngleAcc += Math.abs(radDelta);
+      const turns = cookMg.stirAngleAcc / (Math.PI * 2);
+      if (Math.floor(turns * 2) > cookMg.stirSoundStep) {
+        cookMg.stirSoundStep = Math.floor(turns * 2);
+        audio.playUiClick();
+      }
+      updateStirVisual(degDisplay !== null ? degDisplay : ((cookMg.stirAngleAcc * 180 / Math.PI) % 360));
+      if (turns >= cookMg.stirGoalTurns) {
+        completeCookStep(100, '🌟 ¡Masa súper cremosa!', '#B45309');
+      }
+    }
+
+    if (elCookMgStirBowl) {
+      const getBowlAngle = (e) => {
+        const r = elCookMgStirBowl.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        if (Math.hypot(dx, dy) < 10) return null;
+        return Math.atan2(dy, dx);
+      };
+      elCookMgStirBowl.addEventListener('pointerdown', (e) => {
+        if (!cookMg.active || cookMg.finishing || cookMg.transitioning || cookMg.stepType !== 'stir') return;
+        e.preventDefault();
+        cookMg.stirDragging = true;
+        cookMg.stirLastAngle = getBowlAngle(e);
+        try { elCookMgStirBowl.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      elCookMgStirBowl.addEventListener('pointermove', (e) => {
+        if (!cookMg.stirDragging || !cookMg.active || cookMg.finishing || cookMg.transitioning || cookMg.stepType !== 'stir') return;
+        const ang = getBowlAngle(e);
+        if (ang === null) return;
+        if (cookMg.stirLastAngle === null) { cookMg.stirLastAngle = ang; return; }
+        let d = ang - cookMg.stirLastAngle;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        cookMg.stirLastAngle = ang;
+        if (Math.abs(d) > 0.02 && Math.abs(d) < 1.8) {
+          addStirAngle(d, ang * 180 / Math.PI);
+        }
+      });
+      const stopStirDrag = () => { cookMg.stirDragging = false; cookMg.stirLastAngle = null; };
+      elCookMgStirBowl.addEventListener('pointerup', stopStirDrag);
+      elCookMgStirBowl.addEventListener('pointercancel', stopStirDrag);
+    }
+
     function hitCookingMinigame() {
-      if (!cookMg.active || cookMg.finishing || !cookMg.cfg || !cookMg.recipe) return;
+      if (!cookMg.active || cookMg.finishing || cookMg.transitioning || !cookMg.cfg || !cookMg.recipe) return;
 
       if (cookMg.stepType === 'timing') {
         const dist = Math.abs(cookMg.cursorPos - cookMg.targetCenter);
@@ -16495,15 +16604,8 @@
         else if (dist <= cookMg.cfg.goodWidth / 2) completeCookStep(65, '✅ ¡GENIAL!', '#1F6B2A');
         else completeCookStep(25, '🔥 ¡Uff, un poco pasado!', '#9A3412');
       } else if (cookMg.stepType === 'stir') {
-        cookMg.stirTaps++;
-        audio.playUiClick();
-        const pct = Math.min(100, (cookMg.stirTaps / Math.max(1, cookMg.stirGoal)) * 100);
-        if (elCookMgStirBar) elCookMgStirBar.style.width = `${pct}%`;
-        if (elCookMgStirCount) elCookMgStirCount.textContent = `${Math.min(cookMg.stirTaps, cookMg.stirGoal)} / ${cookMg.stirGoal} toques`;
-        if (elCookMgWhisk) elCookMgWhisk.style.transform = `rotate(${cookMg.stirTaps * 38}deg)`;
-        if (cookMg.stirTaps >= cookMg.stirGoal) {
-          completeCookStep(100, '🌟 ¡Batido súper esponjoso!', '#B45309');
-        }
+        // Atajo de teclado (Espacio): da un giro suave de casi media vuelta
+        addStirAngle(Math.PI * 0.85);
       } else if (cookMg.stepType === 'decorate') {
         cookMg.decHits++;
         audio.playUiClick();
@@ -16520,7 +16622,7 @@
     }
 
     if (elBtnCookMgHit) {
-      elBtnCookMgHit.addEventListener('pointerdown', () => { if (cookMg.stepType === 'heat') cookMg.heatHolding = true; });
+      elBtnCookMgHit.addEventListener('pointerdown', () => { if (!cookMg.transitioning && cookMg.stepType === 'heat') cookMg.heatHolding = true; });
       elBtnCookMgHit.addEventListener('pointerup', () => { cookMg.heatHolding = false; });
       elBtnCookMgHit.addEventListener('pointerleave', () => { cookMg.heatHolding = false; });
       elBtnCookMgHit.addEventListener('click', () => { if (cookMg.stepType !== 'heat') hitCookingMinigame(); else hitCookingMinigame(); });
@@ -16529,7 +16631,7 @@
     if (elCookMgDecTarget) elCookMgDecTarget.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); hitCookingMinigame(); });
     if (elBtnCookMgCancel) elBtnCookMgCancel.addEventListener('click', () => stopCookingMinigame(true));
     window.addEventListener('keydown', (e) => {
-      if (!cookMg.active || cookMg.finishing) return;
+      if (!cookMg.active || cookMg.finishing || cookMg.transitioning) return;
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
         if (cookMg.stepType === 'heat') {
