@@ -165,52 +165,92 @@ export function getCookingMinigameConfig(recipe) {
     1: {
       difficulty: 1,
       label: 'Fácil ⭐',
-      steps: ['Batir ingredientes 🥣', 'Verter con cariño 🍮', 'Toque dulce ✨'],
+      steps: ['Batir ingredientes 🥣', 'Verter al punto 🍮', 'Toque dulce ✨'],
+      stepTypes: ['stir', 'timing', 'decorate'],
       speed: 0.92,
       goodWidth: 0.34,
       perfectWidth: 0.14,
       movingTarget: false,
-      wobble: 0
+      wobble: 0,
+      stirTaps: 8,
+      stirTime: 4.5,
+      heatBand: 0.36,
+      heatTime: 3.0,
+      heatGravity: 0.42,
+      decorateCount: 3,
+      decorateTime: 4.8
     },
     2: {
       difficulty: 2,
       label: 'Media ⭐⭐',
       steps: ['Tamizar y mezclar 🥄', 'Controlar el horno 🔥', 'Decorar con mimo 🎀'],
+      stepTypes: ['stir', 'heat', 'timing'],
       speed: 1.28,
       goodWidth: 0.27,
       perfectWidth: 0.11,
       movingTarget: false,
-      wobble: 0.12
+      wobble: 0.12,
+      stirTaps: 10,
+      stirTime: 4.2,
+      heatBand: 0.32,
+      heatTime: 3.2,
+      heatGravity: 0.48,
+      decorateCount: 3,
+      decorateTime: 4.4
     },
     3: {
       difficulty: 3,
       label: 'Chef ⭐⭐⭐',
-      steps: ['Preparar ingredientes 🍓', 'Templar al punto 🍫', 'Montar con arte 🍨', 'Acabado gourmet ✨'],
+      steps: ['Atrapar ingredientes 🍓', 'Templar al punto 🔥', 'Batir con arte 🥣', 'Acabado gourmet ✨'],
+      stepTypes: ['decorate', 'heat', 'stir', 'timing'],
       speed: 1.62,
       goodWidth: 0.22,
       perfectWidth: 0.088,
       movingTarget: true,
-      wobble: 0.22
+      wobble: 0.22,
+      stirTaps: 12,
+      stirTime: 4.0,
+      heatBand: 0.28,
+      heatTime: 3.3,
+      heatGravity: 0.55,
+      decorateCount: 4,
+      decorateTime: 4.2
     },
     4: {
       difficulty: 4,
       label: 'Maestro ⭐⭐⭐⭐',
-      steps: ['Mezcla cremosa 🍦', 'Batido rápido ⚡', 'Punto exacto ❄️', 'Topping exclusivo 🌟', 'Emplatado VIP 👑'],
+      steps: ['Mezcla cremosa 🥣', 'Punto exacto 🎯', 'Temperatura VIP 🔥', 'Topping exclusivo 🌟', 'Emplatado final 👑'],
+      stepTypes: ['stir', 'timing', 'heat', 'decorate', 'timing'],
       speed: 1.98,
       goodWidth: 0.175,
       perfectWidth: 0.072,
       movingTarget: true,
-      wobble: 0.34
+      wobble: 0.34,
+      stirTaps: 14,
+      stirTime: 3.8,
+      heatBand: 0.25,
+      heatTime: 3.4,
+      heatGravity: 0.62,
+      decorateCount: 4,
+      decorateTime: 3.9
     },
     5: {
       difficulty: 5,
       label: 'Supremo ⭐⭐⭐⭐⭐',
-      steps: ['Montar claras 🥚', 'Infusión dorada ✨', 'Subida en horno 🔥', 'Calor milimétrico 🌡️', 'Baño de oro 🌟', 'Firma del Chef 👑'],
+      steps: ['Montar claras 🥣', 'Infusión dorada 🔥', 'Subida en horno 🎯', 'Calor milimétrico 🔥', 'Baño de oro ✨', 'Firma del Chef 👑'],
+      stepTypes: ['stir', 'heat', 'timing', 'heat', 'decorate', 'timing'],
       speed: 2.35,
       goodWidth: 0.145,
       perfectWidth: 0.060,
       movingTarget: true,
-      wobble: 0.45
+      wobble: 0.45,
+      stirTaps: 16,
+      stirTime: 3.6,
+      heatBand: 0.22,
+      heatTime: 3.5,
+      heatGravity: 0.68,
+      decorateCount: 5,
+      decorateTime: 3.8
     }
   };
   return configs[diff];
@@ -712,12 +752,10 @@ export function calculateCafeOrderReward(recipe, quality, streak = 0, isVip = fa
   const vipMult = isVip ? 1.45 : 1.0;
   const puddings = Math.round(basePuddings * qMult * streakBonus * vipMult);
 
-  let diamonds = 0;
-  if (qId === 'perfect') diamonds = 1 + Math.floor(diff / 2) + (isVip ? 1 : 0);
-  else if (qId === 'great' && (diff >= 2 || isVip)) diamonds = 1;
-
+  // El diamante VIP (1 💎 máximo al día) se entrega al completar la comanda VIP siempre que no salga fatal ('burnt')
+  const diamonds = 0;
   let golden = 0;
-  if (qId === 'perfect' && (diff >= 4 || isVip)) golden = 1;
+  if (qId === 'perfect' && diff >= 4) golden = 1;
 
   return { puddings, diamonds, golden, qualityMult: qMult, streakBonus, vipMult };
 }

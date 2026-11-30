@@ -1116,11 +1116,53 @@
           <span id="cook-mg-feedback" class="text-xs font-extrabold text-[#B45309] min-h-[18px]">¡Para en la zona dorada!</span>
         </div>
 
-        <!-- Barra de precisión culinaria -->
-        <div id="cook-mg-track" class="relative w-full h-11 rounded-2xl bg-gradient-to-r from-[#F9D8C8] via-[#FCEAD8] to-[#F9D8C8] border-2 border-[#D9B682] overflow-hidden select-none cursor-pointer shadow-inner">
-          <div id="cook-mg-good-zone" class="absolute top-0 bottom-0 bg-[#9EE6A8]/85 border-x-2 border-[#4BAE5B] transition-all duration-150" style="left: 33%; width: 34%;"></div>
-          <div id="cook-mg-perfect-zone" class="absolute top-0 bottom-0 bg-gradient-to-b from-[#FFE66D] to-[#FFB703] border-x-2 border-[#D97706] shadow-sm transition-all duration-150" style="left: 43%; width: 14%;"></div>
-          <div id="cook-mg-cursor" class="absolute top-0.5 bottom-0.5 w-3 -ml-1.5 rounded-full bg-[#4A2618] border-2 border-white shadow-md pointer-events-none" style="left: 50%;"></div>
+        <!-- Fase 1: Barra de precisión culinaria (timing) -->
+        <div id="cook-mg-stage-timing" class="flex flex-col gap-1.5">
+          <div id="cook-mg-track" class="relative w-full h-11 rounded-2xl bg-gradient-to-r from-[#F9D8C8] via-[#FCEAD8] to-[#F9D8C8] border-2 border-[#D9B682] overflow-hidden select-none cursor-pointer shadow-inner">
+            <div id="cook-mg-good-zone" class="absolute top-0 bottom-0 bg-[#9EE6A8]/85 border-x-2 border-[#4BAE5B] transition-all duration-150" style="left: 33%; width: 34%;"></div>
+            <div id="cook-mg-perfect-zone" class="absolute top-0 bottom-0 bg-gradient-to-b from-[#FFE66D] to-[#FFB703] border-x-2 border-[#D97706] shadow-sm transition-all duration-150" style="left: 43%; width: 14%;"></div>
+            <div id="cook-mg-cursor" class="absolute top-0.5 bottom-0.5 w-3 -ml-1.5 rounded-full bg-[#4A2618] border-2 border-white shadow-md pointer-events-none" style="left: 50%;"></div>
+          </div>
+        </div>
+
+        <!-- Fase 2: Batir rápido (stir) -->
+        <div id="cook-mg-stage-stir" class="hidden flex flex-col gap-2 select-none">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="cook-mg-whisk" class="text-2xl inline-block transition-transform duration-75">🥣</span>
+              <span id="cook-mg-stir-count" class="font-display font-bold text-xs text-[#4A2618]">0 / 10 toques</span>
+            </div>
+            <span id="cook-mg-stir-time" class="text-xs font-extrabold text-[#B45309]">⏱️ 4.0s</span>
+          </div>
+          <div class="w-full h-5 rounded-full bg-[#F2E3C9] border-2 border-[#D9B682] overflow-hidden p-0.5">
+            <div id="cook-mg-stir-bar" class="h-full rounded-full bg-gradient-to-r from-[#FFB703] to-[#FB8500] transition-all duration-75" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Fase 3: Control de fuego (heat - mantener pulsado) -->
+        <div id="cook-mg-stage-heat" class="hidden flex flex-col gap-2 select-none">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span class="text-[#9A3412]">🔥 Mantén pulsado para subir el calor</span>
+            <span id="cook-mg-heat-time" class="text-[#B45309]">⏱️ 3.0s</span>
+          </div>
+          <div class="relative w-full h-10 rounded-2xl bg-gradient-to-r from-[#BAE6FD] via-[#FEF08A] to-[#FCA5A5] border-2 border-[#D9B682] overflow-hidden shadow-inner">
+            <div id="cook-mg-heat-band" class="absolute top-0 bottom-0 bg-[#FFE66D]/85 border-x-2 border-[#D97706]" style="left: 42%; width: 32%;"></div>
+            <div id="cook-mg-heat-marker" class="absolute top-0.5 bottom-0.5 w-4 -ml-2 rounded-full bg-[#EA580C] border-2 border-white shadow-md flex items-center justify-center text-[9px] pointer-events-none" style="left: 25%;">🔥</div>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#F2E3C9] overflow-hidden">
+            <div id="cook-mg-heat-prog" class="h-full rounded-full bg-[#4EB85C]" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Fase 4: Atrapar ingredientes / decorar (decorate) -->
+        <div id="cook-mg-stage-decorate" class="hidden flex flex-col gap-1.5 select-none">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span id="cook-mg-dec-count" class="text-[#4A2618]">✨ Toppings: 0 / 3</span>
+            <span id="cook-mg-dec-time" class="text-[#B45309]">⏱️ 4.5s</span>
+          </div>
+          <div id="cook-mg-dec-arena" class="relative w-full h-24 rounded-2xl bg-gradient-to-b from-[#FFFDF7] to-[#FCEFD6] border-2 border-[#D9B682] overflow-hidden shadow-inner">
+            <button id="cook-mg-dec-target" type="button" class="absolute w-11 h-11 -ml-5 -mt-5 rounded-full bg-gradient-to-b from-[#FFE66D] to-[#FFB703] border-2 border-[#B45309] shadow-md flex items-center justify-center text-xl active:scale-90 transition-transform" style="left: 50%; top: 50%;">🍓</button>
+          </div>
         </div>
 
         <!-- Indicadores de pasos -->
@@ -4114,7 +4156,9 @@
           unlockedRecipes: ['recipe_flan'],
           ordersServed: 0,
           ordersMissed: 0,
-          serviceStreak: 0
+          serviceStreak: 0,
+          vipPity: 0,
+          lastVipDate: ''
         },
         photo: {
           ownedPoses: ['pose_normal', 'pose_wave'],
@@ -10720,7 +10764,7 @@
       if (state.isNapping) {
         const activeBed = getActiveBedInstance();
         if (activeBed && activeBed.room && activeBed.room !== getCurrentRoomId() && typeof switchHouseRoom === 'function') {
-          switchHouseRoom(activeBed.room, true);
+          switchHouseRoom(activeBed.room, true, { forNap: true });
         }
         state.totalNaps++;
         if (typeof trackDailyProgress === 'function') trackDailyProgress('nap', 1);
@@ -11065,9 +11109,13 @@
       elRoomSwitcherPills.appendChild(addBtn);
     }
 
-    function switchHouseRoom(roomId, silent = false) {
+    function switchHouseRoom(roomId, silent = false, opts = {}) {
       ensureHouseDefaults();
       if (!state.house.unlockedRooms.includes(roomId)) return;
+      const prevRoom = state.house.currentRoom;
+      if (state.isNapping && roomId !== prevRoom && !opts.forNap) {
+        toggleNap(false);
+      }
       state.house.currentRoom = roomId;
       selectedFurniture = null;
       draggingFurniture = null;
@@ -12021,7 +12069,9 @@
               : ['recipe_flan'],
             ordersServed: Math.max(0, Math.floor(Number(state.cooking?.ordersServed) || 0)),
             ordersMissed: Math.max(0, Math.floor(Number(state.cooking?.ordersMissed) || 0)),
-            serviceStreak: Math.max(0, Math.floor(Number(state.cooking?.serviceStreak) || 0))
+            serviceStreak: Math.max(0, Math.floor(Number(state.cooking?.serviceStreak) || 0)),
+            vipPity: Math.max(0, Math.floor(Number(state.cooking?.vipPity) || 0)),
+            lastVipDate: typeof state.cooking?.lastVipDate === 'string' ? state.cooking.lastVipDate : ''
           },
           photo: {
             ownedPoses: Array.isArray(state.photo?.ownedPoses)
@@ -12449,7 +12499,9 @@
             : ['recipe_flan'],
           ordersServed: Math.max(0, Math.floor(Number(rawExtras.cooking?.ordersServed) || 0)),
           ordersMissed: Math.max(0, Math.floor(Number(rawExtras.cooking?.ordersMissed) || 0)),
-          serviceStreak: Math.max(0, Math.floor(Number(rawExtras.cooking?.serviceStreak) || 0))
+          serviceStreak: Math.max(0, Math.floor(Number(rawExtras.cooking?.serviceStreak) || 0)),
+          vipPity: Math.max(0, Math.floor(Number(rawExtras.cooking?.vipPity) || 0)),
+          lastVipDate: typeof rawExtras.cooking?.lastVipDate === 'string' ? rawExtras.cooking.lastVipDate : ''
         },
         photo: {
           ownedPoses: Array.isArray(rawExtras.photo?.ownedPoses)
@@ -15496,6 +15548,8 @@
       state.cooking.ordersServed = Math.max(0, Math.floor(Number(state.cooking.ordersServed) || 0));
       state.cooking.ordersMissed = Math.max(0, Math.floor(Number(state.cooking.ordersMissed) || 0));
       state.cooking.serviceStreak = Math.max(0, Math.floor(Number(state.cooking.serviceStreak) || 0));
+      state.cooking.vipPity = Math.max(0, Math.floor(Number(state.cooking.vipPity) || 0));
+      if (typeof state.cooking.lastVipDate !== 'string') state.cooking.lastVipDate = '';
     }
 
     function updateKitchenOrderBadge() {
@@ -15653,8 +15707,11 @@
       const unlockedIds = state.cooking.unlockedRecipes.filter(id => RECIPES_CATALOG.some(r => r.id === id));
       if (!unlockedIds.length) return null;
 
+      const today = getLocalDateKey(0);
+      const vipAllowedToday = state.cooking.lastVipDate !== today;
       const activeVipCount = cafeOrders.filter(o => o.isVip).length;
-      const rollVip = forceVip || (activeVipCount < 2 && (cafeSpawnsSinceVip >= 3 || Math.random() < 0.30));
+      const vipChance = Math.min(1, 0.10 + (state.cooking.vipPity || 0) * 0.08);
+      const rollVip = forceVip || (vipAllowedToday && activeVipCount === 0 && Math.random() < vipChance);
 
       const usedCust = new Set(cafeOrders.map(o => o.customer.id));
       let customer;
@@ -15662,12 +15719,17 @@
         const availVips = VIP_CUSTOMERS_CATALOG.filter(c => !usedCust.has(c.id));
         const vipPool = availVips.length ? availVips : VIP_CUSTOMERS_CATALOG;
         customer = vipPool[Math.floor(Math.random() * vipPool.length)];
-        cafeSpawnsSinceVip = 0;
+        state.cooking.vipPity = 0;
+        state.cooking.lastVipDate = today;
+        saveGame();
       } else {
         const availCust = CAFE_CUSTOMERS_CATALOG.filter(c => !usedCust.has(c.id));
         const custPool = availCust.length ? availCust : CAFE_CUSTOMERS_CATALOG;
         customer = custPool[Math.floor(Math.random() * custPool.length)];
-        cafeSpawnsSinceVip++;
+        if (vipAllowedToday) {
+          state.cooking.vipPity = (state.cooking.vipPity || 0) + 1;
+          saveGame();
+        }
       }
 
       const isVip = Boolean(customer.isVip);
@@ -15821,7 +15883,10 @@
 
       if (order) {
         const pendingItem = order.items.find(it => !it.served && it.recipeId === recipe.id) || order.items.find(it => !it.served);
-        if (pendingItem) pendingItem.served = true;
+        if (pendingItem) {
+          pendingItem.served = true;
+          pendingItem.qualityId = quality.id;
+        }
         servedSoFar = order.items.filter(it => it.served).length;
         totalItems = order.items.length;
         finishedAll = servedSoFar >= totalItems;
@@ -15832,7 +15897,11 @@
           order.eatTimeLeft = isVip ? 28 : 22;
           if (isVip) {
             totalPuddings += Math.round(reward.puddings * 0.55);
-            totalDiamonds += 1;
+            const burntCount = order.items.filter(it => it.qualityId === 'burnt').length;
+            // Recompensa 1 💎 siempre que la comanda VIP no se haya hecho fatal
+            if (burntCount <= Math.floor(order.items.length / 2) && !(burntCount === order.items.length)) {
+              totalDiamonds += 1;
+            }
           }
         } else {
           // Aún le faltan platos al cliente VIP: gana algo de paciencia
@@ -16068,7 +16137,7 @@
       });
     }
 
-    // === MINIJUEGO DE COCINA (👨‍🍳 DIFICULTAD SEGÚN PRECIO Y BUFF SEGÚN PRECISIÓN) ===
+    // === MINIJUEGO DE COCINA DINÁMICO (4 MECÁNICAS: BATIR, FUEGO, PRECISIÓN Y TOPPINGS) ===
     const elCookMgModal = document.getElementById('cooking-minigame-modal');
     const elCookMgIcon = document.getElementById('cook-mg-icon');
     const elCookMgTitle = document.getElementById('cook-mg-title');
@@ -16076,15 +16145,32 @@
     const elCookMgStepCount = document.getElementById('cook-mg-step-count');
     const elCookMgStepLabel = document.getElementById('cook-mg-step-label');
     const elCookMgFeedback = document.getElementById('cook-mg-feedback');
+    const elCookMgStageTiming = document.getElementById('cook-mg-stage-timing');
+    const elCookMgStageStir = document.getElementById('cook-mg-stage-stir');
+    const elCookMgStageHeat = document.getElementById('cook-mg-stage-heat');
+    const elCookMgStageDecorate = document.getElementById('cook-mg-stage-decorate');
     const elCookMgTrack = document.getElementById('cook-mg-track');
     const elCookMgGoodZone = document.getElementById('cook-mg-good-zone');
     const elCookMgPerfectZone = document.getElementById('cook-mg-perfect-zone');
     const elCookMgCursor = document.getElementById('cook-mg-cursor');
+    const elCookMgWhisk = document.getElementById('cook-mg-whisk');
+    const elCookMgStirCount = document.getElementById('cook-mg-stir-count');
+    const elCookMgStirTime = document.getElementById('cook-mg-stir-time');
+    const elCookMgStirBar = document.getElementById('cook-mg-stir-bar');
+    const elCookMgHeatTime = document.getElementById('cook-mg-heat-time');
+    const elCookMgHeatBand = document.getElementById('cook-mg-heat-band');
+    const elCookMgHeatMarker = document.getElementById('cook-mg-heat-marker');
+    const elCookMgHeatProg = document.getElementById('cook-mg-heat-prog');
+    const elCookMgDecCount = document.getElementById('cook-mg-dec-count');
+    const elCookMgDecTime = document.getElementById('cook-mg-dec-time');
+    const elCookMgDecTarget = document.getElementById('cook-mg-dec-target');
     const elCookMgPips = document.getElementById('cook-mg-pips');
     const elCookMgGradePreview = document.getElementById('cook-mg-grade-preview');
     const elCookMgBuffPreview = document.getElementById('cook-mg-buff-preview');
     const elBtnCookMgHit = document.getElementById('btn-cook-mg-hit');
     const elBtnCookMgCancel = document.getElementById('btn-cook-mg-cancel');
+
+    const DECORATE_ICONS = ['🍓', '✨', '🍫', '🍒', '🌟', '🍮', '🍪'];
 
     const cookMg = {
       active: false,
@@ -16093,6 +16179,7 @@
       paidCost: 0,
       serveOrderId: null,
       stepIdx: 0,
+      stepType: 'timing',
       scores: [],
       cursorPos: 0.12,
       dir: 1,
@@ -16100,8 +16187,140 @@
       elapsed: 0,
       lastTs: 0,
       rafId: 0,
-      finishing: false
+      finishing: false,
+      // Stir
+      stirTaps: 0,
+      stirGoal: 10,
+      stirTimeLeft: 4.0,
+      // Heat
+      heatHolding: false,
+      heatPos: 0.25,
+      heatBandCenter: 0.58,
+      heatBandWidth: 0.32,
+      heatTimeLeft: 3.0,
+      heatMaxTime: 3.0,
+      heatInZoneTime: 0,
+      // Decorate
+      decHits: 0,
+      decGoal: 3,
+      decTimeLeft: 4.5
     };
+
+    function getCurrentCookStepType() {
+      const types = cookMg.cfg?.stepTypes;
+      if (Array.isArray(types) && types[cookMg.stepIdx]) return types[cookMg.stepIdx];
+      return 'timing';
+    }
+
+    function placeDecorateTarget() {
+      if (!elCookMgDecTarget) return;
+      const x = 16 + Math.random() * 68;
+      const y = 26 + Math.random() * 48;
+      elCookMgDecTarget.style.left = `${x}%`;
+      elCookMgDecTarget.style.top = `${y}%`;
+      elCookMgDecTarget.textContent = DECORATE_ICONS[Math.floor(Math.random() * DECORATE_ICONS.length)];
+    }
+
+    function setupCookStep() {
+      const cfg = cookMg.cfg;
+      cookMg.stepType = getCurrentCookStepType();
+      cookMg.heatHolding = false;
+
+      if (elCookMgStageTiming) elCookMgStageTiming.classList.toggle('hidden', cookMg.stepType !== 'timing');
+      if (elCookMgStageStir) elCookMgStageStir.classList.toggle('hidden', cookMg.stepType !== 'stir');
+      if (elCookMgStageHeat) elCookMgStageHeat.classList.toggle('hidden', cookMg.stepType !== 'heat');
+      if (elCookMgStageDecorate) elCookMgStageDecorate.classList.toggle('hidden', cookMg.stepType !== 'decorate');
+
+      if (cookMg.stepType === 'timing') {
+        cookMg.targetCenter = cfg.movingTarget ? (0.28 + Math.random() * 0.44) : 0.5;
+        cookMg.dir = -cookMg.dir;
+        if (elCookMgFeedback) { elCookMgFeedback.textContent = '¡Para en la zona dorada!'; elCookMgFeedback.style.color = '#B45309'; }
+        if (elBtnCookMgHit) elBtnCookMgHit.textContent = '🎯 ¡AL PUNTO! (Toca o Espacio)';
+      } else if (cookMg.stepType === 'stir') {
+        cookMg.stirTaps = 0;
+        cookMg.stirGoal = cfg.stirTaps || 10;
+        cookMg.stirTimeLeft = cfg.stirTime || 4.2;
+        if (elCookMgStirBar) elCookMgStirBar.style.width = '0%';
+        if (elCookMgStirCount) elCookMgStirCount.textContent = `0 / ${cookMg.stirGoal} toques`;
+        if (elCookMgStirTime) elCookMgStirTime.textContent = `⏱️ ${cookMg.stirTimeLeft.toFixed(1)}s`;
+        if (elCookMgFeedback) { elCookMgFeedback.textContent = '¡Toca rápido para batir!'; elCookMgFeedback.style.color = '#B45309'; }
+        if (elBtnCookMgHit) elBtnCookMgHit.textContent = '🥣 ¡BATIR RÁPIDO! (Toca o Espacio)';
+      } else if (cookMg.stepType === 'heat') {
+        cookMg.heatPos = 0.22;
+        cookMg.heatBandWidth = cfg.heatBand || 0.32;
+        cookMg.heatBandCenter = 0.50 + (Math.random() - 0.5) * 0.20;
+        cookMg.heatMaxTime = cfg.heatTime || 3.2;
+        cookMg.heatTimeLeft = cookMg.heatMaxTime;
+        cookMg.heatInZoneTime = 0;
+        if (elCookMgHeatBand) {
+          elCookMgHeatBand.style.left = `${(cookMg.heatBandCenter - cookMg.heatBandWidth / 2) * 100}%`;
+          elCookMgHeatBand.style.width = `${cookMg.heatBandWidth * 100}%`;
+        }
+        if (elCookMgHeatMarker) elCookMgHeatMarker.style.left = `${cookMg.heatPos * 100}%`;
+        if (elCookMgHeatProg) elCookMgHeatProg.style.width = '0%';
+        if (elCookMgHeatTime) elCookMgHeatTime.textContent = `⏱️ ${cookMg.heatTimeLeft.toFixed(1)}s`;
+        if (elCookMgFeedback) { elCookMgFeedback.textContent = '¡Mantén la llama en la zona dorada!'; elCookMgFeedback.style.color = '#9A3412'; }
+        if (elBtnCookMgHit) elBtnCookMgHit.textContent = '🔥 MANTÉN PULSADO (o Espacio)';
+      } else if (cookMg.stepType === 'decorate') {
+        cookMg.decHits = 0;
+        cookMg.decGoal = cfg.decorateCount || 3;
+        cookMg.decTimeLeft = cfg.decorateTime || 4.5;
+        placeDecorateTarget();
+        if (elCookMgDecCount) elCookMgDecCount.textContent = `✨ Toppings: 0 / ${cookMg.decGoal}`;
+        if (elCookMgDecTime) elCookMgDecTime.textContent = `⏱️ ${cookMg.decTimeLeft.toFixed(1)}s`;
+        if (elCookMgFeedback) { elCookMgFeedback.textContent = '¡Toca los ingredientes brillantes!'; elCookMgFeedback.style.color = '#B45309'; }
+        if (elBtnCookMgHit) elBtnCookMgHit.textContent = '✨ ¡ATRAPAR TOPPING! (Toca o Espacio)';
+      }
+      updateCookingMinigameHUD();
+    }
+
+    function completeCookStep(score, feedbackMsg, feedbackColor) {
+      if (!cookMg.active || cookMg.finishing) return;
+      cookMg.heatHolding = false;
+      if (score >= 95) audio.playGolden();
+      else if (score >= 60) audio.playBuy();
+      else audio.playMinigameMiss();
+
+      if (elCookMgFeedback) {
+        elCookMgFeedback.textContent = feedbackMsg;
+        elCookMgFeedback.style.color = feedbackColor;
+      }
+
+      cookMg.scores.push(score);
+      cookMg.stepIdx++;
+
+      if (cookMg.stepIdx >= cookMg.cfg.steps.length) {
+        cookMg.finishing = true;
+        if (cookMg.rafId) cancelAnimationFrame(cookMg.rafId);
+        cookMg.rafId = 0;
+        if (elBtnCookMgHit) elBtnCookMgHit.disabled = true;
+
+        const avgScore = cookMg.scores.reduce((a, b) => a + b, 0) / cookMg.scores.length;
+        const quality = evaluateCookingQuality(avgScore);
+        const finishedRecipe = cookMg.recipe;
+        const finishedOrderId = cookMg.serveOrderId;
+        updateCookingMinigameHUD();
+        if (elCookMgFeedback) {
+          elCookMgFeedback.textContent = `${quality.badge}`;
+          elCookMgFeedback.style.color = quality.color;
+        }
+
+        setTimeout(() => {
+          stopCookingMinigame(false);
+          if (finishedOrderId) {
+            completeCafeOrderService(finishedOrderId, finishedRecipe, quality);
+          } else {
+            // Garantizar que el jugador está en la Cocina Dulce cuando cocina para que coma Pompompurin
+            if (state.house.unlockedRooms.includes('kitchen') && getCurrentRoomId() !== 'kitchen') {
+              switchHouseRoom('kitchen');
+            }
+            feedPurin(finishedRecipe.id, { cookQuality: quality });
+          }
+        }, 420);
+      } else {
+        setupCookStep();
+      }
+    }
 
     function updateCookingMinigameHUD() {
       if (!cookMg.recipe || !cookMg.cfg) return;
@@ -16147,14 +16366,15 @@
 
       const avg = cookMg.scores.length > 0
         ? cookMg.scores.reduce((a, b) => a + b, 0) / cookMg.scores.length
-        : 60;
+        : 65;
       const q = evaluateCookingQuality(avg);
       if (elCookMgGradePreview) elCookMgGradePreview.textContent = `Calidad: ${q.badge}`;
       if (cookMg.serveOrderId) {
         const srvOrd = cafeOrders.find(o => o.id === cookMg.serveOrderId);
-        const estRew = calculateCafeOrderReward(cookMg.recipe, q, state.cooking?.serviceStreak || 0, Boolean(srvOrd && srvOrd.isVip));
+        const isVip = Boolean(srvOrd && srvOrd.isVip);
+        const estRew = calculateCafeOrderReward(cookMg.recipe, q, state.cooking?.serviceStreak || 0, isVip);
         if (elCookMgBuffPreview) {
-          elCookMgBuffPreview.textContent = `Premio: +${formatNum(estRew.puddings)}🍮${estRew.diamonds ? ` +${estRew.diamonds}💎` : ''}${estRew.golden ? ` +${estRew.golden}🌟` : ''}`;
+          elCookMgBuffPreview.textContent = `Premio: +${formatNum(estRew.puddings)}🍮${isVip && q.id !== 'burnt' ? ' (+1💎 VIP)' : ''}`;
         }
       } else {
         const estBuff = Math.round((cookMg.recipe.buffMult || 0) * q.buffScale * 100);
@@ -16170,27 +16390,59 @@
       cookMg.lastTs = ts;
       cookMg.elapsed += dt;
 
-      // Velocidad base escalada + ligera modulación de ritmo en recetas más caras
-      const wobbleMult = cookMg.cfg.wobble > 0
-        ? (1 + Math.sin(cookMg.elapsed * (3.2 + cookMg.cfg.difficulty * 0.6)) * cookMg.cfg.wobble)
-        : 1;
-      cookMg.cursorPos += cookMg.dir * cookMg.cfg.speed * wobbleMult * dt;
-      if (cookMg.cursorPos >= 0.97) {
-        cookMg.cursorPos = 0.97;
-        cookMg.dir = -1;
-      } else if (cookMg.cursorPos <= 0.03) {
-        cookMg.cursorPos = 0.03;
-        cookMg.dir = 1;
+      if (cookMg.stepType === 'timing') {
+        const wobbleMult = cookMg.cfg.wobble > 0
+          ? (1 + Math.sin(cookMg.elapsed * (3.2 + cookMg.cfg.difficulty * 0.6)) * cookMg.cfg.wobble)
+          : 1;
+        cookMg.cursorPos += cookMg.dir * cookMg.cfg.speed * wobbleMult * dt;
+        if (cookMg.cursorPos >= 0.97) { cookMg.cursorPos = 0.97; cookMg.dir = -1; }
+        else if (cookMg.cursorPos <= 0.03) { cookMg.cursorPos = 0.03; cookMg.dir = 1; }
+        if (elCookMgCursor) elCookMgCursor.style.left = `${cookMg.cursorPos * 100}%`;
+      } else if (cookMg.stepType === 'stir') {
+        cookMg.stirTimeLeft = Math.max(0, cookMg.stirTimeLeft - dt);
+        if (elCookMgStirTime) elCookMgStirTime.textContent = `⏱️ ${cookMg.stirTimeLeft.toFixed(1)}s`;
+        if (cookMg.stirTimeLeft <= 0) {
+          const ratio = cookMg.stirTaps / Math.max(1, cookMg.stirGoal);
+          if (ratio >= 0.72) completeCookStep(65, '✅ ¡Bien batido!', '#1F6B2A');
+          else completeCookStep(25, '🔥 ¡Faltó batir un poco!', '#9A3412');
+          if (!cookMg.active || cookMg.finishing) return;
+        }
+      } else if (cookMg.stepType === 'heat') {
+        const grav = cookMg.cfg.heatGravity || 0.45;
+        cookMg.heatPos += (cookMg.heatHolding ? grav * 1.45 : -grav) * dt;
+        cookMg.heatPos = Math.max(0.04, Math.min(0.96, cookMg.heatPos));
+        const inBand = Math.abs(cookMg.heatPos - cookMg.heatBandCenter) <= cookMg.heatBandWidth / 2;
+        if (inBand) cookMg.heatInZoneTime += dt;
+        cookMg.heatTimeLeft = Math.max(0, cookMg.heatTimeLeft - dt);
+        if (elCookMgHeatMarker) elCookMgHeatMarker.style.left = `${cookMg.heatPos * 100}%`;
+        if (elCookMgHeatTime) elCookMgHeatTime.textContent = `⏱️ ${cookMg.heatTimeLeft.toFixed(1)}s`;
+        const pct = Math.min(100, (cookMg.heatInZoneTime / Math.max(0.5, cookMg.heatMaxTime * 0.72)) * 100);
+        if (elCookMgHeatProg) elCookMgHeatProg.style.width = `${pct}%`;
+        if (cookMg.heatTimeLeft <= 0) {
+          const ratio = cookMg.heatInZoneTime / Math.max(0.5, cookMg.heatMaxTime);
+          if (ratio >= 0.62) completeCookStep(100, '🌟 ¡Calor perfecto!', '#B45309');
+          else if (ratio >= 0.35) completeCookStep(65, '✅ ¡Buena temperatura!', '#1F6B2A');
+          else completeCookStep(25, '🔥 ¡Temperatura inestable!', '#9A3412');
+          if (!cookMg.active || cookMg.finishing) return;
+        }
+      } else if (cookMg.stepType === 'decorate') {
+        cookMg.decTimeLeft = Math.max(0, cookMg.decTimeLeft - dt);
+        if (elCookMgDecTime) elCookMgDecTime.textContent = `⏱️ ${cookMg.decTimeLeft.toFixed(1)}s`;
+        if (cookMg.decTimeLeft <= 0) {
+          const ratio = cookMg.decHits / Math.max(1, cookMg.decGoal);
+          if (ratio >= 0.65) completeCookStep(65, '✅ ¡Decoración bonita!', '#1F6B2A');
+          else completeCookStep(25, '🔥 ¡Faltaron toppings!', '#9A3412');
+          if (!cookMg.active || cookMg.finishing) return;
+        }
       }
-      if (elCookMgCursor) {
-        elCookMgCursor.style.left = `${cookMg.cursorPos * 100}%`;
-      }
+
       cookMg.rafId = requestAnimationFrame(cookingMinigameTick);
     }
 
     function stopCookingMinigame(refund = false) {
       if (cookMg.rafId) cancelAnimationFrame(cookMg.rafId);
       cookMg.rafId = 0;
+      cookMg.heatHolding = false;
       if (refund && cookMg.active && !cookMg.finishing && cookMg.paidCost > 0) {
         state.puddings += cookMg.paidCost;
         updateHUD();
@@ -16221,19 +16473,14 @@
       cookMg.dir = 1;
       cookMg.elapsed = 0;
       cookMg.lastTs = 0;
-      cookMg.targetCenter = cfg.movingTarget ? (0.28 + Math.random() * 0.44) : 0.5;
 
       if (elCookMgIcon) elCookMgIcon.textContent = recipe.icon;
       const srvOrder = serveOrderId ? cafeOrders.find(o => o.id === serveOrderId) : null;
-      if (elCookMgTitle) elCookMgTitle.textContent = srvOrder ? `🛎️ Para ${srvOrder.customer.name}: ${recipe.name}` : recipe.name;
+      if (elCookMgTitle) elCookMgTitle.textContent = srvOrder ? `${srvOrder.isVip ? '👑' : '🛎️'} Para ${srvOrder.customer.name}: ${recipe.name}` : recipe.name;
       if (elCookMgDiff) elCookMgDiff.textContent = cfg.label;
-      if (elCookMgFeedback) {
-        elCookMgFeedback.textContent = '¡Para en la zona dorada!';
-        elCookMgFeedback.style.color = '#B45309';
-      }
       if (elBtnCookMgHit) elBtnCookMgHit.disabled = false;
       if (elCookMgCursor) elCookMgCursor.style.left = `${cookMg.cursorPos * 100}%`;
-      updateCookingMinigameHUD();
+      setupCookStep();
 
       if (elCookMgModal) elCookMgModal.classList.remove('hidden');
       cookMg.rafId = requestAnimationFrame(cookingMinigameTick);
@@ -16241,85 +16488,61 @@
 
     function hitCookingMinigame() {
       if (!cookMg.active || cookMg.finishing || !cookMg.cfg || !cookMg.recipe) return;
-      const dist = Math.abs(cookMg.cursorPos - cookMg.targetCenter);
-      let score = 25;
-      if (dist <= cookMg.cfg.perfectWidth / 2) {
-        score = 100;
-        audio.playGolden();
-        if (elCookMgFeedback) {
-          elCookMgFeedback.textContent = '🌟 ¡PERFECTO!';
-          elCookMgFeedback.style.color = '#B45309';
-        }
-      } else if (dist <= cookMg.cfg.goodWidth / 2) {
-        score = 65;
-        audio.playBuy();
-        if (elCookMgFeedback) {
-          elCookMgFeedback.textContent = '✅ ¡GENIAL!';
-          elCookMgFeedback.style.color = '#1F6B2A';
-        }
-      } else {
-        score = 25;
-        audio.playMinigameMiss();
-        if (elCookMgFeedback) {
-          elCookMgFeedback.textContent = '🔥 ¡Uff, un poco pasado!';
-          elCookMgFeedback.style.color = '#9A3412';
-        }
-      }
 
-      cookMg.scores.push(score);
-      cookMg.stepIdx++;
-
-      if (cookMg.stepIdx >= cookMg.cfg.steps.length) {
-        cookMg.finishing = true;
-        if (cookMg.rafId) cancelAnimationFrame(cookMg.rafId);
-        cookMg.rafId = 0;
-        if (elBtnCookMgHit) elBtnCookMgHit.disabled = true;
-
-        const avgScore = cookMg.scores.reduce((a, b) => a + b, 0) / cookMg.scores.length;
-        const quality = evaluateCookingQuality(avgScore);
-        const finishedRecipe = cookMg.recipe;
-        const finishedOrderId = cookMg.serveOrderId;
-        updateCookingMinigameHUD();
-        if (elCookMgFeedback) {
-          elCookMgFeedback.textContent = `${quality.badge}`;
-          elCookMgFeedback.style.color = quality.color;
+      if (cookMg.stepType === 'timing') {
+        const dist = Math.abs(cookMg.cursorPos - cookMg.targetCenter);
+        if (dist <= cookMg.cfg.perfectWidth / 2) completeCookStep(100, '🌟 ¡PERFECTO!', '#B45309');
+        else if (dist <= cookMg.cfg.goodWidth / 2) completeCookStep(65, '✅ ¡GENIAL!', '#1F6B2A');
+        else completeCookStep(25, '🔥 ¡Uff, un poco pasado!', '#9A3412');
+      } else if (cookMg.stepType === 'stir') {
+        cookMg.stirTaps++;
+        audio.playUiClick();
+        const pct = Math.min(100, (cookMg.stirTaps / Math.max(1, cookMg.stirGoal)) * 100);
+        if (elCookMgStirBar) elCookMgStirBar.style.width = `${pct}%`;
+        if (elCookMgStirCount) elCookMgStirCount.textContent = `${Math.min(cookMg.stirTaps, cookMg.stirGoal)} / ${cookMg.stirGoal} toques`;
+        if (elCookMgWhisk) elCookMgWhisk.style.transform = `rotate(${cookMg.stirTaps * 38}deg)`;
+        if (cookMg.stirTaps >= cookMg.stirGoal) {
+          completeCookStep(100, '🌟 ¡Batido súper esponjoso!', '#B45309');
         }
-
-        setTimeout(() => {
-          stopCookingMinigame(false);
-          if (finishedOrderId) {
-            completeCafeOrderService(finishedOrderId, finishedRecipe, quality);
-          } else {
-            // Garantizar que el jugador está en la Cocina Dulce al servir el plato
-            if (state.house.unlockedRooms.includes('kitchen') && getCurrentRoomId() !== 'kitchen') {
-              switchHouseRoom('kitchen');
-            }
-            feedPurin(finishedRecipe.id, { cookQuality: quality });
-          }
-        }, 420);
-      } else {
-        if (cookMg.cfg.movingTarget) {
-          const minC = Math.max(0.22, cookMg.cfg.goodWidth / 2 + 0.08);
-          const maxC = 1 - minC;
-          cookMg.targetCenter = minC + Math.random() * (maxC - minC);
+      } else if (cookMg.stepType === 'decorate') {
+        cookMg.decHits++;
+        audio.playUiClick();
+        if (elCookMgDecCount) elCookMgDecCount.textContent = `✨ Toppings: ${cookMg.decHits} / ${cookMg.decGoal}`;
+        if (cookMg.decHits >= cookMg.decGoal) {
+          completeCookStep(100, '🌟 ¡Emplatado de estrella!', '#B45309');
+        } else {
+          placeDecorateTarget();
         }
-        // Cambiar sentido para dar ritmo dinámico entre pasos
-        cookMg.dir = -cookMg.dir;
-        updateCookingMinigameHUD();
+      } else if (cookMg.stepType === 'heat') {
+        // En un toque rápido también da un empujón de calor hacia arriba
+        cookMg.heatPos = Math.min(0.95, cookMg.heatPos + 0.14);
       }
     }
 
-    if (elBtnCookMgHit) elBtnCookMgHit.addEventListener('click', () => hitCookingMinigame());
+    if (elBtnCookMgHit) {
+      elBtnCookMgHit.addEventListener('pointerdown', () => { if (cookMg.stepType === 'heat') cookMg.heatHolding = true; });
+      elBtnCookMgHit.addEventListener('pointerup', () => { cookMg.heatHolding = false; });
+      elBtnCookMgHit.addEventListener('pointerleave', () => { cookMg.heatHolding = false; });
+      elBtnCookMgHit.addEventListener('click', () => { if (cookMg.stepType !== 'heat') hitCookingMinigame(); else hitCookingMinigame(); });
+    }
     if (elCookMgTrack) elCookMgTrack.addEventListener('pointerdown', (e) => { e.preventDefault(); hitCookingMinigame(); });
+    if (elCookMgDecTarget) elCookMgDecTarget.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); hitCookingMinigame(); });
     if (elBtnCookMgCancel) elBtnCookMgCancel.addEventListener('click', () => stopCookingMinigame(true));
     window.addEventListener('keydown', (e) => {
       if (!cookMg.active || cookMg.finishing) return;
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
-        hitCookingMinigame();
+        if (cookMg.stepType === 'heat') {
+          cookMg.heatHolding = true;
+        } else if (!e.repeat) {
+          hitCookingMinigame();
+        }
       } else if (e.code === 'Escape') {
         stopCookingMinigame(true);
       }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space' || e.code === 'Enter') cookMg.heatHolding = false;
     });
 
     if (elKitchenRecipesList) {
@@ -16362,9 +16585,7 @@
           const paidCost = (!state.debugInfinite && r.cookCost > 0) ? r.cookCost : 0;
           if (paidCost > 0) state.puddings -= paidCost;
 
-          if (state.house.unlockedRooms.includes('kitchen') && getCurrentRoomId() !== 'kitchen') {
-            switchHouseRoom('kitchen');
-          }
+          // Si cocinas para un cliente, te quedas en la sala actual (p. ej. el Comedor) sin teletransportarte
           elKitchenModal.classList.add('hidden');
           updateHUD();
           saveGame();
