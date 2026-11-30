@@ -1488,66 +1488,54 @@
             ]
           },
           music_wonderwall: {
-            tempo: 350,
-            waveChord: 'sine',
-            waveMel: 'triangle',
-            chords: [
-              [185.00, 220.00, 277.18, 329.63],
-              [220.00, 277.18, 329.63, 440.00],
-              [164.81, 220.00, 246.94, 329.63],
-              [123.47, 185.00, 220.00, 329.63],
-              [146.83, 220.00, 293.66, 369.99],
-              [185.00, 220.00, 277.18, 329.63],
-              [220.00, 277.18, 329.63, 440.00],
-              [185.00, 220.00, 277.18, 329.63]
-            ],
-            melody: [
-              440.00, 440.00, 440.00, 415.30, 369.99, 329.63, 369.99, 0,
-              440.00, 493.88, 440.00, 415.30, 369.99, 329.63, 369.99, 0,
-              554.37, 493.88, 440.00, 440.00, 554.37, 493.88, 440.00, 369.99,
-              659.25, 554.37, 493.88, 440.00, 493.88, 440.00, 369.99, 0
+            // Oasis - Wonderwall (Capo 2: F#m7 - A - Esus4 - B7sus4 | Estribillo: D - F#m7 - A - F#m7)
+            acousticSeq: true,
+            tempo: 345,
+            bars: [
+              // Verso: "Today is gonna be the day that they're gonna throw it back to you..."
+              { chord: [185.00, 277.18, 329.63, 440.00], strums: [0, 2, 3, 5, 6], mel: [[0,440.00,1],[1,440.00,1],[2,440.00,1],[3,415.30,1],[4,369.99,1],[5,329.63,1],[6,369.99,2]] },
+              { chord: [220.00, 277.18, 329.63, 440.00], strums: [0, 2, 3, 5, 6], mel: [[1,440.00,1],[2,440.00,1],[3,440.00,1],[4,415.30,1],[5,369.99,1],[6,329.63,2]] },
+              { chord: [164.81, 246.94, 329.63, 440.00], strums: [0, 2, 3, 5, 6], mel: [[0,369.99,1],[1,440.00,1],[2,440.00,1],[3,415.30,1],[4,369.99,1],[5,329.63,1],[6,369.99,2]] },
+              { chord: [123.47, 185.00, 246.94, 329.63], strums: [0, 2, 3, 5, 6], mel: [[1,493.88,1],[2,440.00,1],[3,415.30,1],[4,369.99,3]] },
+              // Estribillo: "Because maybe, you're gonna be the one that saves me..."
+              { chord: [146.83, 220.00, 293.66, 369.99], strums: [0, 2, 3, 5, 6], mel: [[0,440.00,1],[1,493.88,1],[2,554.37,2],[4,493.88,1],[5,440.00,3]] },
+              { chord: [185.00, 277.18, 329.63, 440.00], strums: [0, 2, 3, 5, 6], mel: [[0,440.00,1],[1,493.88,1],[2,554.37,1],[3,493.88,1],[4,440.00,1],[5,415.30,1],[6,369.99,2]] },
+              // "...and after all, you're my wonderwall"
+              { chord: [220.00, 277.18, 329.63, 440.00], strums: [0, 2, 3, 5, 6], mel: [[0,440.00,1],[1,493.88,1],[2,554.37,1],[3,659.25,2],[5,554.37,1],[6,493.88,2]] },
+              { chord: [185.00, 277.18, 329.63, 440.00], strums: [0, 2, 3, 5, 6], mel: [[0,440.00,1],[1,493.88,1],[2,440.00,1],[3,415.30,1],[4,369.99,4]] }
             ]
           },
           music_everlong: {
-            tempo: 330,
-            waveChord: 'triangle',
-            waveMel: 'sine',
-            chords: [
-              [146.83, 220.00, 277.18, 369.99],
-              [146.83, 220.00, 277.18, 369.99],
-              [123.47, 185.00, 220.00, 293.66],
-              [196.00, 246.94, 293.66, 369.99],
-              [146.83, 220.00, 277.18, 369.99],
-              [123.47, 185.00, 220.00, 293.66],
-              [196.00, 246.94, 293.66, 369.99],
-              [110.00, 164.81, 220.00, 246.94]
-            ],
-            melody: [
-              369.99, 440.00, 493.88, 440.00, 369.99, 329.63, 293.66, 0,
-              493.88, 440.00, 369.99, 329.63, 293.66, 329.63, 369.99, 0,
-              587.33, 554.37, 493.88, 440.00, 493.88, 440.00, 369.99, 0,
-              440.00, 493.88, 554.37, 493.88, 440.00, 369.99, 329.63, 0
+            // Foo Fighters - Everlong Acoustic (Drop D: Dmaj7 - Bm7 - Gmaj7 - Bm7/A riff en corcheas rápidas)
+            acousticSeq: true,
+            tempo: 205,
+            bars: [
+              // Riff acústico característico (bajo pedal + acentos sincopados)
+              { bass: 146.83, chord: [220.00, 277.18, 369.99], strums: [0, 3, 6], pedal: [1, 2, 4, 5, 7], mel: [[0,369.99,2],[3,329.63,2],[6,293.66,2]] },
+              { bass: 146.83, chord: [220.00, 277.18, 369.99], strums: [0, 3, 6], pedal: [1, 2, 4, 5, 7], mel: [[0,369.99,2],[3,329.63,2],[6,293.66,2]] },
+              { bass: 123.47, chord: [246.94, 277.18, 369.99], strums: [0, 3, 6], pedal: [1, 2, 4, 5, 7], mel: [[0,369.99,2],[3,329.63,2],[6,293.66,2]] },
+              { bass: 123.47, chord: [246.94, 277.18, 369.99], strums: [0, 3, 6], pedal: [1, 2, 4, 5, 7], mel: [[0,277.18,2],[3,246.94,3],[6,293.66,2]] },
+              { bass: 98.00,  chord: [196.00, 246.94, 369.99], strums: [0, 3, 6], pedal: [1, 2, 4, 5, 7], mel: [[0,493.88,2],[3,440.00,2],[6,369.99,2]] },
+              { bass: 98.00,  chord: [196.00, 246.94, 369.99], strums: [0, 3, 6], pedal: [1, 2, 4, 5, 7], mel: [[0,493.88,2],[3,440.00,2],[6,369.99,2]] },
+              { bass: 123.47, chord: [246.94, 293.66, 369.99], strums: [0, 2, 4], pedal: [1, 3],          mel: [[0,440.00,2],[2,493.88,2],[4,554.37,2],[6,493.88,2]] },
+              { bass: 110.00, chord: [220.00, 277.18, 329.63], strums: [0, 3, 6], pedal: [1, 2, 4, 5, 7], mel: [[0,440.00,3],[3,369.99,2],[5,329.63,3]] }
             ]
           },
           music_wherever: {
-            tempo: 375,
-            waveChord: 'sine',
-            waveMel: 'triangle',
-            chords: [
-              [146.83, 220.00, 293.66, 369.99],
-              [138.59, 220.00, 277.18, 329.63],
-              [123.47, 185.00, 220.00, 293.66],
-              [196.00, 246.94, 293.66, 392.00],
-              [146.83, 220.00, 293.66, 369.99],
-              [138.59, 220.00, 277.18, 329.63],
-              [123.47, 185.00, 220.00, 293.66],
-              [196.00, 246.94, 293.66, 392.00]
-            ],
-            melody: [
-              369.99, 392.00, 440.00, 0,      440.00, 392.00, 369.99, 329.63,
-              293.66, 329.63, 369.99, 392.00, 369.99, 329.63, 293.66, 0,
-              440.00, 587.33, 554.37, 493.88, 440.00, 493.88, 440.00, 369.99,
-              440.00, 493.88, 440.00, 369.99, 329.63, 293.66, 369.99, 0
+            // The Calling - Wherever You Will Go (Arpegio acústico limpio en D - A/C# - Bm7 - G + estribillo)
+            acousticSeq: true,
+            tempo: 268,
+            bars: [
+              // "If I could, then I would, I'll go wherever you will go..."
+              { arp: [146.83, 220.00, 293.66, 369.99, 293.66, 220.00, 369.99, 293.66], mel: [[0,369.99,1],[1,440.00,1],[2,493.88,4],[6,440.00,2]] },
+              { arp: [138.59, 220.00, 277.18, 329.63, 277.18, 220.00, 329.63, 277.18], mel: [[0,329.63,1],[1,440.00,2],[3,440.00,1],[4,392.00,2],[6,369.99,2]] },
+              { arp: [123.47, 185.00, 246.94, 293.66, 246.94, 185.00, 293.66, 246.94], mel: [[0,293.66,1],[1,329.63,1],[2,369.99,2],[4,369.99,1],[5,329.63,1],[6,293.66,2]] },
+              { arp: [98.00,  146.83, 196.00, 246.94, 196.00, 146.83, 246.94, 196.00], mel: [[0,329.63,2],[2,293.66,4]] },
+              // "Way up high, or down low, I'll go wherever you will go..."
+              { arp: [146.83, 220.00, 293.66, 369.99, 293.66, 220.00, 369.99, 293.66], mel: [[0,440.00,1],[1,587.33,2],[3,554.37,2],[5,493.88,3]] },
+              { arp: [138.59, 220.00, 277.18, 329.63, 277.18, 220.00, 329.63, 277.18], mel: [[0,440.00,1],[1,440.00,2],[3,440.00,1],[4,392.00,2],[6,369.99,2]] },
+              { arp: [123.47, 185.00, 246.94, 293.66, 246.94, 185.00, 293.66, 246.94], mel: [[0,293.66,1],[1,329.63,1],[2,369.99,2],[4,369.99,1],[5,329.63,1],[6,293.66,2]] },
+              { arp: [98.00,  146.83, 196.00, 246.94, 196.00, 146.83, 246.94, 196.00], mel: [[0,329.63,2],[2,293.66,4]] }
             ]
           }
         };
@@ -1560,6 +1548,40 @@
           }
           const cozyNight = (typeof state !== 'undefined') && (state.isNapping || state.manualNight);
           const track = TRACKS[this.currentTrack] || TRACKS.music_lofi;
+          if (track.acousticSeq && Array.isArray(track.bars)) {
+            const totalSteps = track.bars.length * 8;
+            const step = this.bgmStep % totalSteps;
+            const bar = track.bars[Math.floor(step / 8)];
+            const sub = step % 8;
+            const volScale = cozyNight ? 0.62 : 1.0;
+            const stepSec = (cozyNight ? track.tempo * 1.25 : track.tempo) / 1000;
+
+            // Arpegio de guitarra acústica (Wherever You Will Go)
+            if (Array.isArray(bar.arp) && bar.arp[sub]) {
+              this._playMusicVoice(bar.arp[sub], stepSec * 2.4, 0.048 * volScale, 0, 'triangle', 1450, false);
+            }
+            // Rasgueo acústico / bajo pedal (Wonderwall, Everlong)
+            if (Array.isArray(bar.strums) && bar.strums.includes(sub) && Array.isArray(bar.chord)) {
+              bar.chord.forEach((f, idx) => {
+                this._playMusicVoice(f, stepSec * 2.3, 0.036 * volScale, idx * 0.014, 'triangle', 1250, false);
+              });
+              if (bar.bass) this._playMusicVoice(bar.bass, stepSec * 2.5, 0.052 * volScale, 0, 'sine', 520, false);
+            } else if (Array.isArray(bar.pedal) && bar.pedal.includes(sub) && bar.bass) {
+              this._playMusicVoice(bar.bass, stepSec * 1.1, 0.044 * volScale, 0, 'triangle', 620, false);
+            }
+            // Melodía vocal cálida con duración real por nota
+            if (Array.isArray(bar.mel)) {
+              const hit = bar.mel.find(m => m[0] === sub);
+              if (hit && hit[1] > 0) {
+                this._playMusicVoice(hit[1], stepSec * (hit[2] || 1) * 1.12, 0.052 * volScale, 0.008, 'sine', 2400, true);
+              }
+            }
+
+            this.bgmStep++;
+            const nextDelay = cozyNight ? Math.round(track.tempo * 1.25) : track.tempo;
+            this.bgmTimer = setTimeout(scheduleStep, nextDelay);
+            return;
+          }
           const step = this.bgmStep % track.melody.length;
           const chordIdx = Math.floor(step / 4) % track.chords.length;
           const subStep = step % 4;
@@ -4603,6 +4625,7 @@
       if (state.debugInfinite) {
         state.puddings = Math.max(state.puddings, 999e9);
         state.goldenCurrency = Math.max(state.goldenCurrency, 999999);
+        state.diamondCurrency = Math.max(state.diamondCurrency || 0, 999999);
       }
     }
 
@@ -12686,6 +12709,7 @@
       if (state.debugInfinite) {
         state.puddings = Math.max(state.puddings, 999e9);
         state.goldenCurrency = Math.max(state.goldenCurrency, 999999);
+        state.diamondCurrency = Math.max(state.diamondCurrency || 0, 999999);
       }
 
       audio.muted = state.muted;
@@ -12885,10 +12909,10 @@
 
     function canAffordItem(item) {
       if (item.secretAllAchievements || item.currency === 'secret') return false;
+      if (state.debugInfinite) return true;
       if (item.currency === 'diamond') {
         return (state.diamondCurrency || 0) >= item.cost;
       }
-      if (state.debugInfinite) return true;
       if (item.currency === 'golden') {
         return (state.goldenCurrency || 0) >= item.cost;
       }
@@ -12915,6 +12939,7 @@
       if (state.debugInfinite) {
         state.puddings = Math.max(state.puddings, 999e9);
         state.goldenCurrency = Math.max(state.goldenCurrency, 999999);
+        state.diamondCurrency = Math.max(state.diamondCurrency || 0, 999999);
       }
 
       const petName = getPetName();
@@ -13646,9 +13671,9 @@
         const curr = btn.dataset.currency || 'puddings';
         const isGold = curr === 'golden';
         const isDiamond = curr === 'diamond';
-        const canAfford = isDiamond
+        const canAfford = state.debugInfinite || (isDiamond
           ? ((state.diamondCurrency || 0) >= cost)
-          : (state.debugInfinite || (isGold ? ((state.goldenCurrency || 0) >= cost) : (state.puddings >= cost)));
+          : (isGold ? ((state.goldenCurrency || 0) >= cost) : (state.puddings >= cost)));
         const activeClass = isDiamond ? 'tama-btn-diamond' : (isGold ? 'tama-btn-exclusive' : 'tama-btn-gold');
         const isCompact = btn.classList.contains('text-[10px]');
         const sizePad = isCompact ? 'px-2 py-1 rounded-lg text-[10px]' : 'px-3 py-2 rounded-xl text-xs';
@@ -13751,9 +13776,12 @@
         ensureHouseDefaults();
         const curQty = Math.max(0, Math.floor(Number(state.house.furnitureInventory[item.id]) || 0));
         if (curQty >= (item.maxOwned || 1)) return;
-        if (item.currency === 'diamond') {
-          state.diamondCurrency -= item.cost;
-        } else if (!state.debugInfinite) {
+        if (!state.debugInfinite) {
+          if (item.currency === 'diamond') state.diamondCurrency -= item.cost;
+          else if (item.currency === 'golden') state.goldenCurrency -= item.cost;
+          else state.puddings -= item.cost;
+        }
+        if (false) {
           if (item.currency === 'golden') state.goldenCurrency -= item.cost;
           else state.puddings -= item.cost;
         }
@@ -13877,9 +13905,12 @@
         const cloth = CLOTHES_CATALOG.find(c => c.id === btn.dataset.buyCloth);
         if (!cloth || state.ownedClothes.includes(cloth.id) || !isClothUnlockedByMinigame(cloth) || !canAffordItem(cloth)) return;
         const prevSetId = getActiveOutfitSet()?.id || null;
-        if (cloth.currency === 'diamond') {
-          state.diamondCurrency -= cloth.cost;
-        } else if (!state.debugInfinite) {
+        if (!state.debugInfinite) {
+          if (cloth.currency === 'diamond') state.diamondCurrency -= cloth.cost;
+          else if (cloth.currency === 'golden') state.goldenCurrency -= cloth.cost;
+          else state.puddings -= cloth.cost;
+        }
+        if (false) {
           if (cloth.currency === 'golden') state.goldenCurrency -= cloth.cost;
           else state.puddings -= cloth.cost;
         }
@@ -14214,9 +14245,12 @@
       if (btn.dataset.buyMusic) {
         const tr = MUSIC_CATALOG.find(m => m.id === btn.dataset.buyMusic);
         if (!tr || state.ownedMusic.includes(tr.id) || !canAffordItem(tr)) return;
-        if (tr.currency === 'diamond') {
-          state.diamondCurrency = Math.max(0, (state.diamondCurrency || 0) - tr.cost);
-        } else if (!state.debugInfinite) {
+        if (!state.debugInfinite) {
+          if (tr.currency === 'diamond') state.diamondCurrency = Math.max(0, (state.diamondCurrency || 0) - tr.cost);
+          else if (tr.currency === 'golden') state.goldenCurrency -= tr.cost;
+          else state.puddings -= tr.cost;
+        }
+        if (false) {
           if (tr.currency === 'golden') state.goldenCurrency -= tr.cost;
           else state.puddings -= tr.cost;
         }
@@ -14306,14 +14340,9 @@
         state.debugInfinite = true;
         state.puddings = Math.max(state.puddings, 999e9);
         state.goldenCurrency = Math.max(state.goldenCurrency, 999999);
-        let diamondMsg = 'Tienes 🍮 y 🌟 ilimitados.';
-        if (!state.cheatDiamondGiven) {
-          state.cheatDiamondGiven = true;
-          addDiamondCurrency(25);
-          diamondMsg = 'Tienes 🍮 y 🌟 ilimitados + lote limitado de +25 💎 Pudines de Diamante.';
-        }
+        state.diamondCurrency = Math.max(state.diamondCurrency || 0, 999999);
         audio.playRankUp();
-        showToast('🧪', '¡Modo Debug Activado!', diamondMsg, true);
+        showToast('🧪', '¡Modo Debug Activado!', 'Tienes 🍮, 🌟 y 💎 ilimitados.', true);
       } else if (code === 'DEBUGOFF' || code === 'NORMALMODE') {
         state.debugInfinite = false;
         audio.playUiClick();
