@@ -1181,7 +1181,7 @@
         </div>
       </div>
 
-      <button id="btn-cook-mg-hit" type="button" class="tama-btn tama-btn-gold w-full py-3.5 rounded-2xl font-display font-bold text-base text-[#4A2618] shadow-md active:scale-95 transition">
+      <button id="btn-cook-mg-hit" type="button" class="tama-btn tama-btn-gold w-full py-3.5 rounded-2xl font-display font-bold text-base text-[#4A2618] shadow-md active:scale-95 transition select-none touch-none">
         🍳 ¡AL PUNTO! (Toca o Espacio)
       </button>
       <p class="text-center text-[10px] font-bold text-[#9C6C49] -mt-1">🌟 Zona dorada = hasta ×1.5 de buff y +35% duración • ✅ Zona verde = bien • 🔥 Fuera = pasadito</p>
@@ -16208,6 +16208,7 @@
       // Heat
       heatHolding: false,
       heatPos: 0.25,
+      heatVel: 0,
       heatBandCenter: 0.58,
       heatBandWidth: 0.32,
       heatTimeLeft: 3.0,
@@ -16280,7 +16281,8 @@
         }
       } else if (cookMg.stepType === 'heat') {
         if (elBtnCookMgHit) elBtnCookMgHit.classList.remove('hidden');
-        cookMg.heatPos = 0.22;
+        cookMg.heatPos = 0.28;
+        cookMg.heatVel = 0;
         cookMg.heatBandWidth = cfg.heatBand || 0.32;
         cookMg.heatBandCenter = 0.50 + (Math.random() - 0.5) * 0.20;
         cookMg.heatMaxTime = cfg.heatTime || 3.2;
@@ -16466,8 +16468,12 @@
         }
       } else if (cookMg.stepType === 'heat') {
         const grav = cookMg.cfg.heatGravity || 0.38;
-        cookMg.heatPos += (cookMg.heatHolding ? grav * 1.45 : -grav) * dt;
-        cookMg.heatPos = Math.max(0.04, Math.min(0.96, cookMg.heatPos));
+        const targetVel = cookMg.heatHolding ? (grav * 1.25) : (-grav * 0.92);
+        // Aceleración suave hacia la velocidad objetivo para un control preciso sin saltos
+        cookMg.heatVel += (targetVel - cookMg.heatVel) * Math.min(1, dt * 7.5);
+        cookMg.heatPos += cookMg.heatVel * dt;
+        if (cookMg.heatPos <= 0.04) { cookMg.heatPos = 0.04; if (cookMg.heatVel < 0) cookMg.heatVel = 0; }
+        if (cookMg.heatPos >= 0.96) { cookMg.heatPos = 0.96; if (cookMg.heatVel > 0) cookMg.heatVel = 0; }
         const inBand = Math.abs(cookMg.heatPos - cookMg.heatBandCenter) <= cookMg.heatBandWidth / 2;
         if (inBand) cookMg.heatInZoneTime += dt;
         cookMg.heatTimeLeft = Math.max(0, cookMg.heatTimeLeft - dt);
@@ -16615,17 +16621,23 @@
         } else {
           placeDecorateTarget();
         }
-      } else if (cookMg.stepType === 'heat') {
-        // En un toque rápido también da un empujón de calor hacia arriba
-        cookMg.heatPos = Math.min(0.95, cookMg.heatPos + 0.14);
       }
     }
 
     if (elBtnCookMgHit) {
-      elBtnCookMgHit.addEventListener('pointerdown', () => { if (!cookMg.transitioning && cookMg.stepType === 'heat') cookMg.heatHolding = true; });
-      elBtnCookMgHit.addEventListener('pointerup', () => { cookMg.heatHolding = false; });
-      elBtnCookMgHit.addEventListener('pointerleave', () => { cookMg.heatHolding = false; });
-      elBtnCookMgHit.addEventListener('click', () => { if (cookMg.stepType !== 'heat') hitCookingMinigame(); else hitCookingMinigame(); });
+      elBtnCookMgHit.addEventListener('pointerdown', (e) => {
+        if (!cookMg.transitioning && cookMg.stepType === 'heat') {
+          e.preventDefault();
+          cookMg.heatHolding = true;
+          try { elBtnCookMgHit.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      const stopHeatHold = () => { cookMg.heatHolding = false; };
+      elBtnCookMgHit.addEventListener('pointerup', stopHeatHold);
+      elBtnCookMgHit.addEventListener('pointercancel', stopHeatHold);
+      elBtnCookMgHit.addEventListener('pointerleave', stopHeatHold);
+      window.addEventListener('blur', stopHeatHold);
+      elBtnCookMgHit.addEventListener('click', () => { if (cookMg.stepType !== 'heat') hitCookingMinigame(); });
     }
     if (elCookMgTrack) elCookMgTrack.addEventListener('pointerdown', (e) => { e.preventDefault(); hitCookingMinigame(); });
     if (elCookMgDecTarget) elCookMgDecTarget.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); hitCookingMinigame(); });
