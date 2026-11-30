@@ -1486,6 +1486,69 @@
               783.99, 1174.66, 1318.51, 1174.66, 987.77, 880.00, 783.99, 739.99,
               783.99, 0, 587.33, 739.99, 783.99, 987.77, 783.99, 0
             ]
+          },
+          music_wonderwall: {
+            tempo: 350,
+            waveChord: 'sine',
+            waveMel: 'triangle',
+            chords: [
+              [185.00, 220.00, 277.18, 329.63],
+              [220.00, 277.18, 329.63, 440.00],
+              [164.81, 220.00, 246.94, 329.63],
+              [123.47, 185.00, 220.00, 329.63],
+              [146.83, 220.00, 293.66, 369.99],
+              [185.00, 220.00, 277.18, 329.63],
+              [220.00, 277.18, 329.63, 440.00],
+              [185.00, 220.00, 277.18, 329.63]
+            ],
+            melody: [
+              440.00, 440.00, 440.00, 415.30, 369.99, 329.63, 369.99, 0,
+              440.00, 493.88, 440.00, 415.30, 369.99, 329.63, 369.99, 0,
+              554.37, 493.88, 440.00, 440.00, 554.37, 493.88, 440.00, 369.99,
+              659.25, 554.37, 493.88, 440.00, 493.88, 440.00, 369.99, 0
+            ]
+          },
+          music_everlong: {
+            tempo: 330,
+            waveChord: 'triangle',
+            waveMel: 'sine',
+            chords: [
+              [146.83, 220.00, 277.18, 369.99],
+              [146.83, 220.00, 277.18, 369.99],
+              [123.47, 185.00, 220.00, 293.66],
+              [196.00, 246.94, 293.66, 369.99],
+              [146.83, 220.00, 277.18, 369.99],
+              [123.47, 185.00, 220.00, 293.66],
+              [196.00, 246.94, 293.66, 369.99],
+              [110.00, 164.81, 220.00, 246.94]
+            ],
+            melody: [
+              369.99, 440.00, 493.88, 440.00, 369.99, 329.63, 293.66, 0,
+              493.88, 440.00, 369.99, 329.63, 293.66, 329.63, 369.99, 0,
+              587.33, 554.37, 493.88, 440.00, 493.88, 440.00, 369.99, 0,
+              440.00, 493.88, 554.37, 493.88, 440.00, 369.99, 329.63, 0
+            ]
+          },
+          music_wherever: {
+            tempo: 375,
+            waveChord: 'sine',
+            waveMel: 'triangle',
+            chords: [
+              [146.83, 220.00, 293.66, 369.99],
+              [138.59, 220.00, 277.18, 329.63],
+              [123.47, 185.00, 220.00, 293.66],
+              [196.00, 246.94, 293.66, 392.00],
+              [146.83, 220.00, 293.66, 369.99],
+              [138.59, 220.00, 277.18, 329.63],
+              [123.47, 185.00, 220.00, 293.66],
+              [196.00, 246.94, 293.66, 392.00]
+            ],
+            melody: [
+              369.99, 392.00, 440.00, 0,      440.00, 392.00, 369.99, 329.63,
+              293.66, 329.63, 369.99, 392.00, 369.99, 329.63, 293.66, 0,
+              440.00, 587.33, 554.37, 493.88, 440.00, 493.88, 440.00, 369.99,
+              440.00, 493.88, 440.00, 369.99, 329.63, 293.66, 369.99, 0
+            ]
           }
         };
 
@@ -2295,7 +2358,10 @@
       { id: 'music_musicbox', name: 'Cajita de Música Dulce', icon: '🎠', desc: 'Vals tierno de campanitas para siestas y noches acogedoras.', cost: 14000, currency: 'puddings' },
       { id: 'music_kpop', name: 'Seúl Pop & Dance K-Pop', icon: '🎤', desc: 'Ritmo energético con bajo pop y sintetizador brillante de escenario.', cost: 120000, currency: 'puddings' },
       { id: 'music_retro', name: 'Arcade 8-Bit Chiptune', icon: '🕹️', desc: 'Melodía retro chispeante inspirada en recreativas clásicas.', cost: 1200000, currency: 'puddings' },
-      { id: 'music_royal', name: 'Vals Real del Caramelo VIP', icon: '👑', desc: 'Edición exclusiva de Pudines Dorados: arpa y cuerdas majestuosas.', cost: 15, currency: 'golden' }
+      { id: 'music_royal', name: 'Vals Real del Caramelo VIP', icon: '👑', desc: 'Edición exclusiva de Pudines Dorados: arpa y cuerdas majestuosas.', cost: 15, currency: 'golden' },
+      { id: 'music_wonderwall', name: 'Wonderwall (Oasis • Café)', icon: '🎸', desc: 'Clásico acústico de Oasis versionado al estilo cálido de la cafetería.', cost: 18, currency: 'golden' },
+      { id: 'music_everlong', name: 'Everlong Acoustic (Foo Fighters)', icon: '💎', desc: 'Edición Diamante: versión acústica y soñadora de Everlong para tardes tranquilas.', cost: 12, currency: 'diamond' },
+      { id: 'music_wherever', name: 'Wherever You Will Go (The Calling)', icon: '🌙', desc: 'Edición Diamante: balada acústica nostálgica con melodía suave de cafetería.', cost: 12, currency: 'diamond' }
     ];
 
     // Fondos Editables 3D: Papel de Pared, Suelo y Ventana
@@ -14100,6 +14166,7 @@
         const owned = state.ownedMusic.includes(track.id);
         const playing = state.equippedMusic === track.id;
         const isGold = track.currency === 'golden';
+        const isDiamond = track.currency === 'diamond';
         const afford = canAffordItem(track);
 
         let btnHtml = '';
@@ -14109,16 +14176,16 @@
           btnHtml = `<button data-play-music="${track.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">▶ Poner</button>`;
         } else {
           btnHtml = `<button data-buy-music="${track.id}" class="shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
-            afford ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold') : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
-          }">${formatNum(track.cost)} ${isGold ? '🌟' : '🍮'}</button>`;
+            afford ? (isDiamond ? 'tama-btn tama-btn-diamond' : (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')) : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+          }">${formatNum(track.cost)} ${isDiamond ? '💎' : (isGold ? '🌟' : '🍮')}</button>`;
         }
 
         const card = document.createElement('div');
         card.className = `rounded-2xl p-3 border-2 flex items-center gap-3 ${
-          playing ? 'bg-[#FFF6DA] border-[#E8BE54]' : (owned ? 'bg-[#F8FDF6] border-[#CFE6C7]' : 'bg-[#FFFDF7] border-[#EFE0C5]')
+          playing ? 'bg-[#FFF6DA] border-[#E8BE54]' : (owned ? 'bg-[#F8FDF6] border-[#CFE6C7]' : (isDiamond ? 'bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] border-[#7DD3FC]' : 'bg-[#FFFDF7] border-[#EFE0C5]'))
         }`;
         card.innerHTML = `
-          <div class="w-11 h-11 rounded-2xl ${isGold ? 'bg-[#FFE78A] border-[#D9A226]' : 'bg-[#FFF3D4] border-[#EBD3AE]'} border flex items-center justify-center text-2xl shrink-0">${track.icon}</div>
+          <div class="w-11 h-11 rounded-2xl ${isDiamond ? 'bg-[#DFF4FF] border-[#7DD3FC]' : (isGold ? 'bg-[#FFE78A] border-[#D9A226]' : 'bg-[#FFF3D4] border-[#EBD3AE]')} border flex items-center justify-center text-2xl shrink-0">${track.icon}</div>
           <div class="flex-1 min-w-0">
             <div class="font-display font-bold text-sm text-[#4A2618] truncate">${track.name}</div>
             <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${track.desc}</p>
@@ -14147,7 +14214,9 @@
       if (btn.dataset.buyMusic) {
         const tr = MUSIC_CATALOG.find(m => m.id === btn.dataset.buyMusic);
         if (!tr || state.ownedMusic.includes(tr.id) || !canAffordItem(tr)) return;
-        if (!state.debugInfinite) {
+        if (tr.currency === 'diamond') {
+          state.diamondCurrency = Math.max(0, (state.diamondCurrency || 0) - tr.cost);
+        } else if (!state.debugInfinite) {
           if (tr.currency === 'golden') state.goldenCurrency -= tr.cost;
           else state.puddings -= tr.cost;
         }
