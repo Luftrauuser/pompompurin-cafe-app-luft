@@ -664,3 +664,199 @@ export function drawPhotoOverlayOnCanvas(ctx, W, H, frameId, petName, activeStic
 
   ctx.restore();
 }
+
+// =========================================================================
+// COMEDOR DE LA CAFETERÍA Y EVENTOS DE CLIENTES / PEDIDOS
+// =========================================================================
+
+// Límite óptimo: 4 mesas (espacio cómodo en la sala 3D y ritmo ágil para el minijuego de cocina)
+export const MAX_DINING_TABLES = 4;
+
+export const DINING_TABLES_CONFIG = [
+  { index: 0, name: 'Mesa 1 (Incluida)', cost: 0, currency: 'puddings', x: -1.85, z: -1.35, rotY: 0.35, clothColor: 0xffe4ec },
+  { index: 1, name: 'Mesa 2 de Café', cost: 35000, currency: 'puddings', x: 1.85, z: -1.35, rotY: -0.35, clothColor: 0xfff0c2 },
+  { index: 2, name: 'Mesa 3 Pastel', cost: 120000, currency: 'puddings', x: -1.85, z: 1.45, rotY: 0.25, clothColor: 0xdff5e3 },
+  { index: 3, name: 'Mesa 4 VIP', cost: 380000, currency: 'puddings', x: 1.85, z: 1.45, rotY: -0.25, clothColor: 0xe6e0ff }
+];
+
+export const CAFE_CUSTOMERS_CATALOG = [
+  { id: 'muffin', name: 'Muffin', title: 'Hámster Goloso', icon: '🐹', bodyColor: 0xf6d39c, bellyColor: 0xfff5e4, earStyle: 'round', scarfColor: 0xff8fab },
+  { id: 'macaron', name: 'Macaron', title: 'Perrita Dulce', icon: '🐶', bodyColor: 0xf9e5d8, bellyColor: 0xffffff, earStyle: 'floppy', scarfColor: 0xf472b6 },
+  { id: 'scone', name: 'Scone', title: 'Ratón Barista', icon: '🐭', bodyColor: 0xe5e7eb, bellyColor: 0xffffff, earStyle: 'biground', scarfColor: 0x60a5fa },
+  { id: 'powder', name: 'Powder', title: 'Conejita Nube', icon: '🐰', bodyColor: 0xfff8f6, bellyColor: 0xffe4e6, earStyle: 'tall', scarfColor: 0xc084fc },
+  { id: 'mint', name: 'Mint', title: 'Ranita Matcha', icon: '🐸', bodyColor: 0xa7e8bd, bellyColor: 0xecfdf5, earStyle: 'frog', scarfColor: 0xfbbf24 },
+  { id: 'bagel', name: 'Bagel', title: 'Ardilla Feliz', icon: '🐿️', bodyColor: 0xd99b66, bellyColor: 0xfef3c7, earStyle: 'pointy', scarfColor: 0x34d399 }
+];
+
+// Calcula recompensas según receta, precisión del minijuego y racha de servicio
+export function calculateCafeOrderReward(recipe, quality, streak = 0) {
+  const diff = Math.max(1, Math.min(5, recipe?.difficulty || 1));
+  const basePuddings = Math.max(2500, Math.round((recipe?.cookCost || 800) * 3.2 + diff * 3500));
+  const qualityMultMap = {
+    perfect: 2.0,
+    great: 1.45,
+    good: 1.0,
+    burnt: 0.55
+  };
+  const qId = quality?.id || 'good';
+  const qMult = qualityMultMap[qId] ?? 1.0;
+  const streakBonus = 1 + Math.min(0.5, Math.max(0, streak) * 0.1);
+  const puddings = Math.round(basePuddings * qMult * streakBonus);
+
+  let diamonds = 0;
+  if (qId === 'perfect') diamonds = 1 + Math.floor(diff / 2); // 1 a 3 diamantes
+  else if (qId === 'great' && diff >= 2) diamonds = 1;
+
+  let golden = 0;
+  if (qId === 'perfect' && diff >= 4) golden = 1;
+
+  return { puddings, diamonds, golden, qualityMult: qMult, streakBonus };
+}
+
+// Mesa de cafetería 3D para el Comedor
+export function createDiningTableMesh(THREE, tableCfg) {
+  const g = new THREE.Group();
+  const woodMat = new THREE.MeshToonMaterial({ color: 0xb97a4b });
+  const clothMat = new THREE.MeshToonMaterial({ color: tableCfg?.clothColor || 0xffe4ec });
+  const creamMat = new THREE.MeshToonMaterial({ color: 0xfff8eb });
+  const goldMat = new THREE.MeshToonMaterial({ color: 0xf5c04a });
+
+  // Base y pata central de la mesa
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.07, 16), woodMat);
+  base.position.y = 0.035;
+  base.castShadow = true;
+  base.receiveShadow = true;
+  g.add(base);
+
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.64, 12), woodMat);
+  leg.position.y = 0.36;
+  leg.castShadow = true;
+  g.add(leg);
+
+  // Tablero con mantel pastel
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.09, 24), creamMat);
+  top.position.y = 0.70;
+  top.castShadow = true;
+  top.receiveShadow = true;
+  g.add(top);
+
+  const cloth = new THREE.Mesh(new THREE.CylinderGeometry(0.635, 0.65, 0.13, 24), clothMat);
+  cloth.position.y = 0.675;
+  g.add(cloth);
+
+  // Florero central kawaii
+  const vase = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.14, 12), goldMat);
+  vase.position.set(0.18, 0.81, -0.14);
+  g.add(vase);
+  const flower = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), new THREE.MeshToonMaterial({ color: 0xff7aa2 }));
+  flower.position.set(0.18, 0.91, -0.14);
+  g.add(flower);
+
+  // Silla acogedora detrás de la mesa (donde se sienta el cliente)
+  const chair = new THREE.Group();
+  chair.position.set(0, 0, -0.82);
+  const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.08, 16), clothMat);
+  seat.position.y = 0.40;
+  seat.castShadow = true;
+  chair.add(seat);
+  [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]].forEach(([lx, lz]) => {
+    const cl = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 0.40, 8), woodMat);
+    cl.position.set(lx, 0.20, lz);
+    chair.add(cl);
+  });
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.42, 0.07), woodMat);
+  back.position.set(0, 0.64, -0.23);
+  back.castShadow = true;
+  chair.add(back);
+  g.add(chair);
+
+  return g;
+}
+
+// Personaje 3D kawaii de cliente sentado en el Comedor
+export function createCustomerMesh(THREE, customerDef) {
+  const g = new THREE.Group();
+  const bodyMat = new THREE.MeshToonMaterial({ color: customerDef?.bodyColor || 0xf6d39c });
+  const bellyMat = new THREE.MeshToonMaterial({ color: customerDef?.bellyColor || 0xfff5e4 });
+  const scarfMat = new THREE.MeshToonMaterial({ color: customerDef?.scarfColor || 0xff8fab });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x3b2314 });
+  const blushMat = new THREE.MeshBasicMaterial({ color: 0xff9bb3 });
+
+  // Torso sentado
+  const torso = new THREE.Mesh(new THREE.SphereGeometry(0.27, 16, 14), bodyMat);
+  torso.scale.set(1.0, 1.05, 0.92);
+  torso.position.y = 0.64;
+  torso.castShadow = true;
+  g.add(torso);
+
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), bellyMat);
+  belly.position.set(0, 0.62, 0.16);
+  g.add(belly);
+
+  // Bufanda / lazo
+  const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.055, 10, 18), scarfMat);
+  scarf.rotation.x = Math.PI / 2;
+  scarf.position.y = 0.85;
+  g.add(scarf);
+
+  // Cabeza
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.29, 18, 16), bodyMat);
+  head.scale.set(1.08, 0.96, 0.98);
+  head.position.y = 1.08;
+  head.castShadow = true;
+  g.add(head);
+
+  // Ojos y mofletes
+  [-0.11, 0.11].forEach(sx => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), eyeMat);
+    eye.position.set(sx, 1.10, 0.25);
+    g.add(eye);
+    const blush = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), blushMat);
+    blush.scale.set(1.2, 0.65, 0.4);
+    blush.position.set(sx * 1.55, 1.03, 0.23);
+    g.add(blush);
+  });
+
+  // Orejas según especie
+  const style = customerDef?.earStyle || 'round';
+  [-1, 1].forEach(side => {
+    let ear;
+    if (style === 'tall') {
+      ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.22, 6, 10), bodyMat);
+      ear.position.set(side * 0.14, 1.44, -0.02);
+      ear.rotation.z = -side * 0.15;
+    } else if (style === 'floppy') {
+      ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.18, 6, 10), bodyMat);
+      ear.position.set(side * 0.30, 1.05, 0);
+      ear.rotation.z = side * 0.35;
+    } else if (style === 'pointy') {
+      ear = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.20, 10), bodyMat);
+      ear.position.set(side * 0.18, 1.36, 0);
+      ear.rotation.z = -side * 0.22;
+    } else if (style === 'frog') {
+      ear = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 12), bodyMat);
+      ear.position.set(side * 0.16, 1.34, 0.05);
+    } else {
+      const r = style === 'biground' ? 0.13 : 0.095;
+      ear = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 12), bodyMat);
+      ear.position.set(side * 0.22, 1.32, 0);
+    }
+    ear.castShadow = true;
+    g.add(ear);
+  });
+
+  // Patitas apoyadas hacia la mesa
+  [-0.18, 0.18].forEach(sx => {
+    const paw = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), bodyMat);
+    paw.position.set(sx, 0.72, 0.24);
+    g.add(paw);
+  });
+
+  // Indicador flotante de pedido (signo de exclamación dorado sobre la cabeza)
+  const badge = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshToonMaterial({ color: 0xffc83d }));
+  badge.position.y = 1.72;
+  badge.name = 'orderBadge';
+  g.add(badge);
+
+  return g;
+}

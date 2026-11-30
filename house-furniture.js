@@ -20,11 +20,25 @@ export const HOUSE_ROOMS_CATALOG = [
     name: 'Cocina Dulce',
     shortName: 'Cocina',
     icon: '🍳',
-    desc: 'Espacio ideal para montar fogones, nevera, encimeras y comedor.',
+    desc: 'Espacio ideal para montar fogones, nevera, encimeras y preparar recetas.',
     cost: 25000,
     currency: 'puddings',
     defaultWall: 'wall_matcha',
     defaultFloor: 'floor_checker',
+    defaultWin: 'win_sunny'
+  },
+  {
+    id: 'dining',
+    name: 'Comedor Cafetería',
+    shortName: 'Comedor',
+    icon: '🍽️',
+    desc: 'Sala anexa a la Cocina para recibir clientes y servir pedidos. Incluye 1 mesa (ampliable hasta 4 mesas).',
+    cost: 40000,
+    currency: 'puddings',
+    requiresRoom: 'kitchen',
+    limitedDiningRoom: true,
+    defaultWall: 'wall_cream',
+    defaultFloor: 'floor_oak',
     defaultWin: 'win_sunny'
   },
   {

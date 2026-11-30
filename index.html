@@ -507,8 +507,9 @@
       <div class="pointer-events-auto flex flex-col items-end gap-1.5">
         <div class="flex items-center flex-wrap justify-end gap-1 sm:gap-1.5">
           <!-- Botón Menú de Cocina / Recetas 3D -->
-          <button id="btn-kitchen" class="tama-btn bg-[#FFF4E8] border-[#F0C8A0] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Menú de Cocina: desbloquea y cocina recetas 3D con efectos especiales" aria-label="Cocina">
+          <button id="btn-kitchen" class="tama-btn bg-[#FFF4E8] border-[#F0C8A0] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Menú de Cocina: desbloquea y cocina recetas 3D con efectos especiales" aria-label="Cocina">
             🍰
+            <span id="kitchen-order-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#FF5A5F] to-[#D92D42] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm animate-bounce">!</span>
           </button>
 
           <!-- Botón Modo Foto / Estudio Kawaii -->
@@ -976,8 +977,9 @@
     </div>
   </div>
 
-  <!-- Selector rápido de Estancias de la Casa (Salón, Cocina, Dormitorio, Baño, Terraza) -->
-  <div id="room-switcher-bar" class="fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-20 max-w-[95vw] pointer-events-auto">
+  <!-- Selector rápido de Estancias de la Casa (Salón, Cocina, Comedor, Dormitorio, Baño, Terraza) -->
+  <div id="room-switcher-bar" class="fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-20 max-w-[95vw] pointer-events-auto flex flex-col items-center gap-1.5">
+    <div id="dining-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#E8C07A] bg-[#FFFDF5]/95"></div>
     <div id="room-switcher-pills" class="cozy-panel rounded-full px-2 py-1 flex items-center gap-1 overflow-x-auto cozy-scroll shadow-md"></div>
   </div>
 
@@ -1086,6 +1088,7 @@
         <button id="btn-close-kitchen" class="w-8 h-8 rounded-full bg-[#F3E2C6] hover:bg-[#E8CFA8] text-[#4A2618] font-bold flex items-center justify-center">✕</button>
       </div>
       <div id="kitchen-status-banner" class="rounded-2xl border-2 p-2.5 text-xs font-bold flex items-center justify-between gap-2"></div>
+      <div id="kitchen-orders-panel" class="space-y-2"></div>
       <div id="kitchen-recipes-list" class="space-y-2"></div>
     </div>
   </div>
@@ -1177,7 +1180,7 @@
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
     import { HOUSE_ROOMS_CATALOG, ROOM_EXPANSION_TIERS, BUILDER_FURNITURE_CATALOG, createBuilderFurnitureMesh } from './house-furniture.js';
-    import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas } from './kitchen-photo.js';
+    import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas, MAX_DINING_TABLES, DINING_TABLES_CONFIG, CAFE_CUSTOMERS_CATALOG, calculateCafeOrderReward, createDiningTableMesh, createCustomerMesh } from './kitchen-photo.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -4096,17 +4099,22 @@
         house: {
           currentRoom: 'main',
           unlockedRooms: ['main'],
-          roomSizes: { main: 1, kitchen: 1, bedroom: 1, bathroom: 1, garden: 1 },
+          roomSizes: { main: 1, kitchen: 1, dining: 1, bedroom: 1, bathroom: 1, garden: 1 },
           roomThemes: {},
           furnitureInventory: { bed_classic: 1 },
           placedBuilderItems: [
             { uid: 'bed_init', itemId: 'bed_classic', room: 'main', x: -1.75, z: -0.82, ry: 0 }
           ],
           storedClassicIds: [],
-          classicItemRooms: {}
+          classicItemRooms: {},
+          diningOpen: true,
+          diningTables: 1
         },
         cooking: {
-          unlockedRecipes: ['recipe_flan']
+          unlockedRecipes: ['recipe_flan'],
+          ordersServed: 0,
+          ordersMissed: 0,
+          serviceStreak: 0
         },
         photo: {
           ownedPoses: ['pose_normal', 'pose_wave'],
@@ -9497,8 +9505,11 @@
         state.house.currentRoom = 'main';
       }
       if (!state.house.roomSizes || typeof state.house.roomSizes !== 'object') {
-        state.house.roomSizes = { main: 1, kitchen: 1, bedroom: 1, bathroom: 1, garden: 1 };
+        state.house.roomSizes = { main: 1, kitchen: 1, dining: 1, bedroom: 1, bathroom: 1, garden: 1 };
       }
+      if (!state.house.roomSizes.dining) state.house.roomSizes.dining = 1;
+      if (typeof state.house.diningOpen !== 'boolean') state.house.diningOpen = true;
+      state.house.diningTables = Math.max(1, Math.min(MAX_DINING_TABLES, Math.floor(Number(state.house.diningTables) || 1)));
       if (!state.house.roomThemes || typeof state.house.roomThemes !== 'object') {
         state.house.roomThemes = {};
       }
@@ -9584,6 +9595,7 @@
       });
 
       syncBuilderFurnitureVisual();
+      if (typeof syncDiningRoomVisual === 'function') syncDiningRoomVisual();
       if (typeof syncTabletopHeights === 'function') syncTabletopHeights();
     }
 
@@ -11035,10 +11047,14 @@
             ? 'bg-[#4A2618] text-[#FFFDF5] shadow-sm'
             : 'bg-[#FFF5DF] hover:bg-[#F5E3BE] text-[#6E3B23]'
         }`;
-        btn.innerHTML = `<span>${rm.icon}</span><span>${rm.shortName}</span>`;
+        const orderPill = (rm.id === 'dining' && typeof cafeOrders !== 'undefined' && cafeOrders.length > 0)
+          ? `<span class="px-1.5 py-0.2 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold">🛎️ ${cafeOrders.length}</span>`
+          : '';
+        btn.innerHTML = `<span>${rm.icon}</span><span>${rm.shortName}</span>${orderPill}`;
         btn.addEventListener('click', () => switchHouseRoom(rm.id));
         elRoomSwitcherPills.appendChild(btn);
       });
+      if (typeof renderDiningStatusBar === 'function') renderDiningStatusBar();
 
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
@@ -11097,6 +11113,10 @@
       const ownedQty = Math.max(0, Math.floor(Number(state.house.furnitureInventory[itemId]) || 0));
       if (ownedQty <= 0) return false;
       const curRoom = getCurrentRoomId();
+      if (curRoom === 'dining') {
+        showToast('🍽️', 'Comedor de diseño limitado', 'En el Comedor solo puedes añadir mesas de cafetería (máx. 4).');
+        return false;
+      }
       if (def.uniqueGroup !== 'bed' && ownedQty - getPlacedCountForBuilderItem(itemId) <= 0) return false;
 
       // Si es una cama de Pompompurin (uniqueGroup === 'bed'), reemplazamos la cama activa para que solo haya 1 en toda la casa
@@ -11146,6 +11166,10 @@
     function placeClassicFurnitureInCurrentRoom(classicKey) {
       ensureHouseDefaults();
       const curRoom = getCurrentRoomId();
+      if (curRoom === 'dining') {
+        showToast('🍽️', 'Comedor de diseño limitado', 'En el Comedor solo puedes añadir mesas de cafetería (máx. 4).');
+        return;
+      }
       if (!state.house.storedClassicIds.includes(classicKey)) return; // colocado en otra sala: no está guardado
       state.house.storedClassicIds = state.house.storedClassicIds.filter(id => id !== classicKey);
       state.house.classicItemRooms[classicKey] = curRoom;
@@ -11237,6 +11261,36 @@
 
       if (!elEditorWarehouseStrip) return;
       elEditorWarehouseStrip.innerHTML = '';
+
+      if (curRoom === 'dining') {
+        if (elEditorWarehouseTitle) elEditorWarehouseTitle.textContent = `🍽️ Mesas del Comedor (${state.house.diningTables}/${MAX_DINING_TABLES})`;
+        if (elEditorWarehouseFilters) elEditorWarehouseFilters.innerHTML = '';
+        if (elEditorSheetChevron) elEditorSheetChevron.textContent = '🍽️ Disposición limitada: solo mesas de clientes';
+        elEditorWarehouseStrip.className = 'flex items-center flex-wrap gap-2 pb-0.5 min-h-[44px]';
+        const nextTbl = DINING_TABLES_CONFIG[state.house.diningTables];
+        const canBuyTbl = nextTbl && (state.debugInfinite || state.puddings >= nextTbl.cost);
+        const isOpen = state.house.diningOpen !== false;
+        const wrap = document.createElement('div');
+        wrap.className = 'w-full flex items-center justify-between flex-wrap gap-2 bg-[#FFFDF7] border-2 border-[#EBD3AE] rounded-2xl px-3 py-2';
+        wrap.innerHTML = `
+          <div class="text-[11px] font-bold text-[#6E3B23] leading-snug">
+            <div><b>🪑 Capacidad:</b> ${state.house.diningTables} / ${MAX_DINING_TABLES} mesas (${state.house.diningTables} clientes a la vez)</div>
+            <div class="text-[10px] text-[#8D5B3C]">El Comedor usa disposición fija para que los clientes puedan sentarse y pedir platos.</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btn-editor-dining-toggle" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] border-2 transition ${isOpen ? 'bg-[#E6FAEA] border-[#6FCF7E] text-[#1F6B2A]' : 'bg-[#FFEAEA] border-[#F09A9A] text-[#9A2222]'}">${isOpen ? '🟢 Abierto' : '🔴 Cerrado'}</button>
+            ${nextTbl
+              ? `<button type="button" id="btn-editor-buy-table" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] transition ${canBuyTbl ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">+ Mesa ${state.house.diningTables + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`
+              : `<span class="px-2.5 py-1.5 rounded-xl bg-[#FFE78A] text-[#5C310C] font-display font-bold text-[11px]">✨ Máx. mesas (4/4)</span>`
+            }
+          </div>`;
+        elEditorWarehouseStrip.appendChild(wrap);
+        const btT = wrap.querySelector('#btn-editor-dining-toggle');
+        if (btT) btT.addEventListener('click', () => toggleDiningOpen());
+        const btB = wrap.querySelector('#btn-editor-buy-table');
+        if (btB) btB.addEventListener('click', () => buyNextDiningTable());
+        return;
+      }
 
       const roomNameOf = id => { const r = HOUSE_ROOMS_CATALOG.find(x => x.id === id); return r ? `${r.icon} ${r.shortName}` : id; };
       const catToRoom = c => ({ living: 'main', kitchen: 'kitchen', bedroom: 'bedroom', beds: 'bedroom', bathroom: 'bathroom', garden: 'garden' }[c] || 'main');
@@ -11955,13 +12009,18 @@
               furnitureInventory: cleanInv,
               placedBuilderItems: cleanPlaced,
               storedClassicIds: Array.isArray(h.storedClassicIds) ? [...new Set(h.storedClassicIds.map(String))] : [],
-              classicItemRooms: cleanClassicRooms
+              classicItemRooms: cleanClassicRooms,
+              diningOpen: h.diningOpen !== false,
+              diningTables: Math.max(1, Math.min(MAX_DINING_TABLES, Math.floor(Number(h.diningTables) || 1)))
             };
           })(),
           cooking: {
             unlockedRecipes: Array.isArray(state.cooking?.unlockedRecipes)
               ? [...new Set(['recipe_flan', ...state.cooking.unlockedRecipes.map(String)])]
-              : ['recipe_flan']
+              : ['recipe_flan'],
+            ordersServed: Math.max(0, Math.floor(Number(state.cooking?.ordersServed) || 0)),
+            ordersMissed: Math.max(0, Math.floor(Number(state.cooking?.ordersMissed) || 0)),
+            serviceStreak: Math.max(0, Math.floor(Number(state.cooking?.serviceStreak) || 0))
           },
           photo: {
             ownedPoses: Array.isArray(state.photo?.ownedPoses)
@@ -12354,14 +12413,16 @@
       const restoredHouse = srcHouse ? {
         currentRoom: typeof srcHouse.currentRoom === 'string' ? srcHouse.currentRoom : 'main',
         unlockedRooms: Array.isArray(srcHouse.unlockedRooms) ? [...new Set(['main', ...srcHouse.unlockedRooms.map(String)])] : ['main'],
-        roomSizes: (srcHouse.roomSizes && typeof srcHouse.roomSizes === 'object') ? { main: 1, kitchen: 1, bedroom: 1, bathroom: 1, garden: 1, ...srcHouse.roomSizes } : { main: 1, kitchen: 1, bedroom: 1, bathroom: 1, garden: 1 },
+        roomSizes: (srcHouse.roomSizes && typeof srcHouse.roomSizes === 'object') ? { main: 1, kitchen: 1, dining: 1, bedroom: 1, bathroom: 1, garden: 1, ...srcHouse.roomSizes } : { main: 1, kitchen: 1, dining: 1, bedroom: 1, bathroom: 1, garden: 1 },
         roomThemes: (srcHouse.roomThemes && typeof srcHouse.roomThemes === 'object') ? { ...srcHouse.roomThemes } : {},
         furnitureInventory: (srcHouse.furnitureInventory && typeof srcHouse.furnitureInventory === 'object') ? { bed_classic: 1, ...srcHouse.furnitureInventory } : { bed_classic: 1 },
         placedBuilderItems: Array.isArray(srcHouse.placedBuilderItems)
           ? srcHouse.placedBuilderItems.filter(p => p && p.uid && p.itemId).map(p => ({ ...p }))
           : [{ uid: 'bed_init', itemId: 'bed_classic', room: 'main', ...legacyBedPos }],
         storedClassicIds: Array.isArray(srcHouse.storedClassicIds) ? [...new Set(srcHouse.storedClassicIds.map(String))] : [],
-        classicItemRooms: (srcHouse.classicItemRooms && typeof srcHouse.classicItemRooms === 'object') ? { ...srcHouse.classicItemRooms } : {}
+        classicItemRooms: (srcHouse.classicItemRooms && typeof srcHouse.classicItemRooms === 'object') ? { ...srcHouse.classicItemRooms } : {},
+        diningOpen: srcHouse.diningOpen !== false,
+        diningTables: Math.max(1, Math.min(MAX_DINING_TABLES, Math.floor(Number(srcHouse.diningTables) || 1)))
       } : {
         ...defaults.house,
         placedBuilderItems: [{ uid: 'bed_init', itemId: 'bed_classic', room: 'main', ...legacyBedPos }]
@@ -12384,7 +12445,10 @@
         cooking: {
           unlockedRecipes: Array.isArray(rawExtras.cooking?.unlockedRecipes)
             ? [...new Set(['recipe_flan', ...rawExtras.cooking.unlockedRecipes.map(String)])]
-            : ['recipe_flan']
+            : ['recipe_flan'],
+          ordersServed: Math.max(0, Math.floor(Number(rawExtras.cooking?.ordersServed) || 0)),
+          ordersMissed: Math.max(0, Math.floor(Number(rawExtras.cooking?.ordersMissed) || 0)),
+          serviceStreak: Math.max(0, Math.floor(Number(rawExtras.cooking?.serviceStreak) || 0))
         },
         photo: {
           ownedPoses: Array.isArray(rawExtras.photo?.ownedPoses)
@@ -13026,15 +13090,37 @@
                   ? `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#FFE57F] text-[#4A2618] border border-[#DFB03B] font-display font-bold text-xs">Aquí ✨</span>`
                   : unlocked
                     ? `<button data-visit-room="${rm.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">Ir →</button>`
-                    : `<button data-buy-house-room="${rm.id}" data-cost="${rm.cost}" data-currency="${rm.currency}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
-                        afford
-                          ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')
-                          : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
-                      }">${formatNum(rm.cost)} ${isGold ? '🌟' : '🍮'}</button>`
+                    : (rm.requiresRoom && !state.house.unlockedRooms.includes(rm.requiresRoom))
+                      ? `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] font-display font-bold text-[10px] text-center">🔒 Requiere<br>🍳 Cocina</span>`
+                      : `<button data-buy-house-room="${rm.id}" data-cost="${rm.cost}" data-currency="${rm.currency}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
+                          afford
+                            ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')
+                            : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+                        }">${formatNum(rm.cost)} ${isGold ? '🌟' : '🍮'}</button>`
               }
             `;
             elShopList.appendChild(card);
           });
+          if (state.house.unlockedRooms.includes('dining')) {
+            const nextTbl = DINING_TABLES_CONFIG[state.house.diningTables];
+            const canBuyTbl = nextTbl && (state.debugInfinite || state.puddings >= nextTbl.cost);
+            const isOpen = state.house.diningOpen !== false;
+            const dCard = document.createElement('div');
+            dCard.className = 'rounded-2xl border-2 border-[#E8C07A] bg-[#FFF9E8] p-3 flex items-center justify-between flex-wrap gap-2';
+            dCard.innerHTML = `
+              <div class="text-xs font-bold text-[#4A2618]">
+                <div>🍽️ <b>Gestión del Comedor</b> • ${state.house.diningTables}/${MAX_DINING_TABLES} mesas</div>
+                <div class="text-[10px] text-[#8D5B3C]">Abre el Comedor para recibir pedidos de clientes y ganar propinas.</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-toggle-dining="1" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-xs border-2 ${isOpen ? 'bg-[#E6FAEA] border-[#6FCF7E] text-[#1F6B2A]' : 'bg-[#FFEAEA] border-[#F09A9A] text-[#9A2222]'}">${isOpen ? '🟢 Abierto' : '🔴 Cerrado'}</button>
+                ${nextTbl
+                  ? `<button type="button" data-buy-dining-table="1" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-xs ${canBuyTbl ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">+ Mesa ${state.house.diningTables + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`
+                  : `<span class="px-2 py-1.5 rounded-xl bg-[#FFE78A] text-[#5C310C] font-display font-bold text-[11px]">✨ Máx. 4/4</span>`
+                }
+              </div>`;
+            elShopList.appendChild(dCard);
+          }
           return;
         }
 
@@ -13461,9 +13547,19 @@
         renderShop();
         saveGame();
         updateHUD();
+      } else if (btn.dataset.toggleDining) {
+        toggleDiningOpen();
+        renderShop();
+      } else if (btn.dataset.buyDiningTable) {
+        buyNextDiningTable();
+        renderShop();
       } else if (btn.dataset.buyHouseRoom) {
         const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === btn.dataset.buyHouseRoom);
         if (!rm || state.house.unlockedRooms.includes(rm.id) || !canAffordItem(rm)) return;
+        if (rm.requiresRoom && !state.house.unlockedRooms.includes(rm.requiresRoom)) {
+          showToast('🔒', 'Sala bloqueada', 'Primero debes desbloquear la Cocina Dulce 🍳.');
+          return;
+        }
         if (!state.debugInfinite) {
           if (rm.currency === 'golden') state.goldenCurrency -= rm.cost;
           else state.puddings -= rm.cost;
@@ -15359,11 +15455,32 @@
     // === SISTEMA DE COCINA / MENÚ DE COMIDAS (🍰 REQUIERE COCINA DULCE 🍳) ===
     const elKitchenModal = document.getElementById('kitchen-modal');
     const elKitchenStatusBanner = document.getElementById('kitchen-status-banner');
+    const elKitchenOrdersPanel = document.getElementById('kitchen-orders-panel');
     const elKitchenRecipesList = document.getElementById('kitchen-recipes-list');
+    const elKitchenOrderBadge = document.getElementById('kitchen-order-badge');
+    const elDiningStatusBar = document.getElementById('dining-status-bar');
+
+    // === COMEDOR DE LA CAFETERÍA Y EVENTOS DE CLIENTES / PEDIDOS ===
+    const diningRoomGroup = new THREE.Group();
+    diningRoomGroup.visible = false;
+    scene.add(diningRoomGroup);
+
+    let cafeOrders = [];
+    let cafeOrderSpawnTimer = 9;
+    let cafeOrderUiAccum = 0;
+    let cafeOrderNextId = 1;
+    let diningCustomerMeshes = [];
+
+    function formatOrderTime(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
 
     function ensureCookingDefaults() {
       if (!state.cooking || typeof state.cooking !== 'object') {
-        state.cooking = { unlockedRecipes: ['recipe_flan'] };
+        state.cooking = { unlockedRecipes: ['recipe_flan'], ordersServed: 0, ordersMissed: 0, serviceStreak: 0 };
       }
       if (!Array.isArray(state.cooking.unlockedRecipes)) {
         state.cooking.unlockedRecipes = ['recipe_flan'];
@@ -15371,12 +15488,275 @@
       if (!state.cooking.unlockedRecipes.includes('recipe_flan')) {
         state.cooking.unlockedRecipes.unshift('recipe_flan');
       }
+      state.cooking.ordersServed = Math.max(0, Math.floor(Number(state.cooking.ordersServed) || 0));
+      state.cooking.ordersMissed = Math.max(0, Math.floor(Number(state.cooking.ordersMissed) || 0));
+      state.cooking.serviceStreak = Math.max(0, Math.floor(Number(state.cooking.serviceStreak) || 0));
+    }
+
+    function updateKitchenOrderBadge() {
+      if (!elKitchenOrderBadge) return;
+      const count = cafeOrders.length;
+      elKitchenOrderBadge.classList.toggle('hidden', count <= 0);
+      elKitchenOrderBadge.textContent = '!';
+      if (elBtnKitchen) {
+        elBtnKitchen.title = count > 0
+          ? `¡${count} pedido${count > 1 ? 's' : ''} de cliente${count > 1 ? 's' : ''} esperando en el Comedor!`
+          : 'Menú de Cocina: desbloquea y cocina recetas 3D con efectos especiales';
+      }
+    }
+
+    function syncDiningRoomVisual() {
+      ensureHouseDefaults();
+      const inDining = getCurrentRoomId() === 'dining';
+      diningRoomGroup.visible = inDining;
+      while (diningRoomGroup.children.length > 0) {
+        diningRoomGroup.remove(diningRoomGroup.children[0]);
+      }
+      diningCustomerMeshes = [];
+      if (!inDining) return;
+
+      const tableCount = Math.max(1, Math.min(MAX_DINING_TABLES, state.house.diningTables || 1));
+      for (let i = 0; i < tableCount; i++) {
+        const cfg = DINING_TABLES_CONFIG[i];
+        if (!cfg) continue;
+        const tbl = createDiningTableMesh(THREE, cfg);
+        tbl.position.set(cfg.x, 0, cfg.z);
+        tbl.rotation.y = cfg.rotY || 0;
+        diningRoomGroup.add(tbl);
+
+        const order = cafeOrders.find(o => o.tableIndex === i);
+        if (order) {
+          const custMesh = createCustomerMesh(THREE, order.customer);
+          custMesh.position.set(0, 0, -0.78);
+          tbl.add(custMesh);
+          diningCustomerMeshes.push({ mesh: custMesh, phase: i * 1.4 });
+        }
+      }
+    }
+
+    function renderDiningStatusBar() {
+      if (!elDiningStatusBar) return;
+      ensureHouseDefaults();
+      const inDining = getCurrentRoomId() === 'dining' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
+      elDiningStatusBar.classList.toggle('hidden', !inDining);
+      if (!inDining) return;
+
+      const isOpen = state.house.diningOpen !== false;
+      const tblCount = state.house.diningTables || 1;
+      const nextTbl = DINING_TABLES_CONFIG[tblCount];
+      const canBuyTbl = nextTbl && (state.debugInfinite || state.puddings >= nextTbl.cost);
+
+      elDiningStatusBar.innerHTML = `
+        <button type="button" id="btn-bar-dining-toggle" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] border-2 transition ${isOpen ? 'bg-[#E6FAEA] border-[#6FCF7E] text-[#1F6B2A]' : 'bg-[#FFEAEA] border-[#F09A9A] text-[#9A2222]'}">${isOpen ? '🟢 Comedor Abierto' : '🔴 Comedor Cerrado'}</button>
+        <span class="text-[11px] font-extrabold text-[#5C3419]">🪑 ${tblCount}/${MAX_DINING_TABLES} mesas • 👥 ${cafeOrders.length}/${tblCount}</span>
+        ${nextTbl
+          ? `<button type="button" id="btn-bar-buy-table" class="px-2 py-1 rounded-full font-display font-bold text-[10px] transition ${canBuyTbl ? 'bg-[#FFE58A] hover:bg-[#FFD85C] text-[#4A2618] border border-[#D99B16]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+ Mesa ${tblCount + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`
+          : `<span class="px-2 py-0.5 rounded-full bg-[#FFE78A] text-[#5C310C] text-[10px] font-extrabold">✨ Máx. mesas</span>`
+        }
+        ${cafeOrders.length > 0 ? `<button type="button" id="btn-bar-open-orders" class="px-2.5 py-1 rounded-full bg-[#FF5A5F] hover:bg-[#E54349] text-white font-display font-bold text-[10px] shadow-sm">🛎️ Pedidos (${cafeOrders.length})</button>` : ''}
+      `;
+      const btT = document.getElementById('btn-bar-dining-toggle');
+      if (btT) btT.addEventListener('click', () => toggleDiningOpen());
+      const btB = document.getElementById('btn-bar-buy-table');
+      if (btB) btB.addEventListener('click', () => buyNextDiningTable());
+      const btO = document.getElementById('btn-bar-open-orders');
+      if (btO) btO.addEventListener('click', () => {
+        audio.playUiClick();
+        renderKitchenModal();
+        if (elKitchenModal) elKitchenModal.classList.remove('hidden');
+      });
+    }
+
+    function toggleDiningOpen() {
+      ensureHouseDefaults();
+      state.house.diningOpen = !state.house.diningOpen;
+      if (state.house.diningOpen) {
+        cafeOrderSpawnTimer = Math.min(cafeOrderSpawnTimer, 7);
+        showToast('🟢', '¡Comedor Abierto!', 'Los clientes empezarán a llegar y pedir recetas de tu menú.');
+      } else {
+        showToast('🔴', 'Comedor Cerrado', 'No llegarán nuevos clientes hasta que vuelvas a abrir.');
+      }
+      audio.playUiClick();
+      renderDiningStatusBar();
+      if (arrangeMode) renderEditorUI();
+      if (elKitchenModal && !elKitchenModal.classList.contains('hidden')) renderKitchenModal();
+      saveGame();
+    }
+
+    function buyNextDiningTable() {
+      ensureHouseDefaults();
+      const nextTbl = DINING_TABLES_CONFIG[state.house.diningTables];
+      if (!nextTbl) return false;
+      if (!state.debugInfinite && state.puddings < nextTbl.cost) {
+        showToast('🍮', 'Faltan pudines', `Necesitas ${formatNum(nextTbl.cost)} 🍮 para comprar la ${nextTbl.name}.`);
+        return false;
+      }
+      if (!state.debugInfinite) state.puddings -= nextTbl.cost;
+      state.house.diningTables = Math.min(MAX_DINING_TABLES, state.house.diningTables + 1);
+      audio.playBuy();
+      triggerPurinJoyHop(1.0);
+      showToast('🪑', `¡${nextTbl.name} instalada!`, `Ahora puedes atender hasta ${state.house.diningTables} clientes simultáneos.`);
+      syncDiningRoomVisual();
+      renderDiningStatusBar();
+      if (arrangeMode) renderEditorUI();
+      if (elKitchenModal && !elKitchenModal.classList.contains('hidden')) renderKitchenModal();
+      updateHUD();
+      saveGame();
+      return true;
+    }
+
+    function spawnCafeOrder() {
+      ensureHouseDefaults();
+      ensureCookingDefaults();
+      if (!state.house.unlockedRooms.includes('kitchen') || !state.house.unlockedRooms.includes('dining')) return null;
+      if (state.house.diningOpen === false) return null;
+      const maxTables = state.house.diningTables || 1;
+      if (cafeOrders.length >= maxTables) return null;
+
+      const usedTables = new Set(cafeOrders.map(o => o.tableIndex));
+      const freeTables = [];
+      for (let i = 0; i < maxTables; i++) {
+        if (!usedTables.has(i)) freeTables.push(i);
+      }
+      if (!freeTables.length) return null;
+
+      const unlockedIds = state.cooking.unlockedRecipes.filter(id => RECIPES_CATALOG.some(r => r.id === id));
+      if (!unlockedIds.length) return null;
+
+      const usedCust = new Set(cafeOrders.map(o => o.customer.id));
+      const availCust = CAFE_CUSTOMERS_CATALOG.filter(c => !usedCust.has(c.id));
+      const custPool = availCust.length ? availCust : CAFE_CUSTOMERS_CATALOG;
+      const customer = custPool[Math.floor(Math.random() * custPool.length)];
+      const recipeId = unlockedIds[Math.floor(Math.random() * unlockedIds.length)];
+      const recipe = RECIPES_CATALOG.find(r => r.id === recipeId) || RECIPES_CATALOG[0];
+      const tableIndex = freeTables[Math.floor(Math.random() * freeTables.length)];
+      const maxTime = 115 + ((recipe.difficulty || 1) - 1) * 15;
+
+      const order = {
+        id: `ord_${Date.now()}_${cafeOrderNextId++}`,
+        tableIndex,
+        customer,
+        recipeId: recipe.id,
+        timeLeft: maxTime,
+        maxTime
+      };
+      cafeOrders.push(order);
+      updateKitchenOrderBadge();
+      syncDiningRoomVisual();
+      renderRoomSwitcherBar();
+      if (elKitchenModal && !elKitchenModal.classList.contains('hidden')) renderKitchenModal();
+      showToast('🛎️', `¡${customer.icon} ${customer.name} pide ${recipe.name}!`, `Mesa ${tableIndex + 1} • Abre 🍰 Cocina para servir el pedido antes de ${formatOrderTime(maxTime)}.`);
+      return order;
+    }
+
+    function updateCafeOrders(dt) {
+      // Animación sutil de clientes sentados en 3D (corre en el bucle de render)
+      if (diningRoomGroup.visible && diningCustomerMeshes.length) {
+        diningCustomerMeshes.forEach(entry => {
+          entry.mesh.position.y = Math.sin(elapsed * 2.6 + entry.phase) * 0.025;
+          const badge = entry.mesh.getObjectByName('orderBadge');
+          if (badge) {
+            badge.rotation.y += dt * 2.2;
+            badge.position.y = 1.72 + Math.sin(elapsed * 4 + entry.phase) * 0.05;
+          }
+        });
+      }
+    }
+
+    function tickCafeOrders(sec = 1) {
+      ensureHouseDefaults();
+      const diningReady = state.house.unlockedRooms.includes('kitchen') && state.house.unlockedRooms.includes('dining');
+      if (!diningReady) return;
+
+      // Temporizador de pedidos activos en tiempo real (pausa el pedido que se está cocinando)
+      let expiredAny = false;
+      for (let i = cafeOrders.length - 1; i >= 0; i--) {
+        const o = cafeOrders[i];
+        if (cookMg.active && cookMg.serveOrderId === o.id) continue;
+        o.timeLeft -= sec;
+        if (o.timeLeft <= 0) {
+          const r = RECIPES_CATALOG.find(x => x.id === o.recipeId);
+          cafeOrders.splice(i, 1);
+          ensureCookingDefaults();
+          state.cooking.ordersMissed++;
+          state.cooking.serviceStreak = 0;
+          expiredAny = true;
+          showToast('😢', `${o.customer.icon} ${o.customer.name} se marchó...`, `Se acabó el tiempo para su ${r ? r.name : 'pedido'}.`);
+        }
+      }
+      if (expiredAny) {
+        updateKitchenOrderBadge();
+        syncDiningRoomVisual();
+        renderRoomSwitcherBar();
+        if (elKitchenModal && !elKitchenModal.classList.contains('hidden')) renderKitchenModal();
+        saveGame();
+      }
+
+      // Llegada de nuevos clientes si el Comedor está abierto y hay mesas libres
+      if (state.house.diningOpen !== false && cafeOrders.length < (state.house.diningTables || 1)) {
+        cafeOrderSpawnTimer -= sec;
+        if (cafeOrderSpawnTimer <= 0) {
+          spawnCafeOrder();
+          const freeAfter = (state.house.diningTables || 1) - cafeOrders.length;
+          cafeOrderSpawnTimer = freeAfter > 0 ? (18 + Math.random() * 14) : (24 + Math.random() * 14);
+        }
+      }
+
+      // Refrescar contadores en vivo si el modal de cocina está abierto
+      if (cafeOrders.length > 0 && elKitchenModal && !elKitchenModal.classList.contains('hidden')) {
+        cafeOrders.forEach(o => {
+          const pct = Math.max(0, Math.min(100, (o.timeLeft / o.maxTime) * 100));
+          const txt = formatOrderTime(o.timeLeft);
+          elKitchenModal.querySelectorAll(`[data-order-timer="${o.id}"]`).forEach(el => { el.textContent = txt; });
+          elKitchenModal.querySelectorAll(`[data-order-bar="${o.id}"]`).forEach(el => {
+            el.style.width = `${pct}%`;
+            el.className = `h-full rounded-full transition-all duration-300 ${pct > 45 ? 'bg-[#4EB85C]' : (pct > 20 ? 'bg-[#F59E0B]' : 'bg-[#EF4444]')}`;
+          });
+        });
+      }
+    }
+    setInterval(() => { if (!document.hidden) tickCafeOrders(1); }, 1000);
+
+    function completeCafeOrderService(orderId, recipe, quality) {
+      ensureCookingDefaults();
+      const idx = cafeOrders.findIndex(o => o.id === orderId);
+      const order = idx >= 0 ? cafeOrders[idx] : null;
+      if (idx >= 0) cafeOrders.splice(idx, 1);
+
+      const nextStreak = (quality.id === 'burnt') ? 0 : ((state.cooking.serviceStreak || 0) + 1);
+      const reward = calculateCafeOrderReward(recipe, quality, state.cooking.serviceStreak || 0);
+      state.cooking.ordersServed++;
+      state.cooking.serviceStreak = nextStreak;
+
+      addPuddings(reward.puddings);
+      if (reward.diamonds > 0) addDiamondCurrency(reward.diamonds);
+      if (reward.golden > 0) addGoldenCurrency(reward.golden);
+
+      if (quality.id === 'perfect' || quality.id === 'great') audio.playGolden();
+      else audio.playBuy();
+      triggerPurinJoyHop(quality.id === 'perfect' ? 1.4 : 1.0);
+
+      const extrasTxt = [
+        `+${formatNum(reward.puddings)} 🍮`,
+        reward.diamonds > 0 ? `+${reward.diamonds} 💎` : '',
+        reward.golden > 0 ? `+${reward.golden} 🌟` : ''
+      ].filter(Boolean).join(' • ');
+
+      const custLabel = order ? `${order.customer.icon} ${order.customer.name}` : 'el cliente';
+      showToast('🛎️', `¡Pedido servido a ${custLabel}! (${quality.badge})`, `Recompensa: ${extrasTxt}${nextStreak > 1 ? ` • 🔥 Racha x${nextStreak}` : ''}`, true);
+
+      updateKitchenOrderBadge();
+      syncDiningRoomVisual();
+      renderRoomSwitcherBar();
+      updateHUD();
+      saveGame();
     }
 
     function renderKitchenModal() {
       ensureHouseDefaults();
       ensureCookingDefaults();
       const hasKitchenRoom = state.house.unlockedRooms.includes('kitchen');
+      const hasDiningRoom = state.house.unlockedRooms.includes('dining');
       const inKitchen = getCurrentRoomId() === 'kitchen';
 
       if (elKitchenStatusBanner) {
@@ -15415,6 +15795,69 @@
         }
       }
 
+      // Panel de Comedor y Comandas de Clientes
+      if (elKitchenOrdersPanel) {
+        elKitchenOrdersPanel.innerHTML = '';
+        if (hasKitchenRoom && !hasDiningRoom) {
+          elKitchenOrdersPanel.innerHTML = `
+            <div class="rounded-2xl border-2 border-[#E8C07A] bg-[#FFF9E8] p-2.5 flex items-center justify-between gap-2 text-xs font-bold text-[#6E3B23]">
+              <span>🍽️ Desbloquea el <b>Comedor Cafetería</b> para recibir pedidos de clientes y ganar propinas 🍮💎.</span>
+              <button type="button" id="btn-kitchen-unlock-dining" class="tama-btn tama-btn-gold shrink-0 px-2.5 py-1.5 rounded-xl font-display text-[11px] text-[#4A2618]">Ver Comedor →</button>
+            </div>`;
+          const bUD = document.getElementById('btn-kitchen-unlock-dining');
+          if (bUD) bUD.addEventListener('click', () => {
+            elKitchenModal.classList.add('hidden');
+            openRoomShopFilter('rooms');
+          });
+        } else if (hasKitchenRoom && hasDiningRoom) {
+          const isOpen = state.house.diningOpen !== false;
+          const tblCount = state.house.diningTables || 1;
+          const box = document.createElement('div');
+          box.className = 'rounded-2xl border-2 border-[#E8C07A] bg-[#FFF8E6] p-2.5 flex flex-col gap-2';
+          box.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-1.5">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-[#4A2618]">
+                <span>🛎️ Pedidos del Comedor</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-white border border-[#E6CFA6] text-[10px] text-[#7A4B2A]">🪑 ${cafeOrders.length}/${tblCount}</span>
+                ${state.cooking.serviceStreak > 1 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#FFE49A] text-[#7A4400] text-[10px]">🔥 x${state.cooking.serviceStreak}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" id="btn-kitchen-toggle-dining" class="px-2 py-1 rounded-xl font-display font-bold text-[10px] border-2 ${isOpen ? 'bg-[#E6FAEA] border-[#6FCF7E] text-[#1F6B2A]' : 'bg-[#FFEAEA] border-[#F09A9A] text-[#9A2222]'}">${isOpen ? '🟢 Abierto' : '🔴 Cerrado'}</button>
+                <button type="button" id="btn-kitchen-visit-dining" class="px-2 py-1 rounded-xl bg-white hover:bg-[#FFF0CC] border border-[#E0C390] font-display font-bold text-[10px] text-[#5C3419]">🍽️ Ir al Comedor</button>
+              </div>
+            </div>
+            ${cafeOrders.length === 0
+              ? `<div class="text-[11px] font-bold text-[#8D5B3C]">${isOpen ? '☕ Esperando al próximo cliente... Los pedidos aparecerán aquí y resaltarán su receta abajo.' : '🔒 El Comedor está cerrado. Ábrelo para empezar a recibir clientes.'}</div>`
+              : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  ${cafeOrders.map(o => {
+                    const r = RECIPES_CATALOG.find(x => x.id === o.recipeId);
+                    const pct = Math.max(0, Math.min(100, (o.timeLeft / o.maxTime) * 100));
+                    const barCol = pct > 45 ? 'bg-[#4EB85C]' : (pct > 20 ? 'bg-[#F59E0B]' : 'bg-[#EF4444]');
+                    return `
+                      <div class="rounded-xl bg-white border border-[#EAD2A5] px-2.5 py-1.5 flex flex-col gap-1">
+                        <div class="flex items-center justify-between gap-1 text-[11px] font-extrabold text-[#4A2618]">
+                          <span class="truncate">${o.customer.icon} ${o.customer.name} <span class="text-[#8D5B3C] font-bold">(M${o.tableIndex + 1})</span></span>
+                          <span class="shrink-0 text-[#B45309]" data-order-timer="${o.id}">⏱️ ${formatOrderTime(o.timeLeft)}</span>
+                        </div>
+                        <div class="text-[11px] font-bold text-[#6E3B23] truncate">Pide: ${r ? `${r.icon} ${r.name}` : o.recipeId}</div>
+                        <div class="w-full h-1.5 rounded-full bg-[#F3E6D1] overflow-hidden">
+                          <div data-order-bar="${o.id}" class="h-full rounded-full transition-all duration-300 ${barCol}" style="width:${pct}%"></div>
+                        </div>
+                      </div>`;
+                  }).join('')}
+                </div>`
+            }`;
+          elKitchenOrdersPanel.appendChild(box);
+          const btDT = document.getElementById('btn-kitchen-toggle-dining');
+          if (btDT) btDT.addEventListener('click', () => toggleDiningOpen());
+          const btDV = document.getElementById('btn-kitchen-visit-dining');
+          if (btDV) btDV.addEventListener('click', () => {
+            elKitchenModal.classList.add('hidden');
+            switchHouseRoom('dining');
+          });
+        }
+      }
+
       if (!elKitchenRecipesList) return;
       elKitchenRecipesList.innerHTML = '';
 
@@ -15425,6 +15868,10 @@
         const canCookCost = state.debugInfinite || (state.puddings >= r.cookCost);
         const kitchenReady = !r.requiresKitchen || hasKitchenRoom;
         const mgCfg = getCookingMinigameConfig(r);
+
+        // Buscar si algún cliente pide esta receta (el más urgente primero)
+        const matchingOrders = cafeOrders.filter(o => o.recipeId === r.id).sort((a, b) => a.timeLeft - b.timeLeft);
+        const urgentOrder = matchingOrders[0] || null;
 
         const effects = [];
         if (r.tummy) effects.push(`🍰 +${r.tummy}%`);
@@ -15441,6 +15888,17 @@
           }">Desbloquear<br><span class="text-[10px]">${formatNum(r.unlockCost)} ${isGoldUnlock ? '🌟' : '🍮'}</span></button>`;
         } else if (!kitchenReady) {
           btnHtml = `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] font-display font-bold text-[10px] text-center">🔒 Requiere<br>Cocina 🍳</span>`;
+        } else if (urgentOrder) {
+          const estPerfect = calculateCafeOrderReward(r, { id: 'perfect' }, state.cooking.serviceStreak || 0);
+          btnHtml = `
+            <div class="shrink-0 flex flex-col gap-1.5">
+              <button type="button" data-serve-order="${urgentOrder.id}" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] leading-tight transition ${
+                canCookCost ? 'bg-gradient-to-b from-[#49C56B] to-[#2B9949] text-white border-2 border-[#1F7A38] shadow-sm active:scale-95' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+              }">🛎️ Servir pedido<br><span class="text-[9px] opacity-95">${r.cookCost > 0 ? `${formatNum(r.cookCost)} 🍮` : 'Gratis'} • hasta ${formatNum(estPerfect.puddings)}🍮</span></button>
+              <button type="button" data-cook-recipe="${r.id}" class="px-2.5 py-1 rounded-xl font-display font-bold text-[10px] transition ${
+                canCookCost ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+              }">🍽️ Para comer</button>
+            </div>`;
         } else {
           btnHtml = `<button type="button" data-cook-recipe="${r.id}" class="shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
             canCookCost ? 'tama-btn tama-btn-gold' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
@@ -15449,15 +15907,21 @@
 
         const card = document.createElement('div');
         card.className = `border-2 rounded-2xl p-3 flex items-center gap-3 shadow-sm ${
-          unlocked
-            ? 'bg-[#FFFDF7] border-[#E8CFA8]'
-            : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF5EB] border-[#E6D7BE]')
+          urgentOrder
+            ? 'bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] border-[#F59E0B] ring-2 ring-[#FBBF24]/50'
+            : (unlocked
+                ? 'bg-[#FFFDF7] border-[#E8CFA8]'
+                : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF5EB] border-[#E6D7BE]'))
         }`;
         card.innerHTML = `
-          <div class="w-12 h-12 rounded-2xl ${isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]'} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0">${r.icon}</div>
+          <div class="w-12 h-12 rounded-2xl ${urgentOrder ? 'bg-[#FFE082]' : (isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0 relative">
+            ${r.icon}
+            ${urgentOrder ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#FF5A5F] text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-white shadow">!</span>` : ''}
+          </div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1">
               <span class="font-display font-bold text-sm text-[#4A2618]">${r.name}</span>
+              ${urgentOrder ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FF5A5F] text-white text-[9px] font-extrabold">🛎️ Pedido de ${urgentOrder.customer.name} (<span data-order-timer="${urgentOrder.id}">${formatOrderTime(urgentOrder.timeLeft)}</span>)</span>` : ''}
               ${isGoldUnlock ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 VIP</span>` : ''}
               <span class="px-1.5 py-0.5 rounded-md bg-[#F6E8CE] text-[#7A4B2A] text-[9px] font-extrabold">${mgCfg.label}</span>
             </div>
@@ -15493,6 +15957,7 @@
       recipe: null,
       cfg: null,
       paidCost: 0,
+      serveOrderId: null,
       stepIdx: 0,
       scores: [],
       cursorPos: 0.12,
@@ -15550,10 +16015,17 @@
         ? cookMg.scores.reduce((a, b) => a + b, 0) / cookMg.scores.length
         : 60;
       const q = evaluateCookingQuality(avg);
-      const estBuff = Math.round((cookMg.recipe.buffMult || 0) * q.buffScale * 100);
-      const estDur = Math.round((cookMg.recipe.buffDuration || 0) * q.durationScale);
       if (elCookMgGradePreview) elCookMgGradePreview.textContent = `Calidad: ${q.badge}`;
-      if (elCookMgBuffPreview) elCookMgBuffPreview.textContent = `Buff: +${estBuff}% (${estDur}s)`;
+      if (cookMg.serveOrderId) {
+        const estRew = calculateCafeOrderReward(cookMg.recipe, q, state.cooking?.serviceStreak || 0);
+        if (elCookMgBuffPreview) {
+          elCookMgBuffPreview.textContent = `Premio: +${formatNum(estRew.puddings)}🍮${estRew.diamonds ? ` +${estRew.diamonds}💎` : ''}${estRew.golden ? ` +${estRew.golden}🌟` : ''}`;
+        }
+      } else {
+        const estBuff = Math.round((cookMg.recipe.buffMult || 0) * q.buffScale * 100);
+        const estDur = Math.round((cookMg.recipe.buffDuration || 0) * q.durationScale);
+        if (elCookMgBuffPreview) elCookMgBuffPreview.textContent = `Buff: +${estBuff}% (${estDur}s)`;
+      }
     }
 
     function cookingMinigameTick(ts) {
@@ -15595,10 +16067,11 @@
       cookMg.recipe = null;
       cookMg.cfg = null;
       cookMg.paidCost = 0;
+      cookMg.serveOrderId = null;
       if (elCookMgModal) elCookMgModal.classList.add('hidden');
     }
 
-    function startCookingMinigame(recipe, paidCost = 0) {
+    function startCookingMinigame(recipe, paidCost = 0, serveOrderId = null) {
       if (cookMg.active) stopCookingMinigame(true);
       const cfg = getCookingMinigameConfig(recipe);
       cookMg.active = true;
@@ -15606,6 +16079,7 @@
       cookMg.recipe = recipe;
       cookMg.cfg = cfg;
       cookMg.paidCost = paidCost;
+      cookMg.serveOrderId = serveOrderId;
       cookMg.stepIdx = 0;
       cookMg.scores = [];
       cookMg.cursorPos = 0.08;
@@ -15615,7 +16089,8 @@
       cookMg.targetCenter = cfg.movingTarget ? (0.28 + Math.random() * 0.44) : 0.5;
 
       if (elCookMgIcon) elCookMgIcon.textContent = recipe.icon;
-      if (elCookMgTitle) elCookMgTitle.textContent = recipe.name;
+      const srvOrder = serveOrderId ? cafeOrders.find(o => o.id === serveOrderId) : null;
+      if (elCookMgTitle) elCookMgTitle.textContent = srvOrder ? `🛎️ Para ${srvOrder.customer.name}: ${recipe.name}` : recipe.name;
       if (elCookMgDiff) elCookMgDiff.textContent = cfg.label;
       if (elCookMgFeedback) {
         elCookMgFeedback.textContent = '¡Para en la zona dorada!';
@@ -15668,6 +16143,7 @@
         const avgScore = cookMg.scores.reduce((a, b) => a + b, 0) / cookMg.scores.length;
         const quality = evaluateCookingQuality(avgScore);
         const finishedRecipe = cookMg.recipe;
+        const finishedOrderId = cookMg.serveOrderId;
         updateCookingMinigameHUD();
         if (elCookMgFeedback) {
           elCookMgFeedback.textContent = `${quality.badge}`;
@@ -15676,11 +16152,15 @@
 
         setTimeout(() => {
           stopCookingMinigame(false);
-          // Garantizar que el jugador está en la Cocina Dulce al servir el plato
-          if (state.house.unlockedRooms.includes('kitchen') && getCurrentRoomId() !== 'kitchen') {
-            switchHouseRoom('kitchen');
+          if (finishedOrderId) {
+            completeCafeOrderService(finishedOrderId, finishedRecipe, quality);
+          } else {
+            // Garantizar que el jugador está en la Cocina Dulce al servir el plato
+            if (state.house.unlockedRooms.includes('kitchen') && getCurrentRoomId() !== 'kitchen') {
+              switchHouseRoom('kitchen');
+            }
+            feedPurin(finishedRecipe.id, { cookQuality: quality });
           }
-          feedPurin(finishedRecipe.id, { cookQuality: quality });
         }, 420);
       } else {
         if (cookMg.cfg.movingTarget) {
@@ -15729,6 +16209,30 @@
           renderKitchenModal();
           updateHUD();
           saveGame();
+        } else if (btn.dataset.serveOrder) {
+          const order = cafeOrders.find(o => o.id === btn.dataset.serveOrder);
+          if (!order) {
+            showToast('😢', 'Pedido expirado', 'El cliente ya se había marchado.');
+            renderKitchenModal();
+            return;
+          }
+          const r = RECIPES_CATALOG.find(x => x.id === order.recipeId);
+          if (!r || !state.cooking.unlockedRecipes.includes(r.id)) return;
+          if (!state.house.unlockedRooms.includes('kitchen')) {
+            showToast('🍳', 'Necesitas la Cocina Dulce', 'Desbloquea la Cocina Dulce para poder cocinar.');
+            return;
+          }
+          if (!state.debugInfinite && state.puddings < r.cookCost) return;
+          const paidCost = (!state.debugInfinite && r.cookCost > 0) ? r.cookCost : 0;
+          if (paidCost > 0) state.puddings -= paidCost;
+
+          if (state.house.unlockedRooms.includes('kitchen') && getCurrentRoomId() !== 'kitchen') {
+            switchHouseRoom('kitchen');
+          }
+          elKitchenModal.classList.add('hidden');
+          updateHUD();
+          saveGame();
+          startCookingMinigame(r, paidCost, order.id);
         } else if (btn.dataset.cookRecipe) {
           const r = RECIPES_CATALOG.find(x => x.id === btn.dataset.cookRecipe);
           if (!r || !state.cooking.unlockedRecipes.includes(r.id)) return;
@@ -16310,6 +16814,7 @@
         foodBuffTimeLeft = Math.max(0, foodBuffTimeLeft - dt);
         if (foodBuffTimeLeft <= 0) foodBuffMult = 0;
       }
+      if (typeof updateCafeOrders === 'function') updateCafeOrders(dt);
 
       addPuddings(getEffectivePPS() * dt);
 
