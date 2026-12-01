@@ -1491,6 +1491,32 @@ export function createGardenPlotMesh(THREE, plotState, cropDef, progress = 0) {
     spark.position.y = 1.05;
     spark.name = 'harvestSpark';
     g.add(spark);
+  } else if (!plotState.watered) {
+    // Gota de agua 3D flotante cuando la maceta se puede regar (tocarla riega al instante)
+    const dropGroup = new THREE.Group();
+    dropGroup.name = 'waterDrop';
+    dropGroup.position.set(0, 1.22, 0);
+    const dropMat = new THREE.MeshToonMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.28 });
+    const dropBot = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 14), dropMat);
+    const dropTop = new THREE.Mesh(new THREE.ConeGeometry(0.145, 0.24, 14), dropMat);
+    dropTop.position.y = 0.16;
+    const dropShine = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    dropShine.position.set(-0.055, 0.04, 0.115);
+    const dropRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.22, 0.018, 8, 20),
+      new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.85 })
+    );
+    dropRing.rotation.x = Math.PI / 2;
+    dropRing.position.y = -0.06;
+    // Área táctil generosa para tocar la gota fácilmente
+    const dropHit = new THREE.Mesh(
+      new THREE.SphereGeometry(0.32, 10, 10),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    dropGroup.add(dropBot, dropTop, dropShine, dropRing, dropHit);
+    dropGroup.userData.isWaterDrop = true;
+    dropGroup.traverse(o => { o.userData.isWaterDrop = true; });
+    g.add(dropGroup);
   }
 
   return g;

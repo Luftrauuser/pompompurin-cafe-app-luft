@@ -12096,6 +12096,26 @@
       if (typeof gardenGroup !== 'undefined' && gardenGroup.visible && !(typeof photoStudio !== 'undefined' && photoStudio.active)) {
         const gHits = raycaster.intersectObjects(gardenGroup.children, true);
         if (gHits.length > 0) {
+          // 1) Si tocó directamente la gota de agua 3D sobre la maceta -> regar al instante sin abrir el menú
+          let waterIdx = -1;
+          for (const h of gHits) {
+            let cur = h.object;
+            while (cur) {
+              if (cur.userData && typeof cur.userData.gardenWaterDropIndex === 'number') {
+                waterIdx = cur.userData.gardenWaterDropIndex;
+                break;
+              }
+              cur = cur.parent;
+            }
+            if (waterIdx >= 0) break;
+          }
+          if (waterIdx >= 0 && typeof waterGardenPlot === 'function') {
+            e.preventDefault();
+            waterGardenPlot(waterIdx);
+            return;
+          }
+
+          // 2) Si tocó la maceta -> abrir menú contextual (o cosechar si ya está madura)
           let curObj = gHits[0].object;
           let foundIdx = -1;
           while (curObj) {
@@ -13843,9 +13863,10 @@
           return;
         }
 
-        const filtered = currentWardrobeFilter === 'all'
-          ? CLOTHES_CATALOG
-          : CLOTHES_CATALOG.filter(c => c.slot === currentWardrobeFilter);
+        const filtered = CLOTHES_CATALOG.filter(c =>
+          (!c.vipRewardOnly || state.ownedClothes.includes(c.id)) &&
+          (currentWardrobeFilter === 'all' || c.slot === currentWardrobeFilter)
+        );
 
         const slotNames = { head: 'Cabeza', top: 'Arriba', shoes: 'Pies' };
 
@@ -16712,7 +16733,10 @@
         const mesh = createGardenPlotMesh(THREE, visualPlot, crop, progress);
         mesh.position.set(cfg.x, 0, cfg.z);
         mesh.userData.gardenPlotIndex = idx;
-        mesh.traverse(o => { o.userData.gardenPlotIndex = idx; });
+        mesh.traverse(o => {
+          o.userData.gardenPlotIndex = idx;
+          if (o.userData && o.userData.isWaterDrop) o.userData.gardenWaterDropIndex = idx;
+        });
         gardenGroup.add(mesh);
       }
       gardenGroup.updateMatrixWorld(true);
@@ -17493,6 +17517,9 @@
           if (o.name === 'harvestSpark') {
             o.rotation.y += dt * 2.4;
             o.position.y = 1.05 + Math.sin(elapsed * 4) * 0.06;
+          } else if (o.name === 'waterDrop') {
+            o.rotation.y += dt * 1.6;
+            o.position.y = 1.22 + Math.sin(elapsed * 3.8) * 0.07;
           }
         });
       }
