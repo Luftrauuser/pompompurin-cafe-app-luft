@@ -155,6 +155,107 @@ export const RECIPES_CATALOG = [
     buffDuration: 150,
     requiresKitchen: true,
     speech: '¡Soufflé Dorado! ¡El manjar más lujoso de SMORS CAFE! ✨🍮👑'
+  },
+  // === RECETAS DEL HUERTO (Se desbloquean al cosechar su cultivo en la Terraza Jardín y se cocinan con esos ingredientes) ===
+  {
+    id: 'recipe_garden_strawberry_tart',
+    name: 'Tarta de Fresas del Huerto',
+    icon: '🍰',
+    desc: 'Receta del Huerto 🌱: masa crujiente con fresas recién cosechadas. +40% 🍮/s durante 80s.',
+    unlockCost: 0,
+    unlockCurrency: 'garden',
+    fromGarden: true,
+    ingredientCropId: 'crop_strawberry',
+    ingredientQty: 2,
+    cookCost: 0,
+    difficulty: 2,
+    tummy: 32,
+    mood: 24,
+    energy: 10,
+    buffMult: 0.40,
+    buffDuration: 80,
+    requiresKitchen: true,
+    speech: '¡Qué dulces están las fresas recién cogidas de nuestro jardín! 🍰🍓'
+  },
+  {
+    id: 'recipe_garden_matcha_mochi',
+    name: 'Mochi de Matcha Fresco',
+    icon: '🍡',
+    desc: 'Receta del Huerto 🌱: mochis tiernos rellenos de crema de matcha natural. +55% 🍮/s (95s) y +28% Energía.',
+    unlockCost: 0,
+    unlockCurrency: 'garden',
+    fromGarden: true,
+    ingredientCropId: 'crop_matcha',
+    ingredientQty: 2,
+    cookCost: 0,
+    difficulty: 3,
+    tummy: 28,
+    mood: 26,
+    energy: 28,
+    buffMult: 0.55,
+    buffDuration: 95,
+    requiresKitchen: true,
+    speech: '¡Mochi blandito de matcha recién cosechado! ¡Me da muchísima energía! 🍡🍵'
+  },
+  {
+    id: 'recipe_garden_creme_brulee',
+    name: 'Crème Brûlée de Vainilla',
+    icon: '🍮',
+    desc: 'Receta del Huerto 🌱: crema suave de vainilla natural con costra de caramelo tostado. +65% 🍮/s durante 110s.',
+    unlockCost: 0,
+    unlockCurrency: 'garden',
+    fromGarden: true,
+    ingredientCropId: 'crop_vanilla',
+    ingredientQty: 2,
+    cookCost: 0,
+    difficulty: 3,
+    tummy: 42,
+    mood: 30,
+    energy: 15,
+    buffMult: 0.65,
+    buffDuration: 110,
+    requiresKitchen: true,
+    speech: '¡Crac! ¡Esa capita de caramelo tostado con vainilla del huerto es mágica! 🍮🌼'
+  },
+  {
+    id: 'recipe_garden_choco_lava',
+    name: 'Volcán de Chocolate Artesanal',
+    icon: '🍫',
+    desc: 'Receta del Huerto 🌱: bizcocho tibio con corazón fundido de cacao cultivado a mano. +85% 🍮/s durante 130s.',
+    unlockCost: 0,
+    unlockCurrency: 'garden',
+    fromGarden: true,
+    ingredientCropId: 'crop_cocoa',
+    ingredientQty: 2,
+    cookCost: 0,
+    difficulty: 4,
+    tummy: 54,
+    mood: 40,
+    energy: 22,
+    buffMult: 0.85,
+    buffDuration: 130,
+    requiresKitchen: true,
+    speech: '¡Chocolate fundido de nuestro propio cacao! ¡El paraíso existe! 🍫✨'
+  },
+  {
+    id: 'recipe_garden_star_pudding',
+    name: 'Pudin Celestial de Estrella',
+    icon: '⭐',
+    desc: 'Receta Suprema del Huerto 🌱🌟: flan luminoso con fruta estrella dorada. ¡+120% 🍮/s durante 165s y +50% Ánimo!',
+    unlockCost: 0,
+    unlockCurrency: 'garden',
+    fromGarden: true,
+    ingredientCropId: 'crop_starfruit',
+    ingredientQty: 2,
+    cookCost: 0,
+    difficulty: 5,
+    tummy: 72,
+    mood: 50,
+    energy: 36,
+    buffMult: 1.20,
+    buffDuration: 165,
+    requiresKitchen: true,
+    speech: '¡Un Pudin Celestial de Fruta Estrella! ¡Brilla como el cielo entero! ⭐🍮👑'
   }
 ];
 
@@ -1179,6 +1280,198 @@ export function createCustomerMesh(THREE, customerDef, status = 'waiting') {
     badge.position.y = 1.75;
     badge.name = 'orderBadge';
     g.add(badge);
+  }
+
+  return g;
+}
+
+// =========================================================================
+// HUERTO DE LA TERRAZA JARDÍN (SEMILLAS, CULTIVOS 3D Y RECETAS VINCULADAS)
+// =========================================================================
+
+export const GARDEN_PLOTS_CONFIG = [
+  { index: 0, name: 'Parcela 1', x: -1.95, z: -1.35 },
+  { index: 1, name: 'Parcela 2', x: 1.95, z: -1.35 },
+  { index: 2, name: 'Parcela 3', x: -1.95, z: 1.45 },
+  { index: 3, name: 'Parcela 4', x: 1.95, z: 1.45 }
+];
+
+export const GARDEN_CROPS_CATALOG = [
+  {
+    id: 'crop_strawberry',
+    name: 'Fresas Dulces',
+    icon: '🍓',
+    ingredientName: 'Fresa Fresca',
+    unlockCost: 15000,
+    unlockCurrency: 'puddings',
+    seedCost: 2500,
+    growSeconds: 60,
+    yieldQty: 2,
+    recipeId: 'recipe_garden_strawberry_tart',
+    fruitColor: 0xef4444,
+    leafColor: 0x4ade80,
+    desc: 'Fresas jugosas y dulces. Al cosecharlas por primera vez desbloquean la Tarta de Fresas del Huerto.'
+  },
+  {
+    id: 'crop_matcha',
+    name: 'Hojas de Matcha',
+    icon: '🍵',
+    ingredientName: 'Hoja de Matcha',
+    unlockCost: 55000,
+    unlockCurrency: 'puddings',
+    seedCost: 6000,
+    growSeconds: 90,
+    yieldQty: 2,
+    recipeId: 'recipe_garden_matcha_mochi',
+    fruitColor: 0x65a30d,
+    leafColor: 0x84cc16,
+    desc: 'Brotes de té verde japonés. Al cosecharlos desbloquean el Mochi de Matcha Fresco.'
+  },
+  {
+    id: 'crop_vanilla',
+    name: 'Vainilla & Miel',
+    icon: '🌼',
+    ingredientName: 'Flor de Vainilla',
+    unlockCost: 140000,
+    unlockCurrency: 'puddings',
+    seedCost: 14000,
+    growSeconds: 120,
+    yieldQty: 2,
+    recipeId: 'recipe_garden_creme_brulee',
+    fruitColor: 0xfef08a,
+    leafColor: 0x4ade80,
+    desc: 'Flores aromáticas de vainilla dorada. Al cosecharlas desbloquean la Crème Brûlée de Vainilla.'
+  },
+  {
+    id: 'crop_cocoa',
+    name: 'Cacao Artesanal',
+    icon: '🍫',
+    ingredientName: 'Grano de Cacao',
+    unlockCost: 320000,
+    unlockCurrency: 'puddings',
+    seedCost: 28000,
+    growSeconds: 150,
+    yieldQty: 2,
+    recipeId: 'recipe_garden_choco_lava',
+    fruitColor: 0x7c3f18,
+    leafColor: 0x22c55e,
+    desc: 'Mazorcas de cacao puro. Al cosecharlas desbloquean el Volcán de Chocolate Artesanal.'
+  },
+  {
+    id: 'crop_starfruit',
+    name: 'Fruta Estrella Dorada',
+    icon: '⭐',
+    ingredientName: 'Fruta Estrella',
+    unlockCost: 8,
+    unlockCurrency: 'golden',
+    seedCost: 60000,
+    growSeconds: 180,
+    yieldQty: 2,
+    recipeId: 'recipe_garden_star_pudding',
+    fruitColor: 0xfbbf24,
+    leafColor: 0x34d399,
+    desc: 'Cultivo VIP 🌟: frutos luminosos dorados que desbloquean el Pudin Celestial de Estrella.'
+  }
+];
+
+// Parcela / macetero elevado 3D para el Huerto en la Terraza Jardín
+export function createGardenPlotMesh(THREE, plotState, cropDef, progress = 0) {
+  const g = new THREE.Group();
+  const woodMat = new THREE.MeshToonMaterial({ color: 0xb37444 });
+  const darkWoodMat = new THREE.MeshToonMaterial({ color: 0x875128 });
+  const soilMat = new THREE.MeshToonMaterial({ color: plotState?.watered ? 0x4b2e19 : 0x6b4226 });
+
+  // Caja de madera elevada del huerto
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.34, 0.96), woodMat);
+  box.position.y = 0.17;
+  box.castShadow = true;
+  box.receiveShadow = true;
+  g.add(box);
+
+  // Bordes superiores de madera
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(1.40, 0.07, 1.04), darkWoodMat);
+  rim.position.y = 0.34;
+  rim.castShadow = true;
+  g.add(rim);
+
+  // Tierra fértil
+  const soil = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.08, 0.86), soilMat);
+  soil.position.y = 0.35;
+  soil.receiveShadow = true;
+  g.add(soil);
+
+  if (!plotState || !cropDef) {
+    // Cartelito pequeño de parcela libre
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.32, 8), darkWoodMat);
+    post.position.set(0.42, 0.50, -0.24);
+    g.add(post);
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.04), new THREE.MeshToonMaterial({ color: 0xfff3d4 }));
+    sign.position.set(0.42, 0.64, -0.24);
+    g.add(sign);
+    return g;
+  }
+
+  const leafMat = new THREE.MeshToonMaterial({ color: cropDef.leafColor || 0x4ade80 });
+  const fruitMat = new THREE.MeshToonMaterial({
+    color: cropDef.fruitColor || 0xef4444,
+    emissive: cropDef.id === 'crop_starfruit' ? 0xf59e0b : 0x000000,
+    emissiveIntensity: cropDef.id === 'crop_starfruit' ? 0.35 : 0
+  });
+
+  const plantSpots = [[-0.32, -0.14], [0.32, -0.14], [-0.32, 0.16], [0.32, 0.16], [0, 0.02]];
+  const clamped = Math.max(0, Math.min(1, progress));
+  const scale = 0.35 + clamped * 0.65;
+
+  plantSpots.forEach(([px, pz], idx) => {
+    const pg = new THREE.Group();
+    pg.position.set(px, 0.39, pz);
+
+    // Tallo / brote
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.032, 0.24 * scale, 8), leafMat);
+    stem.position.y = 0.12 * scale;
+    pg.add(stem);
+
+    // Hojas
+    [-1, 1].forEach(side => {
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.095 * scale, 10, 8), leafMat);
+      leaf.scale.set(1.3, 0.45, 0.85);
+      leaf.position.set(side * 0.085 * scale, 0.18 * scale, 0);
+      leaf.rotation.z = -side * 0.35;
+      pg.add(leaf);
+    });
+
+    // Arbusto frondoso cuando supera el 45%
+    if (clamped >= 0.45) {
+      const bush = new THREE.Mesh(new THREE.SphereGeometry(0.14 * scale, 12, 10), leafMat);
+      bush.scale.set(1.1, 0.85, 1.1);
+      bush.position.y = 0.24 * scale;
+      bush.castShadow = true;
+      pg.add(bush);
+    }
+
+    // Frutos visibles cuando está listo (>= 100%)
+    if (clamped >= 1) {
+      const fruitGeo = cropDef.id === 'crop_starfruit'
+        ? new THREE.OctahedronGeometry(0.085, 0)
+        : new THREE.SphereGeometry(0.072, 10, 10);
+      const fruit = new THREE.Mesh(fruitGeo, fruitMat);
+      fruit.position.set((idx % 2 === 0 ? 0.06 : -0.06), 0.34, 0.05);
+      fruit.castShadow = true;
+      pg.add(fruit);
+    }
+
+    g.add(pg);
+  });
+
+  // Destello flotante dorado cuando está listo para cosechar
+  if (clamped >= 1) {
+    const spark = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.11, 0),
+      new THREE.MeshToonMaterial({ color: 0xffe066, emissive: 0xffaa00, emissiveIntensity: 0.4 })
+    );
+    spark.position.y = 1.05;
+    spark.name = 'harvestSpark';
+    g.add(spark);
   }
 
   return g;
