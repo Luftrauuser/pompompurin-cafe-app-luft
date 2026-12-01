@@ -512,6 +512,12 @@
             <span id="kitchen-order-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#FF5A5F] to-[#D92D42] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm animate-bounce">!</span>
           </button>
 
+          <!-- Botón Libro de Amistad VIP -->
+          <button id="btn-friendship" class="tama-btn bg-[#FFF0F6] border-[#F0B4CF] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Libro de Amistad VIP: consulta tus clientes VIP, progresión y recompensas exclusivas" aria-label="Libro de Amistad">
+            📓
+            <span id="friendship-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#A855F7] to-[#7E22CE] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">★</span>
+          </button>
+
           <!-- Botón Modo Foto / Estudio Kawaii -->
           <button id="btn-photo-mode" class="tama-btn bg-[#FFF0F7] border-[#F0B8D4] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Modo Foto / Estudio Kawaii: poses, fondos, marcos y captura PNG" aria-label="Modo Foto">
             📸
@@ -1120,6 +1126,25 @@
     <div id="garden-plot-popover-card" class="cozy-panel rounded-[26px] max-w-sm w-full p-4 border-2 border-[#86CF8E] bg-[#FFFDF7] shadow-2xl flex flex-col gap-2.5"></div>
   </div>
 
+  <!-- ==================== MODAL LIBRO DE AMISTAD VIP (📓) ==================== -->
+  <div id="friendship-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="cozy-panel rounded-[30px] max-w-lg w-full p-4 sm:p-6 flex flex-col gap-3 max-h-[90vh] overflow-y-auto cozy-scroll border-2 border-[#D8B4FE]">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📓</span>
+          <div>
+            <h3 class="font-display text-xl font-bold text-[#4A2618] leading-tight">Libro de Amistad VIP</h3>
+            <p class="text-xs font-bold text-[#8D5B3C]">Sirve platos deliciosos a tus invitados VIP para subir su amistad y desbloquear sorpresas</p>
+          </div>
+        </div>
+        <button id="btn-close-friendship" class="w-8 h-8 rounded-full bg-[#F3E8FF] hover:bg-[#E9D5FF] text-[#581C87] font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div id="friendship-vip-timer-banner" class="rounded-2xl border-2 border-[#D8B4FE] bg-[#FAF5FF] p-2.5 text-xs font-bold text-[#581C87] flex items-center justify-between gap-2"></div>
+      <div id="friendship-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      <div id="friendship-detail" class="hidden flex flex-col gap-2.5"></div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL MINIJUEGO DE COCINA (👨‍🍳 ¡A LOS FOGONES!) ==================== -->
   <div id="cooking-minigame-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="cozy-panel rounded-[30px] max-w-md w-full p-4 sm:p-5 flex flex-col gap-3 shadow-2xl border-2 border-[#E8C07A]">
@@ -1282,7 +1307,7 @@
     import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
     import { HOUSE_ROOMS_CATALOG, ROOM_EXPANSION_TIERS, BUILDER_FURNITURE_CATALOG, createBuilderFurnitureMesh } from './house-furniture.js';
     import { MIDI_TRACKS } from './midi-tracks.js';
-    import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas, MAX_DINING_TABLES, DINING_TABLES_CONFIG, CAFE_CUSTOMERS_CATALOG, VIP_CUSTOMERS_CATALOG, calculateCafeOrderReward, createDiningTableMesh, createCustomerMesh, GARDEN_PLOTS_CONFIG, GARDEN_CROPS_CATALOG, createGardenPlotMesh } from './kitchen-photo.js';
+    import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas, MAX_DINING_TABLES, DINING_TABLES_CONFIG, CAFE_CUSTOMERS_CATALOG, VIP_CUSTOMERS_CATALOG, calculateCafeOrderReward, createDiningTableMesh, createCustomerMesh, GARDEN_PLOTS_CONFIG, GARDEN_CROPS_CATALOG, createGardenPlotMesh, VIP_FRIENDSHIP_MILESTONES, getVipFriendshipXpForQuality, createVipPortraitMesh, createVipPlushieMesh, createVipHatMesh } from './kitchen-photo.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -3483,7 +3508,13 @@
         currency: 'diamond',
         ppsBonus: 420000,
         clickBonus: 3200
-      }
+      },
+      // Gorros exclusivos del Libro de Amistad VIP (Nv.3)
+      { id: 'vip_hat_pochacco', slot: 'head', name: 'Orejas y Cinta de Pochacco', icon: '🐶', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Pochacco: orejitas negras y cinta deportiva roja.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
+      { id: 'vip_hat_cinnamoroll', slot: 'head', name: 'Diadema Nube de Cinnamoroll', icon: '☁️', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Cinnamoroll: largas orejas blancas y lazo celeste.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
+      { id: 'vip_hat_keroppi', slot: 'head', name: 'Gorrito Rana de Keroppi', icon: '🐸', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Keroppi: gorrito verde con ojitos simpáticos.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
+      { id: 'vip_hat_kuromi', slot: 'head', name: 'Capucha Bufón de Kuromi', icon: '😈', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Kuromi: capucha negra con pompones y calavera rosa.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
+      { id: 'vip_hat_badtzmaru', slot: 'head', name: 'Corona Rebelde de Badtz-Maru', icon: '🐧', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Badtz-Maru: mechones en punta y estrella dorada.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 }
     ];
 
     // 20 Trajes Completos combinados (13 por 🍮 + 3 exclusivos por 🌟 + 4 desbloqueables con Minijuegos 🎮)
@@ -4381,6 +4412,11 @@
           plotCount: 1,
           plotResetV33: true,
           plots: [null, null, null, null, null, null]
+        },
+        friendship: {
+          xp: {},
+          claimed: {},
+          activeMiniatures: []
         },
         photo: {
           ownedPoses: ['pose_normal', 'pose_wave'],
@@ -6943,6 +6979,14 @@
       headMeshes.head_diamond_crown = markAsPurinInteractive(g);
       hatPivot.add(g);
     }
+
+    // Gorros exclusivos del Libro de Amistad VIP
+    ['vip_hat_pochacco', 'vip_hat_cinnamoroll', 'vip_hat_keroppi', 'vip_hat_kuromi', 'vip_hat_badtzmaru'].forEach(hid => {
+      const hg = createVipHatMesh(THREE, hid);
+      hg.visible = false;
+      headMeshes[hid] = markAsPurinInteractive(hg);
+      hatPivot.add(hg);
+    });
 
     // ==================== B) PARTE DE ARRIBA: 21 PRENDAS CEÑIDAS AL NUEVO CUERPO ====================
 
@@ -9797,6 +9841,20 @@
       }
     }
 
+    function buildFurnitureMeshForItem(itemId) {
+      if (typeof itemId === 'string' && itemId.startsWith('vip_portrait_')) {
+        const vipId = itemId.replace('vip_portrait_', '');
+        const vipDef = VIP_CUSTOMERS_CATALOG.find(v => v.id === vipId) || VIP_CUSTOMERS_CATALOG[0];
+        return createVipPortraitMesh(THREE, vipDef);
+      }
+      if (typeof itemId === 'string' && itemId.startsWith('vip_plush_')) {
+        const vipId = itemId.replace('vip_plush_', '');
+        const vipDef = VIP_CUSTOMERS_CATALOG.find(v => v.id === vipId) || VIP_CUSTOMERS_CATALOG[0];
+        return createVipPlushieMesh(THREE, vipDef);
+      }
+      return createBuilderFurnitureMesh(THREE, itemId);
+    }
+
     function getActiveBedInstance() {
       ensureHouseDefaults();
       return state.house.placedBuilderItems.find(p => {
@@ -9818,7 +9876,7 @@
         validUids.add(inst.uid);
         let entry = placedBuilderMeshes.get(inst.uid);
         if (!entry) {
-          const obj = createBuilderFurnitureMesh(THREE, inst.itemId);
+          const obj = buildFurnitureMeshForItem(inst.itemId);
           builderFurnitureGroup.add(obj);
           entry = { uid: inst.uid, itemId: inst.itemId, label: def.name, icon: def.icon, isBuilder: true, obj };
           placedBuilderMeshes.set(inst.uid, entry);
@@ -9864,6 +9922,7 @@
       syncBuilderFurnitureVisual();
       if (typeof syncDiningRoomVisual === 'function') syncDiningRoomVisual();
       if (typeof syncGardenVisual === 'function') syncGardenVisual();
+      if (typeof syncVipMiniaturesVisual === 'function') syncVipMiniaturesVisual();
       if (typeof syncTabletopHeights === 'function') syncTabletopHeights();
     }
 
@@ -11691,7 +11750,7 @@
         const sc = new THREE.Scene();
         sc.add(new THREE.HemisphereLight(0xffffff, 0xd9b98a, 1.1));
         const dl = new THREE.DirectionalLight(0xffffff, 1.2); dl.position.set(3, 5, 4); sc.add(dl);
-        const mesh = createBuilderFurnitureMesh(THREE, itemId);
+        const mesh = buildFurnitureMeshForItem(itemId);
         if (!mesh) throw new Error('no mesh');
         sc.add(mesh);
         const box = new THREE.Box3().setFromObject(mesh);
@@ -12355,6 +12414,23 @@
               plots: cleanPlots
             };
           })(),
+          friendship: (() => {
+            const fr = (state.friendship && typeof state.friendship === 'object') ? state.friendship : {};
+            const cleanXp = {};
+            const cleanClaimed = {};
+            VIP_CUSTOMERS_CATALOG.forEach(v => {
+              const x = Math.max(0, Math.floor(Number(fr.xp?.[v.id]) || 0));
+              if (x > 0) cleanXp[v.id] = x;
+              if (Array.isArray(fr.claimed?.[v.id]) && fr.claimed[v.id].length) {
+                cleanClaimed[v.id] = [...new Set(fr.claimed[v.id].map(Number).filter(n => n >= 1 && n <= 4))];
+              }
+            });
+            return {
+              xp: cleanXp,
+              claimed: cleanClaimed,
+              activeMiniatures: Array.isArray(fr.activeMiniatures) ? [...new Set(fr.activeMiniatures.map(String))] : []
+            };
+          })(),
           photo: {
             ownedPoses: Array.isArray(state.photo?.ownedPoses)
               ? [...new Set(['pose_normal', 'pose_wave', ...state.photo.ownedPoses.map(String)])]
@@ -12813,6 +12889,14 @@
             plotCount,
             plotResetV33: true,
             plots
+          };
+        })(),
+        friendship: (() => {
+          const rf = (rawExtras.friendship && typeof rawExtras.friendship === 'object') ? rawExtras.friendship : {};
+          return {
+            xp: (rf.xp && typeof rf.xp === 'object') ? { ...rf.xp } : {},
+            claimed: (rf.claimed && typeof rf.claimed === 'object') ? { ...rf.claimed } : {},
+            activeMiniatures: Array.isArray(rf.activeMiniatures) ? [...new Set(rf.activeMiniatures.map(String))] : []
           };
         })(),
         photo: {
@@ -13492,7 +13576,7 @@
         }
 
         if (['beds', 'kitchen', 'bathroom', 'bedroom', 'living'].includes(currentRoomFilter)) {
-          const catItems = BUILDER_FURNITURE_CATALOG.filter(f => f.cat === currentRoomFilter);
+          const catItems = BUILDER_FURNITURE_CATALOG.filter(f => f.cat === currentRoomFilter && !f.vipRewardOnly);
           const activeBed = getActiveBedInstance();
 
           if (currentRoomFilter === 'beds') {
@@ -15839,6 +15923,278 @@
     diningRoomGroup.visible = false;
     scene.add(diningRoomGroup);
 
+    // === MINIATURAS INTERACTIVAS VIP EN 3D (Nv.4 del Libro de Amistad) ===
+    const vipMiniatureGroups = {};
+    const VIP_MINI_SPOTS = [
+      { id: 'pochacco', x: -1.65, z: 1.55, ry: 0.45, color: '#E63946', lines: ['¡Guau! ¡A correr y comer pudin! 🐶✨', '¡Pochacco te choca la patita! 🐾', '¡Eres el mejor chef de la ciudad! 🍮'] },
+      { id: 'cinnamoroll', x: 1.75, z: 1.45, ry: -0.50, color: '#0284C7', lines: ['¡Flotando entre nubes de crema! ☁️🐶', '¡Cinnamoroll te manda un abrazo esponjoso! 💙', '¡Huele a canela y caramelo! ✨'] },
+      { id: 'keroppi', x: -2.35, z: 0.35, ry: 0.70, color: '#16A34A', lines: ['¡Croac! ¡Qué día tan genial! 🐸✨', '¡Keroppi da un saltito feliz por ti! 💚', '¡Tus postres me dan mil fuerzas! 🍮'] },
+      { id: 'kuromi', x: 2.35, z: 0.35, ry: -0.70, color: '#9333EA', lines: ['¡Hmph! Bueno... ¡tus dulces molan mucho! 😈🎀', '¡Kuromi aprueba esta cafetería! 💜', '¡No le digas a nadie que me encantan tus flanes! ✨'] },
+      { id: 'badtzmaru', x: 0.0, z: 2.15, ry: Math.PI, color: '#334155', lines: ['¡Eh! ¡Guárdame el mejor postre, jefe! 🐧🖤', '¡Badtz-Maru te hace un saludo súper cool! ⭐', '¡Esta cafetería tiene nivel VIP! 🍮'] }
+    ];
+    VIP_MINI_SPOTS.forEach(sp => {
+      const vipDef = VIP_CUSTOMERS_CATALOG.find(v => v.id === sp.id);
+      if (!vipDef) return;
+      const mg = createCustomerMesh(THREE, vipDef, 'waiting');
+      const badge = mg.getObjectByName('orderBadge');
+      if (badge) mg.remove(badge);
+      mg.scale.setScalar(0.56);
+      mg.position.set(sp.x, -0.18, sp.z);
+      mg.rotation.y = sp.ry;
+      mg.visible = false;
+      scene.add(mg);
+      vipMiniatureGroups[sp.id] = mg;
+      INTERACTIVE_FRIENDS.push({
+        key: `vip_mini_${sp.id}`,
+        obj: mg,
+        name: vipDef.name,
+        icon: vipDef.icon,
+        lines: sp.lines,
+        color: sp.color
+      });
+    });
+
+    function ensureFriendshipDefaults() {
+      if (!state.friendship || typeof state.friendship !== 'object') {
+        state.friendship = { xp: {}, claimed: {}, activeMiniatures: [] };
+      }
+      if (!state.friendship.xp || typeof state.friendship.xp !== 'object') state.friendship.xp = {};
+      if (!state.friendship.claimed || typeof state.friendship.claimed !== 'object') state.friendship.claimed = {};
+      if (!Array.isArray(state.friendship.activeMiniatures)) state.friendship.activeMiniatures = [];
+    }
+
+    function syncVipMiniaturesVisual() {
+      ensureFriendshipDefaults();
+      const curRoom = getCurrentRoomId();
+      const allowedRoom = curRoom !== 'dining';
+      VIP_MINI_SPOTS.forEach(sp => {
+        const g = vipMiniatureGroups[sp.id];
+        if (!g) return;
+        const unlocked = Array.isArray(state.friendship.claimed[sp.id]) && state.friendship.claimed[sp.id].includes(4);
+        const active = state.friendship.activeMiniatures.includes(sp.id);
+        g.visible = allowedRoom && unlocked && active;
+      });
+    }
+
+    // === LIBRO DE AMISTAD VIP (PROGRESIÓN, CUENTA ATRÁS Y DESBLOQUEOS) ===
+    const elBtnFriendship = document.getElementById('btn-friendship');
+    const elFriendshipBadge = document.getElementById('friendship-badge');
+    const elFriendshipModal = document.getElementById('friendship-modal');
+    const elFriendshipTimerBanner = document.getElementById('friendship-vip-timer-banner');
+    const elFriendshipGrid = document.getElementById('friendship-grid');
+    const elFriendshipDetail = document.getElementById('friendship-detail');
+    let selectedFriendshipVipId = null;
+
+    function getTimeUntilNextVipDayStr() {
+      const now = new Date();
+      const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+      const diffSec = Math.max(0, Math.ceil((next.getTime() - now.getTime()) / 1000));
+      const h = Math.floor(diffSec / 3600);
+      const m = Math.floor((diffSec % 3600) / 60);
+      const s = diffSec % 60;
+      const pad = n => (n < 10 ? '0' : '') + n;
+      return `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function getVipFriendshipLevel(vipId) {
+      ensureFriendshipDefaults();
+      const xp = Math.max(0, Math.floor(Number(state.friendship.xp[vipId]) || 0));
+      const ms = VIP_FRIENDSHIP_MILESTONES[vipId] || [];
+      let lvl = 0;
+      ms.forEach(m => { if (xp >= m.xp) lvl = m.level; });
+      return { xp, level: lvl, maxXp: ms.length ? ms[ms.length - 1].xp : 270, milestones: ms };
+    }
+
+    function grantVipMilestoneReward(vipDef, m) {
+      ensureHouseDefaults();
+      ensureFriendshipDefaults();
+      if (!Array.isArray(state.friendship.claimed[vipDef.id])) state.friendship.claimed[vipDef.id] = [];
+      if (state.friendship.claimed[vipDef.id].includes(m.level)) return false;
+      state.friendship.claimed[vipDef.id].push(m.level);
+
+      if (m.type === 'furniture') {
+        state.house.furnitureInventory[m.rewardId] = Math.max(1, Number(state.house.furnitureInventory[m.rewardId]) || 0);
+      } else if (m.type === 'cloth') {
+        if (!state.ownedClothes.includes(m.rewardId)) state.ownedClothes.push(m.rewardId);
+      } else if (m.type === 'miniature') {
+        if (!state.friendship.activeMiniatures.includes(vipDef.id)) {
+          state.friendship.activeMiniatures.push(vipDef.id);
+        }
+        syncVipMiniaturesVisual();
+      }
+      if (elFriendshipBadge) elFriendshipBadge.classList.remove('hidden');
+      audio.playRankUp();
+      triggerPurinJoyHop(1.35);
+      showToast('📓💖', `¡Amistad con ${vipDef.name} Nv.${m.level}!`, `Desbloqueado: ${m.icon} ${m.name}`, true);
+      return true;
+    }
+
+    function addVipFriendshipXp(vipId, amount) {
+      if (!vipId || amount <= 0) return;
+      ensureFriendshipDefaults();
+      const vipDef = VIP_CUSTOMERS_CATALOG.find(v => v.id === vipId);
+      if (!vipDef) return;
+      state.friendship.xp[vipId] = (Number(state.friendship.xp[vipId]) || 0) + amount;
+      const { xp, milestones } = getVipFriendshipLevel(vipId);
+      milestones.forEach(m => {
+        if (xp >= m.xp) grantVipMilestoneReward(vipDef, m);
+      });
+      if (elFriendshipModal && !elFriendshipModal.classList.contains('hidden')) renderFriendshipModal();
+      saveGame();
+    }
+
+    function renderFriendshipTimerBanner() {
+      if (!elFriendshipTimerBanner) return;
+      ensureCookingDefaults();
+      const today = getLocalDateKey(0);
+      const vipDoneToday = state.cooking.lastVipDate === today;
+      if (vipDoneToday) {
+        elFriendshipTimerBanner.innerHTML = `
+          <span>👑 Ya atendiste a tu visita VIP de hoy</span>
+          <span class="px-2 py-0.5 rounded-full bg-white border border-[#D8B4FE] font-mono text-[#7E22CE] shrink-0">⏳ ${getTimeUntilNextVipDayStr()}</span>`;
+      } else {
+        const pct = Math.min(100, Math.round((0.10 + (state.cooking.vipPity || 0) * 0.08) * 100));
+        elFriendshipTimerBanner.innerHTML = `
+          <span>👑 ¡Visita VIP disponible hoy en el Comedor!</span>
+          <span class="px-2 py-0.5 rounded-full bg-[#F3E8FF] border border-[#C084FC] text-[#6B21A8] shrink-0">Prob: ${pct}%</span>`;
+      }
+    }
+
+    function renderFriendshipModal() {
+      if (!elFriendshipGrid || !elFriendshipDetail) return;
+      ensureFriendshipDefaults();
+      renderFriendshipTimerBanner();
+
+      if (selectedFriendshipVipId) {
+        elFriendshipGrid.classList.add('hidden');
+        elFriendshipDetail.classList.remove('hidden');
+        const vipDef = VIP_CUSTOMERS_CATALOG.find(v => v.id === selectedFriendshipVipId);
+        if (!vipDef) { selectedFriendshipVipId = null; renderFriendshipModal(); return; }
+        const { xp, level, maxXp, milestones } = getVipFriendshipLevel(vipDef.id);
+        const pct = Math.min(100, Math.round((xp / Math.max(1, maxXp)) * 100));
+
+        elFriendshipDetail.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-fr-back="1" class="px-2.5 py-1 rounded-xl bg-[#F3E8FF] hover:bg-[#E9D5FF] text-[#581C87] font-display font-bold text-xs">← Volver al Libro</button>
+            <span class="px-2.5 py-1 rounded-full bg-[#FFE49A] text-[#6B3B00] font-display font-bold text-xs">❤️ Nivel ${level} / 4</span>
+          </div>
+          <div class="rounded-2xl border-2 border-[#D8B4FE] bg-gradient-to-r from-[#FFFDF7] to-[#FAF5FF] p-3 flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-[#F3E8FF] border-2 border-[#C084FC] flex items-center justify-center text-3xl shrink-0">${vipDef.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold text-base text-[#4A2618]">${vipDef.name}</div>
+              <div class="text-[11px] font-bold text-[#7E22CE]">${vipDef.title}</div>
+              <div class="mt-1.5 w-full h-2.5 rounded-full bg-[#EFE2FA] overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-[#C084FC] to-[#EC4899]" style="width:${pct}%"></div>
+              </div>
+              <div class="text-[10px] font-extrabold text-[#6E3B23] mt-0.5">${xp} / ${maxXp} pts de amistad (más puntos cuanto mejor cocines)</div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${milestones.map(m => {
+              const unlocked = xp >= m.xp;
+              let actionBtn = '';
+              if (unlocked && m.type === 'cloth') {
+                const eq = state.equippedHead === m.rewardId;
+                actionBtn = `<button type="button" data-fr-equip-hat="${m.rewardId}" class="shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] ${eq ? 'bg-[#FFE57F] text-[#4A2618] border border-[#DFB03B]' : 'tama-btn tama-btn-gold text-[#4A2618]'}">${eq ? 'Puesto ✓' : '🎩 Poner'}</button>`;
+              } else if (unlocked && m.type === 'miniature') {
+                const on = state.friendship.activeMiniatures.includes(vipDef.id);
+                actionBtn = `<button type="button" data-fr-toggle-mini="${vipDef.id}" class="shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] border-2 ${on ? 'bg-[#E6FAEA] border-[#6FCF7E] text-[#1F6B2A]' : 'bg-[#F3E6D1] border-[#DEC9A6] text-[#6E3B23]'}">${on ? '✨ En sala' : 'Mostrar'}</button>`;
+              } else if (unlocked && m.type === 'furniture') {
+                actionBtn = `<span class="shrink-0 px-2 py-1 rounded-xl bg-[#E6FAEA] text-[#1F6B2A] font-display font-bold text-[10px]">📦 En Almacén</span>`;
+              } else {
+                actionBtn = `<span class="shrink-0 px-2 py-1 rounded-xl bg-[#F3E8FF] text-[#7E22CE] font-display font-bold text-[10px]">🔒 ${m.xp} pts</span>`;
+              }
+              return `
+                <div class="rounded-2xl border-2 p-2.5 flex items-center gap-2.5 ${unlocked ? 'bg-[#FFFDF7] border-[#C084FC]' : 'bg-[#FAF7FC] border-[#E9DCF7] opacity-85'}">
+                  <div class="w-10 h-10 rounded-xl ${unlocked ? 'bg-[#F3E8FF]' : 'bg-[#EFE8F6]'} flex items-center justify-center text-xl shrink-0">${unlocked ? m.icon : '❓'}</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-display font-bold text-xs text-[#4A2618]">Nv.${m.level} • ${unlocked ? m.name : '???'}</div>
+                    <p class="text-[10px] font-bold text-[#7A5C8A] leading-snug">${unlocked ? m.desc : 'Sigue atendiendo a este cliente VIP para descubrir esta recompensa secreta.'}</p>
+                  </div>
+                  ${actionBtn}
+                </div>`;
+            }).join('')}
+          </div>`;
+        return;
+      }
+
+      // Vista de cuadrícula de los 5 invitados VIP
+      elFriendshipDetail.classList.add('hidden');
+      elFriendshipGrid.classList.remove('hidden');
+      elFriendshipGrid.innerHTML = '';
+
+      VIP_CUSTOMERS_CATALOG.forEach(v => {
+        const { xp, level, maxXp } = getVipFriendshipLevel(v.id);
+        const met = xp > 0;
+        const pct = Math.min(100, Math.round((xp / Math.max(1, maxXp)) * 100));
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.disabled = !met;
+        card.dataset.frVip = v.id;
+        card.className = `rounded-2xl border-2 p-3 flex flex-col items-center gap-1.5 text-center transition ${
+          met
+            ? 'bg-gradient-to-b from-[#FFFDF7] to-[#FAF5FF] border-[#C084FC] hover:border-[#9333EA] active:scale-95 cursor-pointer shadow-sm'
+            : 'bg-[#F5F1F8] border-[#E2D6EE] opacity-75 cursor-not-allowed'
+        }`;
+        card.innerHTML = `
+          <div class="w-14 h-14 rounded-2xl ${met ? 'bg-[#F3E8FF] border-2 border-[#D8B4FE]' : 'bg-[#E9E1F0] border border-[#D4C5E2]'} flex items-center justify-center text-3xl">${met ? v.icon : '❓'}</div>
+          <div class="font-display font-bold text-xs text-[#4A2618]">${met ? v.name : '???'}</div>
+          <div class="text-[10px] font-extrabold ${met ? 'text-[#7E22CE]' : 'text-[#8E7B9C]'}">${met ? `❤️ Nv.${level}/4 • ${xp} pts` : 'Sin conocer aún'}</div>
+          ${met ? `<div class="w-full h-1.5 rounded-full bg-[#EFE2FA] overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-[#C084FC] to-[#EC4899]" style="width:${pct}%"></div></div>` : ''}
+        `;
+        elFriendshipGrid.appendChild(card);
+      });
+    }
+
+    if (elBtnFriendship) {
+      elBtnFriendship.addEventListener('click', () => {
+        audio.init();
+        audio.playUiClick();
+        selectedFriendshipVipId = null;
+        if (elFriendshipBadge) elFriendshipBadge.classList.add('hidden');
+        renderFriendshipModal();
+        if (elFriendshipModal) elFriendshipModal.classList.remove('hidden');
+      });
+    }
+    if (elFriendshipModal) {
+      const btnCF = document.getElementById('btn-close-friendship');
+      if (btnCF) btnCF.addEventListener('click', () => elFriendshipModal.classList.add('hidden'));
+      elFriendshipModal.addEventListener('click', (e) => {
+        if (e.target === elFriendshipModal) { elFriendshipModal.classList.add('hidden'); return; }
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.frVip) {
+          audio.playUiClick();
+          selectedFriendshipVipId = b.dataset.frVip;
+          renderFriendshipModal();
+        } else if (b.dataset.frBack) {
+          audio.playUiClick();
+          selectedFriendshipVipId = null;
+          renderFriendshipModal();
+        } else if (b.dataset.frEquipHat) {
+          const hid = b.dataset.frEquipHat;
+          if (!state.ownedClothes.includes(hid)) return;
+          state.equippedHead = hid;
+          updateEquippedOutfitVisual();
+          audio.playEquip();
+          renderFriendshipModal();
+          saveGame();
+        } else if (b.dataset.frToggleMini) {
+          const vid = b.dataset.frToggleMini;
+          ensureFriendshipDefaults();
+          if (state.friendship.activeMiniatures.includes(vid)) {
+            state.friendship.activeMiniatures = state.friendship.activeMiniatures.filter(x => x !== vid);
+          } else {
+            state.friendship.activeMiniatures.push(vid);
+          }
+          audio.playUiClick();
+          syncVipMiniaturesVisual();
+          renderFriendshipModal();
+          saveGame();
+        }
+      });
+    }
+
     // === HUERTO 3D EN LA TERRAZA JARDÍN (INTERACCIÓN DIRECTA EN MACETAS 3D) ===
     const gardenGroup = new THREE.Group();
     gardenGroup.visible = false;
@@ -16792,7 +17148,7 @@
         });
       }
     }
-    setInterval(() => { if (!document.hidden) { tickCafeOrders(1); tickGarden(); } }, 1000);
+    setInterval(() => { if (!document.hidden) { tickCafeOrders(1); tickGarden(); if (elFriendshipModal && !elFriendshipModal.classList.contains('hidden')) renderFriendshipTimerBanner(); } }, 1000);
 
     function completeCafeOrderService(orderId, recipe, quality) {
       ensureCookingDefaults();
@@ -16811,6 +17167,7 @@
       let servedSoFar = 1;
       let totalItems = 1;
 
+      let gainedFriendXp = 0;
       if (order) {
         const pendingItem = order.items.find(it => !it.served && it.recipeId === recipe.id) || order.items.find(it => !it.served);
         if (pendingItem) {
@@ -16832,6 +17189,7 @@
             if (burntCount <= Math.floor(order.items.length / 2) && !(burntCount === order.items.length)) {
               totalDiamonds += 1;
             }
+            gainedFriendXp += 10; // bono de amistad al completar toda la comanda VIP
           }
         } else {
           // Aún le faltan platos al cliente VIP: gana algo de paciencia
@@ -16842,6 +17200,10 @@
       addPuddings(totalPuddings);
       if (totalDiamonds > 0) addDiamondCurrency(totalDiamonds);
       if (totalGolden > 0) addGoldenCurrency(totalGolden);
+      if (isVip && order?.customer?.id) {
+        gainedFriendXp += getVipFriendshipXpForQuality(quality.id);
+        addVipFriendshipXp(order.customer.id, gainedFriendXp);
+      }
 
       if (isVip || quality.id === 'perfect' || quality.id === 'great') audio.playGolden();
       else audio.playBuy();

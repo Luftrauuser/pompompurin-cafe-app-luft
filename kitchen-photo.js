@@ -1495,3 +1495,224 @@ export function createGardenPlotMesh(THREE, plotState, cropDef, progress = 0) {
 
   return g;
 }
+
+// =========================================================================
+// LIBRO DE AMISTAD VIP (PROGRESIÓN, RECOMPENSAS Y MODELOS 3D EXCLUSIVOS)
+// =========================================================================
+
+export function getVipFriendshipXpForQuality(qualityId) {
+  if (qualityId === 'perfect') return 20;
+  if (qualityId === 'great') return 14;
+  if (qualityId === 'good') return 9;
+  return 3;
+}
+
+export const VIP_FRIENDSHIP_MILESTONES = {
+  pochacco: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_pochacco', icon: '🖼️', name: 'Cuadro Retrato de Pochacco', desc: 'Cuadro 3D con el retrato firmado de Pochacco para decorar tus salas.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_pochacco', icon: '🧸', name: 'Peluche de Pochacco', desc: 'Adorable peluche 3D de Pochacco sobre un cojín mullido.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_pochacco', icon: '🐶', name: 'Orejas y Cinta de Pochacco', desc: 'Accesorio exclusivo para Pompompurin con las orejitas negras y cinta deportiva.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'pochacco', icon: '✨', name: 'Miniatura Interactiva de Pochacco', desc: 'Pochacco en miniatura te acompaña en la cafetería y salta de alegría al tocarlo.' }
+  ],
+  cinnamoroll: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_cinnamoroll', icon: '🖼️', name: 'Cuadro Retrato de Cinnamoroll', desc: 'Cuadro 3D celestial con el retrato de Cinnamoroll.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_cinnamoroll', icon: '🧸', name: 'Peluche de Cinnamoroll', desc: 'Peluche 3D esponjoso de Cinnamoroll con sus orejas nube.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_cinnamoroll', icon: '☁️', name: 'Diadema Nube de Cinnamoroll', desc: 'Orejas largas blancas y lazo celeste para Pompompurin.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'cinnamoroll', icon: '✨', name: 'Miniatura Interactiva de Cinnamoroll', desc: 'Cinnamoroll en miniatura flota feliz en tu sala e interactúa al tocarlo.' }
+  ],
+  keroppi: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_keroppi', icon: '🖼️', name: 'Cuadro Retrato de Keroppi', desc: 'Cuadro 3D primaveral con la sonrisa de Keroppi.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_keroppi', icon: '🧸', name: 'Peluche de Keroppi', desc: 'Peluche 3D de Keroppi con su camiseta a rayas y pajarita roja.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_keroppi', icon: '🐸', name: 'Gorrito Rana de Keroppi', desc: 'Gorrito verde súper simpático con los ojitos de Keroppi para Pompompurin.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'keroppi', icon: '✨', name: 'Miniatura Interactiva de Keroppi', desc: 'Keroppi en miniatura da saltitos en tu cafetería y te regala pudines.' }
+  ],
+  kuromi: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_kuromi', icon: '🖼️', name: 'Cuadro Retrato de Kuromi', desc: 'Cuadro 3D estilo gótico-pastel con el retrato de Kuromi.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_kuromi', icon: '🧸', name: 'Peluche de Kuromi', desc: 'Peluche 3D de Kuromi con su capucha de bufón y pompones rosas.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_kuromi', icon: '😈', name: 'Capucha Bufón de Kuromi', desc: 'La icónica capucha negra con pompones y calavera rosa para Pompompurin.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'kuromi', icon: '✨', name: 'Miniatura Interactiva de Kuromi', desc: 'Kuromi en miniatura vigila tu cafetería con estilo rebelde y te anima al tocarla.' }
+  ],
+  badtzmaru: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_badtzmaru', icon: '🖼️', name: 'Cuadro Retrato de Badtz-Maru', desc: 'Cuadro 3D súper cool con el retrato de Badtz-Maru.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_badtzmaru', icon: '🧸', name: 'Peluche de Badtz-Maru', desc: 'Peluche 3D de Badtz-Maru con sus 4 mechones en punta.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_badtzmaru', icon: '🐧', name: 'Corona Rebelde de Badtz-Maru', desc: 'Gorro negro con mechones en punta y estrella dorada para Pompompurin.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'badtzmaru', icon: '✨', name: 'Miniatura Interactiva de Badtz-Maru', desc: 'Badtz-Maru en miniatura te acompaña en la sala con frases traviesas.' }
+  ]
+};
+
+// Cuadro 3D con retrato pintado en canvas del cliente VIP (sobre caballete elegante)
+export function createVipPortraitMesh(THREE, vipDef) {
+  const g = new THREE.Group();
+  const woodMat = new THREE.MeshToonMaterial({ color: 0x8b5a2b });
+  const goldMat = new THREE.MeshToonMaterial({ color: 0xe6b84c });
+
+  // Caballete de madera elegante
+  [-0.30, 0.30].forEach(lx => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.038, 1.35, 8), woodMat);
+    leg.position.set(lx, 0.65, 0.04);
+    leg.rotation.x = -0.10;
+    leg.rotation.z = lx > 0 ? 0.08 : -0.08;
+    leg.castShadow = true;
+    g.add(leg);
+  });
+  const backLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.036, 1.25, 8), woodMat);
+  backLeg.position.set(0, 0.58, -0.26);
+  backLeg.rotation.x = 0.36;
+  g.add(backLeg);
+  const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.06, 0.12), woodMat);
+  shelf.position.set(0, 0.58, 0.08);
+  g.add(shelf);
+
+  // Marco dorado del cuadro
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.96, 0.07), goldMat);
+  frame.position.set(0, 1.06, 0.02);
+  frame.rotation.x = -0.10;
+  frame.castShadow = true;
+  g.add(frame);
+
+  // Retrato 2D kawaii pintado en canvas
+  const cv = document.createElement('canvas');
+  cv.width = 256;
+  cv.height = 300;
+  const ctx = cv.getContext('2d');
+  const bgMap = {
+    pochacco: ['#FFE4E6', '#FECDD3'],
+    cinnamoroll: ['#E0F2FE', '#BAE6FD'],
+    keroppi: ['#DCFCE7', '#BBF7D0'],
+    kuromi: ['#F3E8FF', '#E9D5FF'],
+    badtzmaru: ['#FEF3C7', '#E5E7EB']
+  };
+  const [c1, c2] = bgMap[vipDef?.id] || ['#FFF3D4', '#FFE4B5'];
+  const gr = ctx.createLinearGradient(0, 0, 0, 300);
+  gr.addColorStop(0, c1); gr.addColorStop(1, c2);
+  ctx.fillStyle = gr;
+  ctx.fillRect(0, 0, 256, 300);
+
+  // Halo circular
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  ctx.beginPath(); ctx.arc(128, 130, 86, 0, Math.PI * 2); ctx.fill();
+
+  // Icono grande + estrellitas + firma
+  ctx.font = '88px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(vipDef?.icon || '👑', 128, 132);
+
+  ctx.fillStyle = '#4A2618';
+  ctx.font = 'bold 26px Fredoka, sans-serif';
+  ctx.fillText(vipDef?.name || 'VIP', 128, 244);
+  ctx.fillStyle = '#8D5B3C';
+  ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('★ AMIGO VIP SMORS ★', 128, 272);
+
+  const tex = new THREE.CanvasTexture(cv);
+  const art = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.70, 0.84),
+    new THREE.MeshBasicMaterial({ map: tex })
+  );
+  art.position.set(0, 1.06, 0.06);
+  art.rotation.x = -0.10;
+  g.add(art);
+
+  return g;
+}
+
+// Peluche 3D coleccionable del cliente VIP sobre un cojín pastel
+export function createVipPlushieMesh(THREE, vipDef) {
+  const g = new THREE.Group();
+  const cushion = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.36, 0.40, 0.14, 20),
+    new THREE.MeshToonMaterial({ color: vipDef?.scarfColor || 0xffc8dd })
+  );
+  cushion.position.y = 0.07;
+  cushion.castShadow = true;
+  cushion.receiveShadow = true;
+  g.add(cushion);
+
+  const mini = createCustomerMesh(THREE, vipDef, 'waiting');
+  const badge = mini.getObjectByName('orderBadge');
+  if (badge) mini.remove(badge);
+  mini.scale.setScalar(0.62);
+  mini.position.y = -0.12;
+  g.add(mini);
+  return g;
+}
+
+// Gorro / accesorio de cabeza 3D exclusivo para Pompompurin
+export function createVipHatMesh(THREE, hatId) {
+  const g = new THREE.Group();
+  const blackMat = new THREE.MeshToonMaterial({ color: 0x201f26 });
+  const whiteMat = new THREE.MeshToonMaterial({ color: 0xffffff });
+  const pinkMat = new THREE.MeshToonMaterial({ color: 0xff7eb6 });
+  const redMat = new THREE.MeshToonMaterial({ color: 0xe63946 });
+  const skyMat = new THREE.MeshToonMaterial({ color: 0x7dd3fc });
+  const greenMat = new THREE.MeshToonMaterial({ color: 0x7ed957 });
+  const goldMat = new THREE.MeshToonMaterial({ color: 0xffcf33 });
+
+  if (hatId === 'vip_hat_pochacco') {
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.065, 10, 24), redMat);
+    band.rotation.x = Math.PI / 2;
+    band.position.y = 0.05;
+    g.add(band);
+    [-1, 1].forEach(side => {
+      const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.28, 8, 12), blackMat);
+      ear.position.set(side * 0.48, 0.10, -0.02);
+      ear.rotation.z = side * 0.50;
+      g.add(ear);
+    });
+  } else if (hatId === 'vip_hat_cinnamoroll') {
+    const bow = new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 10), skyMat);
+    bow.position.set(0, 0.20, 0.14);
+    g.add(bow);
+    [-1, 1].forEach(side => {
+      const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.42, 8, 12), whiteMat);
+      ear.position.set(side * 0.56, 0.12, -0.02);
+      ear.rotation.z = side * 1.05;
+      g.add(ear);
+    });
+  } else if (hatId === 'vip_hat_keroppi') {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.50, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), greenMat);
+    cap.position.y = 0.02;
+    g.add(cap);
+    [-0.22, 0.22].forEach(sx => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 14), whiteMat);
+      eye.position.set(sx, 0.36, 0.14);
+      g.add(eye);
+      const pup = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 10), blackMat);
+      pup.position.set(sx, 0.37, 0.27);
+      g.add(pup);
+    });
+  } else if (hatId === 'vip_hat_kuromi') {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.51, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), blackMat);
+    cap.position.y = 0.02;
+    g.add(cap);
+    [-1, 1].forEach(side => {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.46, 12), blackMat);
+      ear.position.set(side * 0.26, 0.52, -0.02);
+      ear.rotation.z = -side * 0.30;
+      g.add(ear);
+      const pom = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), pinkMat);
+      pom.position.set(side * 0.35, 0.74, -0.02);
+      g.add(pom);
+    });
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), pinkMat);
+    skull.scale.set(1.15, 0.95, 0.45);
+    skull.position.set(0, 0.24, 0.46);
+    g.add(skull);
+  } else {
+    // vip_hat_badtzmaru
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.18, 18), blackMat);
+    cap.position.y = 0.10;
+    g.add(cap);
+    [-0.22, -0.08, 0.08, 0.22].forEach((sx, idx) => {
+      const sp = new THREE.Mesh(new THREE.ConeGeometry(0.085, idx === 1 || idx === 2 ? 0.34 : 0.26, 8), blackMat);
+      sp.position.set(sx, 0.32, 0);
+      sp.rotation.z = -sx * 1.4;
+      g.add(sp);
+    });
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), goldMat);
+    star.position.set(0, 0.12, 0.46);
+    g.add(star);
+  }
+  return g;
+}

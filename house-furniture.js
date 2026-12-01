@@ -479,7 +479,18 @@ export const BUILDER_FURNITURE_CATALOG = [
     ppsBonus: 15,
     maxOwned: 6,
     repeatable: true
-  }
+  },
+  // === RECOMPENSAS EXCLUSIVAS DEL LIBRO DE AMISTAD VIP (Cuadros Retrato y Peluches 3D) ===
+  { id: 'vip_portrait_pochacco', cat: 'living', name: 'Cuadro de Pochacco', icon: '🖼️', desc: 'Retrato firmado de Pochacco (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_pochacco', cat: 'living', name: 'Peluche de Pochacco', icon: '🧸', desc: 'Peluche 3D coleccionable de Pochacco (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_cinnamoroll', cat: 'living', name: 'Cuadro de Cinnamoroll', icon: '🖼️', desc: 'Retrato celestial de Cinnamoroll (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_cinnamoroll', cat: 'living', name: 'Peluche de Cinnamoroll', icon: '🧸', desc: 'Peluche 3D esponjoso de Cinnamoroll (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_keroppi', cat: 'living', name: 'Cuadro de Keroppi', icon: '🖼️', desc: 'Retrato alegre de Keroppi (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_keroppi', cat: 'living', name: 'Peluche de Keroppi', icon: '🧸', desc: 'Peluche 3D de Keroppi (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_kuromi', cat: 'living', name: 'Cuadro de Kuromi', icon: '🖼️', desc: 'Retrato kawaii-rebelde de Kuromi (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_kuromi', cat: 'living', name: 'Peluche de Kuromi', icon: '🧸', desc: 'Peluche 3D de Kuromi (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_badtzmaru', cat: 'living', name: 'Cuadro de Badtz-Maru', icon: '🖼️', desc: 'Retrato rebelde de Badtz-Maru (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_badtzmaru', cat: 'living', name: 'Peluche de Badtz-Maru', icon: '🧸', desc: 'Peluche 3D de Badtz-Maru (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true }
 ];
 
 export function createBuilderFurnitureMesh(THREE, itemId) {
