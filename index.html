@@ -16425,6 +16425,31 @@
       if (typeof state.cooking.lastVipDate !== 'string') state.cooking.lastVipDate = '';
     }
 
+    function getRecipeIngredientReqs(recipe) {
+      if (!recipe) return [];
+      if (Array.isArray(recipe.ingredientsReq) && recipe.ingredientsReq.length) return recipe.ingredientsReq;
+      if (recipe.ingredientCropId) return [{ cropId: recipe.ingredientCropId, qty: recipe.ingredientQty || 1 }];
+      return [];
+    }
+
+    function hasRecipeIngredients(recipe) {
+      const reqs = getRecipeIngredientReqs(recipe);
+      if (!reqs.length || state.debugInfinite) return true;
+      ensureGardenDefaults();
+      return reqs.every(req => (state.garden.ingredients[req.cropId] || 0) >= req.qty);
+    }
+
+    function formatRecipeIngredientsCost(recipe) {
+      const reqs = getRecipeIngredientReqs(recipe);
+      if (!reqs.length) return recipe.cookCost > 0 ? `${formatNum(recipe.cookCost)} 🍮` : 'Gratis ✨';
+      ensureGardenDefaults();
+      return reqs.map(req => {
+        const c = GARDEN_CROPS_CATALOG.find(x => x.id === req.cropId);
+        const have = state.debugInfinite ? '∞' : (state.garden.ingredients[req.cropId] || 0);
+        return `${req.qty}${c ? c.icon : '🌱'}(${have})`;
+      }).join(' + ');
+    }
+
     function updateKitchenOrderBadge() {
       if (!elKitchenOrderBadge) return;
       const waiting = getWaitingCafeOrders();
@@ -16580,11 +16605,7 @@
       const unlockedIds = state.cooking.unlockedRecipes.filter(id => {
         const r = RECIPES_CATALOG.find(x => x.id === id);
         if (!r) return false;
-        if (r.fromGarden && !state.debugInfinite) {
-          const have = (state.garden?.ingredients?.[r.ingredientCropId] || 0);
-          return have >= (r.ingredientQty || 2);
-        }
-        return true;
+        return hasRecipeIngredients(r);
       });
       if (!unlockedIds.length) return null;
 
@@ -16950,18 +16971,15 @@
         const unlocked = state.cooking.unlockedRecipes.includes(r.id);
         const isGoldUnlock = r.unlockCurrency === 'golden';
         const isGardenRec = Boolean(r.fromGarden);
+        const ingReqs = getRecipeIngredientReqs(r);
         const cropDef = isGardenRec ? GARDEN_CROPS_CATALOG.find(c => c.id === r.ingredientCropId) : null;
-        const needIng = isGardenRec ? (r.ingredientQty || 2) : 0;
-        const haveIng = isGardenRec ? (state.garden?.ingredients?.[r.ingredientCropId] || 0) : 0;
         const canUnlock = !isGardenRec && (state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= r.unlockCost) : (state.puddings >= r.unlockCost)));
-        const canCookCost = isGardenRec
-          ? (state.debugInfinite || haveIng >= needIng)
+        const canCookCost = ingReqs.length
+          ? hasRecipeIngredients(r)
           : (state.debugInfinite || (state.puddings >= r.cookCost));
         const kitchenReady = !r.requiresKitchen || hasKitchenRoom;
         const mgCfg = getCookingMinigameConfig(r);
-        const cookCostLabel = isGardenRec
-          ? `${needIng} ${cropDef ? cropDef.icon : '🌱'} (${state.debugInfinite ? '∞' : haveIng})`
-          : (r.cookCost > 0 ? `${formatNum(r.cookCost)} 🍮` : 'Gratis ✨');
+        const cookCostLabel = formatRecipeIngredientsCost(r);
 
         // Buscar si algún cliente en espera pide esta receta (VIP o más urgente primero)
         const matchingOrders = waitingOrders
@@ -17556,14 +17574,16 @@
           updateHUD();
           saveGame();
           showToast('🍮', 'Cocinado cancelado', `Se han devuelto ${formatNum(cookMg.paidCost)} 🍮.`);
-        } else if (cookMg.paidIngredient) {
+        } else if (Array.isArray(cookMg.paidIngredients) && cookMg.paidIngredients.length) {
           ensureGardenDefaults();
-          state.garden.ingredients[cookMg.paidIngredient.cropId] = (state.garden.ingredients[cookMg.paidIngredient.cropId] || 0) + cookMg.paidIngredient.qty;
+          cookMg.paidIngredients.forEach(req => {
+            state.garden.ingredients[req.cropId] = (state.garden.ingredients[req.cropId] || 0) + req.qty;
+          });
           saveGame();
           showToast('🌱', 'Cocinado cancelado', 'Se han devuelto tus ingredientes del huerto.');
         }
       }
-      cookMg.paidIngredient = null;
+      cookMg.paidIngredients = null;
       cookMg.active = false;
       cookMg.finishing = false;
       cookMg.recipe = null;
@@ -17776,18 +17796,19 @@
             return;
           }
           let paidCost = 0;
-          let paidIng = null;
-          if (r.fromGarden) {
+          let paidIngs = null;
+          const ingReqs = getRecipeIngredientReqs(r);
+          if (ingReqs.length) {
             ensureGardenDefaults();
-            const need = r.ingredientQty || 2;
-            const have = state.garden.ingredients[r.ingredientCropId] || 0;
-            if (!state.debugInfinite && have < need) {
-              showToast('🌱', 'Faltan ingredientes del huerto', `Necesitas ${need} cosechados en la Terraza Jardín.`);
+            if (!hasRecipeIngredients(r)) {
+              showToast('🌱', 'Faltan ingredientes del huerto', `Necesitas ${formatRecipeIngredientsCost(r)} cosechados en el Jardín.`);
               return;
             }
             if (!state.debugInfinite) {
-              state.garden.ingredients[r.ingredientCropId] = Math.max(0, have - need);
-              paidIng = { cropId: r.ingredientCropId, qty: need };
+              paidIngs = ingReqs.map(req => {
+                state.garden.ingredients[req.cropId] = Math.max(0, (state.garden.ingredients[req.cropId] || 0) - req.qty);
+                return { cropId: req.cropId, qty: req.qty };
+              });
             }
           } else {
             if (!state.debugInfinite && state.puddings < r.cookCost) return;
@@ -17800,7 +17821,7 @@
           updateHUD();
           saveGame();
           startCookingMinigame(r, paidCost, order.id);
-          cookMg.paidIngredient = paidIng;
+          cookMg.paidIngredients = paidIngs;
         } else if (btn.dataset.cookRecipe) {
           const r = RECIPES_CATALOG.find(x => x.id === btn.dataset.cookRecipe);
           if (!r || !state.cooking.unlockedRecipes.includes(r.id)) return;
@@ -17813,18 +17834,19 @@
             return;
           }
           let paidCost = 0;
-          let paidIng = null;
-          if (r.fromGarden) {
+          let paidIngs = null;
+          const ingReqs = getRecipeIngredientReqs(r);
+          if (ingReqs.length) {
             ensureGardenDefaults();
-            const need = r.ingredientQty || 2;
-            const have = state.garden.ingredients[r.ingredientCropId] || 0;
-            if (!state.debugInfinite && have < need) {
-              showToast('🌱', 'Faltan ingredientes del huerto', `Necesitas ${need} cosechados en la Terraza Jardín.`);
+            if (!hasRecipeIngredients(r)) {
+              showToast('🌱', 'Faltan ingredientes del huerto', `Necesitas ${formatRecipeIngredientsCost(r)} cosechados en el Jardín.`);
               return;
             }
             if (!state.debugInfinite) {
-              state.garden.ingredients[r.ingredientCropId] = Math.max(0, have - need);
-              paidIng = { cropId: r.ingredientCropId, qty: need };
+              paidIngs = ingReqs.map(req => {
+                state.garden.ingredients[req.cropId] = Math.max(0, (state.garden.ingredients[req.cropId] || 0) - req.qty);
+                return { cropId: req.cropId, qty: req.qty };
+              });
             }
           } else {
             if (!state.debugInfinite && state.puddings < r.cookCost) return;
@@ -17840,7 +17862,7 @@
           updateHUD();
           saveGame();
           startCookingMinigame(r, paidCost);
-          cookMg.paidIngredient = paidIng;
+          cookMg.paidIngredients = paidIngs;
         }
       });
     }
