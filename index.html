@@ -409,6 +409,7 @@
                 <span id="nap-bonus-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#EAE4FF] text-[#554485] text-[10px] font-extrabold">💤 Sueño</span>
                 <span id="fever-active-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFE4C4] text-[#B84500] text-[10px] font-extrabold animate-pulse">🔥 x2.5</span>
                 <span id="food-buff-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFEAF2] text-[#A62865] text-[10px] font-extrabold animate-pulse">🍰 +25%</span>
+                <span id="bath-buff-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#E0F6FF] text-[#0369A1] text-[10px] font-extrabold animate-pulse">🫧 +40%</span>
                 <span id="active-set-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFE6F2] text-[#A62865] text-[10px] font-extrabold">✨ Traje</span>
                 <span id="debug-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#E6FFFA] text-[#234E52] text-[10px] font-extrabold">🐞 DEBUG</span>
               </div>
@@ -987,6 +988,7 @@
   <div id="room-switcher-bar" class="fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-20 max-w-[95vw] pointer-events-auto flex flex-col items-center gap-1.5">
     <div id="dining-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#E8C07A] bg-[#FFFDF5]/95"></div>
     <div id="garden-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#86CF8E] bg-[#F5FFF6]/95"></div>
+    <div id="bath-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#7DD3FC] bg-[#F0FAFF]/95"></div>
     <div id="room-switcher-pills" class="cozy-panel rounded-full px-2 py-1 flex items-center gap-1 overflow-x-auto cozy-scroll shadow-md"></div>
   </div>
 
@@ -1142,6 +1144,37 @@
       <div id="friendship-vip-timer-banner" class="rounded-2xl border-2 border-[#D8B4FE] bg-[#FAF5FF] p-2.5 text-xs font-bold text-[#581C87] flex items-center justify-between gap-2"></div>
       <div id="friendship-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
       <div id="friendship-detail" class="hidden flex flex-col gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL MINIJUEGO BAÑO DE BURBUJAS (🛁🫧) ==================== -->
+  <div id="bath-minigame-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="cozy-panel rounded-[30px] max-w-md w-full p-4 sm:p-5 flex flex-col gap-2.5 shadow-2xl border-2 border-[#7DD3FC] bg-[#F7FDFF]">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-2xl">🛁</span>
+          <div class="min-w-0">
+            <h3 class="font-display text-lg font-bold text-[#0C4A6E] leading-tight">Baño de Burbujas</h3>
+            <div id="bath-mg-phase" class="text-[11px] font-extrabold text-[#0369A1]">Fase 1/3 • 🧼 Enjabonar</div>
+          </div>
+        </div>
+        <button id="btn-close-bath" type="button" class="w-8 h-8 rounded-full bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0C4A6E] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
+        <span id="bath-mg-hint" class="text-[#0369A1]">🧽 Frota a Pompompurin para enjabonarlo</span>
+        <span id="bath-mg-stat" class="px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#0C4A6E] shrink-0">0%</span>
+      </div>
+
+      <div class="w-full h-2.5 rounded-full bg-[#DFF1FB] overflow-hidden">
+        <div id="bath-mg-bar" class="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#0EA5E9] transition-all duration-100" style="width: 0%;"></div>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border-2 border-[#93C5FD] bg-gradient-to-b from-[#E0F7FF] to-[#BAE6FD] shadow-inner">
+        <canvas id="bath-canvas" width="360" height="260" class="w-full h-auto block select-none touch-none cursor-pointer" style="touch-action:none;"></canvas>
+      </div>
+
+      <p class="text-[10px] font-bold text-[#4B748C] text-center leading-tight">✨ Recarga +35% 💖 Ánimo, +28% ⚡ Energía y otorga Brillo de Espuma (+35% a +55% 🍮/s durante 120s)</p>
     </div>
   </div>
 
@@ -4654,6 +4687,9 @@
     let foodBuffMult = 0;
     let foodBuffTimeLeft = 0;
     let foodBuffIcon = '🍰';
+    let bathBuffMult = 0;
+    let bathBuffTimeLeft = 0;
+    let bathCooldownUntil = 0;
 
     // Ganancias por toque escalan MÁS RÁPIDO que las pasivas para premiar el juego activo
     function getPetPower() {
@@ -4677,7 +4713,8 @@
       const passiveMgMult = 1 + getMinigamePassiveBonusInfo().totalPassiveMult;
       const feverMult = feverTimeLeft > 0 ? 2.5 : 1.0;
       const recipeMult = foodBuffTimeLeft > 0 ? (1 + foodBuffMult) : 1.0;
-      return Math.max(2, Math.round((base + ppsSynergy) * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult * recipeMult));
+      const bathMult = bathBuffTimeLeft > 0 ? (1 + bathBuffMult) : 1.0;
+      return Math.max(2, Math.round((base + ppsSynergy) * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult * recipeMult * bathMult));
     }
 
     function getBasePPS() {
@@ -4721,7 +4758,8 @@
       const passiveMgMult = 1 + getMinigamePassiveBonusInfo().totalPassiveMult;
       const feverMult = feverTimeLeft > 0 ? 2.5 : 1.0;
       const recipeMult = foodBuffTimeLeft > 0 ? (1 + foodBuffMult) : 1.0;
-      let pps = getBasePPS() * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult * recipeMult;
+      const bathMult = bathBuffTimeLeft > 0 ? (1 + bathBuffMult) : 1.0;
+      let pps = getBasePPS() * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult * recipeMult * bathMult;
       if (state.isNapping) {
         const pillowBonus = 1.30 + (state.upgrades.pillow || 0) * 0.20;
         pps *= pillowBonus;
@@ -11387,6 +11425,7 @@
       });
       if (typeof renderDiningStatusBar === 'function') renderDiningStatusBar();
       if (typeof renderGardenStatusBar === 'function') renderGardenStatusBar();
+      if (typeof renderBathStatusBar === 'function') renderBathStatusBar();
 
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
@@ -13241,6 +13280,15 @@
           elFoodBuffPill.classList.remove('hidden');
         } else {
           elFoodBuffPill.classList.add('hidden');
+        }
+      }
+      const elBathBuffPill = document.getElementById('bath-buff-hud-pill');
+      if (elBathBuffPill) {
+        if (bathBuffTimeLeft > 0 && bathBuffMult > 0) {
+          elBathBuffPill.textContent = `🫧 +${Math.round(bathBuffMult * 100)}% (${Math.ceil(bathBuffTimeLeft)}s)`;
+          elBathBuffPill.classList.remove('hidden');
+        } else {
+          elBathBuffPill.classList.add('hidden');
         }
       }
 
@@ -16195,6 +16243,386 @@
       });
     }
 
+    // === MINIJUEGO INTERACTIVO: BAÑO DE BURBUJAS (🛁 3 FASES: ENJABONAR, ACLARAR, BURBUJAS) ===
+    const elBathStatusBar = document.getElementById('bath-status-bar');
+    const elBathModal = document.getElementById('bath-minigame-modal');
+    const elBathCanvas = document.getElementById('bath-canvas');
+    const elBathPhase = document.getElementById('bath-mg-phase');
+    const elBathHint = document.getElementById('bath-mg-hint');
+    const elBathStat = document.getElementById('bath-mg-stat');
+    const elBathBar = document.getElementById('bath-mg-bar');
+    const BATH_COOLDOWN_MS = 3 * 60 * 1000; // 3 minutos entre baños
+
+    const bathMg = {
+      active: false,
+      phase: 1, // 1: enjabonar, 2: aclarar, 3: explotar burbujas
+      rafId: 0,
+      lastTs: 0,
+      dragging: false,
+      pointerX: 180,
+      pointerY: 130,
+      spots: [],      // manchas de caramelo que limpiar en fase 1
+      foam: [],       // burbujitas de espuma sobre Purin (crecen en fase 1, se aclaran en fase 2)
+      drops: [],      // gotitas de agua en fase 2
+      popBubbles: [], // burbujas flotantes en fase 3
+      scrubTotal: 0,
+      rinseTotal: 0,
+      popTimeLeft: 8.0,
+      popScore: 0,
+      popSpawnCd: 0
+    };
+
+    function renderBathStatusBar() {
+      if (!elBathStatusBar) return;
+      const inBath = getCurrentRoomId() === 'bathroom' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
+      elBathStatusBar.classList.toggle('hidden', !inBath);
+      if (!inBath) return;
+
+      const remCdSec = state.debugInfinite ? 0 : Math.max(0, Math.ceil((bathCooldownUntil - Date.now()) / 1000));
+      const canBath = remCdSec <= 0;
+      elBathStatusBar.innerHTML = `
+        <span class="text-[11px] font-extrabold text-[#0C4A6E]">🛁 Baño de Burbujas${bathBuffTimeLeft > 0 ? ` • ✨ Brillante (${Math.ceil(bathBuffTimeLeft)}s)` : ''}</span>
+        <button type="button" id="btn-bar-start-bath" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] transition ${
+          canBath ? 'bg-gradient-to-b from-[#38BDF8] to-[#0284C7] text-white shadow-sm active:scale-95' : 'bg-[#E2EDF4] text-[#6A8A9C] cursor-not-allowed'
+        }">${canBath ? '🫧 Dar Baño de Burbujas' : `⏳ Espera ${formatOrderTime(remCdSec)}`}</button>
+      `;
+      const b = document.getElementById('btn-bar-start-bath');
+      if (b && canBath) b.addEventListener('click', () => startBathMinigame());
+    }
+
+    function stopBathMinigame() {
+      if (bathMg.rafId) cancelAnimationFrame(bathMg.rafId);
+      bathMg.rafId = 0;
+      bathMg.active = false;
+      bathMg.dragging = false;
+      if (elBathModal) elBathModal.classList.add('hidden');
+    }
+
+    function startBathMinigame() {
+      if (!state.debugInfinite && Date.now() < bathCooldownUntil) return;
+      if (state.isNapping) toggleNap(false);
+      audio.init();
+      audio.playUiClick();
+
+      bathMg.active = true;
+      bathMg.phase = 1;
+      bathMg.lastTs = 0;
+      bathMg.dragging = false;
+      bathMg.scrubTotal = 0;
+      bathMg.rinseTotal = 0;
+      bathMg.popTimeLeft = 8.0;
+      bathMg.popScore = 0;
+      bathMg.popSpawnCd = 0;
+      bathMg.foam = [];
+      bathMg.drops = [];
+      bathMg.popBubbles = [];
+      // 7 manchitas de caramelo sobre Pompompurin
+      bathMg.spots = [
+        { x: 155, y: 122, r: 10, hp: 1 },
+        { x: 205, y: 126, r: 9, hp: 1 },
+        { x: 180, y: 145, r: 11, hp: 1 },
+        { x: 145, y: 158, r: 10, hp: 1 },
+        { x: 215, y: 156, r: 10, hp: 1 },
+        { x: 170, y: 172, r: 9, hp: 1 },
+        { x: 196, y: 174, r: 9, hp: 1 }
+      ];
+
+      updateBathHUD();
+      if (elBathModal) elBathModal.classList.remove('hidden');
+      bathMg.rafId = requestAnimationFrame(bathTick);
+    }
+
+    function updateBathHUD() {
+      if (bathMg.phase === 1) {
+        const pct = Math.min(100, Math.round(bathMg.scrubTotal));
+        if (elBathPhase) elBathPhase.textContent = 'Fase 1/3 • 🧼 Enjabonar';
+        if (elBathHint) elBathHint.textContent = `🧽 Frota a ${getPetName()} para limpiarlo`;
+        if (elBathStat) elBathStat.textContent = `${pct}%`;
+        if (elBathBar) elBathBar.style.width = `${pct}%`;
+      } else if (bathMg.phase === 2) {
+        const pct = Math.min(100, Math.round(bathMg.rinseTotal));
+        if (elBathPhase) elBathPhase.textContent = 'Fase 2/3 • 🚿 Aclarar espuma';
+        if (elBathHint) elBathHint.textContent = '🚿 Pasa la ducha para quitar toda la espuma';
+        if (elBathStat) elBathStat.textContent = `${pct}%`;
+        if (elBathBar) elBathBar.style.width = `${pct}%`;
+      } else {
+        const pct = Math.max(0, Math.min(100, Math.round((bathMg.popTimeLeft / 8.0) * 100)));
+        if (elBathPhase) elBathPhase.textContent = 'Fase 3/3 • 🫧 ¡Explota burbujas!';
+        if (elBathHint) elBathHint.textContent = `🫧 Toca las burbujas flotantes (Puntos: ${bathMg.popScore})`;
+        if (elBathStat) elBathStat.textContent = `⏱️ ${bathMg.popTimeLeft.toFixed(1)}s`;
+        if (elBathBar) elBathBar.style.width = `${pct}%`;
+      }
+    }
+
+    function finishBathMinigame() {
+      const score = bathMg.popScore;
+      stopBathMinigame();
+      const extraBonusPct = Math.min(0.20, score * 0.015);
+      bathBuffMult = Number((0.35 + extraBonusPct).toFixed(2)); // +35% a +55%
+      bathBuffTimeLeft = 120;
+      bathCooldownUntil = Date.now() + BATH_COOLDOWN_MS;
+
+      state.mood = Math.min(100, (state.mood || 50) + 35);
+      state.energy = Math.min(100, (state.energy || 50) + 28);
+      const pudReward = Math.max(1500, Math.round(getEffectivePPS() * 22 + score * 450));
+      addPuddings(pudReward);
+
+      audio.playRankUp();
+      triggerPurinJoyHop(1.35);
+      showToast('🫧✨', `¡${getPetName()} está reluciente!`, `+35% 💖 • +28% ⚡ • Brillo +${Math.round(bathBuffMult * 100)}% 🍮/s (120s) • +${formatNum(pudReward)} 🍮`, true);
+      renderBathStatusBar();
+      updateHUD();
+      saveGame();
+    }
+
+    function applyBathPointer(x, y, isTap = false) {
+      bathMg.pointerX = x;
+      bathMg.pointerY = y;
+      const distPurin = Math.hypot(x - 180, y - 148);
+
+      if (bathMg.phase === 1 && distPurin < 78) {
+        let cleaned = false;
+        bathMg.spots.forEach(sp => {
+          if (sp.hp > 0 && Math.hypot(x - sp.x, y - sp.y) < 34) {
+            sp.hp = Math.max(0, sp.hp - (isTap ? 0.45 : 0.18));
+            cleaned = true;
+          }
+        });
+        bathMg.scrubTotal = Math.min(100, bathMg.scrubTotal + (cleaned ? 6.5 : 3.2));
+        if (bathMg.foam.length < 28 && Math.random() < 0.65) {
+          bathMg.foam.push({ x: x + (Math.random() - 0.5) * 26, y: y + (Math.random() - 0.5) * 20, r: 9 + Math.random() * 10, hp: 1 });
+        }
+        if (Math.random() < 0.25) audio.playPop(540, 760, 0.04, 0.05);
+        if (bathMg.scrubTotal >= 100 && bathMg.spots.every(sp => sp.hp <= 0.15)) {
+          bathMg.spots.forEach(sp => { sp.hp = 0; });
+          while (bathMg.foam.length < 16) {
+            bathMg.foam.push({ x: 145 + Math.random() * 70, y: 112 + Math.random() * 68, r: 10 + Math.random() * 8, hp: 1 });
+          }
+          bathMg.phase = 2;
+          audio.playBuy();
+        }
+        updateBathHUD();
+      } else if (bathMg.phase === 2 && distPurin < 86) {
+        bathMg.drops.push({ x: x + (Math.random() - 0.5) * 24, y: y - 10, vy: 110 + Math.random() * 60, life: 0.45 });
+        bathMg.foam.forEach(fm => {
+          if (fm.hp > 0 && Math.hypot(x - fm.x, y - fm.y) < 42) {
+            fm.hp = Math.max(0, fm.hp - (isTap ? 0.5 : 0.22));
+          }
+        });
+        const alive = bathMg.foam.filter(fm => fm.hp > 0.05).length;
+        bathMg.rinseTotal = Math.min(100, Math.max(bathMg.rinseTotal + 2.2, Math.round((1 - alive / Math.max(1, bathMg.foam.length)) * 100)));
+        if (Math.random() < 0.22) audio.playPop(680, 920, 0.04, 0.04);
+        if (bathMg.rinseTotal >= 100 || alive === 0) {
+          bathMg.foam = [];
+          bathMg.phase = 3;
+          bathMg.popTimeLeft = 8.0;
+          audio.playGolden();
+        }
+        updateBathHUD();
+      } else if (bathMg.phase === 3) {
+        for (let i = bathMg.popBubbles.length - 1; i >= 0; i--) {
+          const b = bathMg.popBubbles[i];
+          if (Math.hypot(x - b.x, y - b.y) <= b.r + 14) {
+            bathMg.popBubbles.splice(i, 1);
+            bathMg.popScore += b.gold ? 3 : 1;
+            if (b.gold) audio.playGolden();
+            else audio.playPop(620, 980, 0.06, 0.07);
+            updateBathHUD();
+            break;
+          }
+        }
+      }
+    }
+
+    function bathTick(ts) {
+      if (!bathMg.active || !elBathCanvas) return;
+      if (!bathMg.lastTs) bathMg.lastTs = ts;
+      const dt = Math.min(0.05, (ts - bathMg.lastTs) / 1000);
+      bathMg.lastTs = ts;
+
+      // Actualizar gotas
+      for (let i = bathMg.drops.length - 1; i >= 0; i--) {
+        const d = bathMg.drops[i];
+        d.y += d.vy * dt;
+        d.life -= dt;
+        if (d.life <= 0) bathMg.drops.splice(i, 1);
+      }
+
+      // Fase 3: burbujas flotantes
+      if (bathMg.phase === 3) {
+        bathMg.popTimeLeft = Math.max(0, bathMg.popTimeLeft - dt);
+        bathMg.popSpawnCd -= dt;
+        if (bathMg.popSpawnCd <= 0 && bathMg.popBubbles.length < 9) {
+          bathMg.popSpawnCd = 0.48;
+          bathMg.popBubbles.push({
+            x: 55 + Math.random() * 250,
+            y: 230,
+            r: 16 + Math.random() * 10,
+            vy: 48 + Math.random() * 32,
+            wobble: Math.random() * Math.PI * 2,
+            gold: Math.random() < 0.28
+          });
+        }
+        for (let i = bathMg.popBubbles.length - 1; i >= 0; i--) {
+          const b = bathMg.popBubbles[i];
+          b.y -= b.vy * dt;
+          b.wobble += dt * 3;
+          b.x += Math.sin(b.wobble) * 18 * dt;
+          if (b.y < -25) bathMg.popBubbles.splice(i, 1);
+        }
+        updateBathHUD();
+        if (bathMg.popTimeLeft <= 0) {
+          finishBathMinigame();
+          return;
+        }
+      }
+
+      // Dibujar escena kawaii del baño
+      const ctx = elBathCanvas.getContext('2d');
+      const W = elBathCanvas.width, H = elBathCanvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Fondo azulejos pastel
+      ctx.fillStyle = '#E6F7FF';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 36) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = 0; gy < H; gy += 36) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+      // Cuerpo de Pompompurin en la bañera
+      const bob = Math.sin(ts * 0.004) * 3;
+      ctx.save();
+      ctx.translate(180, 148 + bob);
+      // Orejitas caídas
+      ctx.fillStyle = '#FCE181';
+      ctx.strokeStyle = '#6B3E26';
+      ctx.lineWidth = 3;
+      [-48, 48].forEach(ex => {
+        ctx.beginPath();
+        ctx.ellipse(ex, -8, 16, 30, ex < 0 ? 0.35 : -0.35, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      });
+      // Cabeza y cuerpo redondito
+      ctx.beginPath();
+      ctx.ellipse(0, 12, 54, 48, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Boinas caramelo
+      ctx.fillStyle = '#7A4426';
+      ctx.beginPath();
+      ctx.ellipse(0, -34, 30, 11, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -45, 5, 0, Math.PI * 2);
+      ctx.fill();
+      // Mofletes
+      ctx.fillStyle = '#FF9EB5';
+      ctx.beginPath(); ctx.ellipse(-26, 6, 8, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(26, 6, 8, 5, 0, 0, Math.PI * 2); ctx.fill();
+      // Ojos felices (^ ^ al frotar/aclarar o puntitos dulces)
+      ctx.strokeStyle = '#3B2314';
+      ctx.fillStyle = '#3B2314';
+      ctx.lineWidth = 3;
+      if (bathMg.dragging || bathMg.phase === 3) {
+        [-18, 18].forEach(ox => {
+          ctx.beginPath(); ctx.arc(ox, -2, 6, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+        });
+      } else {
+        [-18, 18].forEach(ox => {
+          ctx.beginPath(); ctx.arc(ox, -2, 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      // Boquita :3
+      ctx.beginPath(); ctx.arc(-4, 7, 4, 0, Math.PI); ctx.arc(4, 7, 4, 0, Math.PI); ctx.stroke();
+      ctx.restore();
+
+      // Manchas de caramelo (fase 1)
+      bathMg.spots.forEach(sp => {
+        if (sp.hp <= 0.02) return;
+        ctx.fillStyle = `rgba(145, 86, 40, ${0.55 * sp.hp})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y + bob, sp.r * sp.hp, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Espuma de jabón (fases 1 y 2)
+      bathMg.foam.forEach(fm => {
+        if (fm.hp <= 0.05) return;
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.88 * fm.hp})`;
+        ctx.strokeStyle = `rgba(147, 197, 253, ${0.7 * fm.hp})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(fm.x, fm.y + bob, fm.r * fm.hp, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      });
+
+      // Bañera pastel + agua + patito
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#7DD3FC';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(42, 182, 276, 66, [12, 12, 34, 34]);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.75)';
+      ctx.beginPath();
+      ctx.roundRect(48, 184, 264, 20, 10);
+      ctx.fill();
+      ctx.font = '24px sans-serif';
+      ctx.fillText('🐥', 268, 194 + Math.sin(ts * 0.005) * 2);
+
+      // Gotas de ducha (fase 2)
+      ctx.fillStyle = '#38BDF8';
+      bathMg.drops.forEach(d => {
+        ctx.beginPath(); ctx.ellipse(d.x, d.y, 2.5, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Burbujas flotantes (fase 3)
+      bathMg.popBubbles.forEach(b => {
+        ctx.fillStyle = b.gold ? 'rgba(254, 240, 138, 0.85)' : 'rgba(224, 242, 254, 0.75)';
+        ctx.strokeStyle = b.gold ? '#D97706' : '#38BDF8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.beginPath(); ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.25, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Herramienta activa junto al puntero (esponja o ducha)
+      if (bathMg.dragging && bathMg.phase <= 2) {
+        ctx.font = '28px sans-serif';
+        ctx.fillText(bathMg.phase === 1 ? '🧽' : '🚿', bathMg.pointerX - 14, bathMg.pointerY + 10);
+      }
+
+      bathMg.rafId = requestAnimationFrame(bathTick);
+    }
+
+    if (elBathCanvas) {
+      const getBathXY = (e) => {
+        const r = elBathCanvas.getBoundingClientRect();
+        return [
+          ((e.clientX - r.left) / Math.max(1, r.width)) * elBathCanvas.width,
+          ((e.clientY - r.top) / Math.max(1, r.height)) * elBathCanvas.height
+        ];
+      };
+      elBathCanvas.addEventListener('pointerdown', (e) => {
+        if (!bathMg.active) return;
+        e.preventDefault();
+        bathMg.dragging = true;
+        try { elBathCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        const [x, y] = getBathXY(e);
+        applyBathPointer(x, y, true);
+      });
+      elBathCanvas.addEventListener('pointermove', (e) => {
+        if (!bathMg.active || !bathMg.dragging) return;
+        const [x, y] = getBathXY(e);
+        applyBathPointer(x, y, false);
+      });
+      const stopBathDrag = () => { bathMg.dragging = false; };
+      elBathCanvas.addEventListener('pointerup', stopBathDrag);
+      elBathCanvas.addEventListener('pointercancel', stopBathDrag);
+    }
+    const elBtnCloseBath = document.getElementById('btn-close-bath');
+    if (elBtnCloseBath) elBtnCloseBath.addEventListener('click', () => stopBathMinigame());
+
     // === HUERTO 3D EN LA TERRAZA JARDÍN (INTERACCIÓN DIRECTA EN MACETAS 3D) ===
     const gardenGroup = new THREE.Group();
     gardenGroup.visible = false;
@@ -17148,7 +17576,7 @@
         });
       }
     }
-    setInterval(() => { if (!document.hidden) { tickCafeOrders(1); tickGarden(); if (elFriendshipModal && !elFriendshipModal.classList.contains('hidden')) renderFriendshipTimerBanner(); } }, 1000);
+    setInterval(() => { if (!document.hidden) { tickCafeOrders(1); tickGarden(); if (getCurrentRoomId() === 'bathroom') renderBathStatusBar(); if (elFriendshipModal && !elFriendshipModal.classList.contains('hidden')) renderFriendshipTimerBanner(); } }, 1000);
 
     function completeCafeOrderService(orderId, recipe, quality) {
       ensureCookingDefaults();
@@ -18801,6 +19229,10 @@
       if (foodBuffTimeLeft > 0) {
         foodBuffTimeLeft = Math.max(0, foodBuffTimeLeft - dt);
         if (foodBuffTimeLeft <= 0) foodBuffMult = 0;
+      }
+      if (bathBuffTimeLeft > 0) {
+        bathBuffTimeLeft = Math.max(0, bathBuffTimeLeft - dt);
+        if (bathBuffTimeLeft <= 0) bathBuffMult = 0;
       }
       if (typeof updateCafeOrders === 'function') updateCafeOrders(dt);
 
