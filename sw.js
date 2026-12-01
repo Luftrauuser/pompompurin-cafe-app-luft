@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smors-cafe-v34';
+const CACHE_NAME = 'smors-cafe-v35';
 const ASSETS = [
   './',
   './index.html',

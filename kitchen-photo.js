@@ -1304,6 +1304,7 @@ export const GARDEN_CROPS_CATALOG = [
   {
     id: 'crop_strawberry',
     name: 'Fresas Dulces',
+    fertilizerCost: 1,
     icon: '🍓',
     ingredientName: 'Fresa Fresca',
     unlockCost: 15000,
@@ -1320,6 +1321,7 @@ export const GARDEN_CROPS_CATALOG = [
   {
     id: 'crop_matcha',
     name: 'Hojas de Matcha',
+    fertilizerCost: 1,
     icon: '🍵',
     ingredientName: 'Hoja de Matcha',
     unlockCost: 55000,
@@ -1336,6 +1338,7 @@ export const GARDEN_CROPS_CATALOG = [
   {
     id: 'crop_vanilla',
     name: 'Vainilla & Miel',
+    fertilizerCost: 2,
     icon: '🌼',
     ingredientName: 'Flor de Vainilla',
     unlockCost: 140000,
@@ -1352,6 +1355,7 @@ export const GARDEN_CROPS_CATALOG = [
   {
     id: 'crop_cocoa',
     name: 'Cacao Artesanal',
+    fertilizerCost: 3,
     icon: '🍫',
     ingredientName: 'Grano de Cacao',
     unlockCost: 6,
@@ -1368,6 +1372,7 @@ export const GARDEN_CROPS_CATALOG = [
   {
     id: 'crop_starfruit',
     name: 'Fruta Estrella Dorada',
+    fertilizerCost: 3,
     icon: '⭐',
     ingredientName: 'Fruta Estrella',
     unlockCost: 12,

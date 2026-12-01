@@ -12008,6 +12008,7 @@
             curObj = curObj.parent;
           }
           if (foundIdx >= 0 && typeof handleGardenPlot3DTap === 'function') {
+            e.preventDefault();
             handleGardenPlot3DTap(foundIdx);
             return;
           }
@@ -15849,11 +15850,11 @@
     const elGardenPlotPopover = document.getElementById('garden-plot-popover');
     const elGardenPlotPopoverCard = document.getElementById('garden-plot-popover-card');
     let activeGardenPopoverIdx = -1;
+    let gardenPopoverOpenedAt = 0;
     let gardenLastStages = ['', '', '', '', '', ''];
 
     const WATER_COST_PUDDINGS = 500;
     const WATER_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutos entre riegos
-    const FERTILIZER_COST_GOLDEN = 1;
     const INSTANT_FINISH_COST_DIAMOND = 1;
 
     function formatGardenDuration(totalSec) {
@@ -15972,6 +15973,7 @@
       }
       audio.playUiClick();
       activeGardenPopoverIdx = plotIdx;
+      gardenPopoverOpenedAt = Date.now();
       renderGardenPlotPopover();
       if (elGardenPlotPopover) elGardenPlotPopover.classList.remove('hidden');
     }
@@ -15984,24 +15986,34 @@
       const pl = state.garden.plots[idx];
 
       if (!pl) {
-        const ownedSeedCrops = GARDEN_CROPS_CATALOG.filter(c => state.garden.unlockedSeeds.includes(c.id) && (state.debugInfinite || (state.garden.seeds[c.id] || 0) > 0));
+        const unlockedCrops = GARDEN_CROPS_CATALOG.filter(c => state.garden.unlockedSeeds.includes(c.id));
+        const hasAnySeed = unlockedCrops.some(c => state.debugInfinite || (state.garden.seeds[c.id] || 0) > 0);
         elGardenPlotPopoverCard.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <div class="font-display font-bold text-base text-[#2F5E34]">🪴 ${cfg.name} (Libre)</div>
+            <div class="font-display font-bold text-base text-[#2F5E34]">🪴 ${cfg.name} (Vacía)</div>
             <button type="button" data-close-popover="1" class="w-7 h-7 rounded-full bg-[#E5F6E6] text-[#2F5E34] font-bold text-xs">✕</button>
           </div>
-          <p class="text-xs font-bold text-[#6E8B6B]">Elige una semilla de tu bolsa para plantarla en esta maceta 3D:</p>
-          <div class="flex flex-col gap-1.5">
-            ${ownedSeedCrops.length
-              ? ownedSeedCrops.map(c => `
-                  <button type="button" data-pop-plant="${c.id}" class="w-full px-3 py-2 rounded-2xl bg-white hover:bg-[#E7F9E8] border-2 border-[#A5D6A7] flex items-center justify-between text-xs font-extrabold text-[#2F5E34] active:scale-95 transition">
-                    <span>${c.icon} ${c.name} <span class="text-[10px] text-[#6E8B6B]">(${formatGardenDuration(c.growSeconds)})</span></span>
-                    <span class="px-2 py-0.5 rounded-full bg-[#DDF7DF] text-[10px]">🌱 x${state.debugInfinite ? '∞' : (state.garden.seeds[c.id] || 0)}</span>
-                  </button>`).join('')
-              : `<div class="rounded-2xl bg-[#FFF8E6] border border-[#E8CFA8] p-2.5 text-xs font-bold text-[#7A4B2A] text-center">No tienes semillas en la bolsa.</div>`
+          <p class="text-xs font-bold text-[#6E8B6B]">Selecciona qué semilla quieres plantar en esta maceta:</p>
+          <div class="flex flex-col gap-1.5 max-h-56 overflow-y-auto cozy-scroll">
+            ${unlockedCrops.length
+              ? unlockedCrops.map(c => {
+                  const qty = state.garden.seeds[c.id] || 0;
+                  const canPlant = state.debugInfinite || qty > 0;
+                  return canPlant
+                    ? `<button type="button" data-pop-plant="${c.id}" class="w-full px-3 py-2 rounded-2xl bg-white hover:bg-[#E7F9E8] border-2 border-[#A5D6A7] flex items-center justify-between text-xs font-extrabold text-[#2F5E34] active:scale-95 transition">
+                        <span>${c.icon} ${c.name} <span class="text-[10px] text-[#6E8B6B]">(${formatGardenDuration(c.growSeconds)})</span></span>
+                        <span class="px-2 py-0.5 rounded-full bg-[#DDF7DF] text-[10px]">🌱 x${state.debugInfinite ? '∞' : qty}</span>
+                      </button>`
+                    : `<div class="w-full px-3 py-1.5 rounded-2xl bg-[#F5F2EA] border border-[#E2DAC8] flex items-center justify-between text-xs font-bold text-[#9A8C78] opacity-75">
+                        <span>${c.icon} ${c.name}</span>
+                        <span class="text-[10px]">Sin semillas (0)</span>
+                      </div>`;
+                }).join('')
+              : `<div class="rounded-2xl bg-[#FFF8E6] border border-[#E8CFA8] p-2.5 text-xs font-bold text-[#7A4B2A] text-center">Aún no has desbloqueado ninguna semilla.</div>`
             }
+            ${unlockedCrops.length && !hasAnySeed ? `<div class="text-[11px] font-bold text-[#8D5B3C] text-center">Compra más semillas en la tienda para plantar aquí.</div>` : ''}
           </div>
-          <button type="button" data-pop-open-shop="1" class="tama-btn tama-btn-gold w-full py-2 rounded-2xl font-display font-bold text-xs text-[#4A2618]">🛍️ Ir a Tienda de Semillas</button>
+          <button type="button" data-pop-open-shop="1" class="tama-btn tama-btn-gold w-full py-2 rounded-2xl font-display font-bold text-xs text-[#4A2618]">🛍️ Tienda de Semillas</button>
         `;
       } else {
         const crop = GARDEN_CROPS_CATALOG.find(c => c.id === pl.cropId) || GARDEN_CROPS_CATALOG[0];
@@ -16017,8 +16029,9 @@
           return;
         }
         const waterCd = getGardenWaterCooldownSec(pl);
+        const fertCost = crop.fertilizerCost || 1;
         const canWater = waterCd <= 0 && (state.debugInfinite || state.puddings >= WATER_COST_PUDDINGS);
-        const canFert = !pl.fertilized && (state.debugInfinite || (state.goldenCurrency || 0) >= FERTILIZER_COST_GOLDEN);
+        const canFert = !pl.fertilized && (state.debugInfinite || (state.goldenCurrency || 0) >= fertCost);
         const canInstant = state.debugInfinite || (state.diamondCurrency || 0) >= INSTANT_FINISH_COST_DIAMOND;
         const pct = Math.round(progress * 100);
 
@@ -16045,7 +16058,7 @@
               canFert ? 'bg-[#FFF5CC] hover:bg-[#FFE999] border-[#E8B838] text-[#6B3B00] active:scale-95' : 'bg-[#F0ECE4] border-[#DED6C8] text-[#9A8C78] cursor-not-allowed'
             }">
               <span>🌟 Abono (-50% una vez)</span>
-              <span>${pl.fertilized ? '✅ Usado' : `${FERTILIZER_COST_GOLDEN} 🌟`}</span>
+              <span>${pl.fertilized ? '✅ Usado' : `${fertCost} 🌟`}</span>
             </button>
             <button type="button" data-pop-instant="1" class="w-full px-3 py-2 rounded-2xl font-display font-bold text-xs flex items-center justify-between border-2 transition ${
               canInstant ? 'tama-btn tama-btn-diamond active:scale-95' : 'bg-[#F0ECE4] border-[#DED6C8] text-[#9A8C78] cursor-not-allowed'
@@ -16060,6 +16073,8 @@
 
     if (elGardenPlotPopover) {
       elGardenPlotPopover.addEventListener('click', (e) => {
+        // Evitar que el click fantasma tras tocar la maceta 3D en móvil pulse un botón sin querer
+        if (Date.now() - gardenPopoverOpenedAt < 280) return;
         if (e.target === elGardenPlotPopover) { closeGardenPlotPopover(); return; }
         const b = e.target.closest('button');
         if (!b) return;
@@ -16209,8 +16224,10 @@
       if (!pl || pl.fertilized) return false;
       const { remSec, ready } = getGardenPlotProgress(pl);
       if (ready) return false;
-      if (!state.debugInfinite && (state.goldenCurrency || 0) < FERTILIZER_COST_GOLDEN) return false;
-      if (!state.debugInfinite) state.goldenCurrency -= FERTILIZER_COST_GOLDEN;
+      const crop = GARDEN_CROPS_CATALOG.find(c => c.id === pl.cropId);
+      const fertCost = crop?.fertilizerCost || 1;
+      if (!state.debugInfinite && (state.goldenCurrency || 0) < fertCost) return false;
+      if (!state.debugInfinite) state.goldenCurrency -= fertCost;
       pl.fertilized = true;
       const cutMs = Math.round(remSec * 1000 * 0.50);
       pl.plantedAt -= cutMs;
@@ -16334,7 +16351,7 @@
               <span class="px-1.5 py-0.5 rounded-md bg-[#EBF7EB] text-[#2F5E34] text-[9px] font-extrabold">⏱️ ${formatGardenDuration(crop.growSeconds)}</span>
               ${unlocked ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFF0C2] text-[#7A4400] text-[9px] font-extrabold">🌱 x${seedQty} • 🧺 x${ingQty}</span>` : ''}
             </div>
-            <p class="text-[10px] font-bold text-[#7A5C43] leading-snug mt-0.5">${rec ? `${recUnlocked ? '✅ Receta:' : '🔒 Desbloquea al cosechar:'} <b>${rec.icon} ${rec.name}</b>` : crop.desc}</p>
+            <p class="text-[10px] font-bold text-[#7A5C43] leading-snug mt-0.5">${rec ? `${recUnlocked ? '✅ Receta aprendida:' : '📖 Al cosechar aprenderás:'} <b>${rec.icon} ${rec.name}</b>` : crop.desc}</p>
           </div>
           ${!unlocked
             ? `<button type="button" data-unlock-seed="${crop.id}" class="shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] transition ${canUnlock ? (isGoldUnlock ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]') : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">🔓 Desbloquear<br><span class="text-[9px]">${formatNum(crop.unlockCost)} ${isGoldUnlock ? '🌟' : '🍮'}</span></button>`
