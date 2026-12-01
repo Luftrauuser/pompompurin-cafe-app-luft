@@ -504,35 +504,13 @@
         </div>
       </div>
 
-      <!-- Derecha: Botones Rápidos (Minijuegos, Gramola, Logros, Nube, Día/Noche, Música, Sonido) -->
-      <div class="pointer-events-auto flex flex-col items-end gap-1.5">
-        <div class="flex items-center flex-wrap justify-end gap-1 sm:gap-1.5">
-          <!-- Botón Menú de Cocina / Recetas 3D -->
-          <button id="btn-kitchen" class="tama-btn bg-[#FFF4E8] border-[#F0C8A0] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Menú de Cocina: desbloquea y cocina recetas 3D con efectos especiales" aria-label="Cocina">
-            🍰
-            <span id="kitchen-order-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#FF5A5F] to-[#D92D42] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm animate-bounce">!</span>
-          </button>
-
-          <!-- Botón Libro de Amistad VIP -->
-          <button id="btn-friendship" class="tama-btn bg-[#FFF0F6] border-[#F0B4CF] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Libro de Amistad VIP: consulta tus clientes VIP, progresión y recompensas exclusivas" aria-label="Libro de Amistad">
-            📓
-            <span id="friendship-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#A855F7] to-[#7E22CE] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">★</span>
-          </button>
-
-          <!-- Botón Modo Foto / Estudio Kawaii -->
-          <button id="btn-photo-mode" class="tama-btn bg-[#FFF0F7] border-[#F0B8D4] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Modo Foto / Estudio Kawaii: poses, fondos, marcos y captura PNG" aria-label="Modo Foto">
-            📸
-          </button>
-
+      <!-- Derecha: Botones Rápidos Condensados + Menú Desplegable -->
+      <div class="pointer-events-auto flex flex-col items-end gap-1.5 relative">
+        <div class="flex items-center justify-end gap-1 sm:gap-1.5">
           <!-- Botón Misiones Diarias y Racha de 7 días -->
           <button id="btn-daily" class="tama-btn bg-[#EEF9FF] border-[#9AD2F8] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Misiones Diarias y Racha de 7 días: ¡gana 🍮, 🌟 y 💎 Pudines de Diamante!" aria-label="Misiones diarias">
             📅
             <span id="daily-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#3B9BFF] to-[#1D6FD6] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">!</span>
-          </button>
-
-          <!-- Botón Mover / Reorganizar Muebles en 3D -->
-          <button id="btn-arrange-mode" class="tama-btn bg-[#FFF7EC] border-[#E8C89E] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Modo Mover Muebles 3D: arrastra y gira tus muebles por la habitación" aria-label="Mover muebles">
-            🛋️
           </button>
 
           <!-- Botón de Minijuegos -->
@@ -540,36 +518,84 @@
             🎮
           </button>
 
-          <!-- Botón Gramola / Músicas Desbloqueables -->
-          <button id="btn-jukebox" class="tama-btn bg-[#F4F8FF] border-[#C5DAF5] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Gramola SMORS: desbloquea y cambia la música de fondo" aria-label="Gramola de música">
-            🎼
+          <!-- Botón Mover / Reorganizar Muebles en 3D -->
+          <button id="btn-arrange-mode" class="tama-btn bg-[#FFF7EC] border-[#E8C89E] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Modo Mover Muebles 3D: arrastra y gira tus muebles por la habitación" aria-label="Mover muebles">
+            🛋️
           </button>
 
-          <!-- Botón de Logros -->
-          <button id="btn-achievements" class="tama-btn bg-[#FFFDF5] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Logros: ¡recoge recompensas de 🍮 y 🌟!" aria-label="Logros">
-            🏆
-            <span id="ach-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#FF6B8B] to-[#E04365] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">0</span>
+          <!-- Botón Menú Rápido (Cocina, Amistad, Logros, Foto, Gramola, Ajustes y Sonido) -->
+          <button id="btn-hud-more" class="tama-btn bg-[#FFFDF5] border-[#DFC08A] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg font-display font-bold text-[#5C3419] relative" title="Más opciones, colección y sonido" aria-label="Menú" aria-expanded="false">
+            ☰
+            <span id="hud-more-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-gradient-to-b from-[#FF5A5F] to-[#D92D42] text-white border-2 border-[#FFFDF5] text-[9px] font-extrabold flex items-center justify-center shadow-sm">!</span>
           </button>
+        </div>
 
-          <!-- Botón Guardado en la Nube y Ajustes -->
-          <button id="btn-settings" class="tama-btn bg-[#FFFDF5] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Ajustes, nombre, trucos debug y guardado en la nube" aria-label="Ajustes">
-            ☁️
-          </button>
+        <!-- Menú Desplegable Condensado -->
+        <div id="hud-more-menu" class="hidden absolute right-0 top-[44px] sm:top-[48px] w-60 sm:w-64 cozy-panel rounded-3xl p-2.5 shadow-2xl border-2 border-[#E6C792] bg-[#FFFDF5]/98 z-50 flex flex-col gap-2">
+          <div class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9A6B3E] px-1">Cafetería y Colección</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <!-- Botón Menú de Cocina / Recetas 3D -->
+            <button id="btn-kitchen" class="tama-btn bg-[#FFF4E8] border-[#F0C8A0] px-2.5 py-2 rounded-2xl flex items-center gap-1.5 text-left relative" title="Menú de Cocina: desbloquea y cocina recetas 3D con efectos especiales" aria-label="Cocina">
+              <span class="text-base leading-none">🍰</span>
+              <span class="font-display font-bold text-[11px] text-[#5C3419] truncate">Cocina</span>
+              <span id="kitchen-order-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#FF5A5F] to-[#D92D42] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm animate-bounce">!</span>
+            </button>
 
-          <!-- Botón Día / Noche -->
-          <button id="btn-daynight" class="tama-btn bg-[#FFFDF5] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Cambiar entre tarde soleada y noche acogedora" aria-label="Día o Noche">
-            ☀️
-          </button>
+            <!-- Botón Libro de Amistad VIP -->
+            <button id="btn-friendship" class="tama-btn bg-[#FFF0F6] border-[#F0B4CF] px-2.5 py-2 rounded-2xl flex items-center gap-1.5 text-left relative" title="Libro de Amistad VIP: consulta tus clientes VIP, progresión y recompensas exclusivas" aria-label="Libro de Amistad">
+              <span class="text-base leading-none">📓</span>
+              <span class="font-display font-bold text-[11px] text-[#5C3419] truncate">Amistad</span>
+              <span id="friendship-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#A855F7] to-[#7E22CE] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">★</span>
+            </button>
 
-          <!-- Botón Música Silenciar/Activar -->
-          <button id="btn-music" class="tama-btn bg-[#FFFDF5] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Silenciar o activar música de fondo" aria-label="Música">
-            🎵
-          </button>
+            <!-- Botón de Logros -->
+            <button id="btn-achievements" class="tama-btn bg-[#FFFDF5] px-2.5 py-2 rounded-2xl flex items-center gap-1.5 text-left relative" title="Logros: ¡recoge recompensas de 🍮 y 🌟!" aria-label="Logros">
+              <span class="text-base leading-none">🏆</span>
+              <span class="font-display font-bold text-[11px] text-[#5C3419] truncate">Logros</span>
+              <span id="ach-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#FF6B8B] to-[#E04365] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">0</span>
+            </button>
 
-          <!-- Botón Efectos de Sonido -->
-          <button id="btn-sound" class="tama-btn bg-[#FFFDF5] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Activar o silenciar efectos de sonido y voz" aria-label="Sonido">
-            🔊
-          </button>
+            <!-- Botón Modo Foto / Estudio Kawaii -->
+            <button id="btn-photo-mode" class="tama-btn bg-[#FFF0F7] border-[#F0B8D4] px-2.5 py-2 rounded-2xl flex items-center gap-1.5 text-left" title="Modo Foto / Estudio Kawaii: poses, fondos, marcos y captura PNG" aria-label="Modo Foto">
+              <span class="text-base leading-none">📸</span>
+              <span class="font-display font-bold text-[11px] text-[#5C3419] truncate">Foto</span>
+            </button>
+
+            <!-- Botón Gramola / Músicas Desbloqueables -->
+            <button id="btn-jukebox" class="tama-btn bg-[#F4F8FF] border-[#C5DAF5] px-2.5 py-2 rounded-2xl flex items-center gap-1.5 text-left" title="Gramola SMORS: desbloquea y cambia la música de fondo" aria-label="Gramola de música">
+              <span class="text-base leading-none">🎼</span>
+              <span class="font-display font-bold text-[11px] text-[#5C3419] truncate">Gramola</span>
+            </button>
+
+            <!-- Botón Guardado en la Nube y Ajustes -->
+            <button id="btn-settings" class="tama-btn bg-[#FFFDF5] px-2.5 py-2 rounded-2xl flex items-center gap-1.5 text-left" title="Ajustes, nombre, trucos debug y guardado en la nube" aria-label="Ajustes">
+              <span class="text-base leading-none">☁️</span>
+              <span class="font-display font-bold text-[11px] text-[#5C3419] truncate">Ajustes</span>
+            </button>
+          </div>
+
+          <div class="border-t border-[#F0DEC0] pt-2">
+            <div class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9A6B3E] px-1 mb-1.5">Sonido y Ambiente</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <!-- Botón Día / Noche -->
+              <button id="btn-daynight" class="tama-btn bg-[#FFF9EB] px-1.5 py-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5" title="Cambiar entre tarde soleada y noche acogedora" aria-label="Día o Noche">
+                <span id="icon-daynight" class="text-base leading-none">☀️</span>
+                <span id="label-daynight" class="font-display font-bold text-[9px] text-[#6E3B23]">Día</span>
+              </button>
+
+              <!-- Botón Música Silenciar/Activar -->
+              <button id="btn-music" class="tama-btn bg-[#FFF9EB] px-1.5 py-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5" title="Silenciar o activar música de fondo" aria-label="Música">
+                <span id="icon-music" class="text-base leading-none">🎵</span>
+                <span class="font-display font-bold text-[9px] text-[#6E3B23]">Música</span>
+              </button>
+
+              <!-- Botón Efectos de Sonido -->
+              <button id="btn-sound" class="tama-btn bg-[#FFF9EB] px-1.5 py-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5" title="Activar o silenciar efectos de sonido y voz" aria-label="Sonido">
+                <span id="icon-sound" class="text-base leading-none">🔊</span>
+                <span class="font-display font-bold text-[9px] text-[#6E3B23]">Efectos</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Indicador de estado de sincronización -->
@@ -989,7 +1015,24 @@
     <div id="dining-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#E8C07A] bg-[#FFFDF5]/95"></div>
     <div id="garden-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#86CF8E] bg-[#F5FFF6]/95"></div>
     <div id="bath-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#7DD3FC] bg-[#F0FAFF]/95"></div>
-    <div id="room-switcher-pills" class="cozy-panel rounded-full px-2 py-1 flex items-center gap-1 overflow-x-auto cozy-scroll shadow-md"></div>
+    <div id="room-switcher-pills" class="cozy-panel rounded-full px-1.5 py-1 flex items-center gap-1.5 shadow-md"></div>
+  </div>
+
+  <!-- Modal Selector de Estancias (todas las salas en cuadrícula compacta) -->
+  <div id="room-picker-modal" class="hidden fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-3 pb-24 sm:pb-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-sm rounded-3xl p-3.5 border-2 border-[#E6C792] bg-[#FFFDF5] shadow-2xl flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-lg">🏠</span>
+          <h3 class="font-display font-extrabold text-sm text-[#4A2618]">Estancias de la Casa</h3>
+        </div>
+        <button id="btn-close-room-picker" type="button" class="w-7 h-7 rounded-xl bg-[#F3E2C6] hover:bg-[#E7CFA8] text-[#4A2618] font-bold text-xs flex items-center justify-center" aria-label="Cerrar selector de salas">✕</button>
+      </div>
+      <div id="room-picker-grid" class="grid grid-cols-2 gap-2"></div>
+      <button id="btn-room-picker-shop" type="button" class="tama-btn tama-btn-gold w-full py-2 rounded-2xl font-display font-bold text-xs text-[#4A2618] flex items-center justify-center gap-1.5">
+        <span>➕</span><span>Desbloquear / Ampliar Salas</span>
+      </button>
+    </div>
   </div>
 
   <!-- Barra superior minimalista del Editor de Sala (solo visible en modo colocación; oculta necesidades y ganancias) -->
@@ -10712,6 +10755,7 @@
         elAchBadge.classList.add('hidden');
         if (elBtnClaimAllAch) elBtnClaimAllAch.classList.add('hidden');
       }
+      if (typeof syncHudMoreBadge === 'function') syncHudMoreBadge();
     }
 
     function claimAchievement(achId) {
@@ -11394,45 +11438,152 @@
       cameraTransition.active = false;
     });
 
+    const elRoomPickerModal = document.getElementById('room-picker-modal');
+    const elRoomPickerGrid = document.getElementById('room-picker-grid');
+    const elBtnCloseRoomPicker = document.getElementById('btn-close-room-picker');
+    const elBtnRoomPickerShop = document.getElementById('btn-room-picker-shop');
+
+    function closeRoomPickerModal() {
+      if (elRoomPickerModal) elRoomPickerModal.classList.add('hidden');
+    }
+
+    function openRoomPickerModal() {
+      if (!elRoomPickerModal) return;
+      renderRoomPickerModal();
+      elRoomPickerModal.classList.remove('hidden');
+      audio.playUiClick();
+    }
+
+    function renderRoomPickerModal() {
+      if (!elRoomPickerGrid) return;
+      ensureHouseDefaults();
+      const cur = getCurrentRoomId();
+      const unlocked = state.house.unlockedRooms;
+      elRoomPickerGrid.innerHTML = '';
+
+      HOUSE_ROOMS_CATALOG.forEach((rm) => {
+        const isUnlocked = unlocked.includes(rm.id);
+        const active = rm.id === cur;
+        const waitingCnt = (rm.id === 'dining' && typeof cafeOrders !== 'undefined') ? cafeOrders.filter(o => o.status === 'waiting').length : 0;
+        const readyGardenCnt = (rm.id === 'garden' && typeof getGardenReadyCount === 'function') ? getGardenReadyCount() : 0;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        if (isUnlocked) {
+          btn.dataset.switchRoom = rm.id;
+          const tier = getRoomExpansionTier(rm.id);
+          btn.className = `p-2.5 rounded-2xl border-2 text-left transition flex flex-col gap-1 active:scale-95 ${
+            active
+              ? 'bg-[#4A2618] border-[#4A2618] text-[#FFFDF5] shadow-md'
+              : 'bg-[#FFF9EB] hover:bg-[#FFF0CC] border-[#E8D0A7] text-[#4A2618]'
+          }`;
+          const badgeHtml = waitingCnt > 0
+            ? `<span class="px-1.5 py-0.5 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold">🛎️ ${waitingCnt}</span>`
+            : (readyGardenCnt > 0
+                ? `<span class="px-1.5 py-0.5 rounded-full bg-[#2E9E45] text-white text-[9px] font-extrabold">🧺 ${readyGardenCnt}</span>`
+                : '');
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="text-lg leading-none">${rm.icon}</span>
+              ${badgeHtml || (active ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#FFE394] text-[#4A2618]">Aquí</span>' : '')}
+            </div>
+            <div class="font-display font-bold text-xs leading-tight truncate">${rm.shortName}</div>
+            <div class="text-[10px] ${active ? 'text-[#F5DDB0]' : 'text-[#9A6B3E]'} font-semibold">Nv. ${tier.level}</div>
+          `;
+          btn.addEventListener('click', () => {
+            closeRoomPickerModal();
+            switchHouseRoom(rm.id);
+          });
+        } else {
+          btn.className = 'p-2.5 rounded-2xl border-2 border-dashed border-[#DFC7A0] bg-[#FAF2E2]/80 hover:bg-[#F5E8CE] text-[#9A7A56] text-left transition flex flex-col gap-1 opacity-85';
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="text-lg leading-none opacity-65">${rm.icon}</span>
+              <span class="text-xs">🔒</span>
+            </div>
+            <div class="font-display font-bold text-xs leading-tight truncate">${rm.shortName}</div>
+            <div class="text-[10px] font-semibold">Desbloquear</div>
+          `;
+          btn.addEventListener('click', () => {
+            closeRoomPickerModal();
+            openRoomShopFilter('rooms');
+          });
+        }
+        elRoomPickerGrid.appendChild(btn);
+      });
+
+      if (elBtnRoomPickerShop) {
+        elBtnRoomPickerShop.innerHTML = unlocked.length < HOUSE_ROOMS_CATALOG.length
+          ? '<span>➕</span><span>Desbloquear / Ampliar Salas</span>'
+          : '<span>📐</span><span>Ampliar Estancias</span>';
+      }
+    }
+
+    if (elBtnCloseRoomPicker) elBtnCloseRoomPicker.addEventListener('click', closeRoomPickerModal);
+    if (elRoomPickerModal) {
+      elRoomPickerModal.addEventListener('click', (e) => {
+        if (e.target === elRoomPickerModal) closeRoomPickerModal();
+      });
+    }
+    if (elBtnRoomPickerShop) {
+      elBtnRoomPickerShop.addEventListener('click', () => {
+        closeRoomPickerModal();
+        openRoomShopFilter('rooms');
+      });
+    }
+
     function renderRoomSwitcherBar() {
       if (!elRoomSwitcherPills) return;
       ensureHouseDefaults();
       const cur = getCurrentRoomId();
-      const unlocked = state.house.unlockedRooms;
+      const curRm = HOUSE_ROOMS_CATALOG.find(r => r.id === cur) || HOUSE_ROOMS_CATALOG[0];
       elRoomSwitcherPills.innerHTML = '';
 
-      HOUSE_ROOMS_CATALOG.forEach((rm) => {
-        if (!unlocked.includes(rm.id)) return;
-        const active = rm.id === cur;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.switchRoom = rm.id;
-        btn.className = `px-2.5 py-1 rounded-full font-display font-bold text-[11px] shrink-0 transition flex items-center gap-1 ${
-          active
-            ? 'bg-[#4A2618] text-[#FFFDF5] shadow-sm'
-            : 'bg-[#FFF5DF] hover:bg-[#F5E3BE] text-[#6E3B23]'
-        }`;
-        const waitingCnt = (rm.id === 'dining' && typeof cafeOrders !== 'undefined') ? cafeOrders.filter(o => o.status === 'waiting').length : 0;
-        const readyGardenCnt = (rm.id === 'garden' && typeof getGardenReadyCount === 'function') ? getGardenReadyCount() : 0;
-        const orderPill = waitingCnt > 0
-          ? `<span class="px-1.5 py-0.2 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold">🛎️ ${waitingCnt}</span>`
-          : (readyGardenCnt > 0
-              ? `<span class="px-1.5 py-0.2 rounded-full bg-[#2E9E45] text-white text-[9px] font-extrabold">🧺 ${readyGardenCnt}</span>`
-              : '');
-        btn.innerHTML = `<span>${rm.icon}</span><span>${rm.shortName}</span>${orderPill}`;
-        btn.addEventListener('click', () => switchHouseRoom(rm.id));
-        elRoomSwitcherPills.appendChild(btn);
-      });
+      const waitingOrders = (typeof cafeOrders !== 'undefined') ? cafeOrders.filter(o => o.status === 'waiting') : [];
+      const waitingCnt = waitingOrders.length;
+      const hasVipOrder = waitingOrders.some(o => o.isVip);
+      const readyGardenCnt = (typeof getGardenReadyCount === 'function') ? getGardenReadyCount() : 0;
+
+      // Alertas de otras estancias para mostrar junto al botón compacto de sala
+      const otherAlerts = [];
+      if (waitingCnt > 0 && cur !== 'dining') {
+        otherAlerts.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold">🛎️ ${waitingCnt}</span>`);
+      }
+      if (readyGardenCnt > 0 && cur !== 'garden') {
+        otherAlerts.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#2E9E45] text-white text-[9px] font-extrabold">🧺 ${readyGardenCnt}</span>`);
+      }
+
+      const pickerBtn = document.createElement('button');
+      pickerBtn.id = 'btn-open-room-picker';
+      pickerBtn.type = 'button';
+      pickerBtn.className = 'px-3 py-1.5 rounded-full bg-[#4A2618] hover:bg-[#5E3220] text-[#FFFDF5] font-display font-bold text-xs shrink-0 transition flex items-center gap-1.5 shadow-sm active:scale-95';
+      pickerBtn.innerHTML = `<span>${curRm.icon}</span><span>${curRm.shortName}</span>${otherAlerts.join('')}<span class="text-[10px] opacity-80 ml-0.5">▾</span>`;
+      pickerBtn.addEventListener('click', openRoomPickerModal);
+      elRoomSwitcherPills.appendChild(pickerBtn);
+
+      // Botón contextual de Cocinar cuando estamos en Cocina o Comedor
+      if (cur === 'kitchen' || cur === 'dining') {
+        const cookBtn = document.createElement('button');
+        cookBtn.id = 'btn-bar-cook';
+        cookBtn.type = 'button';
+        cookBtn.className = 'px-3 py-1.5 rounded-full bg-gradient-to-b from-[#FFE6A3] to-[#F7C96B] hover:brightness-105 border border-[#D99B16] text-[#4A2618] font-display font-bold text-xs shrink-0 transition flex items-center gap-1 shadow-sm relative active:scale-95';
+        const cookBadge = waitingCnt > 0
+          ? `<span id="bar-cook-badge" class="px-1.5 py-0.2 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold animate-pulse">${hasVipOrder ? '👑' : '!'} ${waitingCnt}</span>`
+          : '';
+        cookBtn.innerHTML = `<span>🍰</span><span>Cocinar</span>${cookBadge}`;
+        cookBtn.addEventListener('click', () => {
+          const btnK = document.getElementById('btn-kitchen');
+          if (btnK) btnK.click();
+        });
+        elRoomSwitcherPills.appendChild(cookBtn);
+      }
+
       if (typeof renderDiningStatusBar === 'function') renderDiningStatusBar();
       if (typeof renderGardenStatusBar === 'function') renderGardenStatusBar();
       if (typeof renderBathStatusBar === 'function') renderBathStatusBar();
-
-      const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'px-2.5 py-1 rounded-full bg-[#FFE89E] hover:bg-[#FFD966] text-[#5C310C] font-display font-bold text-[11px] shrink-0 transition';
-      addBtn.textContent = unlocked.length < HOUSE_ROOMS_CATALOG.length ? '➕ Salas' : '📐 Ampliar';
-      addBtn.addEventListener('click', () => openRoomShopFilter('rooms'));
-      elRoomSwitcherPills.appendChild(addBtn);
+      if (elRoomPickerModal && !elRoomPickerModal.classList.contains('hidden')) {
+        renderRoomPickerModal();
+      }
     }
 
     function switchHouseRoom(roomId, silent = false, opts = {}) {
@@ -13373,16 +13524,76 @@
       }
     }
 
+    const elBtnHudMore = document.getElementById('btn-hud-more');
+    const elHudMoreMenu = document.getElementById('hud-more-menu');
+    const elHudMoreBadge = document.getElementById('hud-more-badge');
+
+    function closeHudMoreMenu() {
+      if (elHudMoreMenu) elHudMoreMenu.classList.add('hidden');
+      if (elBtnHudMore) elBtnHudMore.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleHudMoreMenu() {
+      if (!elHudMoreMenu) return;
+      const opening = elHudMoreMenu.classList.contains('hidden');
+      elHudMoreMenu.classList.toggle('hidden', !opening);
+      if (elBtnHudMore) elBtnHudMore.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      audio.playUiClick();
+    }
+
+    function syncHudMoreBadge() {
+      if (!elHudMoreBadge) return;
+      const kVisible = document.getElementById('kitchen-order-badge') && !document.getElementById('kitchen-order-badge').classList.contains('hidden');
+      const aVisible = document.getElementById('ach-badge') && !document.getElementById('ach-badge').classList.contains('hidden');
+      const fVisible = document.getElementById('friendship-badge') && !document.getElementById('friendship-badge').classList.contains('hidden');
+      elHudMoreBadge.classList.toggle('hidden', !(kVisible || aVisible || fVisible));
+    }
+
+    if (elBtnHudMore) {
+      elBtnHudMore.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleHudMoreMenu();
+      });
+    }
+    if (elHudMoreMenu) {
+      elHudMoreMenu.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        // Mantener abierto al cambiar sonido/música/día-noche; cerrar al abrir un modal
+        if (btn.id !== 'btn-daynight' && btn.id !== 'btn-music' && btn.id !== 'btn-sound') {
+          closeHudMoreMenu();
+        }
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!elHudMoreMenu || elHudMoreMenu.classList.contains('hidden')) return;
+      if (elHudMoreMenu.contains(e.target) || (elBtnHudMore && elBtnHudMore.contains(e.target))) return;
+      closeHudMoreMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHudMoreMenu();
+        closeRoomPickerModal();
+      }
+    });
+
     function updateTopIconsUI() {
       const btnSound = document.getElementById('btn-sound');
       const btnMusic = document.getElementById('btn-music');
       const btnDayNight = document.getElementById('btn-daynight');
-      if (btnSound) btnSound.textContent = state.muted ? '🔇' : '🔊';
-      if (btnMusic) {
-        btnMusic.textContent = state.musicMuted ? '🔇' : '🎵';
-        btnMusic.classList.toggle('opacity-60', Boolean(state.musicMuted));
-      }
-      if (btnDayNight) btnDayNight.textContent = state.manualNight ? '🌙' : '☀️';
+      const iconSound = document.getElementById('icon-sound');
+      const iconMusic = document.getElementById('icon-music');
+      const iconDayNight = document.getElementById('icon-daynight');
+      const labelDayNight = document.getElementById('label-daynight');
+      if (iconSound) iconSound.textContent = state.muted ? '🔇' : '🔊';
+      else if (btnSound) btnSound.textContent = state.muted ? '🔇' : '🔊';
+      if (btnSound) btnSound.classList.toggle('opacity-60', Boolean(state.muted));
+      if (iconMusic) iconMusic.textContent = state.musicMuted ? '🔇' : '🎵';
+      else if (btnMusic) btnMusic.textContent = state.musicMuted ? '🔇' : '🎵';
+      if (btnMusic) btnMusic.classList.toggle('opacity-60', Boolean(state.musicMuted));
+      if (iconDayNight) iconDayNight.textContent = state.manualNight ? '🌙' : '☀️';
+      else if (btnDayNight) btnDayNight.textContent = state.manualNight ? '🌙' : '☀️';
+      if (labelDayNight) labelDayNight.textContent = state.manualNight ? 'Noche' : 'Día';
     }
 
     function renderOutfitPreviewStrip() {
@@ -16092,6 +16303,7 @@
         syncVipMiniaturesVisual();
       }
       if (elFriendshipBadge) elFriendshipBadge.classList.remove('hidden');
+      if (typeof syncHudMoreBadge === 'function') syncHudMoreBadge();
       audio.playRankUp();
       triggerPurinJoyHop(1.35);
       showToast('📓💖', `¡Amistad con ${vipDef.name} Nv.${m.level}!`, `Desbloqueado: ${m.icon} ${m.name}`, true);
@@ -16221,6 +16433,7 @@
         audio.playUiClick();
         selectedFriendshipVipId = null;
         if (elFriendshipBadge) elFriendshipBadge.classList.add('hidden');
+        if (typeof syncHudMoreBadge === 'function') syncHudMoreBadge();
         renderFriendshipModal();
         if (elFriendshipModal) elFriendshipModal.classList.remove('hidden');
       });
@@ -17289,6 +17502,7 @@
           ? `¡${count} pedido${count > 1 ? 's' : ''} de cliente${count > 1 ? 's' : ''} esperando en el Comedor!`
           : 'Menú de Cocina: desbloquea y cocina recetas 3D con efectos especiales';
       }
+      if (typeof syncHudMoreBadge === 'function') syncHudMoreBadge();
     }
 
     function syncDiningRoomVisual() {
