@@ -1094,25 +1094,30 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL HUERTO DEL JARDÍN (🌱 SEMILLAS Y CULTIVOS) ==================== -->
+  <!-- ==================== MODAL TIENDA DE SEMILLAS Y MACETAS (🌱) ==================== -->
   <div id="garden-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="cozy-panel rounded-[30px] max-w-lg w-full p-4 sm:p-6 flex flex-col gap-3 max-h-[90vh] overflow-y-auto cozy-scroll border-2 border-[#86CF8E]">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="text-2xl">🌱</span>
           <div>
-            <h3 class="font-display text-xl font-bold text-[#2F5E34] leading-tight">Huerto de la Terraza Jardín</h3>
-            <p class="text-xs font-bold text-[#5A7A58]">Desbloquea semillas, cultiva ingredientes frescos y descubre recetas exclusivas</p>
+            <h3 class="font-display text-xl font-bold text-[#2F5E34] leading-tight">Tienda de Semillas y Macetas</h3>
+            <p class="text-xs font-bold text-[#5A7A58]">Desbloquea y compra semillas aquí • Toca cada maceta 3D en el Jardín para plantar, regar o cosechar</p>
           </div>
         </div>
         <button id="btn-close-garden" class="w-8 h-8 rounded-full bg-[#E5F6E6] hover:bg-[#CBECC9] text-[#2F5E34] font-bold flex items-center justify-center">✕</button>
       </div>
-      <div id="garden-plots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      <div id="garden-planter-shop" class="rounded-2xl border-2 border-[#B7D9B4] bg-[#F4FFF3] p-3 flex items-center justify-between flex-wrap gap-2"></div>
       <div class="pt-1 border-t-2 border-[#E2EEDB]">
-        <div class="font-display font-bold text-sm text-[#4A2618] mb-2">🛍️ Tienda de Semillas y Despensa</div>
+        <div class="font-display font-bold text-sm text-[#4A2618] mb-2">🛍️ Semillas y Despensa del Huerto</div>
         <div id="garden-seeds-list" class="space-y-2"></div>
       </div>
     </div>
+  </div>
+
+  <!-- ==================== POPOVER INTERACTIVO DE MACETA 3D (🪴) ==================== -->
+  <div id="garden-plot-popover" class="hidden fixed inset-0 z-50 bg-[#3B2314]/35 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div id="garden-plot-popover-card" class="cozy-panel rounded-[26px] max-w-sm w-full p-4 border-2 border-[#86CF8E] bg-[#FFFDF7] shadow-2xl flex flex-col gap-2.5"></div>
   </div>
 
   <!-- ==================== MODAL MINIJUEGO DE COCINA (👨‍🍳 ¡A LOS FOGONES!) ==================== -->
@@ -4373,7 +4378,9 @@
           seeds: {},
           ingredients: {},
           harvestedCrops: [],
-          plots: [null, null, null, null]
+          plotCount: 1,
+          plotResetV33: true,
+          plots: [null, null, null, null, null, null]
         },
         photo: {
           ownedPoses: ['pose_normal', 'pose_wave'],
@@ -11987,6 +11994,25 @@
         saveGame();
         return;
       }
+
+      if (typeof gardenGroup !== 'undefined' && gardenGroup.visible && !(typeof photoStudio !== 'undefined' && photoStudio.active)) {
+        const gHits = raycaster.intersectObjects(gardenGroup.children, true);
+        if (gHits.length > 0) {
+          let curObj = gHits[0].object;
+          let foundIdx = -1;
+          while (curObj) {
+            if (curObj.userData && typeof curObj.userData.gardenPlotIndex === 'number') {
+              foundIdx = curObj.userData.gardenPlotIndex;
+              break;
+            }
+            curObj = curObj.parent;
+          }
+          if (foundIdx >= 0 && typeof handleGardenPlot3DTap === 'function') {
+            handleGardenPlot3DTap(foundIdx);
+            return;
+          }
+        }
+      }
     });
 
     renderer.domElement.addEventListener('pointermove', (e) => {
@@ -12028,6 +12054,8 @@
       } else if (roomLampGroup && roomLampGroup.visible && raycaster.intersectObject(roomLampGroup, true).length > 0) {
         interactive = true;
       } else if (neonSignGroup && neonSignGroup.visible && raycaster.intersectObject(neonSignGroup, true).length > 0) {
+        interactive = true;
+      } else if (typeof gardenGroup !== 'undefined' && gardenGroup.visible && raycaster.intersectObjects(gardenGroup.children, true).length > 0) {
         interactive = true;
       }
       renderer.domElement.style.cursor = interactive ? 'pointer' : 'grab';
@@ -12305,14 +12333,15 @@
               if (sq > 0) cleanSeeds[c.id] = sq;
               if (iq > 0) cleanIngs[c.id] = iq;
             });
-            const cleanPlots = [0, 1, 2, 3].map(idx => {
+            const cleanPlots = [0, 1, 2, 3, 4, 5].map(idx => {
               const pl = Array.isArray(g.plots) ? g.plots[idx] : null;
               if (!pl || typeof pl.cropId !== 'string') return null;
               return {
                 cropId: pl.cropId,
                 plantedAt: Math.max(0, Math.floor(Number(pl.plantedAt) || Date.now())),
-                durationMs: Math.max(5000, Math.floor(Number(pl.durationMs) || 60000)),
-                watered: Boolean(pl.watered)
+                durationMs: Math.max(5000, Math.floor(Number(pl.durationMs) || 300000)),
+                lastWateredAt: Math.max(0, Math.floor(Number(pl.lastWateredAt) || 0)),
+                fertilized: Boolean(pl.fertilized)
               };
             });
             return {
@@ -12320,6 +12349,8 @@
               seeds: cleanSeeds,
               ingredients: cleanIngs,
               harvestedCrops: Array.isArray(g.harvestedCrops) ? [...new Set(g.harvestedCrops.map(String))] : [],
+              plotCount: Math.max(1, Math.min(GARDEN_PLOTS_CONFIG.length, Math.floor(Number(g.plotCount) || 1))),
+              plotResetV33: true,
               plots: cleanPlots
             };
           })(),
@@ -12755,10 +12786,22 @@
         },
         garden: (() => {
           const rg = (rawExtras.garden && typeof rawExtras.garden === 'object') ? rawExtras.garden : {};
-          const plots = [0, 1, 2, 3].map(idx => {
+          // Migración v33: quienes ya tenían 4 macetas pasan a 1 maceta inicial
+          const isMigrated = Boolean(rg.plotResetV33);
+          const plotCount = isMigrated
+            ? Math.max(1, Math.min(GARDEN_PLOTS_CONFIG.length, Math.floor(Number(rg.plotCount) || 1)))
+            : 1;
+          const plots = [0, 1, 2, 3, 4, 5].map(idx => {
+            if (idx >= plotCount) return null;
             const pl = Array.isArray(rg.plots) ? rg.plots[idx] : null;
             return (pl && typeof pl.cropId === 'string')
-              ? { cropId: pl.cropId, plantedAt: Number(pl.plantedAt) || Date.now(), durationMs: Number(pl.durationMs) || 60000, watered: Boolean(pl.watered) }
+              ? {
+                  cropId: pl.cropId,
+                  plantedAt: Number(pl.plantedAt) || Date.now(),
+                  durationMs: Number(pl.durationMs) || 300000,
+                  lastWateredAt: Number(pl.lastWateredAt) || 0,
+                  fertilized: Boolean(pl.fertilized)
+                }
               : null;
           });
           return {
@@ -12766,6 +12809,8 @@
             seeds: (rg.seeds && typeof rg.seeds === 'object') ? { ...rg.seeds } : {},
             ingredients: (rg.ingredients && typeof rg.ingredients === 'object') ? { ...rg.ingredients } : {},
             harvestedCrops: Array.isArray(rg.harvestedCrops) ? [...new Set(rg.harvestedCrops.map(String))] : [],
+            plotCount,
+            plotResetV33: true,
             plots
           };
         })(),
@@ -15793,42 +15838,75 @@
     diningRoomGroup.visible = false;
     scene.add(diningRoomGroup);
 
-    // === HUERTO 3D EN LA TERRAZA JARDÍN ===
+    // === HUERTO 3D EN LA TERRAZA JARDÍN (INTERACCIÓN DIRECTA EN MACETAS 3D) ===
     const gardenGroup = new THREE.Group();
     gardenGroup.visible = false;
     scene.add(gardenGroup);
     const elGardenStatusBar = document.getElementById('garden-status-bar');
     const elGardenModal = document.getElementById('garden-modal');
-    const elGardenPlotsGrid = document.getElementById('garden-plots-grid');
+    const elGardenPlanterShop = document.getElementById('garden-planter-shop');
     const elGardenSeedsList = document.getElementById('garden-seeds-list');
-    let gardenLastStages = ['', '', '', ''];
+    const elGardenPlotPopover = document.getElementById('garden-plot-popover');
+    const elGardenPlotPopoverCard = document.getElementById('garden-plot-popover-card');
+    let activeGardenPopoverIdx = -1;
+    let gardenLastStages = ['', '', '', '', '', ''];
+
+    const WATER_COST_PUDDINGS = 500;
+    const WATER_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutos entre riegos
+    const FERTILIZER_COST_GOLDEN = 1;
+    const INSTANT_FINISH_COST_DIAMOND = 1;
+
+    function formatGardenDuration(totalSec) {
+      const s = Math.max(0, Math.ceil(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      if (h > 0) return `${h}h ${m < 10 ? '0' : ''}${m}m`;
+      if (m > 0) return `${m}m ${r < 10 ? '0' : ''}${r}s`;
+      return `${r}s`;
+    }
 
     function ensureGardenDefaults() {
       if (!state.garden || typeof state.garden !== 'object') {
-        state.garden = { unlockedSeeds: [], seeds: {}, ingredients: {}, harvestedCrops: [], plots: [null, null, null, null] };
+        state.garden = { unlockedSeeds: [], seeds: {}, ingredients: {}, harvestedCrops: [], plotCount: 1, plotResetV33: true, plots: [null, null, null, null, null, null] };
       }
       if (!Array.isArray(state.garden.unlockedSeeds)) state.garden.unlockedSeeds = [];
       if (!state.garden.seeds || typeof state.garden.seeds !== 'object') state.garden.seeds = {};
       if (!state.garden.ingredients || typeof state.garden.ingredients !== 'object') state.garden.ingredients = {};
       if (!Array.isArray(state.garden.harvestedCrops)) state.garden.harvestedCrops = [];
-      if (!Array.isArray(state.garden.plots) || state.garden.plots.length !== 4) {
+      if (!state.garden.plotResetV33) {
+        state.garden.plotCount = 1;
+        state.garden.plotResetV33 = true;
+      }
+      state.garden.plotCount = Math.max(1, Math.min(GARDEN_PLOTS_CONFIG.length, Math.floor(Number(state.garden.plotCount) || 1)));
+      if (!Array.isArray(state.garden.plots) || state.garden.plots.length !== GARDEN_PLOTS_CONFIG.length) {
         const prev = Array.isArray(state.garden.plots) ? state.garden.plots : [];
-        state.garden.plots = [0, 1, 2, 3].map(i => prev[i] || null);
+        state.garden.plots = GARDEN_PLOTS_CONFIG.map((_, i) => (i < state.garden.plotCount ? (prev[i] || null) : null));
       }
     }
 
     function getGardenPlotProgress(pl) {
       if (!pl || !pl.cropId) return { progress: 0, remSec: 0, ready: false };
       const elapsedMs = Math.max(0, Date.now() - (pl.plantedAt || 0));
-      const durMs = Math.max(5000, pl.durationMs || 60000);
+      const durMs = Math.max(5000, pl.durationMs || 300000);
       const progress = Math.min(1, elapsedMs / durMs);
       const remSec = Math.max(0, Math.ceil((durMs - elapsedMs) / 1000));
       return { progress, remSec, ready: progress >= 1 };
     }
 
+    function getGardenWaterCooldownSec(pl) {
+      if (!pl || !pl.lastWateredAt) return 0;
+      const remMs = (pl.lastWateredAt + WATER_COOLDOWN_MS) - Date.now();
+      return Math.max(0, Math.ceil(remMs / 1000));
+    }
+
     function getGardenReadyCount() {
       ensureGardenDefaults();
-      return state.garden.plots.filter(pl => pl && getGardenPlotProgress(pl).ready).length;
+      let c = 0;
+      for (let i = 0; i < state.garden.plotCount; i++) {
+        if (state.garden.plots[i] && getGardenPlotProgress(state.garden.plots[i]).ready) c++;
+      }
+      return c;
     }
 
     function syncGardenVisual() {
@@ -15838,14 +15916,21 @@
       while (gardenGroup.children.length > 0) gardenGroup.remove(gardenGroup.children[0]);
       if (!inGarden) return;
 
-      GARDEN_PLOTS_CONFIG.forEach((cfg, idx) => {
+      const count = state.garden.plotCount;
+      for (let idx = 0; idx < count; idx++) {
+        const cfg = GARDEN_PLOTS_CONFIG[idx];
+        if (!cfg) continue;
         const pl = state.garden.plots[idx];
         const crop = pl ? GARDEN_CROPS_CATALOG.find(c => c.id === pl.cropId) : null;
         const { progress } = getGardenPlotProgress(pl);
-        const mesh = createGardenPlotMesh(THREE, pl, crop, progress);
+        const visualPlot = pl ? { ...pl, watered: getGardenWaterCooldownSec(pl) > 0 } : null;
+        const mesh = createGardenPlotMesh(THREE, visualPlot, crop, progress);
         mesh.position.set(cfg.x, 0, cfg.z);
+        mesh.userData.gardenPlotIndex = idx;
+        mesh.traverse(o => { o.userData.gardenPlotIndex = idx; });
         gardenGroup.add(mesh);
-      });
+      }
+      gardenGroup.updateMatrixWorld(true);
     }
 
     function renderGardenStatusBar() {
@@ -15855,11 +15940,13 @@
       elGardenStatusBar.classList.toggle('hidden', !inGarden);
       if (!inGarden) return;
 
-      const planted = state.garden.plots.filter(Boolean).length;
+      const maxPlots = state.garden.plotCount;
+      let planted = 0;
+      for (let i = 0; i < maxPlots; i++) if (state.garden.plots[i]) planted++;
       const ready = getGardenReadyCount();
       elGardenStatusBar.innerHTML = `
-        <span class="text-[11px] font-extrabold text-[#2F5E34]">🌱 Huerto: ${planted}/4 parcelas${ready > 0 ? ` • 🧺 ${ready} lista${ready > 1 ? 's' : ''}` : ''}</span>
-        <button type="button" id="btn-bar-open-garden" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] ${ready > 0 ? 'bg-[#2E9E45] text-white shadow-sm animate-pulse' : 'bg-[#DDF7DF] hover:bg-[#C6F0C9] text-[#1F5E29] border border-[#86CF8E]'}">🌱 ${ready > 0 ? 'Cosechar ahora' : 'Abrir Huerto'}</button>
+        <span class="text-[11px] font-extrabold text-[#2F5E34]">🪴 ${planted}/${maxPlots} macetas${ready > 0 ? ` • 🧺 ${ready} lista${ready > 1 ? 's' : ''}` : ''} • Toca una maceta 3D</span>
+        <button type="button" id="btn-bar-open-garden" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#DDF7DF] hover:bg-[#C6F0C9] text-[#1F5E29] border border-[#86CF8E]">🛍️ Semillas y Macetas</button>
       `;
       const b = document.getElementById('btn-bar-open-garden');
       if (b) b.addEventListener('click', () => {
@@ -15867,6 +15954,167 @@
         renderGardenModal();
         if (elGardenModal) elGardenModal.classList.remove('hidden');
       });
+    }
+
+    function closeGardenPlotPopover() {
+      activeGardenPopoverIdx = -1;
+      if (elGardenPlotPopover) elGardenPlotPopover.classList.add('hidden');
+    }
+
+    function handleGardenPlot3DTap(plotIdx) {
+      ensureGardenDefaults();
+      if (plotIdx < 0 || plotIdx >= state.garden.plotCount) return;
+      const pl = state.garden.plots[plotIdx];
+      if (pl && getGardenPlotProgress(pl).ready) {
+        // Cosecha directa al tocar la maceta 3D madura
+        harvestGardenPlot(plotIdx);
+        return;
+      }
+      audio.playUiClick();
+      activeGardenPopoverIdx = plotIdx;
+      renderGardenPlotPopover();
+      if (elGardenPlotPopover) elGardenPlotPopover.classList.remove('hidden');
+    }
+
+    function renderGardenPlotPopover() {
+      if (!elGardenPlotPopoverCard || activeGardenPopoverIdx < 0) return;
+      ensureGardenDefaults();
+      const idx = activeGardenPopoverIdx;
+      const cfg = GARDEN_PLOTS_CONFIG[idx] || { name: `Maceta ${idx + 1}` };
+      const pl = state.garden.plots[idx];
+
+      if (!pl) {
+        const ownedSeedCrops = GARDEN_CROPS_CATALOG.filter(c => state.garden.unlockedSeeds.includes(c.id) && (state.debugInfinite || (state.garden.seeds[c.id] || 0) > 0));
+        elGardenPlotPopoverCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-display font-bold text-base text-[#2F5E34]">🪴 ${cfg.name} (Libre)</div>
+            <button type="button" data-close-popover="1" class="w-7 h-7 rounded-full bg-[#E5F6E6] text-[#2F5E34] font-bold text-xs">✕</button>
+          </div>
+          <p class="text-xs font-bold text-[#6E8B6B]">Elige una semilla de tu bolsa para plantarla en esta maceta 3D:</p>
+          <div class="flex flex-col gap-1.5">
+            ${ownedSeedCrops.length
+              ? ownedSeedCrops.map(c => `
+                  <button type="button" data-pop-plant="${c.id}" class="w-full px-3 py-2 rounded-2xl bg-white hover:bg-[#E7F9E8] border-2 border-[#A5D6A7] flex items-center justify-between text-xs font-extrabold text-[#2F5E34] active:scale-95 transition">
+                    <span>${c.icon} ${c.name} <span class="text-[10px] text-[#6E8B6B]">(${formatGardenDuration(c.growSeconds)})</span></span>
+                    <span class="px-2 py-0.5 rounded-full bg-[#DDF7DF] text-[10px]">🌱 x${state.debugInfinite ? '∞' : (state.garden.seeds[c.id] || 0)}</span>
+                  </button>`).join('')
+              : `<div class="rounded-2xl bg-[#FFF8E6] border border-[#E8CFA8] p-2.5 text-xs font-bold text-[#7A4B2A] text-center">No tienes semillas en la bolsa.</div>`
+            }
+          </div>
+          <button type="button" data-pop-open-shop="1" class="tama-btn tama-btn-gold w-full py-2 rounded-2xl font-display font-bold text-xs text-[#4A2618]">🛍️ Ir a Tienda de Semillas</button>
+        `;
+      } else {
+        const crop = GARDEN_CROPS_CATALOG.find(c => c.id === pl.cropId) || GARDEN_CROPS_CATALOG[0];
+        const { progress, remSec, ready } = getGardenPlotProgress(pl);
+        if (ready) {
+          elGardenPlotPopoverCard.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-display font-bold text-base text-[#1F6B2A]">${crop.icon} ${crop.name} ¡Lista!</div>
+              <button type="button" data-close-popover="1" class="w-7 h-7 rounded-full bg-[#E5F6E6] text-[#2F5E34] font-bold text-xs">✕</button>
+            </div>
+            <button type="button" data-pop-harvest="1" class="w-full py-2.5 rounded-2xl bg-gradient-to-b from-[#49C56B] to-[#2B9949] text-white border-2 border-[#1F7A38] font-display font-bold text-sm shadow active:scale-95">🧺 Cosechar (+${crop.yieldQty} ${crop.icon})</button>
+          `;
+          return;
+        }
+        const waterCd = getGardenWaterCooldownSec(pl);
+        const canWater = waterCd <= 0 && (state.debugInfinite || state.puddings >= WATER_COST_PUDDINGS);
+        const canFert = !pl.fertilized && (state.debugInfinite || (state.goldenCurrency || 0) >= FERTILIZER_COST_GOLDEN);
+        const canInstant = state.debugInfinite || (state.diamondCurrency || 0) >= INSTANT_FINISH_COST_DIAMOND;
+        const pct = Math.round(progress * 100);
+
+        elGardenPlotPopoverCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-display font-bold text-base text-[#2F5E34]">${crop.icon} ${crop.name}</div>
+            <button type="button" data-close-popover="1" class="w-7 h-7 rounded-full bg-[#E5F6E6] text-[#2F5E34] font-bold text-xs">✕</button>
+          </div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-[#5A7A58]">
+            <span>🪴 ${cfg.name} (${pct}%)</span>
+            <span id="pop-garden-timer" class="text-[#B45309]">⏱️ ${formatGardenDuration(remSec)}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#E8F3E6] overflow-hidden">
+            <div id="pop-garden-bar" class="h-full rounded-full bg-[#4EB85C] transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+          <div class="flex flex-col gap-1.5 pt-1">
+            <button type="button" data-pop-water="1" class="w-full px-3 py-2 rounded-2xl font-display font-bold text-xs flex items-center justify-between border-2 transition ${
+              canWater ? 'bg-[#E0F2FE] hover:bg-[#BAE6FD] border-[#7DD3FC] text-[#0369A1] active:scale-95' : 'bg-[#F0ECE4] border-[#DED6C8] text-[#9A8C78] cursor-not-allowed'
+            }">
+              <span>💧 Regar (-10% tiempo)</span>
+              <span>${waterCd > 0 ? `⏳ ${formatGardenDuration(waterCd)}` : `${formatNum(WATER_COST_PUDDINGS)} 🍮`}</span>
+            </button>
+            <button type="button" data-pop-fertilize="1" class="w-full px-3 py-2 rounded-2xl font-display font-bold text-xs flex items-center justify-between border-2 transition ${
+              canFert ? 'bg-[#FFF5CC] hover:bg-[#FFE999] border-[#E8B838] text-[#6B3B00] active:scale-95' : 'bg-[#F0ECE4] border-[#DED6C8] text-[#9A8C78] cursor-not-allowed'
+            }">
+              <span>🌟 Abono (-50% una vez)</span>
+              <span>${pl.fertilized ? '✅ Usado' : `${FERTILIZER_COST_GOLDEN} 🌟`}</span>
+            </button>
+            <button type="button" data-pop-instant="1" class="w-full px-3 py-2 rounded-2xl font-display font-bold text-xs flex items-center justify-between border-2 transition ${
+              canInstant ? 'tama-btn tama-btn-diamond active:scale-95' : 'bg-[#F0ECE4] border-[#DED6C8] text-[#9A8C78] cursor-not-allowed'
+            }">
+              <span>💎 Completar al instante</span>
+              <span>${INSTANT_FINISH_COST_DIAMOND} 💎</span>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    if (elGardenPlotPopover) {
+      elGardenPlotPopover.addEventListener('click', (e) => {
+        if (e.target === elGardenPlotPopover) { closeGardenPlotPopover(); return; }
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.closePopover) { closeGardenPlotPopover(); return; }
+        if (b.dataset.popOpenShop) {
+          closeGardenPlotPopover();
+          renderGardenModal();
+          if (elGardenModal) elGardenModal.classList.remove('hidden');
+          return;
+        }
+        const idx = activeGardenPopoverIdx;
+        if (idx < 0) return;
+        if (b.dataset.popPlant) {
+          if (plantGardenPlot(idx, b.dataset.popPlant)) closeGardenPlotPopover();
+        } else if (b.dataset.popWater) {
+          waterGardenPlot(idx);
+          renderGardenPlotPopover();
+        } else if (b.dataset.popFertilize) {
+          fertilizeGardenPlot(idx);
+          renderGardenPlotPopover();
+        } else if (b.dataset.popInstant) {
+          if (instantFinishGardenPlot(idx)) renderGardenPlotPopover();
+        } else if (b.dataset.popHarvest) {
+          harvestGardenPlot(idx);
+          closeGardenPlotPopover();
+        }
+      });
+    }
+
+    function buyNextGardenPlot() {
+      ensureGardenDefaults();
+      const nextPlot = GARDEN_PLOTS_CONFIG[state.garden.plotCount];
+      if (!nextPlot) return false;
+      const curr = nextPlot.currency || 'puddings';
+      const canPay = state.debugInfinite || (
+        curr === 'diamond' ? ((state.diamondCurrency || 0) >= nextPlot.cost) :
+        curr === 'golden' ? ((state.goldenCurrency || 0) >= nextPlot.cost) :
+        (state.puddings >= nextPlot.cost)
+      );
+      if (!canPay) return false;
+      if (!state.debugInfinite) {
+        if (curr === 'diamond') state.diamondCurrency = Math.max(0, (state.diamondCurrency || 0) - nextPlot.cost);
+        else if (curr === 'golden') state.goldenCurrency -= nextPlot.cost;
+        else state.puddings -= nextPlot.cost;
+      }
+      state.garden.plotCount = Math.min(GARDEN_PLOTS_CONFIG.length, state.garden.plotCount + 1);
+      audio.playRankUp();
+      triggerPurinJoyHop(1.1);
+      showToast('🪴', `¡${nextPlot.name} instalada!`, `Ahora tienes ${state.garden.plotCount}/${GARDEN_PLOTS_CONFIG.length} macetas 3D en la Terraza Jardín.`);
+      syncGardenVisual();
+      renderGardenStatusBar();
+      renderGardenModal();
+      updateHUD();
+      saveGame();
+      return true;
     }
 
     function unlockGardenSeed(cropId) {
@@ -15881,10 +16129,9 @@
         else state.puddings -= crop.unlockCost;
       }
       state.garden.unlockedSeeds.push(cropId);
-      // Regala 1 semilla inicial al desbloquear la variedad para poder plantar enseguida
       state.garden.seeds[cropId] = (state.garden.seeds[cropId] || 0) + 1;
       if (isGold) audio.playGolden(); else audio.playBuy();
-      showToast(crop.icon, `¡Semilla "${crop.name}" desbloqueada!`, 'Incluye +1 semilla de bienvenida. Plántala y coséchala para descubrir su receta 🌱.');
+      showToast(crop.icon, `¡Semilla "${crop.name}" desbloqueada!`, 'Incluye +1 semilla inicial. Toca una maceta 3D para plantarla 🌱.');
       renderGardenModal();
       updateHUD();
       saveGame();
@@ -15895,12 +16142,17 @@
       ensureGardenDefaults();
       const crop = GARDEN_CROPS_CATALOG.find(c => c.id === cropId);
       if (!crop || !state.garden.unlockedSeeds.includes(cropId)) return false;
+      const isGold = crop.seedCurrency === 'golden';
       const total = crop.seedCost * qty;
-      if (!state.debugInfinite && state.puddings < total) return false;
-      if (!state.debugInfinite) state.puddings -= total;
+      const canPay = state.debugInfinite || (isGold ? ((state.goldenCurrency || 0) >= total) : (state.puddings >= total));
+      if (!canPay) return false;
+      if (!state.debugInfinite) {
+        if (isGold) state.goldenCurrency -= total;
+        else state.puddings -= total;
+      }
       state.garden.seeds[cropId] = (state.garden.seeds[cropId] || 0) + qty;
-      audio.playBuy();
-      showToast('🌱', `+${qty} semilla${qty > 1 ? 's' : ''} de ${crop.name}`, `Ahora tienes ${state.garden.seeds[cropId]} semillas listas para plantar.`);
+      if (isGold) audio.playGolden(); else audio.playBuy();
+      showToast('🌱', `+${qty} semilla${qty > 1 ? 's' : ''} de ${crop.name}`, `Tienes ${state.garden.seeds[cropId]} semillas en tu bolsa.`);
       renderGardenModal();
       updateHUD();
       saveGame();
@@ -15909,7 +16161,7 @@
 
     function plantGardenPlot(plotIdx, cropId) {
       ensureGardenDefaults();
-      if (plotIdx < 0 || plotIdx > 3 || state.garden.plots[plotIdx]) return false;
+      if (plotIdx < 0 || plotIdx >= state.garden.plotCount || state.garden.plots[plotIdx]) return false;
       const crop = GARDEN_CROPS_CATALOG.find(c => c.id === cropId);
       if (!crop || !state.garden.unlockedSeeds.includes(cropId)) return false;
       const owned = state.garden.seeds[cropId] || 0;
@@ -15919,12 +16171,13 @@
         cropId,
         plantedAt: Date.now(),
         durationMs: crop.growSeconds * 1000,
-        watered: false
+        lastWateredAt: 0,
+        fertilized: false
       };
       audio.playUiClick();
+      showToast(crop.icon, `¡${crop.name} plantado!`, `Listo en ${formatGardenDuration(crop.growSeconds)}. Toca la maceta para regar o abonar.`);
       syncGardenVisual();
       renderGardenStatusBar();
-      renderGardenModal();
       saveGame();
       return true;
     }
@@ -15932,17 +16185,56 @@
     function waterGardenPlot(plotIdx) {
       ensureGardenDefaults();
       const pl = state.garden.plots[plotIdx];
-      if (!pl || pl.watered) return false;
+      if (!pl) return false;
       const { remSec, ready } = getGardenPlotProgress(pl);
       if (ready) return false;
-      pl.watered = true;
-      // Regar acorta un 35% el tiempo restante
-      const cutMs = Math.round(remSec * 1000 * 0.35);
+      const cd = getGardenWaterCooldownSec(pl);
+      if (cd > 0) return false;
+      if (!state.debugInfinite && state.puddings < WATER_COST_PUDDINGS) return false;
+      if (!state.debugInfinite) state.puddings -= WATER_COST_PUDDINGS;
+      pl.lastWateredAt = Date.now();
+      const cutMs = Math.round(remSec * 1000 * 0.10);
       pl.plantedAt -= cutMs;
       audio.playPop(520, 760, 0.08, 0.08);
-      showToast('💧', '¡Parcela regada!', 'Tu cultivo crecerá un 35% más rápido.');
+      showToast('💧', '¡Maceta regada! (-10%)', 'Puedes volver a regar esta maceta en 5 minutos.');
       syncGardenVisual();
-      renderGardenModal();
+      updateHUD();
+      saveGame();
+      return true;
+    }
+
+    function fertilizeGardenPlot(plotIdx) {
+      ensureGardenDefaults();
+      const pl = state.garden.plots[plotIdx];
+      if (!pl || pl.fertilized) return false;
+      const { remSec, ready } = getGardenPlotProgress(pl);
+      if (ready) return false;
+      if (!state.debugInfinite && (state.goldenCurrency || 0) < FERTILIZER_COST_GOLDEN) return false;
+      if (!state.debugInfinite) state.goldenCurrency -= FERTILIZER_COST_GOLDEN;
+      pl.fertilized = true;
+      const cutMs = Math.round(remSec * 1000 * 0.50);
+      pl.plantedAt -= cutMs;
+      audio.playGolden();
+      showToast('🌟', '¡Abono estelar aplicado! (-50%)', 'El tiempo restante del cultivo se ha reducido a la mitad.');
+      syncGardenVisual();
+      updateHUD();
+      saveGame();
+      return true;
+    }
+
+    function instantFinishGardenPlot(plotIdx) {
+      ensureGardenDefaults();
+      const pl = state.garden.plots[plotIdx];
+      if (!pl) return false;
+      if (getGardenPlotProgress(pl).ready) return false;
+      if (!state.debugInfinite && (state.diamondCurrency || 0) < INSTANT_FINISH_COST_DIAMOND) return false;
+      if (!state.debugInfinite) state.diamondCurrency = Math.max(0, (state.diamondCurrency || 0) - INSTANT_FINISH_COST_DIAMOND);
+      pl.plantedAt = Date.now() - (pl.durationMs || 300000) - 1000;
+      audio.playRankUp();
+      showToast('💎', '¡Cultivo completado al instante!', 'Ya está maduro y listo para cosechar.');
+      syncGardenVisual();
+      renderRoomSwitcherBar();
+      updateHUD();
       saveGame();
       return true;
     }
@@ -15981,89 +16273,74 @@
 
       syncGardenVisual();
       renderRoomSwitcherBar();
-      renderGardenModal();
       if (elKitchenModal && !elKitchenModal.classList.contains('hidden')) renderKitchenModal();
       saveGame();
       return true;
     }
 
     function renderGardenModal() {
-      if (!elGardenPlotsGrid || !elGardenSeedsList) return;
+      if (!elGardenSeedsList) return;
       ensureGardenDefaults();
 
-      // 1. Parcelas del huerto
-      elGardenPlotsGrid.innerHTML = '';
-      const ownedSeedCrops = GARDEN_CROPS_CATALOG.filter(c => state.garden.unlockedSeeds.includes(c.id) && (state.debugInfinite || (state.garden.seeds[c.id] || 0) > 0));
-
-      GARDEN_PLOTS_CONFIG.forEach((cfg, idx) => {
-        const pl = state.garden.plots[idx];
-        const card = document.createElement('div');
-        if (!pl) {
-          card.className = 'rounded-2xl border-2 border-dashed border-[#B7D9B4] bg-[#F8FFF7] p-2.5 flex flex-col gap-1.5';
-          const btns = ownedSeedCrops.length
-            ? ownedSeedCrops.map(c => `<button type="button" data-plant-plot="${idx}" data-plant-crop="${c.id}" class="px-2 py-1 rounded-xl bg-white hover:bg-[#E7F9E8] border border-[#A5D6A7] text-[10px] font-extrabold text-[#2F5E34] transition active:scale-95">${c.icon} Plantar (${state.debugInfinite ? '∞' : (state.garden.seeds[c.id] || 0)})</button>`).join('')
-            : `<span class="text-[10px] font-bold text-[#6E8B6B]">Desbloquea y compra semillas abajo para plantar aquí.</span>`;
-          card.innerHTML = `
-            <div class="flex items-center justify-between text-xs font-extrabold text-[#2F5E34]">
-              <span>🪴 ${cfg.name}</span>
-              <span class="text-[10px] text-[#6E8B6B]">Libre</span>
+      // 1. Tienda de Macetas Extra (1 incluida -> +1 pudin -> +2 estrellas -> +2 diamantes)
+      if (elGardenPlanterShop) {
+        const curCount = state.garden.plotCount;
+        const nextPlot = GARDEN_PLOTS_CONFIG[curCount];
+        if (nextPlot) {
+          const curr = nextPlot.currency || 'puddings';
+          const iconCurr = curr === 'diamond' ? '💎' : (curr === 'golden' ? '🌟' : '🍮');
+          const canPay = state.debugInfinite || (
+            curr === 'diamond' ? ((state.diamondCurrency || 0) >= nextPlot.cost) :
+            curr === 'golden' ? ((state.goldenCurrency || 0) >= nextPlot.cost) :
+            (state.puddings >= nextPlot.cost)
+          );
+          const btnCls = !canPay
+            ? 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+            : (curr === 'diamond' ? 'tama-btn tama-btn-diamond' : (curr === 'golden' ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]'));
+          elGardenPlanterShop.innerHTML = `
+            <div class="text-xs font-bold text-[#2F5E34]">
+              <div>🪴 <b>Macetas en el Jardín:</b> ${curCount} / ${GARDEN_PLOTS_CONFIG.length}</div>
+              <div class="text-[10px] text-[#5A7A58]">Siguiente: <b>${nextPlot.name}</b> • Toca cada maceta en 3D para cultivarla</div>
             </div>
-            <div class="flex flex-wrap gap-1">${btns}</div>`;
+            <button type="button" data-buy-garden-plot="1" class="shrink-0 px-3 py-1.5 rounded-xl font-display font-bold text-xs transition ${btnCls}">+ Maceta ${curCount + 1} (${formatNum(nextPlot.cost)} ${iconCurr})</button>`;
         } else {
-          const crop = GARDEN_CROPS_CATALOG.find(c => c.id === pl.cropId) || GARDEN_CROPS_CATALOG[0];
-          const { progress, remSec, ready } = getGardenPlotProgress(pl);
-          const pct = Math.round(progress * 100);
-          card.className = `rounded-2xl border-2 p-2.5 flex flex-col gap-1.5 ${ready ? 'bg-gradient-to-br from-[#F2FFF2] to-[#FFF9DB] border-[#4EB85C] shadow-sm' : 'bg-white border-[#C8E4C5]'}`;
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-1 text-xs font-extrabold text-[#2F5E34]">
-              <span class="truncate">${crop.icon} ${crop.name}</span>
-              <span class="shrink-0 text-[10px] ${ready ? 'text-[#1F7A38]' : 'text-[#8D5B3C]'}" data-garden-timer="${idx}">${ready ? '✨ ¡Lista!' : `⏱️ ${formatOrderTime(remSec)}`}</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-[#E8F3E6] overflow-hidden">
-              <div data-garden-bar="${idx}" class="h-full rounded-full transition-all duration-300 ${ready ? 'bg-[#4EB85C]' : 'bg-[#86CF8E]'}" style="width:${pct}%"></div>
-            </div>
-            <div class="flex items-center justify-end gap-1.5">
-              ${ready
-                ? `<button type="button" data-harvest-plot="${idx}" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-[#49C56B] to-[#2B9949] text-white border border-[#1F7A38] font-display font-bold text-[11px] shadow-sm active:scale-95">🧺 Cosechar (+${crop.yieldQty} ${crop.icon})</button>`
-                : (!pl.watered
-                    ? `<button type="button" data-water-plot="${idx}" class="px-2.5 py-1 rounded-xl bg-[#E0F2FE] hover:bg-[#BAE6FD] border border-[#7DD3FC] text-[#0369A1] font-display font-bold text-[10px]">💧 Regar (-35%)</button>`
-                    : `<span class="text-[10px] font-extrabold text-[#0369A1]">💧 Regada</span>`)
-              }
-            </div>`;
+          elGardenPlanterShop.innerHTML = `
+            <div class="text-xs font-bold text-[#2F5E34]">🪴 <b>Macetas en el Jardín:</b> ${curCount} / ${GARDEN_PLOTS_CONFIG.length} (¡Todas desbloqueadas! ✨)</div>`;
         }
-        elGardenPlotsGrid.appendChild(card);
-      });
+      }
 
-      // 2. Tienda de semillas y despensa
+      // 2. Tienda de Semillas y Despensa (solo desbloquear y comprar semillas)
       elGardenSeedsList.innerHTML = '';
       GARDEN_CROPS_CATALOG.forEach(crop => {
         const unlocked = state.garden.unlockedSeeds.includes(crop.id);
-        const isGold = crop.unlockCurrency === 'golden';
-        const canUnlock = state.debugInfinite || (isGold ? ((state.goldenCurrency || 0) >= crop.unlockCost) : (state.puddings >= crop.unlockCost));
-        const canBuy1 = state.debugInfinite || state.puddings >= crop.seedCost;
-        const canBuy3 = state.debugInfinite || state.puddings >= crop.seedCost * 3;
+        const isGoldUnlock = crop.unlockCurrency === 'golden';
+        const isGoldSeed = crop.seedCurrency === 'golden';
+        const canUnlock = state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= crop.unlockCost) : (state.puddings >= crop.unlockCost));
+        const canBuy1 = state.debugInfinite || (isGoldSeed ? ((state.goldenCurrency || 0) >= crop.seedCost) : (state.puddings >= crop.seedCost));
+        const canBuy3 = state.debugInfinite || (isGoldSeed ? ((state.goldenCurrency || 0) >= crop.seedCost * 3) : (state.puddings >= crop.seedCost * 3));
         const seedQty = state.garden.seeds[crop.id] || 0;
         const ingQty = state.garden.ingredients[crop.id] || 0;
         const rec = RECIPES_CATALOG.find(r => r.id === crop.recipeId);
         const recUnlocked = rec && state.cooking.unlockedRecipes.includes(rec.id);
+        const seedSym = isGoldSeed ? '🌟' : '🍮';
 
         const row = document.createElement('div');
-        row.className = `rounded-2xl border-2 p-2.5 flex items-center gap-2.5 ${unlocked ? 'bg-[#FFFDF7] border-[#D8E8D4]' : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF7F0] border-[#E6DBC8]')}`;
+        row.className = `rounded-2xl border-2 p-2.5 flex items-center gap-2.5 ${unlocked ? 'bg-[#FFFDF7] border-[#D8E8D4]' : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF7F0] border-[#E6DBC8]')}`;
         row.innerHTML = `
-          <div class="w-11 h-11 rounded-2xl ${isGold ? 'bg-[#FFE78A]' : 'bg-[#ECF9EC]'} border border-[#CBE5C8] flex items-center justify-center text-2xl shrink-0">${crop.icon}</div>
+          <div class="w-11 h-11 rounded-2xl ${isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#ECF9EC]'} border border-[#CBE5C8] flex items-center justify-center text-2xl shrink-0">${crop.icon}</div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1">
               <span class="font-display font-bold text-xs sm:text-sm text-[#4A2618]">${crop.name}</span>
-              <span class="px-1.5 py-0.5 rounded-md bg-[#EBF7EB] text-[#2F5E34] text-[9px] font-extrabold">⏱️ ${crop.growSeconds}s</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-[#EBF7EB] text-[#2F5E34] text-[9px] font-extrabold">⏱️ ${formatGardenDuration(crop.growSeconds)}</span>
               ${unlocked ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFF0C2] text-[#7A4400] text-[9px] font-extrabold">🌱 x${seedQty} • 🧺 x${ingQty}</span>` : ''}
             </div>
             <p class="text-[10px] font-bold text-[#7A5C43] leading-snug mt-0.5">${rec ? `${recUnlocked ? '✅ Receta:' : '🔒 Desbloquea al cosechar:'} <b>${rec.icon} ${rec.name}</b>` : crop.desc}</p>
           </div>
           ${!unlocked
-            ? `<button type="button" data-unlock-seed="${crop.id}" class="shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] transition ${canUnlock ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]') : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">🔓 Desbloquear<br><span class="text-[9px]">${formatNum(crop.unlockCost)} ${isGold ? '🌟' : '🍮'}</span></button>`
+            ? `<button type="button" data-unlock-seed="${crop.id}" class="shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] transition ${canUnlock ? (isGoldUnlock ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]') : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">🔓 Desbloquear<br><span class="text-[9px]">${formatNum(crop.unlockCost)} ${isGoldUnlock ? '🌟' : '🍮'}</span></button>`
             : `<div class="shrink-0 flex flex-col gap-1">
-                <button type="button" data-buy-seed="${crop.id}" data-buy-qty="1" class="px-2.5 py-1 rounded-xl font-display font-bold text-[10px] ${canBuy1 ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+1 🌱 (${formatNum(crop.seedCost)}🍮)</button>
-                <button type="button" data-buy-seed="${crop.id}" data-buy-qty="3" class="px-2.5 py-0.5 rounded-xl font-display font-bold text-[9px] ${canBuy3 ? 'bg-[#E5F7E6] hover:bg-[#CEEFD0] border border-[#86CF8E] text-[#1F5E29]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+3 🌱 (${formatNum(crop.seedCost * 3)}🍮)</button>
+                <button type="button" data-buy-seed="${crop.id}" data-buy-qty="1" class="px-2.5 py-1 rounded-xl font-display font-bold text-[10px] ${canBuy1 ? (isGoldSeed ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]') : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+1 🌱 (${formatNum(crop.seedCost)}${seedSym})</button>
+                <button type="button" data-buy-seed="${crop.id}" data-buy-qty="3" class="px-2.5 py-0.5 rounded-xl font-display font-bold text-[9px] ${canBuy3 ? 'bg-[#E5F7E6] hover:bg-[#CEEFD0] border border-[#86CF8E] text-[#1F5E29]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+3 🌱 (${formatNum(crop.seedCost * 3)}${seedSym})</button>
               </div>`
           }`;
         elGardenSeedsList.appendChild(row);
@@ -16077,11 +16354,9 @@
       elGardenModal.addEventListener('click', (e) => {
         const b = e.target.closest('button');
         if (!b) return;
-        if (b.dataset.unlockSeed) unlockGardenSeed(b.dataset.unlockSeed);
+        if (b.dataset.buyGardenPlot) buyNextGardenPlot();
+        else if (b.dataset.unlockSeed) unlockGardenSeed(b.dataset.unlockSeed);
         else if (b.dataset.buySeed) buyGardenSeed(b.dataset.buySeed, Number(b.dataset.buyQty) || 1);
-        else if (b.dataset.plantPlot !== undefined && b.dataset.plantCrop) plantGardenPlot(Number(b.dataset.plantPlot), b.dataset.plantCrop);
-        else if (b.dataset.waterPlot !== undefined) waterGardenPlot(Number(b.dataset.waterPlot));
-        else if (b.dataset.harvestPlot !== undefined) harvestGardenPlot(Number(b.dataset.harvestPlot));
       });
     }
 
@@ -16090,10 +16365,12 @@
       if (!state.house.unlockedRooms.includes('garden')) return;
       let visualChanged = false;
       let newlyReadyCrop = null;
-      state.garden.plots.forEach((pl, idx) => {
-        if (!pl) { gardenLastStages[idx] = ''; return; }
-        const { progress, remSec, ready } = getGardenPlotProgress(pl);
-        const stageKey = `${pl.cropId}:${ready ? 'R' : (progress >= 0.45 ? 'M' : 'S')}:${pl.watered ? 1 : 0}`;
+      for (let idx = 0; idx < state.garden.plotCount; idx++) {
+        const pl = state.garden.plots[idx];
+        if (!pl) { gardenLastStages[idx] = ''; continue; }
+        const { progress, ready } = getGardenPlotProgress(pl);
+        const wFlag = getGardenWaterCooldownSec(pl) > 0 ? 1 : 0;
+        const stageKey = `${pl.cropId}:${ready ? 'R' : (progress >= 0.45 ? 'M' : 'S')}:${wFlag}`;
         if (gardenLastStages[idx] && gardenLastStages[idx] !== stageKey) {
           visualChanged = true;
           if (ready && !gardenLastStages[idx].includes(':R:')) {
@@ -16101,19 +16378,15 @@
           }
         }
         gardenLastStages[idx] = stageKey;
-        if (elGardenModal && !elGardenModal.classList.contains('hidden')) {
-          const tEl = elGardenModal.querySelector(`[data-garden-timer="${idx}"]`);
-          const bEl = elGardenModal.querySelector(`[data-garden-bar="${idx}"]`);
-          if (tEl) tEl.textContent = ready ? '✨ ¡Lista!' : `⏱️ ${formatOrderTime(remSec)}`;
-          if (bEl) bEl.style.width = `${Math.round(progress * 100)}%`;
-        }
-      });
+      }
+      if (activeGardenPopoverIdx >= 0 && elGardenPlotPopover && !elGardenPlotPopover.classList.contains('hidden')) {
+        renderGardenPlotPopover();
+      }
       if (visualChanged) {
         syncGardenVisual();
         renderRoomSwitcherBar();
-        if (elGardenModal && !elGardenModal.classList.contains('hidden')) renderGardenModal();
         if (newlyReadyCrop) {
-          showToast('🧺', `¡${newlyReadyCrop.icon} ${newlyReadyCrop.name} listo para cosechar!`, 'Ve a la 🌸 Terraza Jardín para recoger tu cosecha.');
+          showToast('🧺', `¡${newlyReadyCrop.icon} ${newlyReadyCrop.name} listo para cosechar!`, 'Toca la maceta 3D en la 🌸 Terraza Jardín para recoger tu cosecha.');
         }
       }
     }

@@ -1290,10 +1290,12 @@ export function createCustomerMesh(THREE, customerDef, status = 'waiting') {
 // =========================================================================
 
 export const GARDEN_PLOTS_CONFIG = [
-  { index: 0, name: 'Parcela 1', x: -1.95, z: -1.35 },
-  { index: 1, name: 'Parcela 2', x: 1.95, z: -1.35 },
-  { index: 2, name: 'Parcela 3', x: -1.95, z: 1.45 },
-  { index: 3, name: 'Parcela 4', x: 1.95, z: 1.45 }
+  { index: 0, name: 'Maceta 1 (Incluida)', cost: 0, currency: 'puddings', x: -2.05, z: -1.45 },
+  { index: 1, name: 'Maceta 2 de Madera', cost: 45000, currency: 'puddings', x: 2.05, z: -1.45 },
+  { index: 2, name: 'Maceta 3 Dorada', cost: 6, currency: 'golden', x: -2.05, z: 0.05 },
+  { index: 3, name: 'Maceta 4 Dorada', cost: 10, currency: 'golden', x: 2.05, z: 0.05 },
+  { index: 4, name: 'Maceta 5 Diamante', cost: 5, currency: 'diamond', x: -2.05, z: 1.55 },
+  { index: 5, name: 'Maceta 6 Diamante', cost: 10, currency: 'diamond', x: 2.05, z: 1.55 }
 ];
 
 export const GARDEN_CROPS_CATALOG = [
@@ -1305,12 +1307,13 @@ export const GARDEN_CROPS_CATALOG = [
     unlockCost: 15000,
     unlockCurrency: 'puddings',
     seedCost: 2500,
-    growSeconds: 60,
+    seedCurrency: 'puddings',
+    growSeconds: 300, // 5 minutos
     yieldQty: 2,
     recipeId: 'recipe_garden_strawberry_tart',
     fruitColor: 0xef4444,
     leafColor: 0x4ade80,
-    desc: 'Fresas jugosas y dulces. Al cosecharlas por primera vez desbloquean la Tarta de Fresas del Huerto.'
+    desc: 'Fresas jugosas y dulces (5 min). Al cosecharlas desbloquean la Tarta de Fresas del Huerto.'
   },
   {
     id: 'crop_matcha',
@@ -1320,12 +1323,13 @@ export const GARDEN_CROPS_CATALOG = [
     unlockCost: 55000,
     unlockCurrency: 'puddings',
     seedCost: 6000,
-    growSeconds: 90,
+    seedCurrency: 'puddings',
+    growSeconds: 1500, // 25 minutos
     yieldQty: 2,
     recipeId: 'recipe_garden_matcha_mochi',
     fruitColor: 0x65a30d,
     leafColor: 0x84cc16,
-    desc: 'Brotes de té verde japonés. Al cosecharlos desbloquean el Mochi de Matcha Fresco.'
+    desc: 'Brotes de té verde japonés (25 min). Al cosecharlos desbloquean el Mochi de Matcha Fresco.'
   },
   {
     id: 'crop_vanilla',
@@ -1335,42 +1339,45 @@ export const GARDEN_CROPS_CATALOG = [
     unlockCost: 140000,
     unlockCurrency: 'puddings',
     seedCost: 14000,
-    growSeconds: 120,
+    seedCurrency: 'puddings',
+    growSeconds: 5400, // 1 hora 30 min
     yieldQty: 2,
     recipeId: 'recipe_garden_creme_brulee',
     fruitColor: 0xfef08a,
     leafColor: 0x4ade80,
-    desc: 'Flores aromáticas de vainilla dorada. Al cosecharlas desbloquean la Crème Brûlée de Vainilla.'
+    desc: 'Flores aromáticas de vainilla dorada (1h 30m). Desbloquean la Crème Brûlée de Vainilla.'
   },
   {
     id: 'crop_cocoa',
     name: 'Cacao Artesanal',
     icon: '🍫',
     ingredientName: 'Grano de Cacao',
-    unlockCost: 320000,
-    unlockCurrency: 'puddings',
+    unlockCost: 6,
+    unlockCurrency: 'golden',
     seedCost: 28000,
-    growSeconds: 150,
+    seedCurrency: 'puddings',
+    growSeconds: 14400, // 4 horas
     yieldQty: 2,
     recipeId: 'recipe_garden_choco_lava',
     fruitColor: 0x7c3f18,
     leafColor: 0x22c55e,
-    desc: 'Mazorcas de cacao puro. Al cosecharlas desbloquean el Volcán de Chocolate Artesanal.'
+    desc: 'Mazorcas de cacao puro (4h). Desbloqueo con 🌟; semillas con 🍮. Desbloquean el Volcán de Chocolate.'
   },
   {
     id: 'crop_starfruit',
     name: 'Fruta Estrella Dorada',
     icon: '⭐',
     ingredientName: 'Fruta Estrella',
-    unlockCost: 8,
+    unlockCost: 12,
     unlockCurrency: 'golden',
-    seedCost: 60000,
-    growSeconds: 180,
+    seedCost: 2,
+    seedCurrency: 'golden',
+    growSeconds: 28800, // 8 horas
     yieldQty: 2,
     recipeId: 'recipe_garden_star_pudding',
     fruitColor: 0xfbbf24,
     leafColor: 0x34d399,
-    desc: 'Cultivo VIP 🌟: frutos luminosos dorados que desbloquean el Pudin Celestial de Estrella.'
+    desc: 'Cultivo Supremo 🌟 (8h): desbloqueo y semillas con 🌟. Desbloquea el Pudin Celestial de Estrella.'
   }
 ];
 
@@ -1399,6 +1406,11 @@ export function createGardenPlotMesh(THREE, plotState, cropDef, progress = 0) {
   soil.position.y = 0.35;
   soil.receiveShadow = true;
   g.add(soil);
+
+  // Área táctil invisible generosa para facilitar el toque en móvil
+  const hitbox = new THREE.Mesh(new THREE.BoxGeometry(1.48, 1.15, 1.12), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+  hitbox.position.y = 0.58;
+  g.add(hitbox);
 
   if (!plotState || !cropDef) {
     // Cartelito pequeño de parcela libre
