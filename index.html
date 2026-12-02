@@ -513,9 +513,10 @@
             <span id="daily-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#3B9BFF] to-[#1D6FD6] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">!</span>
           </button>
 
-          <!-- Botón de Minijuegos -->
-          <button id="btn-minigames" class="tama-btn bg-[#FFF4FA] border-[#F0BDD8] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Sala de Minijuegos: vence retos para desbloquear trajes especiales" aria-label="Minijuegos">
-            🎮
+          <!-- Botón Libro de Amistad VIP (acceso directo) -->
+          <button id="btn-friendship" class="tama-btn bg-[#FFF0F6] border-[#F0B4CF] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Libro de Amistad VIP: consulta tus clientes VIP, progresión y recompensas exclusivas" aria-label="Libro de Amistad">
+            📓
+            <span id="friendship-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#A855F7] to-[#7E22CE] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">★</span>
           </button>
 
           <!-- Botón Mover / Reorganizar Muebles en 3D -->
@@ -523,8 +524,8 @@
             🛋️
           </button>
 
-          <!-- Botón Menú Rápido (Cocina, Amistad, Logros, Foto, Gramola, Ajustes y Sonido) -->
-          <button id="btn-hud-more" class="tama-btn bg-[#FFFDF5] border-[#DFC08A] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg font-display font-bold text-[#5C3419] relative" title="Más opciones, colección y sonido" aria-label="Menú" aria-expanded="false">
+          <!-- Botón Menú Rápido (Cocina, Viajes, Logros, Foto, Gramola, Ajustes y Sonido) -->
+          <button id="btn-hud-more" class="tama-btn bg-[#FFFDF5] border-[#DFC08A] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg font-display font-bold text-[#5C3419] relative" title="Más opciones, viajes y sonido" aria-label="Menú" aria-expanded="false">
             ☰
             <span id="hud-more-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-gradient-to-b from-[#FF5A5F] to-[#D92D42] text-white border-2 border-[#FFFDF5] text-[9px] font-extrabold flex items-center justify-center shadow-sm">!</span>
           </button>
@@ -532,7 +533,7 @@
 
         <!-- Menú Desplegable Condensado -->
         <div id="hud-more-menu" class="hidden absolute right-0 top-[44px] sm:top-[48px] w-60 sm:w-64 cozy-panel rounded-3xl p-2.5 shadow-2xl border-2 border-[#E6C792] bg-[#FFFDF5]/98 z-50 flex flex-col gap-2">
-          <div class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9A6B3E] px-1">Cafetería y Colección</div>
+          <div class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9A6B3E] px-1">Cafetería y Viajes</div>
           <div class="grid grid-cols-2 gap-1.5">
             <!-- Botón Menú de Cocina / Recetas 3D -->
             <button id="btn-kitchen" class="tama-btn bg-[#FFF4E8] border-[#F0C8A0] px-2.5 py-2 rounded-2xl flex items-center gap-1.5 text-left relative" title="Menú de Cocina: desbloquea y cocina recetas 3D con efectos especiales" aria-label="Cocina">
@@ -541,11 +542,10 @@
               <span id="kitchen-order-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#FF5A5F] to-[#D92D42] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm animate-bounce">!</span>
             </button>
 
-            <!-- Botón Libro de Amistad VIP -->
-            <button id="btn-friendship" class="tama-btn bg-[#FFF0F6] border-[#F0B4CF] px-2.5 py-2 rounded-2xl flex items-center gap-1.5 text-left relative" title="Libro de Amistad VIP: consulta tus clientes VIP, progresión y recompensas exclusivas" aria-label="Libro de Amistad">
-              <span class="text-base leading-none">📓</span>
-              <span class="font-display font-bold text-[11px] text-[#5C3419] truncate">Amistad</span>
-              <span id="friendship-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#A855F7] to-[#7E22CE] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">★</span>
+            <!-- Botón Mapa de Viajes (Centro Lúdico / Casino y futuros destinos) -->
+            <button id="btn-travel-menu" class="tama-btn bg-[#F5EEFF] border-[#D0B4F8] px-2.5 py-2 rounded-2xl flex items-center gap-1.5 text-left relative" title="Mapa de Viajes: visita el Centro Lúdico / Casino Purin (Gachapon, K-Pop, Bingo)" aria-label="Mapa de Viajes">
+              <span class="text-base leading-none">🗺️</span>
+              <span class="font-display font-bold text-[11px] text-[#4C1D95] truncate">Viajar</span>
             </button>
 
             <!-- Botón de Logros -->
@@ -1010,12 +1010,104 @@
     </div>
   </div>
 
-  <!-- Selector rápido de Estancias de la Casa (Salón, Cocina, Comedor, Dormitorio, Baño, Terraza) -->
+  <!-- Selector rápido de Estancias de la Casa y Viajes -->
   <div id="room-switcher-bar" class="fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-20 max-w-[95vw] pointer-events-auto flex flex-col items-center gap-1.5">
     <div id="dining-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#E8C07A] bg-[#FFFDF5]/95"></div>
     <div id="garden-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#86CF8E] bg-[#F5FFF6]/95"></div>
     <div id="bath-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#7DD3FC] bg-[#F0FAFF]/95"></div>
+    <div id="arcade-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#C084FC] bg-gradient-to-r from-[#FAF5FF]/95 via-[#FFF7FD]/95 to-[#FFFBEB]/95"></div>
     <div id="room-switcher-pills" class="cozy-panel rounded-full px-1.5 py-1 flex items-center gap-1.5 shadow-md"></div>
+  </div>
+
+  <!-- ==================== MODAL MAPA DE VIAJES (🗺️ DESTINOS) ==================== -->
+  <div id="travel-modal" class="hidden fixed inset-0 z-50 bg-[#2C1A12]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-md rounded-[30px] p-4 sm:p-5 border-2 border-[#C8A8F5] bg-gradient-to-b from-[#FFFDF9] to-[#F7F2FF] shadow-2xl flex flex-col gap-3 max-h-[86vh] overflow-y-auto cozy-scroll">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#EDE9FE] to-[#DDD6FE] border-2 border-[#C4B5FD] flex items-center justify-center text-2xl shadow-sm">🗺️</div>
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-[#4C1D95] leading-tight">Mapa de Viajes</h3>
+            <p class="text-[11px] font-bold text-[#7C3AED]">Elige destino con Pompompurin</p>
+          </div>
+        </div>
+        <button id="btn-close-travel" type="button" class="w-8 h-8 rounded-full bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#4C1D95] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div id="travel-destinations-list" class="flex flex-col gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL MÁQUINAS GACHAPON (🎰 CAPSULAS) ==================== -->
+  <div id="gachapon-modal" class="hidden fixed inset-0 z-50 bg-[#231036]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-md rounded-[30px] p-4 sm:p-5 border-2 border-[#F5C563] bg-gradient-to-b from-[#FFFDF8] via-[#FFF6FA] to-[#F6EEFF] shadow-2xl flex flex-col gap-2.5 max-h-[90vh] overflow-y-auto cozy-scroll">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FFE4EC] to-[#FDE68A] border-2 border-[#F59E0B] flex items-center justify-center text-2xl shadow-sm">🎰</div>
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-[#581C87] leading-tight">Gachapon Purin</h3>
+            <div id="gacha-balances" class="text-[11px] font-extrabold text-[#8A5A1A]">🌟 0 • 💎 0 • 🎟️ 0</div>
+          </div>
+        </div>
+        <button id="btn-close-gachapon" type="button" class="w-8 h-8 rounded-full bg-[#F3E8FF] hover:bg-[#E9D5FF] text-[#581C87] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <!-- Pestañas de máquinas y colección -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <button type="button" data-gacha-tab="gold" class="gacha-tab-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition">🌟 Dorada</button>
+        <button type="button" data-gacha-tab="diamond" class="gacha-tab-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition">💎 Diamante</button>
+        <button type="button" data-gacha-tab="collection" class="gacha-tab-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition">📚 Colección</button>
+      </div>
+
+      <!-- Vista de Máquina Gachapon -->
+      <div id="gacha-machine-view" class="flex flex-col gap-2.5">
+        <div id="gacha-stage-card" class="relative rounded-3xl p-3 border-2 border-[#F0C878] bg-gradient-to-b from-[#2E1065] via-[#4C1D95] to-[#701A75] text-white overflow-hidden shadow-inner flex flex-col items-center gap-2">
+          <div class="flex items-center justify-between w-full text-[10px] font-extrabold">
+            <span id="gacha-machine-title" class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[#FDE68A]">🌟 Gachapon Dorado</span>
+            <span id="gacha-pity-pill" class="px-2.5 py-0.5 rounded-full bg-black/25 border border-white/20 text-[#E0F2FE]">✨ Garantía: 0/10</span>
+          </div>
+
+          <!-- Ilustración interactiva de la máquina Gachapon -->
+          <div id="gacha-visual-machine" class="relative flex flex-col items-center my-1 transition-transform duration-200">
+            <div class="w-28 h-24 rounded-t-full rounded-b-3xl bg-gradient-to-b from-[#E0F2FE]/80 to-[#BAE6FD]/45 border-4 border-[#FDE68A] relative overflow-hidden shadow-lg flex items-end justify-center p-2">
+              <div class="flex flex-wrap justify-center gap-1">
+                <span class="w-5 h-5 rounded-full bg-gradient-to-b from-[#FF85B3] to-[#FF4D8D] border-2 border-white/80 shadow-sm"></span>
+                <span class="w-5 h-5 rounded-full bg-gradient-to-b from-[#FDE047] to-[#F59E0B] border-2 border-white/80 shadow-sm"></span>
+                <span class="w-5 h-5 rounded-full bg-gradient-to-b from-[#7DD3FC] to-[#0284C7] border-2 border-white/80 shadow-sm"></span>
+                <span class="w-5 h-5 rounded-full bg-gradient-to-b from-[#C084FC] to-[#9333EA] border-2 border-white/80 shadow-sm"></span>
+                <span class="w-5 h-5 rounded-full bg-gradient-to-b from-[#6EE7B7] to-[#10B981] border-2 border-white/80 shadow-sm"></span>
+                <span class="w-5 h-5 rounded-full bg-gradient-to-b from-[#FCA5A5] to-[#EF4444] border-2 border-white/80 shadow-sm"></span>
+              </div>
+              <div class="absolute top-2 left-3 w-4 h-7 rounded-full bg-white/55 -rotate-12"></div>
+            </div>
+            <div id="gacha-body-base" class="w-28 h-16 -mt-2 rounded-b-2xl bg-gradient-to-b from-[#FF6B8B] to-[#D93860] border-4 border-[#FDE68A] flex items-center justify-around px-2 shadow-md">
+              <div class="w-9 h-8 rounded-xl bg-[#2E1065]/75 border-2 border-[#FDE68A]/70 flex items-center justify-center text-sm" id="gacha-tray-capsule">🔮</div>
+              <div id="gacha-crank" class="w-9 h-9 rounded-full bg-gradient-to-b from-[#FEF08A] to-[#D97706] border-2 border-white shadow flex items-center justify-center transition-transform duration-500">
+                <div class="w-6 h-1.5 rounded-full bg-white"></div>
+              </div>
+            </div>
+          </div>
+
+          <p id="gacha-odds-text" class="text-[10px] font-bold text-[#F5D0FE] text-center leading-snug"></p>
+        </div>
+
+        <!-- Botones de tirada -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-gacha-pull-1" type="button" class="tama-btn tama-btn-gold py-2.5 px-3 rounded-2xl font-display font-bold text-xs text-[#4A2618] flex flex-col items-center justify-center leading-tight">
+            <span>🎰 Tirar ×1</span>
+            <span id="gacha-cost-1" class="text-[10px] font-extrabold opacity-90">5 🌟</span>
+          </button>
+          <button id="btn-gacha-pull-5" type="button" class="tama-btn bg-gradient-to-b from-[#E9D5FF] to-[#C084FC] border-[#9333EA] py-2.5 px-3 rounded-2xl font-display font-bold text-xs text-[#3B0764] flex flex-col items-center justify-center leading-tight">
+            <span>✨ Tirar ×5</span>
+            <span id="gacha-cost-5" class="text-[10px] font-extrabold opacity-90">22 🌟</span>
+          </button>
+        </div>
+
+        <!-- Resultados de la última tirada -->
+        <div id="gacha-results-box" class="hidden rounded-2xl p-2.5 border-2 border-[#E9D5FF] bg-white/90 flex flex-col gap-2"></div>
+      </div>
+
+      <!-- Vista de Colección y Canje de Fichas -->
+      <div id="gacha-collection-view" class="hidden flex flex-col gap-2"></div>
+    </div>
   </div>
 
   <!-- Modal Selector de Estancias (todas las salas en cuadrícula compacta) -->
@@ -3598,7 +3690,12 @@
       { id: 'vip_hat_cinnamoroll', slot: 'head', name: 'Diadema Nube de Cinnamoroll', icon: '☁️', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Cinnamoroll: largas orejas blancas y lazo celeste.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
       { id: 'vip_hat_keroppi', slot: 'head', name: 'Gorrito Rana de Keroppi', icon: '🐸', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Keroppi: gorrito verde con ojitos simpáticos.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
       { id: 'vip_hat_kuromi', slot: 'head', name: 'Capucha Bufón de Kuromi', icon: '😈', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Kuromi: capucha negra con pompones y calavera rosa.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
-      { id: 'vip_hat_badtzmaru', slot: 'head', name: 'Corona Rebelde de Badtz-Maru', icon: '🐧', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Badtz-Maru: mechones en punta y estrella dorada.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 }
+      { id: 'vip_hat_badtzmaru', slot: 'head', name: 'Corona Rebelde de Badtz-Maru', icon: '🐧', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Badtz-Maru: mechones en punta y estrella dorada.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
+      { id: 'gacha_hat_capsule', slot: 'head', name: 'Gorrito Cápsula Gacha', icon: '🔮', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: media cápsula transparente con estrellita dorada dentro.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 650, clickBonus: 15 },
+      { id: 'gacha_hat_lucky_cat', slot: 'head', name: 'Diadema Maneki-Neko', icon: '🐱', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: orejitas de gatito de la suerte y cascabel dorado.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 800, clickBonus: 20 },
+      { id: 'gacha_hat_dice', slot: 'head', name: 'Sombrero Dado de la Suerte', icon: '🎲', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: dado crema ladeado con puntos de caramelo.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 1400, clickBonus: 30 },
+      { id: 'gacha_hat_joker_crown', slot: 'head', name: 'Corona Bufón del Casino', icon: '🃏', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: gorrito bufón real con cascabeles dorados.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 1800, clickBonus: 38 },
+      { id: 'gacha_hat_galactic_tiara', slot: 'head', name: 'Tiara Galáctica Diamante', icon: '💠', style: 'Gachapon 🎰', desc: 'Legendario de Gachapon: tiara de cristal zafiro con halo estelar flotante.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 3500, clickBonus: 65 }
     ];
 
     // 20 Trajes Completos combinados (13 por 🍮 + 3 exclusivos por 🌟 + 4 desbloqueables con Minijuegos 🎮)
@@ -4502,6 +4599,12 @@
           claimed: {},
           activeMiniatures: []
         },
+        gacha: {
+          totalPulls: 0,
+          goldPity: 0,
+          diamondPity: 0,
+          tickets: 0
+        },
         photo: {
           ownedPoses: ['pose_normal', 'pose_wave'],
           ownedBgs: ['bg_room'],
@@ -5383,11 +5486,21 @@
       controls.maxDistance = maxZoom;
     }
 
+    let activeTravelId = null;
+    let travelArcadeGroup = null;
+
     function applyRoomTheme() {
-      const themeIds = getRoomThemeIds();
-      const wallObj = WALLPAPER_CATALOG.find(w => w.id === themeIds.wall) || WALLPAPER_CATALOG[0];
-      const floorObj = FLOOR_CATALOG.find(f => f.id === themeIds.floor) || FLOOR_CATALOG[0];
-      const winObj = WINDOW_CATALOG.find(w => w.id === themeIds.win) || WINDOW_CATALOG[0];
+      let wallObj, floorObj, winObj;
+      if (activeTravelId === 'arcade') {
+        wallObj = { id: 'wall_arcade', bg: '#2B144D', stripe: '#3B1C69', accent: '#FFD166', pattern: 'diamonds', curtain: '#E11D48', trim: '#F59E0B' };
+        floorObj = { id: 'floor_arcade', c1: '#4A1D66', c2: '#391452', line: '#D97706', pattern: 'checker' };
+        winObj = WINDOW_CATALOG.find(w => w.id === 'win_aurora') || WINDOW_CATALOG[0];
+      } else {
+        const themeIds = getRoomThemeIds();
+        wallObj = WALLPAPER_CATALOG.find(w => w.id === themeIds.wall) || WALLPAPER_CATALOG[0];
+        floorObj = FLOOR_CATALOG.find(f => f.id === themeIds.floor) || FLOOR_CATALOG[0];
+        winObj = WINDOW_CATALOG.find(w => w.id === themeIds.win) || WINDOW_CATALOG[0];
+      }
 
       if (backWallMat.map) backWallMat.map.dispose();
       backWallMat.map = createWallTexture(wallObj);
@@ -7076,6 +7189,112 @@
       headMeshes[hid] = markAsPurinInteractive(hg);
       hatPivot.add(hg);
     });
+
+    // Gorros exclusivos del Gachapon (Centro Lúdico / Casino Purin)
+    (() => {
+      const mkMat = (c, r = 0.45, m = 0.1, em = null, ei = 0) => {
+        const o = { color: c, roughness: r, metalness: m };
+        if (em) { o.emissive = em; o.emissiveIntensity = ei; }
+        return new THREE.MeshStandardMaterial(o);
+      };
+      // 1) Gorrito Cápsula Gacha
+      {
+        const g = new THREE.Group();
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.30, 0.08, 22), mkMat('#FF6B9D', 0.35));
+        base.position.y = 0.04;
+        const dome = new THREE.Mesh(
+          new THREE.SphereGeometry(0.28, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.55),
+          new THREE.MeshStandardMaterial({ color: '#E0F7FF', transparent: true, opacity: 0.5, roughness: 0.1, metalness: 0.15 })
+        );
+        dome.position.y = 0.06;
+        const innerStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), mkMat('#FFE066', 0.2, 0.35, '#F59E0B', 0.6));
+        innerStar.position.y = 0.17;
+        g.add(base, dome, innerStar);
+        g.visible = false;
+        headMeshes.gacha_hat_capsule = markAsPurinInteractive(g);
+        hatPivot.add(g);
+      }
+      // 2) Diadema Maneki-Neko
+      {
+        const g = new THREE.Group();
+        const band = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.032, 10, 26, Math.PI), mkMat('#EF4444', 0.4));
+        band.position.y = -0.02;
+        const whiteM = mkMat('#FFFDF8', 0.6);
+        const pinkM = mkMat('#FF9EB8', 0.65);
+        [-0.22, 0.22].forEach(ex => {
+          const ear = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 12), whiteM);
+          ear.position.set(ex, 0.24, 0);
+          ear.rotation.z = ex < 0 ? 0.22 : -0.22;
+          const inner = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.15, 10), pinkM);
+          inner.position.set(ex * 0.96, 0.23, 0.05);
+          inner.rotation.z = ear.rotation.z;
+          g.add(ear, inner);
+        });
+        const bell = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), mkMat('#FFD700', 0.2, 0.6, '#D97706', 0.3));
+        bell.position.set(0, 0.26, 0.12);
+        g.add(band, bell);
+        g.visible = false;
+        headMeshes.gacha_hat_lucky_cat = markAsPurinInteractive(g);
+        hatPivot.add(g);
+      }
+      // 3) Sombrero Dado de la Suerte
+      {
+        const g = new THREE.Group();
+        const die = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.34), mkMat('#FFF9EB', 0.45));
+        die.position.set(0.04, 0.20, 0);
+        die.rotation.set(0.18, 0.32, -0.22);
+        const pipMat = mkMat('#7A4426', 0.5);
+        [[0, 0, 0.175], [-0.08, 0.08, 0.175], [0.08, -0.08, 0.175], [0, 0.175, 0], [0.175, 0.06, 0.06], [0.175, -0.06, -0.06]].forEach(([px, py, pz]) => {
+          const pip = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), pipMat);
+          pip.position.set(px, py, pz);
+          die.add(pip);
+        });
+        g.add(die);
+        g.visible = false;
+        headMeshes.gacha_hat_dice = markAsPurinInteractive(g);
+        hatPivot.add(g);
+      }
+      // 4) Corona Bufón del Casino
+      {
+        const g = new THREE.Group();
+        const goldM = mkMat('#FFD15C', 0.25, 0.55, '#D97706', 0.25);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.05, 12, 24), goldM);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 0.04;
+        g.add(rim);
+        const cols = ['#7E22CE', '#E11D48', '#2563EB'];
+        [-0.22, 0, 0.22].forEach((hx, i) => {
+          const horn = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.38, 12), mkMat(cols[i], 0.5));
+          horn.position.set(hx, 0.22, i === 1 ? -0.05 : 0.02);
+          horn.rotation.z = hx < 0 ? 0.48 : (hx > 0 ? -0.48 : 0);
+          horn.rotation.x = i === 1 ? -0.25 : 0.15;
+          const tip = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), goldM);
+          tip.position.set(hx * 1.55, 0.39 - (i === 1 ? -0.03 : 0.04), i === 1 ? -0.12 : 0.06);
+          g.add(horn, tip);
+        });
+        g.visible = false;
+        headMeshes.gacha_hat_joker_crown = markAsPurinInteractive(g);
+        hatPivot.add(g);
+      }
+      // 5) Tiara Galáctica Diamante
+      {
+        const g = new THREE.Group();
+        const crystal = mkMat('#7DD3FC', 0.1, 0.4, '#38BDF8', 0.72);
+        const goldM = mkMat('#FDE047', 0.2, 0.6, '#F59E0B', 0.35);
+        const arc = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.035, 10, 26), goldM);
+        arc.rotation.x = Math.PI / 2;
+        arc.position.y = 0.05;
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), crystal);
+        gem.position.set(0, 0.22, 0.22);
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.022, 10, 32), crystal);
+        halo.rotation.x = Math.PI / 2;
+        halo.position.y = 0.42;
+        g.add(arc, gem, halo);
+        g.visible = false;
+        headMeshes.gacha_hat_galactic_tiara = markAsPurinInteractive(g);
+        hatPivot.add(g);
+      }
+    })();
 
     // ==================== B) PARTE DE ARRIBA: 21 PRENDAS CEÑIDAS AL NUEVO CUERPO ====================
 
@@ -9971,7 +10190,7 @@
           placedBuilderMeshes.set(inst.uid, entry);
         }
         entry.room = inst.room || 'main';
-        entry.obj.visible = entry.room === curRoom;
+        entry.obj.visible = !activeTravelId && entry.room === curRoom;
         let nx = Number.isFinite(Number(inst.x)) ? Number(inst.x) : 0;
         let nz = Number.isFinite(Number(inst.z)) ? Number(inst.z) : 0;
         const rad = Math.hypot(nx, nz);
@@ -9994,9 +10213,10 @@
       const stored = state.house.storedClassicIds;
       const roomMap = state.house.classicItemRooms;
 
+      const atHome = !activeTravelId;
       // Mesita base y Lámpara Pudin base (también se pueden guardar/sacar por estancia)
-      if (tableGroup) tableGroup.visible = !stored.includes('table') && (roomMap.table || 'main') === curRoom;
-      if (roomLampGroup) roomLampGroup.visible = !stored.includes('roomLamp') && (roomMap.roomLamp || 'main') === curRoom;
+      if (tableGroup) tableGroup.visible = atHome && !stored.includes('table') && (roomMap.table || 'main') === curRoom;
+      if (roomLampGroup) roomLampGroup.visible = atHome && !stored.includes('roomLamp') && (roomMap.roomLamp || 'main') === curRoom;
 
       ROOM_ITEMS_CATALOG.forEach(item => {
         if (unlockable3D[item.id]) {
@@ -10004,11 +10224,12 @@
           const itemRoom = roomMap[item.id] || 'main';
           const isStored = stored.includes(item.id);
           // Elementos de techo/pared trasera se muestran en su estancia asignada
-          unlockable3D[item.id].visible = owned && !isStored && itemRoom === curRoom;
+          unlockable3D[item.id].visible = atHome && owned && !isStored && itemRoom === curRoom;
         }
       });
 
       syncBuilderFurnitureVisual();
+      if (typeof syncArcadeVisual === 'function') syncArcadeVisual();
       if (typeof syncDiningRoomVisual === 'function') syncDiningRoomVisual();
       if (typeof syncGardenVisual === 'function') syncGardenVisual();
       if (typeof syncVipMiniaturesVisual === 'function') syncVipMiniaturesVisual();
@@ -11561,31 +11782,62 @@
         otherAlerts.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#2E9E45] text-white text-[9px] font-extrabold">🧺 ${readyGardenCnt}</span>`);
       }
 
-      const pickerBtn = document.createElement('button');
-      pickerBtn.id = 'btn-open-room-picker';
-      pickerBtn.type = 'button';
-      pickerBtn.className = 'px-3 py-1.5 rounded-full bg-[#4A2618] hover:bg-[#5E3220] text-[#FFFDF5] font-display font-bold text-xs shrink-0 transition flex items-center gap-1.5 shadow-sm active:scale-95';
-      pickerBtn.innerHTML = `<span>${curRm.icon}</span><span>${curRm.shortName}</span>${otherAlerts.join('')}<span class="text-[10px] opacity-80 ml-0.5">▾</span>`;
-      pickerBtn.addEventListener('click', openRoomPickerModal);
-      elRoomSwitcherPills.appendChild(pickerBtn);
+      if (activeTravelId === 'arcade') {
+        const homeBtn = document.createElement('button');
+        homeBtn.id = 'btn-travel-home';
+        homeBtn.type = 'button';
+        homeBtn.className = 'px-3 py-1.5 rounded-full bg-[#4A2618] hover:bg-[#5E3220] text-[#FFFDF5] font-display font-bold text-xs shrink-0 transition flex items-center gap-1.5 shadow-sm active:scale-95';
+        const homeAlerts = [];
+        if (waitingCnt > 0) homeAlerts.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold">🛎️ ${waitingCnt}</span>`);
+        if (readyGardenCnt > 0) homeAlerts.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#2E9E45] text-white text-[9px] font-extrabold">🧺 ${readyGardenCnt}</span>`);
+        homeBtn.innerHTML = `<span>🏠</span><span>Volver a Casa</span>${homeAlerts.join('')}`;
+        homeBtn.addEventListener('click', () => travelToDestination('home'));
+        elRoomSwitcherPills.appendChild(homeBtn);
 
-      // Botón contextual de Cocinar cuando estamos en Cocina o Comedor
-      if (cur === 'kitchen' || cur === 'dining') {
-        const cookBtn = document.createElement('button');
-        cookBtn.id = 'btn-bar-cook';
-        cookBtn.type = 'button';
-        cookBtn.className = 'px-3 py-1.5 rounded-full bg-gradient-to-b from-[#FFE6A3] to-[#F7C96B] hover:brightness-105 border border-[#D99B16] text-[#4A2618] font-display font-bold text-xs shrink-0 transition flex items-center gap-1 shadow-sm relative active:scale-95';
-        const cookBadge = waitingCnt > 0
-          ? `<span id="bar-cook-badge" class="px-1.5 py-0.2 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold animate-pulse">${hasVipOrder ? '👑' : '!'} ${waitingCnt}</span>`
-          : '';
-        cookBtn.innerHTML = `<span>🍰</span><span>Cocinar</span>${cookBadge}`;
-        cookBtn.addEventListener('click', () => {
-          const btnK = document.getElementById('btn-kitchen');
-          if (btnK) btnK.click();
-        });
-        elRoomSwitcherPills.appendChild(cookBtn);
+        const mapBtn = document.createElement('button');
+        mapBtn.id = 'btn-open-travel';
+        mapBtn.type = 'button';
+        mapBtn.className = 'px-3 py-1.5 rounded-full bg-gradient-to-b from-[#EDE9FE] to-[#DDD6FE] hover:brightness-105 border border-[#A78BFA] text-[#4C1D95] font-display font-bold text-xs shrink-0 transition flex items-center gap-1 shadow-sm active:scale-95';
+        mapBtn.innerHTML = `<span>🗺️</span><span>Mapa</span>`;
+        mapBtn.addEventListener('click', () => openTravelModal());
+        elRoomSwitcherPills.appendChild(mapBtn);
+      } else {
+        const pickerBtn = document.createElement('button');
+        pickerBtn.id = 'btn-open-room-picker';
+        pickerBtn.type = 'button';
+        pickerBtn.className = 'px-3 py-1.5 rounded-full bg-[#4A2618] hover:bg-[#5E3220] text-[#FFFDF5] font-display font-bold text-xs shrink-0 transition flex items-center gap-1.5 shadow-sm active:scale-95';
+        pickerBtn.innerHTML = `<span>${curRm.icon}</span><span>${curRm.shortName}</span>${otherAlerts.join('')}<span class="text-[10px] opacity-80 ml-0.5">▾</span>`;
+        pickerBtn.addEventListener('click', openRoomPickerModal);
+        elRoomSwitcherPills.appendChild(pickerBtn);
+
+        // Botón contextual de Cocinar cuando estamos en Cocina o Comedor
+        if (cur === 'kitchen' || cur === 'dining') {
+          const cookBtn = document.createElement('button');
+          cookBtn.id = 'btn-bar-cook';
+          cookBtn.type = 'button';
+          cookBtn.className = 'px-3 py-1.5 rounded-full bg-gradient-to-b from-[#FFE6A3] to-[#F7C96B] hover:brightness-105 border border-[#D99B16] text-[#4A2618] font-display font-bold text-xs shrink-0 transition flex items-center gap-1 shadow-sm relative active:scale-95';
+          const cookBadge = waitingCnt > 0
+            ? `<span id="bar-cook-badge" class="px-1.5 py-0.2 rounded-full bg-[#FF5A5F] text-white text-[9px] font-extrabold animate-pulse">${hasVipOrder ? '👑' : '!'} ${waitingCnt}</span>`
+            : '';
+          cookBtn.innerHTML = `<span>🍰</span><span>Cocinar</span>${cookBadge}`;
+          cookBtn.addEventListener('click', () => {
+            const btnK = document.getElementById('btn-kitchen');
+            if (btnK) btnK.click();
+          });
+          elRoomSwitcherPills.appendChild(cookBtn);
+        }
+
+        // Botón compacto de Viajes (Centro Lúdico / Casino y futuros destinos)
+        const travelBtn = document.createElement('button');
+        travelBtn.id = 'btn-open-travel';
+        travelBtn.type = 'button';
+        travelBtn.className = 'px-3 py-1.5 rounded-full bg-gradient-to-b from-[#EDE9FE] to-[#DDD6FE] hover:brightness-105 border border-[#A78BFA] text-[#4C1D95] font-display font-bold text-xs shrink-0 transition flex items-center gap-1 shadow-sm active:scale-95';
+        travelBtn.innerHTML = `<span>🗺️</span><span>Viajar</span>`;
+        travelBtn.addEventListener('click', () => openTravelModal());
+        elRoomSwitcherPills.appendChild(travelBtn);
       }
 
+      if (typeof renderArcadeStatusBar === 'function') renderArcadeStatusBar();
       if (typeof renderDiningStatusBar === 'function') renderDiningStatusBar();
       if (typeof renderGardenStatusBar === 'function') renderGardenStatusBar();
       if (typeof renderBathStatusBar === 'function') renderBathStatusBar();
@@ -11597,6 +11849,7 @@
     function switchHouseRoom(roomId, silent = false, opts = {}) {
       ensureHouseDefaults();
       if (!state.house.unlockedRooms.includes(roomId)) return;
+      activeTravelId = null;
       const prevRoom = state.house.currentRoom;
       if (state.isNapping && roomId !== prevRoom && !opts.forNap) {
         toggleNap(false);
@@ -11975,6 +12228,10 @@
 
     function setArrangeMode(active) {
       const next = Boolean(active);
+      if (next && activeTravelId) {
+        showToast('🗺️', 'Estás de viaje', 'Vuelve a casa para decorar y mover muebles en tus salas.');
+        return;
+      }
       if (next === arrangeMode) return;
       if (next && shopOpen) setShopOpen(false);
       arrangeMode = next;
@@ -12291,6 +12548,26 @@
           }
         }
       }
+
+      if (travelArcadeGroup && travelArcadeGroup.visible && !(typeof photoStudio !== 'undefined' && photoStudio.active)) {
+        const aHits = raycaster.intersectObjects(travelArcadeGroup.children, true);
+        if (aHits.length > 0) {
+          let curObj = aHits[0].object;
+          let act = '';
+          while (curObj) {
+            if (curObj.userData && curObj.userData.arcadeAction) {
+              act = curObj.userData.arcadeAction;
+              break;
+            }
+            curObj = curObj.parent;
+          }
+          if (act && typeof handleArcade3DAction === 'function') {
+            e.preventDefault();
+            handleArcade3DAction(act);
+            return;
+          }
+        }
+      }
     });
 
     renderer.domElement.addEventListener('pointermove', (e) => {
@@ -12334,6 +12611,8 @@
       } else if (neonSignGroup && neonSignGroup.visible && raycaster.intersectObject(neonSignGroup, true).length > 0) {
         interactive = true;
       } else if (typeof gardenGroup !== 'undefined' && gardenGroup.visible && raycaster.intersectObjects(gardenGroup.children, true).length > 0) {
+        interactive = true;
+      } else if (travelArcadeGroup && travelArcadeGroup.visible && raycaster.intersectObjects(travelArcadeGroup.children, true).length > 0) {
         interactive = true;
       }
       renderer.domElement.style.cursor = interactive ? 'pointer' : 'grab';
@@ -12649,6 +12928,12 @@
               activeMiniatures: Array.isArray(fr.activeMiniatures) ? [...new Set(fr.activeMiniatures.map(String))] : []
             };
           })(),
+          gacha: {
+            totalPulls: Math.max(0, Math.floor(Number(state.gacha?.totalPulls) || 0)),
+            goldPity: Math.max(0, Math.min(10, Math.floor(Number(state.gacha?.goldPity) || 0))),
+            diamondPity: Math.max(0, Math.min(5, Math.floor(Number(state.gacha?.diamondPity) || 0))),
+            tickets: Math.max(0, Math.floor(Number(state.gacha?.tickets) || 0))
+          },
           photo: {
             ownedPoses: Array.isArray(state.photo?.ownedPoses)
               ? [...new Set(['pose_normal', 'pose_wave', ...state.photo.ownedPoses.map(String)])]
@@ -13117,6 +13402,12 @@
             activeMiniatures: Array.isArray(rf.activeMiniatures) ? [...new Set(rf.activeMiniatures.map(String))] : []
           };
         })(),
+        gacha: {
+          totalPulls: Math.max(0, Math.floor(Number(rawExtras.gacha?.totalPulls) || 0)),
+          goldPity: Math.max(0, Math.min(10, Math.floor(Number(rawExtras.gacha?.goldPity) || 0))),
+          diamondPity: Math.max(0, Math.min(5, Math.floor(Number(rawExtras.gacha?.diamondPity) || 0))),
+          tickets: Math.max(0, Math.floor(Number(rawExtras.gacha?.tickets) || 0))
+        },
         photo: {
           ownedPoses: Array.isArray(rawExtras.photo?.ownedPoses)
             ? [...new Set(['pose_normal', 'pose_wave', ...rawExtras.photo.ownedPoses.map(String)])]
@@ -13553,8 +13844,7 @@
       if (!elHudMoreBadge) return;
       const kVisible = document.getElementById('kitchen-order-badge') && !document.getElementById('kitchen-order-badge').classList.contains('hidden');
       const aVisible = document.getElementById('ach-badge') && !document.getElementById('ach-badge').classList.contains('hidden');
-      const fVisible = document.getElementById('friendship-badge') && !document.getElementById('friendship-badge').classList.contains('hidden');
-      elHudMoreBadge.classList.toggle('hidden', !(kVisible || aVisible || fVisible));
+      elHudMoreBadge.classList.toggle('hidden', !(kVisible || aVisible));
     }
 
     if (elBtnHudMore) {
@@ -13582,6 +13872,8 @@
       if (e.key === 'Escape') {
         closeHudMoreMenu();
         closeRoomPickerModal();
+        if (typeof closeTravelModal === 'function') closeTravelModal();
+        if (typeof closeGachaponModal === 'function') closeGachaponModal();
       }
     });
 
@@ -13863,7 +14155,7 @@
         }
 
         if (['beds', 'kitchen', 'bathroom', 'bedroom', 'living'].includes(currentRoomFilter)) {
-          const catItems = BUILDER_FURNITURE_CATALOG.filter(f => f.cat === currentRoomFilter && !f.vipRewardOnly);
+          const catItems = BUILDER_FURNITURE_CATALOG.filter(f => f.cat === currentRoomFilter && !f.vipRewardOnly && !f.gachaRewardOnly);
           const activeBed = getActiveBedInstance();
 
           if (currentRoomFilter === 'beds') {
@@ -14083,7 +14375,7 @@
         }
 
         const filtered = CLOTHES_CATALOG.filter(c =>
-          (!c.vipRewardOnly || state.ownedClothes.includes(c.id)) &&
+          ((!c.vipRewardOnly && !c.gachaRewardOnly) || state.ownedClothes.includes(c.id)) &&
           (currentWardrobeFilter === 'all' || c.slot === currentWardrobeFilter)
         );
 
@@ -15897,7 +16189,8 @@
       else renderMinigamesHub();
     }
 
-    document.getElementById('btn-minigames').addEventListener('click', () => openMinigamesModal());
+    const elBtnMinigamesLegacy = document.getElementById('btn-minigames');
+    if (elBtnMinigamesLegacy) elBtnMinigamesLegacy.addEventListener('click', () => openMinigamesModal());
     document.getElementById('btn-close-minigames').addEventListener('click', () => {
       stopActiveMinigame();
       elMgModal.classList.add('hidden');
@@ -16254,7 +16547,7 @@
     function syncVipMiniaturesVisual() {
       ensureFriendshipDefaults();
       const curRoom = getCurrentRoomId();
-      const allowedRoom = curRoom !== 'dining';
+      const allowedRoom = !activeTravelId && curRoom !== 'dining';
       VIP_MINI_SPOTS.forEach(sp => {
         const g = vipMiniatureGroups[sp.id];
         if (!g) return;
@@ -16564,7 +16857,7 @@
 
     function renderBathStatusBar() {
       if (!elBathStatusBar) return;
-      const inBath = getCurrentRoomId() === 'bathroom' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
+      const inBath = !activeTravelId && getCurrentRoomId() === 'bathroom' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
       elBathStatusBar.classList.toggle('hidden', !inBath);
       if (!inBath) return;
 
@@ -17518,6 +17811,726 @@
     const elBtnCloseBath = document.getElementById('btn-close-bath');
     if (elBtnCloseBath) elBtnCloseBath.addEventListener('click', () => stopBathMinigame());
 
+    // === SISTEMA DE VIAJES, CENTRO LÚDICO 3D (CASINO PURIN) Y MÁQUINAS GACHAPON (🗺️🎰) ===
+    const elArcadeStatusBar = document.getElementById('arcade-status-bar');
+    const elTravelModal = document.getElementById('travel-modal');
+    const elTravelList = document.getElementById('travel-destinations-list');
+    const elGachaModal = document.getElementById('gachapon-modal');
+    const elGachaBalances = document.getElementById('gacha-balances');
+    const elGachaMachineView = document.getElementById('gacha-machine-view');
+    const elGachaCollectionView = document.getElementById('gacha-collection-view');
+    const elGachaResultsBox = document.getElementById('gacha-results-box');
+    const elGachaMachineTitle = document.getElementById('gacha-machine-title');
+    const elGachaPityPill = document.getElementById('gacha-pity-pill');
+    const elGachaOddsText = document.getElementById('gacha-odds-text');
+    const elGachaCost1 = document.getElementById('gacha-cost-1');
+    const elGachaCost5 = document.getElementById('gacha-cost-5');
+    const elGachaCrank = document.getElementById('gacha-crank');
+    const elGachaVisual = document.getElementById('gacha-visual-machine');
+    const elGachaBodyBase = document.getElementById('gacha-body-base');
+    const elGachaTrayCapsule = document.getElementById('gacha-tray-capsule');
+
+    const TRAVEL_DESTINATIONS = [
+      {
+        id: 'home',
+        name: 'Mi Cafetería (Casa)',
+        icon: '🏠',
+        tag: 'Hogar',
+        desc: 'Regresa a tus estancias: Salón, Cocina, Comedor, Dormitorio, Baño y Terraza Jardín.',
+        accent: 'from-[#FFF9EB] to-[#FFF0CC] border-[#E8C587]'
+      },
+      {
+        id: 'arcade',
+        name: 'Centro Lúdico • Casino Purin',
+        icon: '🎰',
+        tag: '¡Abierto!',
+        desc: 'Máquinas Gachapon (🌟 y 💎), cabina Ritmo K-Pop 🎤, Bingo Dulce 🎱 y recreativas arcade 🕹️.',
+        accent: 'from-[#F5EEFF] to-[#FFE8F7] border-[#C084FC]'
+      },
+      {
+        id: 'beach',
+        name: 'Playa Caramelo',
+        icon: '🏖️',
+        tag: 'Próximamente',
+        desc: 'Pesca relajante, chiringuito de verano y conchas coleccionables.',
+        comingSoon: true,
+        accent: 'from-[#F0F9FF] to-[#E0F2FE] border-[#BAE6FD]'
+      },
+      {
+        id: 'park',
+        name: 'Parque de Atracciones',
+        icon: '🎡',
+        tag: 'Próximamente',
+        desc: 'Noria gigante, algodón de azúcar y fotos con todos tus amigos.',
+        comingSoon: true,
+        accent: 'from-[#FFF1F2] to-[#FCE7F3] border-[#FBCFE8]'
+      }
+    ];
+
+    const GACHA_RARITY_META = {
+      common: { label: 'Común', bg: 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]', pill: 'bg-[#E2E8F0] text-[#334155]', dupTickets: 1, capsule: '⚪' },
+      rare: { label: 'Raro', bg: 'bg-[#EFF6FF] border-[#93C5FD] text-[#1D4ED8]', pill: 'bg-[#DBEAFE] text-[#1D4ED8]', dupTickets: 2, capsule: '🔵' },
+      epic: { label: 'Épico', bg: 'bg-[#FAF5FF] border-[#D8B4FE] text-[#7E22CE]', pill: 'bg-[#F3E8FF] text-[#7E22CE]', dupTickets: 4, capsule: '🟣' },
+      legendary: { label: '✨ LEGENDARIO', bg: 'bg-gradient-to-r from-[#FFFBEB] to-[#FEF08A]/70 border-[#F59E0B] text-[#92400E]', pill: 'bg-[#FEF08A] text-[#92400E]', dupTickets: 8, capsule: '🌟' }
+    };
+
+    const GACHA_COLLECTIBLES = [
+      { id: 'gacha_mini_capsule', kind: 'furniture', rarity: 'common', icon: '🔮', name: 'Capsulero Pastel Gacha', machines: ['gold'] },
+      { id: 'gacha_hat_capsule', kind: 'cloth', rarity: 'rare', icon: '🔮', name: 'Gorrito Cápsula Gacha', machines: ['gold', 'diamond'] },
+      { id: 'gacha_hat_lucky_cat', kind: 'cloth', rarity: 'rare', icon: '🐱', name: 'Diadema Maneki-Neko', machines: ['gold', 'diamond'] },
+      { id: 'gacha_plush_claw', kind: 'furniture', rarity: 'rare', icon: '🧸', name: 'Osito de Máquina Gancho', machines: ['gold', 'diamond'] },
+      { id: 'gacha_mini_machine', kind: 'furniture', rarity: 'rare', icon: '🎰', name: 'Mini Máquina Gachapon', machines: ['gold', 'diamond'] },
+      { id: 'gacha_hat_dice', kind: 'cloth', rarity: 'epic', icon: '🎲', name: 'Sombrero Dado de la Suerte', machines: ['gold', 'diamond'] },
+      { id: 'gacha_hat_joker_crown', kind: 'cloth', rarity: 'epic', icon: '🃏', name: 'Corona Bufón del Casino', machines: ['gold', 'diamond'] },
+      { id: 'gacha_neon_star', kind: 'furniture', rarity: 'epic', icon: '⭐', name: 'Lámpara Neón Lucky Star', machines: ['gold', 'diamond'] },
+      { id: 'gacha_arcade_cabinet', kind: 'furniture', rarity: 'legendary', icon: '🕹️', name: 'Recreativa Retro SMORS', machines: ['gold', 'diamond'] },
+      { id: 'gacha_hat_galactic_tiara', kind: 'cloth', rarity: 'legendary', icon: '💠', name: 'Tiara Galáctica Diamante', machines: ['gold', 'diamond'] },
+      { id: 'gacha_diamond_throne', kind: 'furniture', rarity: 'legendary', icon: '👑', name: 'Trono de Cristal Casino', machines: ['diamond'] }
+    ];
+
+    const GACHA_MACHINES = {
+      gold: {
+        id: 'gold',
+        title: '🌟 Gachapon Dorado',
+        currency: 'golden',
+        symbol: '🌟',
+        cost1: 5,
+        cost5: 22,
+        pityMax: 10,
+        bodyGrad: 'from-[#FF6B8B] to-[#D93860]',
+        odds: '45% Común • 35% Raro • 15% Épico • 5% Legendario (garantizado cada 10 tiradas)',
+        rates: { common: 0.45, rare: 0.35, epic: 0.15, legendary: 0.05 }
+      },
+      diamond: {
+        id: 'diamond',
+        title: '💎 Gachapon Diamante VIP',
+        currency: 'diamond',
+        symbol: '💎',
+        cost1: 2,
+        cost5: 9,
+        pityMax: 5,
+        bodyGrad: 'from-[#38BDF8] to-[#2563EB]',
+        odds: '¡Sin comunes! 40% Raro • 40% Épico • 20% Legendario (garantizado cada 5 tiradas • Incluye Trono de Cristal 👑)',
+        rates: { common: 0, rare: 0.40, epic: 0.40, legendary: 0.20 }
+      }
+    };
+
+    let activeGachaTab = 'gold';
+    let gachaRolling = false;
+    let gachaCrankAngle = 0;
+
+    function ensureGachaDefaults() {
+      if (!state.gacha || typeof state.gacha !== 'object') {
+        state.gacha = { totalPulls: 0, goldPity: 0, diamondPity: 0, tickets: 0 };
+      }
+      state.gacha.totalPulls = Math.max(0, Math.floor(Number(state.gacha.totalPulls) || 0));
+      state.gacha.goldPity = Math.max(0, Math.floor(Number(state.gacha.goldPity) || 0));
+      state.gacha.diamondPity = Math.max(0, Math.floor(Number(state.gacha.diamondPity) || 0));
+      state.gacha.tickets = Math.max(0, Math.floor(Number(state.gacha.tickets) || 0));
+    }
+
+    function isGachaItemOwned(item) {
+      if (!item) return false;
+      if (item.kind === 'cloth') return state.ownedClothes.includes(item.id);
+      ensureHouseDefaults();
+      return (Number(state.house.furnitureInventory[item.id]) || 0) > 0;
+    }
+
+    function grantGachaCollectible(item) {
+      if (item.kind === 'cloth') {
+        if (!state.ownedClothes.includes(item.id)) state.ownedClothes.push(item.id);
+      } else {
+        ensureHouseDefaults();
+        state.house.furnitureInventory[item.id] = Math.max(1, Number(state.house.furnitureInventory[item.id]) || 0);
+      }
+    }
+
+    // === ESCENA 3D DEL CENTRO LÚDICO / CASINO PURIN ===
+    travelArcadeGroup = new THREE.Group();
+    travelArcadeGroup.visible = false;
+    scene.add(travelArcadeGroup);
+
+    function buildArcade3DScene() {
+      const m = (col, r = 0.5, met = 0.1, em = null, ei = 0) => {
+        const o = { color: col, roughness: r, metalness: met };
+        if (em) { o.emissive = em; o.emissiveIntensity = ei; }
+        return new THREE.MeshStandardMaterial(o);
+      };
+      const addPart = (parent, geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => {
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(x, y, z);
+        mesh.rotation.set(rx, ry, rz);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+      };
+
+      const goldMat = m('#FFD15C', 0.25, 0.55, '#D97706', 0.2);
+      const creamMat = m('#FFF8EB', 0.65);
+
+      // Alfombra VIP estrellada bajo Pompompurin
+      addPart(travelArcadeGroup, new THREE.CylinderGeometry(1.75, 1.80, 0.03, 36), m('#7E22CE', 0.9), 0, 0.015, 0);
+      addPart(travelArcadeGroup, new THREE.TorusGeometry(1.72, 0.05, 10, 40), goldMat, 0, 0.03, 0, Math.PI / 2, 0, 0);
+
+      // Arco Neón luminoso al fondo
+      const archG = new THREE.Group();
+      archG.position.set(0, 0, -2.55);
+      addPart(archG, new THREE.CylinderGeometry(0.14, 0.18, 2.35, 16), m('#4C1D95', 0.5), -2.25, 1.18, 0);
+      addPart(archG, new THREE.CylinderGeometry(0.14, 0.18, 2.35, 16), m('#4C1D95', 0.5), 2.25, 1.18, 0);
+      addPart(archG, new THREE.TorusGeometry(2.25, 0.13, 12, 36, Math.PI), goldMat, 0, 2.32, 0);
+      for (let i = 0; i <= 8; i++) {
+        const ang = (i / 8) * Math.PI;
+        const bulb = addPart(
+          archG,
+          new THREE.SphereGeometry(0.085, 12, 10),
+          m('#FFF59D', 0.2, 0.1, i % 2 === 0 ? '#FF66B2' : '#38BDF8', 0.85),
+          Math.cos(ang) * 2.25, 2.32 + Math.sin(ang) * 2.25, 0.12
+        );
+        bulb.name = 'arcadeArchBulb';
+        bulb.userData.bulbIdx = i;
+      }
+      travelArcadeGroup.add(archG);
+
+      // 1) MÁQUINA GACHAPON 3D GIGANTE (izquierda-fondo)
+      const gachaStation = new THREE.Group();
+      gachaStation.position.set(-1.75, 0, -1.55);
+      gachaStation.rotation.y = 0.35;
+      gachaStation.userData.arcadeAction = 'gachapon';
+      addPart(gachaStation, new THREE.BoxGeometry(0.95, 0.96, 0.82), m('#FF5C8A', 0.4, 0.1), 0, 0.48, 0);
+      addPart(gachaStation, new THREE.BoxGeometry(1.02, 0.10, 0.88), goldMat, 0, 0.05, 0);
+      addPart(gachaStation, new THREE.BoxGeometry(1.02, 0.10, 0.88), goldMat, 0, 0.96, 0);
+      addPart(gachaStation, new THREE.BoxGeometry(0.36, 0.22, 0.08), m('#2E1065', 0.6), 0, 0.28, 0.40);
+      addPart(gachaStation, new THREE.CylinderGeometry(0.11, 0.11, 0.07, 18), goldMat, 0, 0.66, 0.43, Math.PI / 2, 0, 0);
+      addPart(gachaStation, new THREE.BoxGeometry(0.24, 0.05, 0.05), creamMat, 0, 0.66, 0.47);
+      const dome = new THREE.Mesh(
+        new THREE.SphereGeometry(0.48, 24, 18),
+        new THREE.MeshStandardMaterial({ color: '#E0F7FF', transparent: true, opacity: 0.42, roughness: 0.08, metalness: 0.15 })
+      );
+      dome.position.set(0, 1.42, 0);
+      gachaStation.add(dome);
+      const bCols = ['#FFE066', '#68C5FF', '#FF7AA8', '#8EE4AF', '#C084FC', '#FFA94D'];
+      [[-0.18, 1.25, 0.14], [0.18, 1.28, 0.10], [0, 1.24, -0.18], [-0.14, 1.48, -0.05], [0.15, 1.50, 0.06], [0, 1.62, 0]].forEach(([bx, by, bz], idx) => {
+        addPart(gachaStation, new THREE.SphereGeometry(0.125, 14, 12), m(bCols[idx], 0.25), bx, by, bz);
+      });
+      addPart(gachaStation, new THREE.CylinderGeometry(0.24, 0.34, 0.11, 18), m('#FF5C8A', 0.4), 0, 1.90, 0);
+      const starTop = addPart(gachaStation, new THREE.OctahedronGeometry(0.15, 0), m('#FFE866', 0.15, 0.3, '#F59E0B', 0.9), 0, 2.08, 0);
+      starTop.name = 'arcadeGachaStar';
+      // Hitbox táctil generosa
+      const gachaHit = new THREE.Mesh(new THREE.BoxGeometry(1.35, 2.2, 1.2), new THREE.MeshBasicMaterial({ visible: false }));
+      gachaHit.position.set(0, 1.1, 0);
+      gachaStation.add(gachaHit);
+      travelArcadeGroup.add(gachaStation);
+
+      // 2) CABINA RITMO K-POP 3D (derecha-fondo)
+      const kpopStation = new THREE.Group();
+      kpopStation.position.set(1.75, 0, -1.55);
+      kpopStation.rotation.y = -0.35;
+      kpopStation.userData.arcadeAction = 'rhythm';
+      addPart(kpopStation, new THREE.BoxGeometry(0.96, 1.95, 0.72), m('#3B1D73', 0.45, 0.15), 0, 0.975, 0);
+      addPart(kpopStation, new THREE.BoxGeometry(0.88, 0.26, 0.12), m('#FF66B2', 0.2, 0.1, '#FF3399', 0.85), 0, 1.80, 0.34);
+      addPart(kpopStation, new THREE.BoxGeometry(0.76, 0.62, 0.08), m('#7EE8FF', 0.15, 0.1, '#38BDF8', 0.8), 0, 1.30, 0.35);
+      addPart(kpopStation, new THREE.BoxGeometry(0.94, 0.14, 0.36), m('#F472B6', 0.35), 0, 0.90, 0.44);
+      ['#FF4D8D', '#FDE047', '#38BDF8', '#34D399'].forEach((bc, bi) => {
+        addPart(kpopStation, new THREE.CylinderGeometry(0.055, 0.06, 0.05, 14), m(bc, 0.2, 0.1, bc, 0.65), -0.27 + bi * 0.18, 0.99, 0.48);
+      });
+      const kpopHit = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.1, 1.15), new THREE.MeshBasicMaterial({ visible: false }));
+      kpopHit.position.set(0, 1.05, 0);
+      kpopStation.add(kpopHit);
+      travelArcadeGroup.add(kpopStation);
+
+      // 3) MESA BOMBO DE BINGO 3D (izquierda)
+      const bingoStation = new THREE.Group();
+      bingoStation.position.set(-2.55, 0, 0.38);
+      bingoStation.rotation.y = 0.82;
+      bingoStation.userData.arcadeAction = 'bingo';
+      addPart(bingoStation, new THREE.CylinderGeometry(0.68, 0.68, 0.12, 24), m('#059669', 0.85), 0, 0.78, 0);
+      addPart(bingoStation, new THREE.TorusGeometry(0.68, 0.05, 10, 28), goldMat, 0, 0.82, 0, Math.PI / 2, 0, 0);
+      addPart(bingoStation, new THREE.CylinderGeometry(0.14, 0.28, 0.74, 16), m('#5C3118', 0.65), 0, 0.37, 0);
+      const cage = new THREE.Mesh(
+        new THREE.SphereGeometry(0.28, 16, 12),
+        new THREE.MeshStandardMaterial({ color: '#FDE047', wireframe: true, emissive: '#D97706', emissiveIntensity: 0.35 })
+      );
+      cage.position.set(0, 1.22, 0);
+      cage.name = 'arcadeBingoCage';
+      bingoStation.add(cage);
+      ['#FF5A5F', '#38BDF8', '#FDE047', '#A855F7'].forEach((bc, bi) => {
+        addPart(bingoStation, new THREE.SphereGeometry(0.065, 10, 10), m(bc, 0.25), (bi - 1.5) * 0.08, 1.14 + (bi % 2) * 0.08, 0);
+      });
+      const bingoHit = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.7, 1.45), new THREE.MeshBasicMaterial({ visible: false }));
+      bingoHit.position.set(0, 0.85, 0);
+      bingoStation.add(bingoHit);
+      travelArcadeGroup.add(bingoStation);
+
+      // 4) RECREATIVA ARCADE CLÁSICO 3D (derecha)
+      const classicStation = new THREE.Group();
+      classicStation.position.set(2.55, 0, 0.38);
+      classicStation.rotation.y = -0.82;
+      classicStation.userData.arcadeAction = 'arcade_hub';
+      const cab = createBuilderFurnitureMesh(THREE, 'gacha_arcade_cabinet');
+      cab.scale.set(1.05, 1.05, 1.05);
+      classicStation.add(cab);
+      const classicHit = new THREE.Mesh(new THREE.BoxGeometry(1.25, 2.0, 1.15), new THREE.MeshBasicMaterial({ visible: false }));
+      classicHit.position.set(0, 1.0, 0);
+      classicStation.add(classicHit);
+      travelArcadeGroup.add(classicStation);
+    }
+    buildArcade3DScene();
+
+    function syncArcadeVisual() {
+      if (!travelArcadeGroup) return;
+      travelArcadeGroup.visible = activeTravelId === 'arcade';
+      if (travelArcadeGroup.visible) travelArcadeGroup.updateMatrixWorld(true);
+    }
+
+    function handleArcade3DAction(action) {
+      if (action === 'gachapon') openGachaponModal();
+      else if (action === 'rhythm') openMinigamesModal('rhythm');
+      else if (action === 'bingo') openMinigamesModal('bingo');
+      else openMinigamesModal();
+    }
+
+    function renderArcadeStatusBar() {
+      const barEl = document.getElementById('arcade-status-bar');
+      if (!barEl) return;
+      const inArcade = activeTravelId === 'arcade' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
+      barEl.classList.toggle('hidden', !inArcade);
+      if (!inArcade) return;
+      if (barEl.dataset.built === '1') return;
+      barEl.dataset.built = '1';
+      barEl.innerHTML = `
+        <button type="button" id="btn-bar-gachapon" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#FFE6A3] to-[#F7C96B] border border-[#D99B16] text-[#4A2618] shadow-sm active:scale-95">🎰 Gachapon</button>
+        <button type="button" id="btn-bar-kpop" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#FFE4F2] hover:bg-[#FFD0E8] border border-[#F472B6] text-[#831843] active:scale-95">🎤 K-Pop</button>
+        <button type="button" id="btn-bar-bingo" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#DCFCE7] hover:bg-[#BBF7D0] border border-[#4ADE80] text-[#14532D] active:scale-95">🎱 Bingo</button>
+        <button type="button" id="btn-bar-arcade-more" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#EDE9FE] hover:bg-[#DDD6FE] border border-[#A78BFA] text-[#4C1D95] active:scale-95">🕹️ Más</button>
+      `;
+      document.getElementById('btn-bar-gachapon').addEventListener('click', () => openGachaponModal());
+      document.getElementById('btn-bar-kpop').addEventListener('click', () => openMinigamesModal('rhythm'));
+      document.getElementById('btn-bar-bingo').addEventListener('click', () => openMinigamesModal('bingo'));
+      document.getElementById('btn-bar-arcade-more').addEventListener('click', () => openMinigamesModal());
+    }
+
+    function closeTravelModal() {
+      if (elTravelModal) elTravelModal.classList.add('hidden');
+    }
+
+    function renderTravelModal() {
+      if (!elTravelList) return;
+      elTravelList.innerHTML = '';
+      TRAVEL_DESTINATIONS.forEach(dest => {
+        const isCurrent = (dest.id === 'home' && !activeTravelId) || (dest.id === activeTravelId);
+        const card = document.createElement('div');
+        card.className = `rounded-2xl p-3 border-2 bg-gradient-to-r ${dest.accent} flex items-center gap-3 shadow-sm ${dest.comingSoon ? 'opacity-70' : ''}`;
+        card.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl bg-white/85 border border-black/10 flex items-center justify-center text-2xl shrink-0">${dest.icon}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="font-display font-extrabold text-sm text-[#4A2618]">${dest.name}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${isCurrent ? 'bg-[#4A2618] text-white' : (dest.comingSoon ? 'bg-white/80 text-[#64748B]' : 'bg-[#7C3AED] text-white')}">${isCurrent ? '📍 Aquí' : dest.tag}</span>
+            </div>
+            <p class="text-[11px] font-bold text-[#6E4730] leading-snug mt-0.5">${dest.desc}</p>
+          </div>
+          ${dest.comingSoon
+            ? `<span class="px-2.5 py-1.5 rounded-xl bg-white/70 text-[#64748B] font-display font-bold text-[10px] shrink-0">🔒 Pronto</span>`
+            : (isCurrent
+                ? `<span class="px-2.5 py-1.5 rounded-xl bg-[#4A2618]/15 text-[#4A2618] font-display font-bold text-[11px] shrink-0">Actual</span>`
+                : `<button type="button" data-travel-dest="${dest.id}" class="tama-btn tama-btn-gold px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618] shrink-0">Ir →</button>`)
+          }
+        `;
+        elTravelList.appendChild(card);
+      });
+      elTravelList.querySelectorAll('button[data-travel-dest]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeTravelModal();
+          travelToDestination(btn.dataset.travelDest);
+        });
+      });
+    }
+
+    function openTravelModal() {
+      audio.init();
+      audio.playUiClick();
+      renderTravelModal();
+      if (elTravelModal) elTravelModal.classList.remove('hidden');
+    }
+
+    function travelToDestination(destId) {
+      audio.init();
+      if (arrangeMode) setArrangeMode(false);
+      if (state.isNapping) toggleNap(false);
+
+      if (destId === 'home') {
+        activeTravelId = null;
+        applyRoomTheme();
+        applyRoomLayout();
+        renderRoomSwitcherBar();
+        audio.playUiClick();
+        const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === getCurrentRoomId()) || HOUSE_ROOMS_CATALOG[0];
+        showToast('🏠', '¡De vuelta en casa!', `Has regresado a ${rm.name}.`);
+      } else if (destId === 'arcade') {
+        activeTravelId = 'arcade';
+        selectedFurniture = null;
+        draggingFurniture = null;
+        applyRoomTheme();
+        applyRoomLayout();
+        renderRoomSwitcherBar();
+        audio.playGolden();
+        triggerPurinJoyHop(1.2);
+        showToast('🎰', '¡Bienvenido al Centro Lúdico!', 'Toca la máquina Gachapon, K-Pop, Bingo o usa la barra inferior.');
+      }
+    }
+
+    function closeGachaponModal() {
+      if (elGachaModal) elGachaModal.classList.add('hidden');
+    }
+
+    function openGachaponModal(tab = null) {
+      ensureGachaDefaults();
+      if (tab) activeGachaTab = tab;
+      audio.init();
+      audio.playUiClick();
+      renderGachaponModal();
+      if (elGachaModal) elGachaModal.classList.remove('hidden');
+    }
+
+    function renderGachaponModal() {
+      ensureGachaDefaults();
+      if (elGachaBalances) {
+        const gTxt = state.debugInfinite ? '∞' : formatNum(state.goldenCurrency || 0);
+        const dTxt = state.debugInfinite ? '∞' : formatNum(state.diamondCurrency || 0);
+        elGachaBalances.textContent = `🌟 ${gTxt} • 💎 ${dTxt} • 🎟️ ${state.gacha.tickets} fichas`;
+      }
+
+      if (elGachaModal) {
+        elGachaModal.querySelectorAll('.gacha-tab-btn').forEach(btn => {
+          const active = btn.dataset.gachaTab === activeGachaTab;
+          btn.className = 'gacha-tab-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition ' + (
+            active
+              ? 'bg-[#581C87] border-[#581C87] text-white shadow-sm'
+              : 'bg-white border-[#E9D5FF] text-[#581C87] hover:bg-[#FAF5FF]'
+          );
+        });
+      }
+
+      const isCol = activeGachaTab === 'collection';
+      if (elGachaMachineView) elGachaMachineView.classList.toggle('hidden', isCol);
+      if (elGachaCollectionView) elGachaCollectionView.classList.toggle('hidden', !isCol);
+
+      if (!isCol) {
+        const m = GACHA_MACHINES[activeGachaTab] || GACHA_MACHINES.gold;
+        const pity = m.id === 'gold' ? state.gacha.goldPity : state.gacha.diamondPity;
+        if (elGachaMachineTitle) elGachaMachineTitle.textContent = m.title;
+        if (elGachaPityPill) elGachaPityPill.textContent = `✨ Garantía: ${pity}/${m.pityMax}`;
+        if (elGachaOddsText) elGachaOddsText.textContent = m.odds;
+        if (elGachaCost1) elGachaCost1.textContent = `${m.cost1} ${m.symbol}`;
+        if (elGachaCost5) elGachaCost5.textContent = `${m.cost5} ${m.symbol}`;
+        if (elGachaBodyBase) {
+          elGachaBodyBase.className = `w-28 h-16 -mt-2 rounded-b-2xl bg-gradient-to-b ${m.bodyGrad} border-4 border-[#FDE68A] flex items-center justify-around px-2 shadow-md`;
+        }
+      } else {
+        renderGachaCollectionView();
+      }
+    }
+
+    function renderGachaCollectionView() {
+      if (!elGachaCollectionView) return;
+      ensureGachaDefaults();
+      const ownedCount = GACHA_COLLECTIBLES.filter(isGachaItemOwned).length;
+      const missing = GACHA_COLLECTIBLES.filter(it => !isGachaItemOwned(it));
+      const canRedeem = state.gacha.tickets >= 10;
+
+      let html = `
+        <div class="rounded-2xl p-2.5 border-2 border-[#E9D5FF] bg-white flex items-center justify-between gap-2">
+          <div>
+            <div class="font-display font-extrabold text-xs text-[#581C87]">📚 Colección Gachapon: ${ownedCount} / ${GACHA_COLLECTIBLES.length}</div>
+            <div class="text-[10px] font-bold text-[#7C3AED]">Repetidos te dan 🎟️ Fichas • Canjea 10 🎟️ por cualquier premio que te falte</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-[#FEF08A] text-[#854D0E] font-display font-extrabold text-xs shrink-0">🎟️ ${state.gacha.tickets}</span>
+        </div>
+      `;
+
+      if (missing.length === 0) {
+        html += `
+          <div class="rounded-2xl p-2.5 border-2 border-[#FDE047] bg-[#FFFBEB] flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#92400E]">🏆 ¡Colección completa! Canjea 10 🎟️ por +3 💎</span>
+            <button type="button" id="btn-gacha-redeem-diamonds" class="px-3 py-1.5 rounded-xl font-display font-bold text-[11px] ${canRedeem ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">Canjear 10 🎟️</button>
+          </div>
+        `;
+      }
+
+      html += `<div class="grid grid-cols-1 gap-1.5">`;
+      GACHA_COLLECTIBLES.forEach(it => {
+        const owned = isGachaItemOwned(it);
+        const rm = GACHA_RARITY_META[it.rarity];
+        const kindLabel = it.kind === 'cloth' ? '👒 Gorro 3D' : '🪑 Mueble 3D';
+        html += `
+          <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${owned ? rm.bg : 'bg-white/75 border-dashed border-[#D8B4FE]'}">
+            <div class="w-10 h-10 rounded-xl bg-white/85 flex items-center justify-center text-xl shrink-0 ${owned ? '' : 'grayscale opacity-65'}">${it.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-display font-bold text-xs text-[#4A2618] truncate">${it.name}</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold ${rm.pill}">${rm.label}</span>
+              </div>
+              <div class="text-[10px] font-bold text-[#7C3AED]">${kindLabel} ${it.machines.includes('gold') ? '• 🌟' : ''}${it.machines.includes('diamond') ? ' • 💎' : ''}</div>
+            </div>
+            ${owned
+              ? (it.kind === 'cloth'
+                  ? `<button type="button" data-gacha-equip="${it.id}" class="px-2.5 py-1 rounded-xl bg-[#4A2618] text-white font-display font-bold text-[10px] shrink-0">${state.equippedHead === it.id ? 'Puesto ✓' : 'Equipar'}</button>`
+                  : `<span class="px-2 py-1 rounded-xl bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">✓ En almacén</span>`)
+              : (canRedeem
+                  ? `<button type="button" data-gacha-redeem="${it.id}" class="tama-btn tama-btn-gold px-2.5 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">10 🎟️</button>`
+                  : `<span class="text-[11px] font-bold text-[#94A3B8] shrink-0">🔒</span>`)
+            }
+          </div>
+        `;
+      });
+      html += `</div>`;
+      elGachaCollectionView.innerHTML = html;
+
+      elGachaCollectionView.querySelectorAll('button[data-gacha-equip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.gachaEquip;
+          if (!state.ownedClothes.includes(cid)) return;
+          state.equippedHead = cid;
+          updateEquippedOutfitVisual();
+          audio.playEquip();
+          renderGachaCollectionView();
+          saveGame();
+        });
+      });
+      elGachaCollectionView.querySelectorAll('button[data-gacha-redeem]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.gacha.tickets < 10) return;
+          const it = GACHA_COLLECTIBLES.find(x => x.id === btn.dataset.gachaRedeem);
+          if (!it || isGachaItemOwned(it)) return;
+          state.gacha.tickets -= 10;
+          grantGachaCollectible(it);
+          audio.playRankUp();
+          showToast(it.icon, `¡Canjeado: ${it.name}!`, it.kind === 'cloth' ? 'Ya está en tu Armario.' : 'Ya está en tu almacén del Editor 3D.');
+          renderGachaponModal();
+          updateHUD();
+          saveGame();
+        });
+      });
+      const btnRedeemDia = document.getElementById('btn-gacha-redeem-diamonds');
+      if (btnRedeemDia && canRedeem) {
+        btnRedeemDia.addEventListener('click', () => {
+          if (state.gacha.tickets < 10) return;
+          state.gacha.tickets -= 10;
+          state.diamondCurrency = (state.diamondCurrency || 0) + 3;
+          state.totalDiamondCurrencyEarned = (state.totalDiamondCurrencyEarned || 0) + 3;
+          audio.playGolden();
+          showToast('💎', '¡Canje completado!', '+3 💎 Pudines de Diamante.');
+          renderGachaponModal();
+          updateHUD();
+          saveGame();
+        });
+      }
+    }
+
+    function rollSingleGacha(machineId) {
+      ensureGachaDefaults();
+      const m = GACHA_MACHINES[machineId] || GACHA_MACHINES.gold;
+      state.gacha.totalPulls += 1;
+
+      let pity = m.id === 'gold' ? state.gacha.goldPity : state.gacha.diamondPity;
+      pity += 1;
+
+      let rarity = 'common';
+      if (pity >= m.pityMax) {
+        rarity = 'legendary';
+      } else {
+        const r = Math.random();
+        if (r < m.rates.legendary) rarity = 'legendary';
+        else if (r < m.rates.legendary + m.rates.epic) rarity = 'epic';
+        else if (r < m.rates.legendary + m.rates.epic + m.rates.rare) rarity = 'rare';
+        else rarity = m.rates.common > 0 ? 'common' : 'rare';
+      }
+
+      if (rarity === 'legendary') pity = 0;
+      if (m.id === 'gold') state.gacha.goldPity = pity;
+      else state.gacha.diamondPity = pity;
+
+      // Posibles premios de consumibles especiales (sin pudines normales)
+      if (rarity === 'common' && Math.random() < 0.55) {
+        ensureGardenDefaults();
+        const unlocked = state.garden.unlockedSeeds.length ? state.garden.unlockedSeeds : ['crop_strawberry'];
+        const pickCropId = unlocked[Math.floor(Math.random() * unlocked.length)];
+        const crop = GARDEN_CROPS_CATALOG.find(c => c.id === pickCropId) || GARDEN_CROPS_CATALOG[0];
+        state.garden.seeds[crop.id] = (state.garden.seeds[crop.id] || 0) + 2;
+        return { rarity, icon: crop.icon, name: `2× Semilla de ${crop.name}`, sub: 'Guardadas para tu Huerto 🪴', isNew: true, isBonus: true };
+      }
+      if (rarity === 'epic' && m.id === 'gold' && Math.random() < 0.28) {
+        state.diamondCurrency = (state.diamondCurrency || 0) + 2;
+        state.totalDiamondCurrencyEarned = (state.totalDiamondCurrencyEarned || 0) + 2;
+        return { rarity, icon: '💎', name: 'Bote +2 Pudines de Diamante', sub: '¡Suerte del Casino!', isNew: true, isBonus: true };
+      }
+      if (rarity === 'epic' && m.id === 'diamond' && Math.random() < 0.25) {
+        state.goldenCurrency = (state.goldenCurrency || 0) + 10;
+        state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 10;
+        return { rarity, icon: '🌟', name: 'Jackpot +10 Pudines Dorados', sub: '¡Premio VIP!', isNew: true, isBonus: true };
+      }
+
+      const pool = GACHA_COLLECTIBLES.filter(it => it.rarity === rarity && it.machines.includes(m.id));
+      const fallbackPool = pool.length ? pool : GACHA_COLLECTIBLES.filter(it => it.machines.includes(m.id));
+      const unowned = fallbackPool.filter(it => !isGachaItemOwned(it));
+      const chosen = (unowned.length && Math.random() < 0.78)
+        ? unowned[Math.floor(Math.random() * unowned.length)]
+        : fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
+
+      const alreadyOwned = isGachaItemOwned(chosen);
+      if (!alreadyOwned) {
+        grantGachaCollectible(chosen);
+        return {
+          rarity,
+          id: chosen.id,
+          kind: chosen.kind,
+          icon: chosen.icon,
+          name: chosen.name,
+          sub: chosen.kind === 'cloth' ? '¡Nuevo gorro 3D para tu Armario!' : '¡Nuevo mueble 3D en tu almacén!',
+          isNew: true
+        };
+      } else {
+        const tGain = GACHA_RARITY_META[rarity].dupTickets;
+        state.gacha.tickets += tGain;
+        return {
+          rarity,
+          id: chosen.id,
+          kind: chosen.kind,
+          icon: chosen.icon,
+          name: chosen.name,
+          sub: `Repetido → +${tGain} 🎟️ Fichas Gacha`,
+          isNew: false
+        };
+      }
+    }
+
+    function performGachaPull(count = 1) {
+      if (gachaRolling) return;
+      ensureGachaDefaults();
+      const m = GACHA_MACHINES[activeGachaTab] || GACHA_MACHINES.gold;
+      const cost = count === 5 ? m.cost5 : m.cost1;
+
+      if (!state.debugInfinite) {
+        if (m.currency === 'golden' && (state.goldenCurrency || 0) < cost) {
+          audio.playError();
+          showToast('🌟', 'Faltan Pudines Dorados', `Necesitas ${cost} 🌟 para tirar en ${m.title}.`);
+          return;
+        }
+        if (m.currency === 'diamond' && (state.diamondCurrency || 0) < cost) {
+          audio.playError();
+          showToast('💎', 'Faltan Pudines de Diamante', `Necesitas ${cost} 💎 para tirar en ${m.title}.`);
+          return;
+        }
+        if (m.currency === 'golden') state.goldenCurrency -= cost;
+        else state.diamondCurrency -= cost;
+      }
+
+      gachaRolling = true;
+      audio.init();
+      audio.playUiClick();
+
+      // Animación de giro de manivela y sacudida de la cápsula
+      gachaCrankAngle += 360;
+      if (elGachaCrank) elGachaCrank.style.transform = `rotate(${gachaCrankAngle}deg)`;
+      if (elGachaVisual) elGachaVisual.classList.add('animate-bounce');
+      if (elGachaTrayCapsule) elGachaTrayCapsule.textContent = '✨';
+      if (elGachaResultsBox) {
+        elGachaResultsBox.classList.remove('hidden');
+        elGachaResultsBox.innerHTML = `<div class="text-center py-3 font-display font-bold text-xs text-[#7C3AED] animate-pulse">🎰 Girando la manivela y soltando cápsula${count > 1 ? 's' : ''}...</div>`;
+      }
+
+      setTimeout(() => {
+        if (elGachaVisual) elGachaVisual.classList.remove('animate-bounce');
+        const results = [];
+        for (let i = 0; i < count; i++) results.push(rollSingleGacha(m.id));
+        const hasLegendary = results.some(r => r.rarity === 'legendary');
+        const hasEpic = results.some(r => r.rarity === 'epic');
+
+        if (elGachaTrayCapsule) elGachaTrayCapsule.textContent = GACHA_RARITY_META[results[0].rarity].capsule;
+        if (hasLegendary) {
+          audio.playRankUp();
+          triggerPurinJoyHop(1.4);
+        } else if (hasEpic) {
+          audio.playGolden();
+          triggerPurinJoyHop(1.1);
+        } else {
+          audio.playBuy();
+        }
+
+        if (elGachaResultsBox) {
+          elGachaResultsBox.innerHTML = `
+            <div class="text-[11px] font-display font-extrabold text-[#581C87]">🎁 Resultado de tu tirada (×${count})</div>
+            <div class="flex flex-col gap-1.5">
+              ${results.map(res => {
+                const rm = GACHA_RARITY_META[res.rarity];
+                return `
+                  <div class="rounded-xl p-2 border-2 flex items-center gap-2 ${rm.bg}">
+                    <span class="text-xl shrink-0">${res.icon}</span>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="font-display font-bold text-xs truncate">${res.name}</span>
+                        <span class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold ${rm.pill}">${rm.label}</span>
+                        ${res.isNew && !res.isBonus ? '<span class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold bg-[#FF5A8A] text-white">¡NUEVO!</span>' : ''}
+                      </div>
+                      <div class="text-[10px] font-bold opacity-85">${res.sub}</div>
+                    </div>
+                    ${res.kind === 'cloth' && res.id ? `<button type="button" data-gacha-res-equip="${res.id}" class="px-2 py-1 rounded-lg bg-[#4A2618] text-white font-display font-bold text-[10px] shrink-0">Poner</button>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+          elGachaResultsBox.querySelectorAll('button[data-gacha-res-equip]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const cid = btn.dataset.gachaResEquip;
+              if (!state.ownedClothes.includes(cid)) return;
+              state.equippedHead = cid;
+              updateEquippedOutfitVisual();
+              audio.playEquip();
+              btn.textContent = 'Puesto ✓';
+              saveGame();
+            });
+          });
+        }
+
+        gachaRolling = false;
+        renderGachaponModal();
+        updateHUD();
+        saveGame();
+      }, 550);
+    }
+
+    // Listeners de Viajes y Gachapon
+    const elBtnTravelMenu = document.getElementById('btn-travel-menu');
+    if (elBtnTravelMenu) elBtnTravelMenu.addEventListener('click', () => openTravelModal());
+    const elBtnCloseTravel = document.getElementById('btn-close-travel');
+    if (elBtnCloseTravel) elBtnCloseTravel.addEventListener('click', () => closeTravelModal());
+    if (elTravelModal) {
+      elTravelModal.addEventListener('click', (e) => {
+        if (e.target === elTravelModal) closeTravelModal();
+      });
+    }
+
+    const elBtnCloseGacha = document.getElementById('btn-close-gachapon');
+    if (elBtnCloseGacha) elBtnCloseGacha.addEventListener('click', () => closeGachaponModal());
+    if (elGachaModal) {
+      elGachaModal.addEventListener('click', (e) => {
+        if (e.target === elGachaModal) closeGachaponModal();
+      });
+      elGachaModal.querySelectorAll('.gacha-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeGachaTab = btn.dataset.gachaTab;
+          audio.playUiClick();
+          renderGachaponModal();
+        });
+      });
+    }
+    const elBtnGacha1 = document.getElementById('btn-gacha-pull-1');
+    const elBtnGacha5 = document.getElementById('btn-gacha-pull-5');
+    if (elBtnGacha1) elBtnGacha1.addEventListener('click', () => performGachaPull(1));
+    if (elBtnGacha5) elBtnGacha5.addEventListener('click', () => performGachaPull(5));
+
     // === HUERTO 3D EN LA TERRAZA JARDÍN (INTERACCIÓN DIRECTA EN MACETAS 3D) ===
     const gardenGroup = new THREE.Group();
     gardenGroup.visible = false;
@@ -17591,7 +18604,7 @@
 
     function syncGardenVisual() {
       ensureGardenDefaults();
-      const inGarden = getCurrentRoomId() === 'garden';
+      const inGarden = !activeTravelId && getCurrentRoomId() === 'garden';
       gardenGroup.visible = inGarden;
       while (gardenGroup.children.length > 0) gardenGroup.remove(gardenGroup.children[0]);
       if (!inGarden) return;
@@ -17619,7 +18632,7 @@
     function renderGardenStatusBar() {
       if (!elGardenStatusBar) return;
       ensureGardenDefaults();
-      const inGarden = getCurrentRoomId() === 'garden' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
+      const inGarden = !activeTravelId && getCurrentRoomId() === 'garden' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
       elGardenStatusBar.classList.toggle('hidden', !inGarden);
       if (!inGarden) return;
 
@@ -18168,7 +19181,7 @@
 
     function syncDiningRoomVisual() {
       ensureHouseDefaults();
-      const inDining = getCurrentRoomId() === 'dining';
+      const inDining = !activeTravelId && getCurrentRoomId() === 'dining';
       diningRoomGroup.visible = inDining;
       while (diningRoomGroup.children.length > 0) {
         diningRoomGroup.remove(diningRoomGroup.children[0]);
@@ -18219,7 +19232,7 @@
     function renderDiningStatusBar() {
       if (!elDiningStatusBar) return;
       ensureHouseDefaults();
-      const inDining = getCurrentRoomId() === 'dining' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
+      const inDining = !activeTravelId && getCurrentRoomId() === 'dining' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
       elDiningStatusBar.classList.toggle('hidden', !inDining);
       if (!inDining) return;
 
@@ -18386,6 +19399,21 @@
     }
 
     function updateCafeOrders(dt) {
+      if (travelArcadeGroup && travelArcadeGroup.visible) {
+        travelArcadeGroup.traverse(o => {
+          if (o.name === 'arcadeGachaStar') {
+            o.rotation.y += dt * 1.9;
+            o.position.y = 2.08 + Math.sin(elapsed * 3.5) * 0.05;
+          } else if (o.name === 'arcadeBingoCage') {
+            o.rotation.z += dt * 1.1;
+          } else if (o.name === 'arcadeArchBulb') {
+            const idx = o.userData.bulbIdx || 0;
+            if (o.material && 'emissiveIntensity' in o.material) {
+              o.material.emissiveIntensity = 0.45 + 0.55 * Math.abs(Math.sin(elapsed * 3.2 + idx * 0.7));
+            }
+          }
+        });
+      }
       // Animación sutil del destello de cosecha en el Huerto 3D
       if (gardenGroup.visible) {
         gardenGroup.traverse(o => {

@@ -490,7 +490,14 @@ export const BUILDER_FURNITURE_CATALOG = [
   { id: 'vip_portrait_kuromi', cat: 'living', name: 'Cuadro de Kuromi', icon: '🖼️', desc: 'Retrato kawaii-rebelde de Kuromi (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
   { id: 'vip_plush_kuromi', cat: 'living', name: 'Peluche de Kuromi', icon: '🧸', desc: 'Peluche 3D de Kuromi (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
   { id: 'vip_portrait_badtzmaru', cat: 'living', name: 'Cuadro de Badtz-Maru', icon: '🖼️', desc: 'Retrato rebelde de Badtz-Maru (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_plush_badtzmaru', cat: 'living', name: 'Peluche de Badtz-Maru', icon: '🧸', desc: 'Peluche 3D de Badtz-Maru (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true }
+  { id: 'vip_plush_badtzmaru', cat: 'living', name: 'Peluche de Badtz-Maru', icon: '🧸', desc: 'Peluche 3D de Badtz-Maru (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
+  // === RECOMPENSAS EXCLUSIVAS DE GACHAPON (Centro Lúdico / Casino Purin) ===
+  { id: 'gacha_mini_capsule', cat: 'living', name: 'Capsulero Pastel Gacha', icon: '🔮', desc: 'Expositor 3D con cápsulas coleccionables del Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 120, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_plush_claw', cat: 'living', name: 'Osito de Máquina Gancho', icon: '🧸', desc: 'Adorable peluche pastel con lazo ganado en el Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 350, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_mini_machine', cat: 'living', name: 'Mini Máquina Gachapon', icon: '🎰', desc: 'Réplica 3D con cúpula de cristal y cápsulas de colores para tu sala.', cost: 0, currency: 'puddings', ppsBonus: 480, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_neon_star', cat: 'living', name: 'Lámpara Neón Lucky Star', icon: '⭐', desc: 'Estrella luminosa dorada sobre pedestal del Casino Purin.', cost: 0, currency: 'puddings', ppsBonus: 950, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_arcade_cabinet', cat: 'living', name: 'Recreativa Retro SMORS', icon: '🕹️', desc: 'Cabina arcade 3D legendaria con pantalla brillante y joystick.', cost: 0, currency: 'puddings', ppsBonus: 2400, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_diamond_throne', cat: 'living', name: 'Trono de Cristal Casino', icon: '👑', desc: 'Trono majestuoso de terciopelo rubí y pilares de cristal zafiro.', cost: 0, currency: 'puddings', ppsBonus: 4200, maxOwned: 1, gachaRewardOnly: true }
 ];
 
 export function createBuilderFurnitureMesh(THREE, itemId) {
@@ -867,6 +874,114 @@ export function createBuilderFurnitureMesh(THREE, itemId) {
     case 'l_floor_cushion': {
       addCyl(0.46, 0.48, 0.16, mat('#FFE078', 0.9), 0, 0.08, 0, 24);
       addCyl(0.38, 0.40, 0.05, caramel, 0, 0.16, 0, 24);
+      break;
+    }
+    case 'gacha_mini_capsule': {
+      addCyl(0.38, 0.42, 0.12, cream, 0, 0.06, 0, 22);
+      addCyl(0.34, 0.34, 0.04, gold, 0, 0.14, 0, 22);
+      const colors = ['#FF7AA8', '#68C5FF', '#FFE066'];
+      [[-0.14, 0.06], [0.14, 0.06], [0, -0.12]].forEach(([cx, cz], idx) => {
+        addSph(0.12, mat(colors[idx], 0.25, 0.1), cx, 0.27, cz);
+        const topCap = new THREE.Mesh(
+          new THREE.SphereGeometry(0.124, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.5),
+          new THREE.MeshStandardMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.65, roughness: 0.1 })
+        );
+        topCap.position.set(cx, 0.27, cz);
+        g.add(topCap);
+      });
+      break;
+    }
+    case 'gacha_plush_claw': {
+      const bear = mat('#F7C59F', 0.92);
+      const belly = mat('#FFF2DB', 0.95);
+      const ribbon = mat('#FF5A8A', 0.5);
+      addSph(0.24, bear, 0, 0.26, 0, 1.0, 1.05, 0.92);
+      addSph(0.16, belly, 0, 0.24, 0.13, 0.9, 0.95, 0.5);
+      addSph(0.21, bear, 0, 0.56, 0.02);
+      addSph(0.08, bear, -0.16, 0.74, 0);
+      addSph(0.08, bear, 0.16, 0.74, 0);
+      addSph(0.075, bear, -0.22, 0.30, 0.08);
+      addSph(0.075, bear, 0.22, 0.30, 0.08);
+      addSph(0.085, bear, -0.14, 0.10, 0.18);
+      addSph(0.085, bear, 0.14, 0.10, 0.18);
+      addSph(0.025, mat('#3B2314', 0.3), -0.07, 0.58, 0.20);
+      addSph(0.025, mat('#3B2314', 0.3), 0.07, 0.58, 0.20);
+      addBox(0.16, 0.06, 0.06, ribbon, 0, 0.40, 0.18);
+      break;
+    }
+    case 'gacha_mini_machine': {
+      const bodyRed = mat('#FF6B8B', 0.45, 0.1);
+      addBox(0.56, 0.62, 0.52, bodyRed, 0, 0.31, 0);
+      addBox(0.60, 0.08, 0.56, cream, 0, 0.04, 0);
+      addBox(0.60, 0.08, 0.56, gold, 0, 0.62, 0);
+      // Ranura y manivela dorada
+      addBox(0.22, 0.14, 0.05, mat('#3A2319', 0.7), 0, 0.18, 0.25);
+      addCyl(0.07, 0.07, 0.05, gold, 0, 0.42, 0.27, 16).rotation.x = Math.PI / 2;
+      addBox(0.14, 0.035, 0.035, cream, 0, 0.42, 0.30);
+      // Cúpula transparente con bolitas de colores
+      const glassDome = new THREE.Mesh(
+        new THREE.SphereGeometry(0.30, 22, 18),
+        new THREE.MeshStandardMaterial({ color: '#E8F7FF', transparent: true, opacity: 0.42, roughness: 0.08, metalness: 0.15 })
+      );
+      glassDome.position.set(0, 0.92, 0);
+      g.add(glassDome);
+      const ballCols = ['#FFE066', '#68C5FF', '#FF7AA8', '#8EE4AF', '#C084FC', '#FFA94D'];
+      [[-0.12, 0.80, 0.08], [0.11, 0.82, 0.06], [0, 0.84, -0.10], [-0.08, 0.96, -0.02], [0.09, 0.97, 0.04], [0, 1.04, 0.02]].forEach(([bx, by, bz], idx) => {
+        addSph(0.075, mat(ballCols[idx % ballCols.length], 0.25), bx, by, bz);
+      });
+      addCyl(0.18, 0.24, 0.08, bodyRed, 0, 1.22, 0, 18);
+      addSph(0.06, gold, 0, 1.29, 0);
+      break;
+    }
+    case 'gacha_neon_star': {
+      addCyl(0.32, 0.38, 0.16, mat('#4C1D95', 0.5, 0.15), 0, 0.08, 0, 20);
+      addCyl(0.06, 0.08, 0.58, gold, 0, 0.42, 0, 14);
+      const neonGold = mat('#FFE866', 0.15, 0.1, '#FFBF00', 0.95);
+      addSph(0.24, neonGold, 0, 0.90, 0, 1.0, 1.0, 0.45);
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 8), neonGold);
+        cone.position.set(Math.cos(a) * 0.26, 0.90 + Math.sin(a) * 0.26, 0);
+        cone.rotation.z = a - Math.PI / 2;
+        g.add(cone);
+      }
+      break;
+    }
+    case 'gacha_arcade_cabinet': {
+      const cabMat = mat('#5B3FD9', 0.45, 0.15);
+      const trimGold = mat('#FFD15C', 0.3, 0.45);
+      addBox(0.86, 0.85, 0.72, cabMat, 0, 0.425, 0);
+      addBox(0.86, 0.92, 0.56, cabMat, 0, 1.28, -0.08);
+      // Marquee brillante superior
+      addBox(0.82, 0.22, 0.12, mat('#FF77B7', 0.2, 0, '#FF4D94', 0.75), 0, 1.66, 0.20);
+      // Pantalla iluminada
+      addBox(0.68, 0.54, 0.06, mat('#7EE8FF', 0.15, 0.1, '#38BDF8', 0.82), 0, 1.22, 0.18);
+      // Consola con joystick y botones
+      addBox(0.84, 0.10, 0.32, trimGold, 0, 0.88, 0.22);
+      addCyl(0.02, 0.02, 0.12, cream, -0.20, 0.98, 0.24, 10);
+      addSph(0.055, mat('#FF4D6D', 0.2), -0.20, 1.05, 0.24);
+      addCyl(0.04, 0.04, 0.04, mat('#34D399', 0.3), 0.10, 0.95, 0.24, 12);
+      addCyl(0.04, 0.04, 0.04, mat('#FBBF24', 0.3), 0.22, 0.95, 0.24, 12);
+      break;
+    }
+    case 'gacha_diamond_throne': {
+      const velvet = mat('#B91C5A', 0.85);
+      const crystal = mat('#7DD3FC', 0.12, 0.3, '#38BDF8', 0.48);
+      addBox(1.08, 0.28, 0.92, gold, 0, 0.14, 0);
+      addBox(0.92, 0.26, 0.80, velvet, 0, 0.40, 0.02);
+      // Respaldo real alto
+      addBox(0.96, 1.38, 0.22, velvet, 0, 1.08, -0.34);
+      addBox(1.08, 1.46, 0.14, gold, 0, 1.10, -0.40);
+      // Pilares de cristal laterales
+      [-0.50, 0.50].forEach(px => {
+        addCyl(0.08, 0.10, 0.92, crystal, px, 0.62, 0.20, 8);
+        addSph(0.11, crystal, px, 1.12, 0.20);
+        addBox(0.18, 0.16, 0.72, gold, px, 0.60, -0.06);
+      });
+      // Corona de diamante en la cima del respaldo
+      addSph(0.16, crystal, 0, 1.92, -0.36, 0.9, 1.25, 0.7);
+      addSph(0.10, gold, -0.26, 1.84, -0.36);
+      addSph(0.10, gold, 0.26, 1.84, -0.36);
       break;
     }
     default: {
