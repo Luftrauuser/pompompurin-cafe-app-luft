@@ -497,7 +497,30 @@ export const BUILDER_FURNITURE_CATALOG = [
   { id: 'gacha_mini_machine', cat: 'living', name: 'Mini Máquina Gachapon', icon: '🎰', desc: 'Réplica 3D con cúpula de cristal y cápsulas de colores para tu sala.', cost: 0, currency: 'puddings', ppsBonus: 480, maxOwned: 1, gachaRewardOnly: true },
   { id: 'gacha_neon_star', cat: 'living', name: 'Lámpara Neón Lucky Star', icon: '⭐', desc: 'Estrella luminosa dorada sobre pedestal del Casino Purin.', cost: 0, currency: 'puddings', ppsBonus: 950, maxOwned: 1, gachaRewardOnly: true },
   { id: 'gacha_arcade_cabinet', cat: 'living', name: 'Recreativa Retro SMORS', icon: '🕹️', desc: 'Cabina arcade 3D legendaria con pantalla brillante y joystick.', cost: 0, currency: 'puddings', ppsBonus: 2400, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_diamond_throne', cat: 'living', name: 'Trono de Cristal Casino', icon: '👑', desc: 'Trono majestuoso de terciopelo rubí y pilares de cristal zafiro.', cost: 0, currency: 'puddings', ppsBonus: 4200, maxOwned: 1, gachaRewardOnly: true }
+  { id: 'gacha_diamond_throne', cat: 'living', name: 'Trono de Cristal Casino', icon: '👑', desc: 'Trono majestuoso de terciopelo rubí y pilares de cristal zafiro.', cost: 0, currency: 'puddings', ppsBonus: 4200, maxOwned: 1, gachaRewardOnly: true },
+  // Nuevos muebles Gachapon Dorado
+  { id: 'gacha_pudding_stool', cat: 'living', name: 'Taburete Pudin Pastel', icon: '🍮', desc: 'Taburete blandito con forma de pudin de caramelo del Gachapon.', cost: 0, currency: 'puddings', ppsBonus: 140, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_lucky_vase', cat: 'living', name: 'Jarrón Flores de la Suerte', icon: '🌷', desc: 'Jarrón pastel con tulipanes y tréboles dorados.', cost: 0, currency: 'puddings', ppsBonus: 160, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_plush_bunny', cat: 'living', name: 'Peluche Conejito Fresa', icon: '🐰', desc: 'Tierno peluche de conejito rosa ganado en el Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 190, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_candy_jar', cat: 'living', name: 'Tarro Caramelos Arcoíris', icon: '🍬', desc: 'Dispensador de cristal lleno de caramelos de colores.', cost: 0, currency: 'puddings', ppsBonus: 380, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_sakura_lamp', cat: 'living', name: 'Farolillo Sakura Neón', icon: '🏮', desc: 'Lámpara japonesa de flores de cerezo con brillo rosado cálido.', cost: 0, currency: 'puddings', ppsBonus: 920, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_claw_machine', cat: 'living', name: 'Máquina Gancho Peluches', icon: '🪝', desc: 'Máquina recreativa 3D con gancho metálico y peluches pastel dentro.', cost: 0, currency: 'puddings', ppsBonus: 2600, maxOwned: 1, gachaRewardOnly: true },
+  // Cuadros de pared Gachapon Dorado (8)
+  { id: 'gacha_art_pudding', cat: 'living', name: 'Cuadro "Pudin Pop-Art"', icon: '🖼️', desc: 'Lienzo colorido estilo pop-art de un pudin sonriente.', cost: 0, currency: 'puddings', ppsBonus: 150, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_sakura', cat: 'living', name: 'Cuadro "Brisa de Cerezos"', icon: '🌸', desc: 'Pintura pastel de pétalos de sakura volando al viento.', cost: 0, currency: 'puddings', ppsBonus: 160, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_sunset', cat: 'living', name: 'Cuadro "Atardecer SMORS"', icon: '🌇', desc: 'Paisaje cálido del atardecer dorado sobre la cafetería.', cost: 0, currency: 'puddings', ppsBonus: 170, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_strawberry', cat: 'living', name: 'Cuadro "Tarta de Fresas"', icon: '🍓', desc: 'Ilustración dulce de pastelería con fresas y nata.', cost: 0, currency: 'puddings', ppsBonus: 360, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_cat', cat: 'living', name: 'Cuadro "Gatito Maneki"', icon: '🐱', desc: 'Obra kawaii del gatito de la buena suerte con cascabel.', cost: 0, currency: 'puddings', ppsBonus: 400, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_starry', cat: 'living', name: 'Cuadro "Noche Estrellada"', icon: '🌌', desc: 'Cielo nocturno añil con estrellas remolinantes y luna crema.', cost: 0, currency: 'puddings', ppsBonus: 880, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_neon_cafe', cat: 'living', name: 'Cuadro "Neón Tokio Café"', icon: '🌃', desc: 'Arte nocturno vibrante con neones rosas y cian.', cost: 0, currency: 'puddings', ppsBonus: 960, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_golden_crown', cat: 'living', name: 'Cuadro "Retrato Real Oro"', icon: '👑', desc: 'Obra maestra con marco dorado y corona legendaria.', cost: 0, currency: 'puddings', ppsBonus: 2200, maxOwned: 1, gachaRewardOnly: true },
+  // Muebles y cuadros EXCLUSIVOS de Gachapon Diamante 💎 (6)
+  { id: 'gacha_dia_chandelier_stand', cat: 'living', name: 'Lámpara Pie de Diamantes', icon: '💎', desc: 'Exclusivo 💎: lámpara de pie con prismas de cristal zafiro luminosos.', cost: 0, currency: 'puddings', ppsBonus: 1900, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_dia_fountain', cat: 'living', name: 'Fuente de Cristal Zafiro', icon: '⛲', desc: 'Exclusivo 💎: fuente interior luminosa de agua turquesa y cristales.', cost: 0, currency: 'puddings', ppsBonus: 4600, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_dia_piano', cat: 'living', name: 'Piano de Cola Cristalino', icon: '🎹', desc: 'Exclusivo 💎: piano de cola blanco perlado con teclas y brillo zafiro.', cost: 0, currency: 'puddings', ppsBonus: 5200, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_dia_galaxy', cat: 'living', name: 'Cuadro "Nebulosa Diamante"', icon: '🌠', desc: 'Exclusivo 💎: lienzo holográfico galáctico con marco zafiro.', cost: 0, currency: 'puddings', ppsBonus: 1850, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_dia_palace', cat: 'living', name: 'Cuadro "Palacio de Cristal"', icon: '🏰', desc: 'Exclusivo 💎: pintura de un castillo cristalino sobre nubes.', cost: 0, currency: 'puddings', ppsBonus: 2100, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_dia_angel', cat: 'living', name: 'Cuadro "Purin Celestial"', icon: '👼', desc: 'Exclusivo 💎: retablo legendario dorado con aureola de diamante.', cost: 0, currency: 'puddings', ppsBonus: 4400, maxOwned: 1, gachaRewardOnly: true }
 ];
 
 export function createBuilderFurnitureMesh(THREE, itemId) {
@@ -982,6 +1005,200 @@ export function createBuilderFurnitureMesh(THREE, itemId) {
       addSph(0.16, crystal, 0, 1.92, -0.36, 0.9, 1.25, 0.7);
       addSph(0.10, gold, -0.26, 1.84, -0.36);
       addSph(0.10, gold, 0.26, 1.84, -0.36);
+      break;
+    }
+    case 'gacha_pudding_stool': {
+      addCyl(0.32, 0.38, 0.42, mat('#FFE27A', 0.55), 0, 0.21, 0, 24);
+      addCyl(0.33, 0.34, 0.11, mat('#8B4513', 0.35), 0, 0.44, 0, 24);
+      addSph(0.06, mat('#FFFDF5', 0.8), 0, 0.52, 0);
+      addSph(0.04, mat('#FF4D6D', 0.3), 0, 0.57, 0);
+      break;
+    }
+    case 'gacha_lucky_vase': {
+      addCyl(0.22, 0.26, 0.10, wood, 0, 0.05, 0, 18);
+      addSph(0.22, mat('#D8F3FF', 0.25, 0.1), 0, 0.30, 0, 0.95, 1.25, 0.95);
+      addCyl(0.11, 0.14, 0.18, mat('#D8F3FF', 0.25, 0.1), 0, 0.54, 0, 16);
+      const cols = ['#FF7AA8', '#FFE066', '#6EE7B7'];
+      [[-0.08, 0.04], [0.09, 0.02], [0, -0.07]].forEach(([fx, fz], i) => {
+        addCyl(0.015, 0.015, 0.36, mat('#2F9E44', 0.7), fx, 0.72, fz, 8);
+        addSph(0.085, mat(cols[i], 0.4), fx, 0.92, fz);
+      });
+      break;
+    }
+    case 'gacha_plush_bunny': {
+      const pink = mat('#FFC2D9', 0.92);
+      const inner = mat('#FF8FB8', 0.85);
+      addSph(0.22, pink, 0, 0.24, 0, 1.0, 1.05, 0.92);
+      addSph(0.19, pink, 0, 0.52, 0.02);
+      [-0.09, 0.09].forEach(ex => {
+        addCyl(0.045, 0.055, 0.34, pink, ex, 0.82, 0, 12);
+        addCyl(0.025, 0.03, 0.24, inner, ex, 0.81, 0.03, 10);
+      });
+      addSph(0.022, mat('#3B2314', 0.3), -0.06, 0.54, 0.19);
+      addSph(0.022, mat('#3B2314', 0.3), 0.06, 0.54, 0.19);
+      addSph(0.025, mat('#FF4D8D', 0.3), 0, 0.50, 0.20);
+      break;
+    }
+    case 'gacha_candy_jar': {
+      addCyl(0.24, 0.28, 0.28, mat('#FF7AA8', 0.45), 0, 0.14, 0, 20);
+      const glass = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 22, 16),
+        new THREE.MeshStandardMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.38, roughness: 0.08 })
+      );
+      glass.position.set(0, 0.54, 0);
+      g.add(glass);
+      const cCols = ['#FF5A8A', '#FDE047', '#38BDF8', '#34D399', '#C084FC', '#FB923C'];
+      [[-0.12, 0.42, 0.08], [0.12, 0.44, 0.05], [0, 0.40, -0.10], [-0.08, 0.58, -0.04], [0.10, 0.58, 0.04], [0, 0.66, 0]].forEach(([cx, cy, cz], i) => {
+        addSph(0.078, mat(cCols[i], 0.22), cx, cy, cz);
+      });
+      addCyl(0.16, 0.20, 0.07, gold, 0, 0.86, 0, 18);
+      break;
+    }
+    case 'gacha_sakura_lamp': {
+      addCyl(0.24, 0.30, 0.10, darkWood, 0, 0.05, 0, 18);
+      addCyl(0.045, 0.055, 0.92, darkWood, 0, 0.54, 0, 12);
+      const lantern = mat('#FFC2DF', 0.3, 0.05, '#FF7EB6', 0.65);
+      addSph(0.28, lantern, 0, 1.12, 0, 1.0, 1.25, 1.0);
+      addCyl(0.16, 0.16, 0.05, darkWood, 0, 1.44, 0, 16);
+      addCyl(0.16, 0.16, 0.05, darkWood, 0, 0.80, 0, 16);
+      break;
+    }
+    case 'gacha_claw_machine': {
+      const pinkCab = mat('#FF7EB6', 0.42, 0.1);
+      addBox(0.92, 0.78, 0.82, pinkCab, 0, 0.39, 0);
+      addBox(0.96, 0.10, 0.86, gold, 0, 0.78, 0);
+      addBox(0.96, 0.20, 0.86, pinkCab, 0, 1.82, 0);
+      // 4 esquinas y vitrina transparente
+      [[-0.43, -0.38], [0.43, -0.38], [-0.43, 0.38], [0.43, 0.38]].forEach(([px, pz]) => {
+        addBox(0.07, 0.96, 0.07, cream, px, 1.30, pz);
+      });
+      const vitrine = new THREE.Mesh(
+        new THREE.BoxGeometry(0.84, 0.92, 0.74),
+        new THREE.MeshStandardMaterial({ color: '#E0F7FF', transparent: true, opacity: 0.28, roughness: 0.08 })
+      );
+      vitrine.position.set(0, 1.30, 0);
+      g.add(vitrine);
+      // Gancho metálico y peluchitos dentro
+      addCyl(0.02, 0.02, 0.32, gold, 0, 1.56, 0, 10);
+      addSph(0.06, gold, 0, 1.38, 0);
+      [['#FCE181', -0.20, 0.96, 0.10], ['#FFC2D9', 0.18, 0.96, 0.06], ['#BAE6FD', 0, 0.98, -0.14]].forEach(([c, x, y, z]) => {
+        addSph(0.13, mat(c, 0.85), x, y, z);
+      });
+      // Joystick frontal
+      addSph(0.05, mat('#FFE066', 0.2), -0.18, 0.88, 0.42);
+      addCyl(0.04, 0.04, 0.04, mat('#38BDF8', 0.3), 0.16, 0.85, 0.42, 12);
+      break;
+    }
+    case 'gacha_dia_chandelier_stand': {
+      const crystal = mat('#93E2FF', 0.1, 0.35, '#38BDF8', 0.75);
+      addCyl(0.30, 0.36, 0.12, gold, 0, 0.06, 0, 20);
+      addCyl(0.045, 0.06, 1.48, gold, 0, 0.82, 0, 14);
+      addSph(0.18, crystal, 0, 1.62, 0, 1, 1.35, 1);
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        addSph(0.09, crystal, Math.cos(a) * 0.28, 1.46, Math.sin(a) * 0.28, 0.8, 1.4, 0.8);
+      }
+      break;
+    }
+    case 'gacha_dia_fountain': {
+      const marble = mat('#F8FDFF', 0.25, 0.1);
+      const water = mat('#67E8F9', 0.12, 0.15, '#06B6D4', 0.55);
+      const crystal = mat('#BAE6FD', 0.1, 0.35, '#38BDF8', 0.72);
+      addCyl(0.76, 0.82, 0.26, marble, 0, 0.13, 0, 28);
+      addCyl(0.68, 0.68, 0.06, water, 0, 0.26, 0, 26);
+      addCyl(0.16, 0.22, 0.64, marble, 0, 0.56, 0, 18);
+      addCyl(0.44, 0.30, 0.14, marble, 0, 0.88, 0, 24);
+      addCyl(0.38, 0.38, 0.05, water, 0, 0.94, 0, 22);
+      addCyl(0.09, 0.12, 0.42, crystal, 0, 1.18, 0, 14);
+      addSph(0.16, crystal, 0, 1.48, 0, 0.9, 1.35, 0.9);
+      break;
+    }
+    case 'gacha_dia_piano': {
+      const pearl = mat('#F8FAFC', 0.18, 0.2);
+      const crystal = mat('#7DD3FC', 0.12, 0.35, '#38BDF8', 0.45);
+      addBox(1.36, 0.28, 0.96, pearl, 0, 0.74, -0.06);
+      addCyl(0.56, 0.56, 0.28, pearl, 0.18, 0.74, -0.44, 22);
+      // Tapa levantada con brillo zafiro
+      const lid = addBox(1.30, 0.05, 0.86, crystal, 0, 1.12, -0.24);
+      lid.rotation.x = 0.42;
+      // Teclado blanco y negro
+      addBox(1.18, 0.08, 0.26, mat('#FFFFFF', 0.3), 0, 0.72, 0.48);
+      for (let k = -5; k <= 5; k++) {
+        if (k % 3 === 0) continue;
+        addBox(0.045, 0.05, 0.14, mat('#1E293B', 0.3), k * 0.095, 0.78, 0.44);
+      }
+      // 3 patas doradas + banqueta
+      [[-0.54, 0.32], [0.54, 0.32], [0.16, -0.78]].forEach(([lx, lz]) => {
+        addCyl(0.05, 0.035, 0.62, gold, lx, 0.31, lz, 12);
+      });
+      addBox(0.56, 0.10, 0.28, pearl, 0, 0.42, 0.88);
+      addBox(0.06, 0.40, 0.22, gold, -0.22, 0.20, 0.88);
+      addBox(0.06, 0.40, 0.22, gold, 0.22, 0.20, 0.88);
+      break;
+    }
+    case 'gacha_art_pudding':
+    case 'gacha_art_sakura':
+    case 'gacha_art_sunset':
+    case 'gacha_art_strawberry':
+    case 'gacha_art_cat':
+    case 'gacha_art_starry':
+    case 'gacha_art_neon_cafe':
+    case 'gacha_art_golden_crown':
+    case 'gacha_art_dia_galaxy':
+    case 'gacha_art_dia_palace':
+    case 'gacha_art_dia_angel': {
+      const ART_DEFS = {
+        gacha_art_pudding: { bg1: '#FFF3B0', bg2: '#FFD166', icon: '🍮', title: 'POP PUDIN', frame: '#D97706' },
+        gacha_art_sakura: { bg1: '#FFE4F1', bg2: '#FBCFE8', icon: '🌸', title: 'SAKURA', frame: '#DB2777' },
+        gacha_art_sunset: { bg1: '#FDBA74', bg2: '#F472B6', icon: '🌇', title: 'SMORS', frame: '#B45309' },
+        gacha_art_strawberry: { bg1: '#FFF1F2', bg2: '#FDA4AF', icon: '🍓', title: 'SWEET', frame: '#E11D48' },
+        gacha_art_cat: { bg1: '#FEF9C3', bg2: '#FCA5A5', icon: '🐱', title: 'LUCKY', frame: '#DC2626' },
+        gacha_art_starry: { bg1: '#1E1B4B', bg2: '#4338CA', icon: '🌌', title: 'STARRY', frame: '#EAB308' },
+        gacha_art_neon_cafe: { bg1: '#2E1065', bg2: '#86198F', icon: '🌃', title: 'TOKYO', frame: '#38BDF8' },
+        gacha_art_golden_crown: { bg1: '#78350F', bg2: '#F59E0B', icon: '👑', title: 'ROYAL', frame: '#FDE047', emissive: '#D97706' },
+        gacha_art_dia_galaxy: { bg1: '#0C4A6E', bg2: '#6D28D9', icon: '🌠', title: 'NEBULA', frame: '#7DD3FC', emissive: '#38BDF8' },
+        gacha_art_dia_palace: { bg1: '#0284C7', bg2: '#BAE6FD', icon: '🏰', title: 'CRYSTAL', frame: '#38BDF8', emissive: '#0EA5E9' },
+        gacha_art_dia_angel: { bg1: '#1E3A8A', bg2: '#FDE68A', icon: '👼', title: 'CELESTIAL', frame: '#FDE047', emissive: '#38BDF8' }
+      };
+      const ad = ART_DEFS[itemId] || ART_DEFS.gacha_art_pudding;
+      const frameMat = mat(ad.frame, 0.25, 0.5, ad.emissive || null, ad.emissive ? 0.35 : 0);
+      // Caballete / soporte elegante de galería para colocar contra cualquier pared
+      addBox(0.08, 1.35, 0.08, darkWood, -0.34, 0.66, -0.06).rotation.z = -0.08;
+      addBox(0.08, 1.35, 0.08, darkWood, 0.34, 0.66, -0.06).rotation.z = 0.08;
+      addBox(0.08, 1.25, 0.08, darkWood, 0, 0.60, -0.34).rotation.x = 0.35;
+      addBox(0.96, 0.07, 0.14, darkWood, 0, 0.72, 0.04);
+      // Marco del cuadro
+      addBox(1.04, 1.18, 0.09, frameMat, 0, 1.34, 0.02);
+      // Lienzo pintado con CanvasTexture
+      const cv = document.createElement('canvas');
+      cv.width = 256;
+      cv.height = 296;
+      const c2 = cv.getContext('2d');
+      const grd = c2.createLinearGradient(0, 0, 256, 296);
+      grd.addColorStop(0, ad.bg1);
+      grd.addColorStop(1, ad.bg2);
+      c2.fillStyle = grd;
+      c2.fillRect(0, 0, 256, 296);
+      c2.fillStyle = 'rgba(255,255,255,0.22)';
+      c2.beginPath(); c2.arc(128, 126, 78, 0, Math.PI * 2); c2.fill();
+      c2.strokeStyle = 'rgba(255,255,255,0.65)';
+      c2.lineWidth = 6;
+      c2.strokeRect(14, 14, 228, 268);
+      c2.font = '104px sans-serif';
+      c2.textAlign = 'center';
+      c2.textBaseline = 'middle';
+      c2.fillText(ad.icon, 128, 130);
+      c2.fillStyle = '#FFFFFF';
+      c2.font = 'bold 26px sans-serif';
+      c2.fillText(ad.title, 128, 246);
+      const artTex = new THREE.CanvasTexture(cv);
+      artTex.colorSpace = THREE.SRGBColorSpace;
+      const artMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.88, 1.02),
+        new THREE.MeshStandardMaterial({ map: artTex, roughness: 0.45 })
+      );
+      artMesh.position.set(0, 1.34, 0.072);
+      g.add(artMesh);
       break;
     }
     default: {
