@@ -577,10 +577,10 @@
           <div class="border-t border-[#F0DEC0] pt-2">
             <div class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9A6B3E] px-1 mb-1.5">Sonido y Ambiente</div>
             <div class="grid grid-cols-3 gap-1.5">
-              <!-- Botón Día / Noche -->
-              <button id="btn-daynight" class="tama-btn bg-[#FFF9EB] px-1.5 py-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5" title="Cambiar entre tarde soleada y noche acogedora" aria-label="Día o Noche">
+              <!-- Indicador automático Día / Noche según reloj real -->
+              <button id="btn-daynight" class="tama-btn bg-[#FFF9EB] px-1.5 py-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5" title="Sincronizado automáticamente con la hora real de tu dispositivo" aria-label="Hora real Día o Noche">
                 <span id="icon-daynight" class="text-base leading-none">☀️</span>
-                <span id="label-daynight" class="font-display font-bold text-[9px] text-[#6E3B23]">Día</span>
+                <span id="label-daynight" class="font-display font-bold text-[9px] text-[#6E3B23]">Auto</span>
               </button>
 
               <!-- Botón Música Silenciar/Activar -->
@@ -1016,6 +1016,7 @@
     <div id="garden-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#86CF8E] bg-[#F5FFF6]/95"></div>
     <div id="bath-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#7DD3FC] bg-[#F0FAFF]/95"></div>
     <div id="arcade-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#C084FC] bg-gradient-to-r from-[#FAF5FF]/95 via-[#FFF7FD]/95 to-[#FFFBEB]/95"></div>
+    <div id="beach-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#38BDF8] bg-gradient-to-r from-[#F0F9FF]/95 via-[#FFFBEB]/95 to-[#E0F2FE]/95"></div>
     <div id="room-switcher-pills" class="cozy-panel rounded-full px-1.5 py-1 flex items-center gap-1.5 shadow-md"></div>
   </div>
 
@@ -1033,6 +1034,67 @@
         <button id="btn-close-travel" type="button" class="w-8 h-8 rounded-full bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#4C1D95] font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
       <div id="travel-destinations-list" class="flex flex-col gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PESCA EN PLAYA CARAMELO (🎣🌊) ==================== -->
+  <div id="fishing-modal" class="hidden fixed inset-0 z-50 bg-[#0C2438]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-md rounded-[30px] p-4 sm:p-5 border-2 border-[#7DD3FC] bg-gradient-to-b from-[#FFFDF7] via-[#F0F9FF] to-[#E0F2FE] shadow-2xl flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#BAE6FD] to-[#FEF08A] border-2 border-[#38BDF8] flex items-center justify-center text-2xl shadow-sm">🎣</div>
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-[#0C4A6E] leading-tight">Muelle de Pesca</h3>
+            <div id="fish-mg-sub" class="text-[11px] font-extrabold text-[#0284C7]">☀️ Marea de Día • Elige cebo y lanza</div>
+          </div>
+        </div>
+        <button id="btn-close-fishing" type="button" class="w-8 h-8 rounded-full bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0C4A6E] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <!-- Selector de cebos -->
+      <div id="fish-bait-row" class="grid grid-cols-3 gap-1.5">
+        <button type="button" data-fish-bait="bread" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🍞 Pan (∞)</button>
+        <button type="button" data-fish-bait="berry" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🍓 Fresa (0)</button>
+        <button type="button" data-fish-bait="star" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">⭐ Estelar (0)</button>
+      </div>
+
+      <!-- Escena de Pesca HiDPI -->
+      <div class="relative rounded-[24px] overflow-hidden border-2 border-[#7DD3FC] bg-[#BAE6FD] shadow-inner">
+        <canvas id="fishing-canvas" width="420" height="290" class="w-full h-auto block select-none touch-none cursor-pointer" style="touch-action:none;"></canvas>
+      </div>
+
+      <!-- Mensaje y acción principal -->
+      <div id="fish-mg-status" class="text-xs font-extrabold text-[#0369A1] text-center min-h-[18px]">Mantén pulsado para cargar el lance hacia la zona que quieras</div>
+      <div class="flex items-center gap-2">
+        <button id="btn-fish-action" type="button" class="tama-btn tama-btn-gold flex-1 py-2.5 px-4 rounded-2xl font-display font-extrabold text-sm text-[#4A2618] select-none touch-none">🎣 Mantener para lanzar</button>
+      </div>
+
+      <!-- Tarjeta de captura reciente -->
+      <div id="fish-catch-card" class="hidden rounded-2xl p-2.5 border-2 border-[#FDE047] bg-white/95 flex items-center gap-2.5 shadow-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CHIRINGUITO, MI PLAYA Y ACUARIO (🐚🏖️) ==================== -->
+  <div id="beach-shop-modal" class="hidden fixed inset-0 z-50 bg-[#1B2A38]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-md rounded-[30px] p-4 sm:p-5 border-2 border-[#F5C563] bg-gradient-to-b from-[#FFFDF7] via-[#FFF9EB] to-[#EFF9FF] shadow-2xl flex flex-col gap-2.5 max-h-[88vh] overflow-y-auto cozy-scroll">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FEF08A] to-[#BAE6FD] border-2 border-[#F59E0B] flex items-center justify-center text-2xl shadow-sm">🏖️</div>
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-[#5C3419] leading-tight">Chiringuito Caramelo</h3>
+            <div id="beach-shop-balance" class="text-[11px] font-extrabold text-[#0284C7]">🐚 0 conchas • 🐠 0/16 especies</div>
+          </div>
+        </div>
+        <button id="btn-close-beach-shop" type="button" class="w-8 h-8 rounded-full bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#5C3419] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5">
+        <button type="button" data-beach-tab="decor" class="beach-tab-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition">⛱️ Mi Playa</button>
+        <button type="button" data-beach-tab="baits" class="beach-tab-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition">🪱 Cebos</button>
+        <button type="button" data-beach-tab="fishdex" class="beach-tab-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition">📖 Acuario</button>
+      </div>
+
+      <div id="beach-shop-body" class="flex flex-col gap-2"></div>
     </div>
   </div>
 
@@ -4617,6 +4679,15 @@
           diamondPity: 0,
           tickets: 0
         },
+        beach: {
+          shells: 0,
+          baits: { berry: 0, star: 0 },
+          ownedDecor: [],
+          activeDecor: [],
+          caughtFish: {},
+          totalCatches: 0,
+          lastShellSpawnAt: 0
+        },
         photo: {
           ownedPoses: ['pose_normal', 'pose_wave'],
           ownedBgs: ['bg_room'],
@@ -5500,6 +5571,7 @@
 
     let activeTravelId = null;
     let travelArcadeGroup = null;
+    let travelBeachGroup = null;
 
     function applyRoomTheme() {
       let wallObj, floorObj, winObj;
@@ -5507,6 +5579,13 @@
         wallObj = { id: 'wall_arcade', bg: '#2B144D', stripe: '#3B1C69', accent: '#FFD166', pattern: 'diamonds', curtain: '#E11D48', trim: '#F59E0B' };
         floorObj = { id: 'floor_arcade', c1: '#4A1D66', c2: '#391452', line: '#D97706', pattern: 'checker' };
         winObj = WINDOW_CATALOG.find(w => w.id === 'win_aurora') || WINDOW_CATALOG[0];
+      } else if (activeTravelId === 'beach') {
+        const isNight = (new Date().getHours() >= 20 || new Date().getHours() < 7);
+        wallObj = isNight
+          ? { id: 'wall_beach_night', bg: '#132A4A', stripe: '#1B3B66', accent: '#FEF08A', pattern: 'stars', curtain: '#38BDF8', trim: '#F59E0B' }
+          : { id: 'wall_beach_day', bg: '#C6EEFF', stripe: '#DCF4FF', accent: '#FFFFFF', pattern: 'clouds', curtain: '#FDE68A', trim: '#D99B4E' };
+        floorObj = { id: 'floor_beach_sand', c1: '#F8DF9D', c2: '#F1D083', line: '#E5BD6A', pattern: 'planks' };
+        winObj = WINDOW_CATALOG.find(w => w.id === (isNight ? 'win_starry' : 'win_sunny')) || WINDOW_CATALOG[0];
       } else {
         const themeIds = getRoomThemeIds();
         wallObj = WALLPAPER_CATALOG.find(w => w.id === themeIds.wall) || WALLPAPER_CATALOG[0];
@@ -10361,6 +10440,7 @@
 
       syncBuilderFurnitureVisual();
       if (typeof syncArcadeVisual === 'function') syncArcadeVisual();
+      if (typeof syncBeachVisual === 'function') syncBeachVisual();
       if (typeof syncDiningRoomVisual === 'function') syncDiningRoomVisual();
       if (typeof syncGardenVisual === 'function') syncGardenVisual();
       if (typeof syncVipMiniaturesVisual === 'function') syncVipMiniaturesVisual();
@@ -11927,7 +12007,7 @@
         otherAlerts.push(`<span class="px-1.5 py-0.5 rounded-full bg-[#2E9E45] text-white text-[9px] font-extrabold">🧺 ${readyGardenCnt}</span>`);
       }
 
-      if (activeTravelId === 'arcade') {
+      if (activeTravelId) {
         const homeBtn = document.createElement('button');
         homeBtn.id = 'btn-travel-home';
         homeBtn.type = 'button';
@@ -11983,6 +12063,7 @@
       }
 
       if (typeof renderArcadeStatusBar === 'function') renderArcadeStatusBar();
+      if (typeof renderBeachStatusBar === 'function') renderBeachStatusBar();
       if (typeof renderDiningStatusBar === 'function') renderDiningStatusBar();
       if (typeof renderGardenStatusBar === 'function') renderGardenStatusBar();
       if (typeof renderBathStatusBar === 'function') renderBathStatusBar();
@@ -12713,6 +12794,36 @@
           }
         }
       }
+
+      if (travelBeachGroup && travelBeachGroup.visible && !(typeof photoStudio !== 'undefined' && photoStudio.active)) {
+        const bHits = raycaster.intersectObjects(travelBeachGroup.children, true);
+        if (bHits.length > 0) {
+          let curObj = bHits[0].object;
+          let bAct = '';
+          let shellIdx = -1;
+          while (curObj) {
+            if (curObj.userData && typeof curObj.userData.beachShellIdx === 'number') {
+              shellIdx = curObj.userData.beachShellIdx;
+              break;
+            }
+            if (curObj.userData && curObj.userData.beachAction) {
+              bAct = curObj.userData.beachAction;
+              break;
+            }
+            curObj = curObj.parent;
+          }
+          if (shellIdx >= 0 && typeof collectBeachShell === 'function') {
+            e.preventDefault();
+            collectBeachShell(shellIdx);
+            return;
+          }
+          if (bAct && typeof handleBeach3DAction === 'function') {
+            e.preventDefault();
+            handleBeach3DAction(bAct);
+            return;
+          }
+        }
+      }
     });
 
     renderer.domElement.addEventListener('pointermove', (e) => {
@@ -12758,6 +12869,8 @@
       } else if (typeof gardenGroup !== 'undefined' && gardenGroup.visible && raycaster.intersectObjects(gardenGroup.children, true).length > 0) {
         interactive = true;
       } else if (travelArcadeGroup && travelArcadeGroup.visible && raycaster.intersectObjects(travelArcadeGroup.children, true).length > 0) {
+        interactive = true;
+      } else if (travelBeachGroup && travelBeachGroup.visible && raycaster.intersectObjects(travelBeachGroup.children, true).length > 0) {
         interactive = true;
       }
       renderer.domElement.style.cursor = interactive ? 'pointer' : 'grab';
@@ -13079,6 +13192,33 @@
             diamondPity: Math.max(0, Math.min(5, Math.floor(Number(state.gacha?.diamondPity) || 0))),
             tickets: Math.max(0, Math.floor(Number(state.gacha?.tickets) || 0))
           },
+          beach: (() => {
+            const b = (state.beach && typeof state.beach === 'object') ? state.beach : {};
+            const cleanCaught = {};
+            if (b.caughtFish && typeof b.caughtFish === 'object') {
+              Object.keys(b.caughtFish).forEach(k => {
+                const e = b.caughtFish[k];
+                if (e && Number(e.count) > 0) {
+                  cleanCaught[String(k)] = {
+                    count: Math.max(1, Math.floor(Number(e.count) || 1)),
+                    bestCm: Math.max(1, Math.round(Number(e.bestCm) || 10))
+                  };
+                }
+              });
+            }
+            return {
+              shells: Math.max(0, Math.floor(Number(b.shells) || 0)),
+              baits: {
+                berry: Math.max(0, Math.floor(Number(b.baits?.berry) || 0)),
+                star: Math.max(0, Math.floor(Number(b.baits?.star) || 0))
+              },
+              ownedDecor: Array.isArray(b.ownedDecor) ? [...new Set(b.ownedDecor.map(String))] : [],
+              activeDecor: Array.isArray(b.activeDecor) ? [...new Set(b.activeDecor.map(String))] : [],
+              caughtFish: cleanCaught,
+              totalCatches: Math.max(0, Math.floor(Number(b.totalCatches) || 0)),
+              lastShellSpawnAt: Math.max(0, Math.floor(Number(b.lastShellSpawnAt) || 0))
+            };
+          })(),
           photo: {
             ownedPoses: Array.isArray(state.photo?.ownedPoses)
               ? [...new Set(['pose_normal', 'pose_wave', ...state.photo.ownedPoses.map(String)])]
@@ -13553,6 +13693,21 @@
           diamondPity: Math.max(0, Math.min(5, Math.floor(Number(rawExtras.gacha?.diamondPity) || 0))),
           tickets: Math.max(0, Math.floor(Number(rawExtras.gacha?.tickets) || 0))
         },
+        beach: (() => {
+          const rb = (rawExtras.beach && typeof rawExtras.beach === 'object') ? rawExtras.beach : {};
+          return {
+            shells: Math.max(0, Math.floor(Number(rb.shells) || 0)),
+            baits: {
+              berry: Math.max(0, Math.floor(Number(rb.baits?.berry) || 0)),
+              star: Math.max(0, Math.floor(Number(rb.baits?.star) || 0))
+            },
+            ownedDecor: Array.isArray(rb.ownedDecor) ? [...new Set(rb.ownedDecor.map(String))] : [],
+            activeDecor: Array.isArray(rb.activeDecor) ? [...new Set(rb.activeDecor.map(String))] : [],
+            caughtFish: (rb.caughtFish && typeof rb.caughtFish === 'object') ? { ...rb.caughtFish } : {},
+            totalCatches: Math.max(0, Math.floor(Number(rb.totalCatches) || 0)),
+            lastShellSpawnAt: Math.max(0, Math.floor(Number(rb.lastShellSpawnAt) || 0))
+          };
+        })(),
         photo: {
           ownedPoses: Array.isArray(rawExtras.photo?.ownedPoses)
             ? [...new Set(['pose_normal', 'pose_wave', ...rawExtras.photo.ownedPoses.map(String)])]
@@ -13589,7 +13744,7 @@
         mood: clampStat(parsed.mood, defaults.mood),
         energy: clampStat(parsed.energy, defaults.energy),
         isNapping: Boolean(parsed.isNapping),
-        manualNight: Boolean(parsed.manualNight),
+        manualNight: (new Date().getHours() >= 20 || new Date().getHours() < 7),
         muted: Boolean(parsed.muted),
         musicMuted: Boolean(parsed.musicMuted),
         upgrades: {
@@ -14021,6 +14176,8 @@
         closeRoomPickerModal();
         if (typeof closeTravelModal === 'function') closeTravelModal();
         if (typeof closeGachaponModal === 'function') closeGachaponModal();
+        if (typeof closeFishingModal === 'function') closeFishingModal();
+        if (typeof closeBeachShopModal === 'function') closeBeachShopModal();
       }
     });
 
@@ -14038,9 +14195,13 @@
       if (iconMusic) iconMusic.textContent = state.musicMuted ? '🔇' : '🎵';
       else if (btnMusic) btnMusic.textContent = state.musicMuted ? '🔇' : '🎵';
       if (btnMusic) btnMusic.classList.toggle('opacity-60', Boolean(state.musicMuted));
-      if (iconDayNight) iconDayNight.textContent = state.manualNight ? '🌙' : '☀️';
-      else if (btnDayNight) btnDayNight.textContent = state.manualNight ? '🌙' : '☀️';
-      if (labelDayNight) labelDayNight.textContent = state.manualNight ? 'Noche' : 'Día';
+      const nowRt = new Date();
+      const hh = String(nowRt.getHours()).padStart(2, '0');
+      const mm = String(nowRt.getMinutes()).padStart(2, '0');
+      const nightNow = isRealTimeNight();
+      if (iconDayNight) iconDayNight.textContent = nightNow ? '🌙' : '☀️';
+      else if (btnDayNight) btnDayNight.textContent = nightNow ? '🌙' : '☀️';
+      if (labelDayNight) labelDayNight.textContent = `${nightNow ? 'Noche' : 'Día'} ${hh}:${mm}`;
     }
 
     function renderOutfitPreviewStrip() {
@@ -15160,11 +15321,29 @@
       saveGame();
     });
 
-    document.getElementById('btn-daynight').addEventListener('click', () => {
-      state.manualNight = !state.manualNight;
-      audio.playBell(state.manualNight ? 440 : 660, 0.28, 0.08, 0);
+    function isRealTimeNight() {
+      const h = new Date().getHours();
+      return h >= 20 || h < 7;
+    }
+
+    function syncRealTimeDayNight() {
+      const nightNow = isRealTimeNight();
+      const changed = state.manualNight !== nightNow;
+      state.manualNight = nightNow;
       updateTopIconsUI();
-      saveGame();
+      if (changed && activeTravelId === 'beach') applyRoomTheme();
+    }
+
+    syncRealTimeDayNight();
+    setInterval(syncRealTimeDayNight, 30000);
+
+    document.getElementById('btn-daynight').addEventListener('click', () => {
+      syncRealTimeDayNight();
+      const nowRt = new Date();
+      const hh = String(nowRt.getHours()).padStart(2, '0');
+      const mm = String(nowRt.getMinutes()).padStart(2, '0');
+      audio.playUiClick();
+      showToast(state.manualNight ? '🌙' : '☀️', `Horario real (${hh}:${mm})`, 'El ciclo Día/Noche se sincroniza automáticamente con tu reloj local (Día 07:00–19:59 • Noche 20:00–06:59).');
     });
 
     // === MODAL DE LOGROS RECOGIBLES ===
@@ -17998,10 +18177,9 @@
         id: 'beach',
         name: 'Playa Caramelo',
         icon: '🏖️',
-        tag: 'Próximamente',
-        desc: 'Pesca relajante, chiringuito de verano y conchas coleccionables.',
-        comingSoon: true,
-        accent: 'from-[#F0F9FF] to-[#E0F2FE] border-[#BAE6FD]'
+        tag: '¡Abierto!',
+        desc: 'Pesca en el muelle 🎣 (16 especies día/noche), conchas en la arena 🐚 y personalización exclusiva de tu playa ⛱️.',
+        accent: 'from-[#EFFBFF] to-[#FFF6D6] border-[#7DD3FC]'
       },
       {
         id: 'park',
@@ -18367,6 +18545,17 @@
         audio.playGolden();
         triggerPurinJoyHop(1.2);
         showToast('🎰', '¡Bienvenido al Centro Lúdico!', 'Toca la máquina Gachapon, K-Pop, Bingo o usa la barra inferior.');
+      } else if (destId === 'beach') {
+        activeTravelId = 'beach';
+        selectedFurniture = null;
+        draggingFurniture = null;
+        if (typeof maybeRespawnBeachShells === 'function') maybeRespawnBeachShells();
+        applyRoomTheme();
+        applyRoomLayout();
+        renderRoomSwitcherBar();
+        audio.playGolden();
+        triggerPurinJoyHop(1.2);
+        showToast('🏖️', '¡Bienvenido a Playa Caramelo!', 'Pesca en el muelle 🎣, recoge conchas 🐚 en la arena y decora tu playa.');
       }
     }
 
@@ -18773,6 +18962,977 @@
     const elBtnGacha5 = document.getElementById('btn-gacha-pull-5');
     if (elBtnGacha1) elBtnGacha1.addEventListener('click', () => performGachaPull(1));
     if (elBtnGacha5) elBtnGacha5.addEventListener('click', () => performGachaPull(5));
+
+    // === PLAYA CARAMELO 3D, PESCA PROFUNDA (🎣), CONCHAS (🐚) Y PERSONALIZACIÓN EXCLUSIVA DE PLAYA (⛱️) ===
+    const elFishingModal = document.getElementById('fishing-modal');
+    const elFishingCanvas = document.getElementById('fishing-canvas');
+    const elFishSub = document.getElementById('fish-mg-sub');
+    const elFishStatus = document.getElementById('fish-mg-status');
+    const elBtnFishAction = document.getElementById('btn-fish-action');
+    const elFishCatchCard = document.getElementById('fish-catch-card');
+    const elBeachShopModal = document.getElementById('beach-shop-modal');
+    const elBeachShopBalance = document.getElementById('beach-shop-balance');
+    const elBeachShopBody = document.getElementById('beach-shop-body');
+
+    const BEACH_DECOR_CATALOG = [
+      { id: 'beach_towel', name: 'Toalla Pastel de Rayas', icon: '🏖️', cost: 6, desc: 'Toalla crema y rosa tendida sobre la arena soleada.' },
+      { id: 'beach_umbrella', name: 'Sombrilla Tropical', icon: '⛱️', cost: 10, desc: 'Sombrilla a rayas turquesa y crema que da sombra.' },
+      { id: 'beach_sandcastle', name: 'Castillo de Arena Real', icon: '🏰', cost: 14, desc: 'Castillo con cuatro torres y banderita roja.' },
+      { id: 'beach_surfboard', name: 'Tabla de Surf Caramelo', icon: '🏄', cost: 18, desc: 'Tabla tropical clavada en la arena junto al agua.' },
+      { id: 'beach_flamingo', name: 'Flotador Flamenco Rosa', icon: '🦩', cost: 22, desc: 'Flotador gigante rosa pastel flotando cerca de la orilla.' },
+      { id: 'beach_palm_hammock', name: 'Palmera con Hamaca', icon: '🌴', cost: 28, desc: 'Dos palmeras frondosas con hamaca pastel para descansar.' },
+      { id: 'beach_lounger', name: 'Tumbona y Cóctel', icon: '🍹', cost: 32, desc: 'Tumbona playera con mesita y batido tropical.' },
+      { id: 'beach_lanterns', name: 'Guirnalda de Farolillos', icon: '🏮', cost: 38, desc: 'Postes de bambú con farolillos cálidos sobre la playa.' },
+      { id: 'beach_bonfire', name: 'Hoguera de Playa', icon: '🔥', cost: 45, desc: 'Fogata acogedora rodeada de piedrecitas (brilla genial de noche).' },
+      { id: 'beach_aquarium', name: 'Acuario Cristalino', icon: '🐠', cost: 60, desc: 'Pecera exterior luminosa con pececitos nadando en tu playa.' }
+    ];
+
+    const FISH_SPECIES_CATALOG = [
+      { id: 'fish_anchovy', name: 'Boquerón Caramelo', icon: '🐟', rarity: 'common', zone: 'shore', time: 'any', shells: 2, minCm: 10, maxCm: 18, color: '#60A5FA', speed: 0.75, stamina: 1.0 },
+      { id: 'fish_clown', name: 'Pez Payaso Dulce', icon: '🐠', rarity: 'common', zone: 'shore', time: 'any', shells: 2, minCm: 12, maxCm: 22, color: '#FB923C', speed: 0.85, stamina: 1.0 },
+      { id: 'fish_starfish', name: 'Estrella Pastel', icon: '⭐', rarity: 'common', zone: 'shore', time: 'any', shells: 3, minCm: 14, maxCm: 24, color: '#F472B6', speed: 0.65, stamina: 0.95 },
+      { id: 'fish_crab', name: 'Cangrejito Nata', icon: '🦀', rarity: 'common', zone: 'shore', time: 'day', shells: 3, minCm: 15, maxCm: 26, color: '#F87171', speed: 0.9, stamina: 1.05 },
+      { id: 'fish_jelly', name: 'Medusa Algodón', icon: '🪼', rarity: 'common', zone: 'reef', time: 'night', shells: 3, minCm: 18, maxCm: 32, color: '#C084FC', speed: 0.8, stamina: 1.05 },
+      { id: 'fish_puffer', name: 'Pez Globo Vainilla', icon: '🐡', rarity: 'rare', zone: 'reef', time: 'any', shells: 5, minCm: 20, maxCm: 36, color: '#FDE047', speed: 1.05, stamina: 1.2 },
+      { id: 'fish_seahorse', name: 'Caballito Rosa', icon: '🦄', rarity: 'rare', zone: 'reef', time: 'any', shells: 5, minCm: 14, maxCm: 25, color: '#F9A8D4', speed: 1.0, stamina: 1.15 },
+      { id: 'fish_turtle', name: 'Tortuguita Matcha', icon: '🐢', rarity: 'rare', zone: 'reef', time: 'day', shells: 6, minCm: 30, maxCm: 52, color: '#34D399', speed: 0.95, stamina: 1.3 },
+      { id: 'fish_ray', name: 'Manta Luminosa', icon: '🪽', rarity: 'rare', zone: 'deep', time: 'night', shells: 6, minCm: 55, maxCm: 95, color: '#38BDF8', speed: 1.15, stamina: 1.3 },
+      { id: 'fish_octopus', name: 'Pulpo Barista', icon: '🐙', rarity: 'rare', zone: 'reef', time: 'any', shells: 6, minCm: 35, maxCm: 65, color: '#FB7185', speed: 1.15, stamina: 1.25 },
+      { id: 'fish_koi', name: 'Pez Koi Dorado', icon: '🎏', rarity: 'epic', zone: 'reef', time: 'day', shells: 10, bonusGold: 2, minCm: 45, maxCm: 78, color: '#F59E0B', speed: 1.28, stamina: 1.45 },
+      { id: 'fish_narwhal', name: 'Narval Helado', icon: '🐳', rarity: 'epic', zone: 'deep', time: 'any', shells: 11, bonusGold: 2, minCm: 90, maxCm: 150, color: '#7DD3FC', speed: 1.32, stamina: 1.55 },
+      { id: 'fish_lantern', name: 'Pez Linterna Estelar', icon: '✨', rarity: 'epic', zone: 'deep', time: 'night', shells: 12, bonusGold: 3, minCm: 32, maxCm: 58, color: '#FACC15', speed: 1.35, stamina: 1.5 },
+      { id: 'fish_pudding_gold', name: 'Pez Pudin Dorado', icon: '🍮', rarity: 'legendary', zone: 'deep', time: 'day', shells: 18, bonusGold: 5, bonusTickets: 2, minCm: 60, maxCm: 110, color: '#FBBF24', speed: 1.45, stamina: 1.75 },
+      { id: 'fish_dolphin_star', name: 'Delfín Galáctico', icon: '🐬', rarity: 'legendary', zone: 'deep', time: 'night', shells: 20, bonusGold: 5, bonusDiamond: 1, minCm: 130, maxCm: 210, color: '#818CF8', speed: 1.52, stamina: 1.85 },
+      { id: 'fish_whale_cloud', name: 'Ballena Nube Celestial', icon: '🐋', rarity: 'legendary', zone: 'deep', time: 'any', shells: 24, bonusGold: 6, bonusDiamond: 1, minCm: 220, maxCm: 360, color: '#BAE6FD', speed: 1.48, stamina: 1.95 }
+    ];
+
+    const BEACH_SHELL_SPOTS = [
+      { x: -1.65, z: 1.35 },
+      { x: 1.45, z: 1.55 },
+      { x: -0.55, z: 1.95 },
+      { x: 2.35, z: 0.45 }
+    ];
+    let beachShellActive = [true, true, true, true];
+    let activeBeachShopTab = 'decor';
+    const beachDecorMeshes = {};
+    const beachShellMeshes = [];
+
+    function ensureBeachDefaults() {
+      if (!state.beach || typeof state.beach !== 'object') {
+        state.beach = { shells: 0, baits: { berry: 0, star: 0 }, ownedDecor: [], activeDecor: [], caughtFish: {}, totalCatches: 0, lastShellSpawnAt: 0 };
+      }
+      state.beach.shells = Math.max(0, Math.floor(Number(state.beach.shells) || 0));
+      if (!state.beach.baits || typeof state.beach.baits !== 'object') state.beach.baits = { berry: 0, star: 0 };
+      state.beach.baits.berry = Math.max(0, Math.floor(Number(state.beach.baits.berry) || 0));
+      state.beach.baits.star = Math.max(0, Math.floor(Number(state.beach.baits.star) || 0));
+      if (!Array.isArray(state.beach.ownedDecor)) state.beach.ownedDecor = [];
+      if (!Array.isArray(state.beach.activeDecor)) state.beach.activeDecor = [];
+      if (!state.beach.caughtFish || typeof state.beach.caughtFish !== 'object') state.beach.caughtFish = {};
+      state.beach.totalCatches = Math.max(0, Math.floor(Number(state.beach.totalCatches) || 0));
+    }
+
+    function maybeRespawnBeachShells() {
+      ensureBeachDefaults();
+      const now = Date.now();
+      if (!state.beach.lastShellSpawnAt || now - state.beach.lastShellSpawnAt >= 3 * 60 * 1000) {
+        beachShellActive = [true, true, true, true];
+        state.beach.lastShellSpawnAt = now;
+      }
+    }
+
+    // === ESCENA 3D DE PLAYA CARAMELO ===
+    travelBeachGroup = new THREE.Group();
+    travelBeachGroup.visible = false;
+    scene.add(travelBeachGroup);
+
+    function buildBeach3DScene() {
+      const m = (col, r = 0.65, met = 0.05, em = null, ei = 0) => {
+        const o = { color: col, roughness: r, metalness: met };
+        if (em) { o.emissive = em; o.emissiveIntensity = ei; }
+        return new THREE.MeshStandardMaterial(o);
+      };
+      const addP = (parent, geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => {
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(x, y, z);
+        mesh.rotation.set(rx, ry, rz);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+      };
+
+      const woodM = m('#B87B4B', 0.8);
+      const darkWoodM = m('#7D4B28', 0.85);
+      const creamM = m('#FFF8EB', 0.7);
+
+      // Mar turquesa al fondo + espuma ondulante
+      addP(travelBeachGroup, new THREE.BoxGeometry(11.5, 0.10, 3.8), m('#38BDF8', 0.22, 0.12, '#0284C7', 0.16), 0, 0.02, -3.95);
+      for (let i = 0; i < 6; i++) {
+        const foam = addP(travelBeachGroup, new THREE.CylinderGeometry(0.45, 0.50, 0.04, 16), m('#F0FAFF', 0.85), -3.2 + i * 1.28, 0.045, -2.25);
+        foam.scale.set(1.6, 1, 0.55);
+        foam.name = 'beachWaveFoam';
+        foam.userData.wavePhase = i * 0.9;
+      }
+
+      // 1) MUELLE DE PESCA 3D (izquierda-fondo)
+      const pierG = new THREE.Group();
+      pierG.position.set(-2.05, 0, -2.35);
+      pierG.userData.beachAction = 'fishing';
+      addP(pierG, new THREE.BoxGeometry(1.55, 0.12, 2.35), woodM, 0, 0.36, 0);
+      [[-0.65, -0.95], [0.65, -0.95], [-0.65, 0.85], [0.65, 0.85]].forEach(([px, pz]) => {
+        addP(pierG, new THREE.CylinderGeometry(0.08, 0.09, 0.72, 10), darkWoodM, px, 0.36, pz);
+      });
+      addP(pierG, new THREE.CylinderGeometry(0.02, 0.03, 1.35, 8), m('#D97706', 0.5), 0.48, 0.92, -0.55, -0.45, 0, -0.15);
+      const buoy = addP(pierG, new THREE.SphereGeometry(0.11, 14, 12), m('#FF5A5F', 0.3), 0.65, 0.24, -1.35);
+      buoy.name = 'beachBuoy';
+      const pierHit = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.4, 2.7), new THREE.MeshBasicMaterial({ visible: false }));
+      pierHit.position.set(0, 0.7, 0);
+      pierG.add(pierHit);
+      travelBeachGroup.add(pierG);
+
+      // 2) CHIRINGUITO DE PLAYA 3D (derecha-fondo)
+      const hutG = new THREE.Group();
+      hutG.position.set(2.25, 0, -1.65);
+      hutG.rotation.y = -0.35;
+      hutG.userData.beachAction = 'shop';
+      addP(hutG, new THREE.BoxGeometry(1.55, 0.82, 0.92), woodM, 0, 0.41, 0);
+      addP(hutG, new THREE.BoxGeometry(1.68, 0.10, 1.04), creamM, 0, 0.85, 0);
+      [[-0.68, -0.38], [0.68, -0.38], [-0.68, 0.38], [0.68, 0.38]].forEach(([px, pz]) => {
+        addP(hutG, new THREE.CylinderGeometry(0.055, 0.06, 1.25, 10), darkWoodM, px, 1.42, pz);
+      });
+      addP(hutG, new THREE.ConeGeometry(1.38, 0.68, 8), m('#F5C869', 0.88), 0, 2.25, 0, 0, Math.PI / 8, 0);
+      addP(hutG, new THREE.CylinderGeometry(0.06, 0.05, 0.16, 10), m('#FF7EB6', 0.35), -0.30, 0.98, 0.18);
+      addP(hutG, new THREE.CylinderGeometry(0.06, 0.05, 0.16, 10), m('#6EE7B7', 0.35), 0.25, 0.98, 0.18);
+      const hutHit = new THREE.Mesh(new THREE.BoxGeometry(1.9, 2.6, 1.4), new THREE.MeshBasicMaterial({ visible: false }));
+      hutHit.position.set(0, 1.3, 0);
+      hutG.add(hutHit);
+      travelBeachGroup.add(hutG);
+
+      // 3) 4 CONCHAS / ESTRELLAS DE MAR RECOGIBLES EN LA ARENA
+      const shellCols = ['#FFC2D9', '#FEF08A', '#BAE6FD', '#FDBA74'];
+      BEACH_SHELL_SPOTS.forEach((sp, idx) => {
+        const sg = new THREE.Group();
+        sg.position.set(sp.x, 0, sp.z);
+        sg.userData.beachShellIdx = idx;
+        const sh = addP(sg, new THREE.SphereGeometry(0.16, 14, 10), m(shellCols[idx], 0.35, 0.15, shellCols[idx], 0.22), 0, 0.14, 0);
+        sh.scale.set(1.25, 0.55, 1.1);
+        sh.name = 'beachShellSpark';
+        sh.userData.shellPhase = idx * 1.4;
+        const hit = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = 0.2;
+        sg.add(hit);
+        beachShellMeshes.push(sg);
+        travelBeachGroup.add(sg);
+      });
+
+      // 4) LOS 10 ADORNOS 3D EXCLUSIVOS PARA PERSONALIZAR LA PLAYA
+      const regDecor = (id, x, z, ry, buildFn) => {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.rotation.y = ry;
+        buildFn(g);
+        g.visible = false;
+        beachDecorMeshes[id] = g;
+        travelBeachGroup.add(g);
+      };
+
+      regDecor('beach_towel', -0.95, 0.55, 0.22, g => {
+        addP(g, new THREE.BoxGeometry(1.05, 0.03, 1.65), m('#FFF5F8', 0.9), 0, 0.02, 0);
+        [-0.52, 0, 0.52].forEach(z => addP(g, new THREE.BoxGeometry(1.06, 0.035, 0.24), m('#FF8FB8', 0.88), 0, 0.022, z));
+      });
+      regDecor('beach_umbrella', -1.55, 0.18, 0.15, g => {
+        addP(g, new THREE.CylinderGeometry(0.04, 0.04, 2.05, 10), creamM, 0, 1.02, 0, 0, 0, -0.08);
+        addP(g, new THREE.ConeGeometry(1.18, 0.42, 12), m('#38BDF8', 0.65), 0.08, 2.02, 0, 0, 0, -0.08);
+        addP(g, new THREE.SphereGeometry(0.08, 10, 10), m('#FDE047', 0.35), 0.10, 2.24, 0);
+      });
+      regDecor('beach_sandcastle', 1.25, 0.55, -0.25, g => {
+        const sand = m('#ECC576', 0.92);
+        addP(g, new THREE.BoxGeometry(0.76, 0.36, 0.76), sand, 0, 0.18, 0);
+        [[-0.35, -0.35], [0.35, -0.35], [-0.35, 0.35], [0.35, 0.35]].forEach(([cx, cz]) => {
+          addP(g, new THREE.CylinderGeometry(0.14, 0.16, 0.55, 12), sand, cx, 0.27, cz);
+          addP(g, new THREE.ConeGeometry(0.15, 0.22, 12), m('#E0B25A', 0.85), cx, 0.65, cz);
+        });
+        addP(g, new THREE.CylinderGeometry(0.015, 0.015, 0.42, 8), creamM, 0, 0.56, 0);
+        addP(g, new THREE.BoxGeometry(0.22, 0.12, 0.02), m('#EF4444', 0.5), 0.11, 0.70, 0);
+      });
+      regDecor('beach_surfboard', 0.75, -1.65, -0.18, g => {
+        const board = addP(g, new THREE.CylinderGeometry(0.24, 0.24, 1.55, 16), m('#FDE047', 0.35), 0, 0.75, 0, 0.15, 0, 0.14);
+        board.scale.set(1.0, 1.0, 0.22);
+        const stripe = addP(g, new THREE.BoxGeometry(0.12, 1.48, 0.12), m('#FF5A8A', 0.4), 0, 0.75, 0, 0.15, 0, 0.14);
+        stripe.scale.set(1, 1, 1.02);
+      });
+      regDecor('beach_flamingo', -0.45, -2.55, 0.4, g => {
+        const pink = m('#FF7EB6', 0.35);
+        addP(g, new THREE.TorusGeometry(0.38, 0.14, 12, 24), pink, 0, 0.18, 0, Math.PI / 2, 0, 0);
+        addP(g, new THREE.CylinderGeometry(0.06, 0.08, 0.52, 12), pink, 0.34, 0.42, 0, 0, 0, -0.2);
+        addP(g, new THREE.SphereGeometry(0.12, 12, 10), pink, 0.40, 0.70, 0);
+        addP(g, new THREE.ConeGeometry(0.06, 0.16, 10), m('#1F2937', 0.4), 0.50, 0.67, 0, 0, 0, -1.4);
+      });
+      regDecor('beach_palm_hammock', -2.75, 0.55, 0.65, g => {
+        [-0.95, 0.95].forEach(px => {
+          addP(g, new THREE.CylinderGeometry(0.11, 0.15, 2.2, 12), darkWoodM, px, 1.1, 0, 0, 0, px < 0 ? 0.12 : -0.12);
+          for (let i = 0; i < 5; i++) {
+            const a = (i / 5) * Math.PI * 2;
+            const leaf = addP(g, new THREE.SphereGeometry(0.34, 10, 8), m('#34D399', 0.7), px + Math.cos(a) * 0.45, 2.25, Math.sin(a) * 0.45);
+            leaf.scale.set(1.6, 0.25, 0.6);
+            leaf.rotation.y = -a;
+          }
+        });
+        const ham = addP(g, new THREE.CylinderGeometry(0.36, 0.36, 1.55, 16, 1, true, 0, Math.PI), m('#FFE4EC', 0.85), 0, 0.88, 0, 0, 0, Math.PI / 2);
+        ham.material.side = THREE.DoubleSide;
+      });
+      regDecor('beach_lounger', 2.45, 0.95, -0.75, g => {
+        addP(g, new THREE.BoxGeometry(0.76, 0.16, 1.42), creamM, 0, 0.28, 0);
+        addP(g, new THREE.BoxGeometry(0.76, 0.52, 0.14), m('#7DD3FC', 0.75), 0, 0.56, -0.58, -0.42, 0, 0);
+        addP(g, new THREE.CylinderGeometry(0.24, 0.24, 0.06, 16), woodM, -0.68, 0.44, 0.15);
+        addP(g, new THREE.CylinderGeometry(0.05, 0.05, 0.42, 10), darkWoodM, -0.68, 0.21, 0.15);
+        addP(g, new THREE.CylinderGeometry(0.07, 0.05, 0.18, 12), m('#FB923C', 0.35), -0.68, 0.56, 0.15);
+      });
+      regDecor('beach_lanterns', 0, -1.85, 0, g => {
+        [-1.3, 1.3].forEach(px => addP(g, new THREE.CylinderGeometry(0.05, 0.06, 2.1, 10), darkWoodM, px, 1.05, 0));
+        for (let i = 0; i < 5; i++) {
+          const lx = -1.0 + i * 0.5;
+          const ly = 1.95 - Math.cos(((i - 2) / 2) * 1.1) * 0.22;
+          addP(g, new THREE.SphereGeometry(0.11, 12, 10), m('#FEF08A', 0.2, 0.1, '#F59E0B', 0.9), lx, ly, 0);
+        }
+      });
+      regDecor('beach_bonfire', 0.2, 1.55, 0, g => {
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          addP(g, new THREE.SphereGeometry(0.11, 10, 8), m('#94A3B8', 0.85), Math.cos(a) * 0.42, 0.08, Math.sin(a) * 0.42);
+        }
+        addP(g, new THREE.CylinderGeometry(0.06, 0.06, 0.55, 8), darkWoodM, 0, 0.10, 0, 0, 0.4, Math.PI / 2);
+        addP(g, new THREE.CylinderGeometry(0.06, 0.06, 0.55, 8), darkWoodM, 0, 0.12, 0, 0, -0.8, Math.PI / 2);
+        const flame = addP(g, new THREE.ConeGeometry(0.22, 0.56, 10), m('#FF8C2B', 0.2, 0, '#FF5500', 1.0), 0, 0.36, 0);
+        flame.name = 'beachFireFlame';
+      });
+      regDecor('beach_aquarium', -2.45, -0.75, 0.48, g => {
+        addP(g, new THREE.BoxGeometry(1.08, 0.56, 0.58), creamM, 0, 0.28, 0);
+        const tank = new THREE.Mesh(
+          new THREE.BoxGeometry(1.02, 0.74, 0.52),
+          new THREE.MeshStandardMaterial({ color: '#7DD3FC', transparent: true, opacity: 0.45, roughness: 0.1, emissive: '#0284C7', emissiveIntensity: 0.25 })
+        );
+        tank.position.set(0, 0.92, 0);
+        g.add(tank);
+        ['#FB923C', '#FDE047', '#F472B6'].forEach((fc, fi) => {
+          const f = addP(g, new THREE.SphereGeometry(0.065, 10, 8), m(fc, 0.3, 0.1, fc, 0.35), 0, 0.78 + fi * 0.14, 0);
+          f.scale.set(1.5, 0.8, 0.7);
+          f.name = 'beachAqFish';
+          f.userData.fishPhase = fi * 2.1;
+        });
+      });
+    }
+    buildBeach3DScene();
+
+    function syncBeachVisual() {
+      if (!travelBeachGroup) return;
+      ensureBeachDefaults();
+      const inBeach = activeTravelId === 'beach';
+      travelBeachGroup.visible = inBeach;
+      if (!inBeach) return;
+
+      beachShellMeshes.forEach((sg, idx) => {
+        sg.visible = Boolean(beachShellActive[idx]);
+      });
+      Object.keys(beachDecorMeshes).forEach(id => {
+        beachDecorMeshes[id].visible = state.beach.activeDecor.includes(id);
+      });
+      travelBeachGroup.updateMatrixWorld(true);
+    }
+
+    function collectBeachShell(idx) {
+      if (!beachShellActive[idx]) return;
+      ensureBeachDefaults();
+      beachShellActive[idx] = false;
+      const gain = 1 + Math.floor(Math.random() * 3);
+      state.beach.shells += gain;
+      audio.playPop(720, 1080, 0.06, 0.08);
+      triggerPurinJoyHop(0.75);
+      showToast('🐚', `+${gain} Concha${gain > 1 ? 's' : ''} Marina${gain > 1 ? 's' : ''}`, `Tienes ${state.beach.shells} 🐚 para decorar tu playa o comprar cebos.`);
+      syncBeachVisual();
+      renderBeachStatusBar();
+      saveGame();
+    }
+
+    function handleBeach3DAction(act) {
+      if (act === 'fishing') openFishingModal();
+      else if (act === 'shop') openBeachShopModal('decor');
+    }
+
+    function renderBeachStatusBar() {
+      const barEl = document.getElementById('beach-status-bar');
+      if (!barEl) return;
+      ensureBeachDefaults();
+      const inBeach = activeTravelId === 'beach' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
+      barEl.classList.toggle('hidden', !inBeach);
+      if (!inBeach) return;
+      const shellsLeft = beachShellActive.filter(Boolean).length;
+      const caughtCnt = Object.keys(state.beach.caughtFish || {}).length;
+      const key = `${state.beach.shells}_${shellsLeft}_${caughtCnt}`;
+      if (barEl.dataset.lastKey === key) return;
+      barEl.dataset.lastKey = key;
+      barEl.innerHTML = `
+        <button type="button" id="btn-bar-fish" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#38BDF8] to-[#0284C7] text-white shadow-sm active:scale-95">🎣 Pescar</button>
+        <button type="button" id="btn-bar-beach-decor" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#5C3419] active:scale-95">⛱️ Mi Playa</button>
+        <button type="button" id="btn-bar-beach-dex" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#E0F2FE] hover:bg-[#BAE6FD] border border-[#7DD3FC] text-[#0C4A6E] active:scale-95">📖 ${caughtCnt}/${FISH_SPECIES_CATALOG.length}</button>
+        <span class="px-2 py-0.5 rounded-full bg-white/90 border border-[#BAE6FD] text-[11px] font-extrabold text-[#0369A1]">🐚 ${state.beach.shells}${shellsLeft > 0 ? ` • ✨${shellsLeft}` : ''}</span>
+      `;
+      document.getElementById('btn-bar-fish').addEventListener('click', () => openFishingModal());
+      document.getElementById('btn-bar-beach-decor').addEventListener('click', () => openBeachShopModal('decor'));
+      document.getElementById('btn-bar-beach-dex').addEventListener('click', () => openBeachShopModal('fishdex'));
+    }
+
+    // === CHIRINGUITO, PERSONALIZACIÓN DE PLAYA Y ACUARIO ===
+    function closeBeachShopModal() {
+      if (elBeachShopModal) elBeachShopModal.classList.add('hidden');
+    }
+
+    function openBeachShopModal(tab = 'decor') {
+      ensureBeachDefaults();
+      activeBeachShopTab = tab;
+      audio.init();
+      audio.playUiClick();
+      renderBeachShopModal();
+      if (elBeachShopModal) elBeachShopModal.classList.remove('hidden');
+    }
+
+    function renderBeachShopModal() {
+      ensureBeachDefaults();
+      const caughtCnt = Object.keys(state.beach.caughtFish || {}).length;
+      if (elBeachShopBalance) {
+        elBeachShopBalance.textContent = `🐚 ${state.beach.shells} conchas • 🐠 ${caughtCnt}/${FISH_SPECIES_CATALOG.length} especies`;
+      }
+      if (elBeachShopModal) {
+        elBeachShopModal.querySelectorAll('.beach-tab-btn').forEach(btn => {
+          const active = btn.dataset.beachTab === activeBeachShopTab;
+          btn.className = 'beach-tab-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition ' + (
+            active ? 'bg-[#0284C7] border-[#0284C7] text-white shadow-sm' : 'bg-white border-[#BAE6FD] text-[#0C4A6E]'
+          );
+        });
+      }
+      if (!elBeachShopBody) return;
+
+      if (activeBeachShopTab === 'decor') {
+        elBeachShopBody.innerHTML = `
+          <div class="text-[11px] font-bold text-[#0369A1] bg-[#E0F2FE]/70 rounded-2xl px-3 py-2">⛱️ Decora exclusivamente tu <b>Playa Caramelo 3D</b> con las conchas 🐚 que recojas en la arena o pescando.</div>
+          ${BEACH_DECOR_CATALOG.map(d => {
+            const owned = state.beach.ownedDecor.includes(d.id);
+            const active = state.beach.activeDecor.includes(d.id);
+            const canBuy = state.debugInfinite || state.beach.shells >= d.cost;
+            return `
+              <div class="rounded-2xl p-2.5 border-2 flex items-center gap-2.5 ${owned ? 'bg-white border-[#7DD3FC]' : 'bg-white/80 border-[#E2E8F0]'}">
+                <div class="w-10 h-10 rounded-xl bg-[#F0F9FF] flex items-center justify-center text-xl shrink-0">${d.icon}</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-display font-bold text-xs text-[#0C4A6E] truncate">${d.name}</div>
+                  <div class="text-[10px] font-bold text-[#64748B] leading-snug">${d.desc}</div>
+                </div>
+                ${owned
+                  ? `<button type="button" data-beach-toggle="${d.id}" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] shrink-0 ${active ? 'bg-[#0284C7] text-white' : 'bg-[#E0F2FE] text-[#0C4A6E]'}">${active ? 'Colocado ✓' : 'Colocar'}</button>`
+                  : `<button type="button" data-beach-buy="${d.id}" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] shrink-0 ${canBuy ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">${d.cost} 🐚</button>`
+                }
+              </div>
+            `;
+          }).join('')}
+        `;
+        elBeachShopBody.querySelectorAll('button[data-beach-buy]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const d = BEACH_DECOR_CATALOG.find(x => x.id === btn.dataset.beachBuy);
+            if (!d || state.beach.ownedDecor.includes(d.id)) return;
+            if (!state.debugInfinite && state.beach.shells < d.cost) {
+              audio.playError();
+              return;
+            }
+            if (!state.debugInfinite) state.beach.shells -= d.cost;
+            state.beach.ownedDecor.push(d.id);
+            if (!state.beach.activeDecor.includes(d.id)) state.beach.activeDecor.push(d.id);
+            audio.playBuy();
+            syncBeachVisual();
+            renderBeachStatusBar();
+            renderBeachShopModal();
+            saveGame();
+            showToast(d.icon, `¡${d.name} colocado!`, 'Ya luce en tu Playa Caramelo 3D.');
+          });
+        });
+        elBeachShopBody.querySelectorAll('button[data-beach-toggle]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.beachToggle;
+            if (!state.beach.ownedDecor.includes(id)) return;
+            if (state.beach.activeDecor.includes(id)) {
+              state.beach.activeDecor = state.beach.activeDecor.filter(x => x !== id);
+            } else {
+              state.beach.activeDecor.push(id);
+            }
+            audio.playUiClick();
+            syncBeachVisual();
+            renderBeachShopModal();
+            saveGame();
+          });
+        });
+      } else if (activeBeachShopTab === 'baits') {
+        const canBerry = state.debugInfinite || state.beach.shells >= 4;
+        const canStar = state.debugInfinite || state.beach.shells >= 10;
+        elBeachShopBody.innerHTML = `
+          <div class="rounded-2xl p-3 border-2 border-[#FBCFE8] bg-white flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#FFF1F2] flex items-center justify-center text-2xl shrink-0">🍓</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold text-xs text-[#831843]">Cebo de Fresa (×3) • Tienes ${state.beach.baits.berry}</div>
+              <div class="text-[10px] font-bold text-[#9D174D]">Atrae peces Raros y Épicos en Arrecife y Alta Mar.</div>
+            </div>
+            <button type="button" id="btn-buy-bait-berry" class="px-3 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${canBerry ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">4 🐚</button>
+          </div>
+          <div class="rounded-2xl p-3 border-2 border-[#FDE047] bg-[#FFFBEB] flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#FEF9C3] flex items-center justify-center text-2xl shrink-0">⭐</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold text-xs text-[#92400E]">Cebo Estelar (×2) • Tienes ${state.beach.baits.star}</div>
+              <div class="text-[10px] font-bold text-[#B45309]">Gran probabilidad de Legendarios (Pez Pudin, Delfín, Ballena).</div>
+            </div>
+            <button type="button" id="btn-buy-bait-star" class="px-3 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${canStar ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">10 🐚</button>
+          </div>
+        `;
+        const b1 = document.getElementById('btn-buy-bait-berry');
+        if (b1 && canBerry) b1.addEventListener('click', () => {
+          if (!state.debugInfinite) state.beach.shells -= 4;
+          state.beach.baits.berry += 3;
+          audio.playBuy();
+          renderBeachStatusBar();
+          renderBeachShopModal();
+          saveGame();
+        });
+        const b2 = document.getElementById('btn-buy-bait-star');
+        if (b2 && canStar) b2.addEventListener('click', () => {
+          if (!state.debugInfinite) state.beach.shells -= 10;
+          state.beach.baits.star += 2;
+          audio.playBuy();
+          renderBeachStatusBar();
+          renderBeachShopModal();
+          saveGame();
+        });
+      } else {
+        const zoneLbl = { shore: 'Orilla', reef: 'Arrecife', deep: 'Alta Mar' };
+        const timeLbl = { any: '☀️/🌙 Todo el día', day: '☀️ Solo Día', night: '🌙 Solo Noche' };
+        elBeachShopBody.innerHTML = FISH_SPECIES_CATALOG.map(f => {
+          const rec = state.beach.caughtFish[f.id];
+          const rm = GACHA_RARITY_META[f.rarity];
+          return `
+            <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${rec ? rm.bg : 'bg-white/75 border-dashed border-[#BAE6FD]'}">
+              <div class="w-10 h-10 rounded-xl bg-white/90 flex items-center justify-center text-xl shrink-0">${rec ? f.icon : '❓'}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-display font-bold text-xs text-[#0C4A6E]">${rec ? f.name : 'Especie desconocida'}</span>
+                  <span class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold ${rm.pill}">${rm.label}</span>
+                </div>
+                <div class="text-[10px] font-bold text-[#0369A1]">${zoneLbl[f.zone]} • ${timeLbl[f.time]}</div>
+              </div>
+              <div class="text-right shrink-0">
+                ${rec ? `<div class="text-[10px] font-extrabold text-[#0C4A6E]">🏆 ${rec.bestCm} cm</div><div class="text-[9px] font-bold text-[#64748B]">×${rec.count}</div>` : '<span class="text-xs text-[#94A3B8]">🔒</span>'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // === MINIJUEGO DE PESCA PROFUNDA HiDPI (LANCE → PICADA → COMBATE CON SALTO DORADO) ===
+    const FISH_W = 420;
+    const FISH_H = 290;
+    const fishMg = {
+      active: false,
+      phase: 'ready',
+      rafId: 0,
+      lastTs: 0,
+      bait: 'bread',
+      charge: 0,
+      chargeDir: 1,
+      zone: 'shore',
+      bobberX: 210,
+      bobberY: 165,
+      waitTimer: 0,
+      biteWindow: 0,
+      reeling: false,
+      fish: null,
+      fishX: 210,
+      fishY: 205,
+      fishMood: 'calm',
+      moodTimer: 1.5,
+      jumpTapReady: false,
+      progress: 0,
+      tension: 0,
+      ripples: [],
+      fx: []
+    };
+
+    function syncFishingCanvasDpr() {
+      if (!elFishingCanvas) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const tw = Math.round(FISH_W * dpr), th = Math.round(FISH_H * dpr);
+      if (elFishingCanvas.width !== tw || elFishingCanvas.height !== th) {
+        elFishingCanvas.width = tw;
+        elFishingCanvas.height = th;
+      }
+    }
+
+    function updateFishBaitUI() {
+      ensureBeachDefaults();
+      if (fishMg.bait === 'berry' && state.beach.baits.berry <= 0 && !state.debugInfinite) fishMg.bait = 'bread';
+      if (fishMg.bait === 'star' && state.beach.baits.star <= 0 && !state.debugInfinite) fishMg.bait = 'bread';
+      if (!elFishingModal) return;
+      const labels = {
+        bread: '🍞 Pan (∞)',
+        berry: `🍓 Fresa (${state.debugInfinite ? '∞' : state.beach.baits.berry})`,
+        star: `⭐ Estelar (${state.debugInfinite ? '∞' : state.beach.baits.star})`
+      };
+      elFishingModal.querySelectorAll('.fish-bait-btn').forEach(btn => {
+        const b = btn.dataset.fishBait;
+        btn.textContent = labels[b];
+        const active = fishMg.bait === b;
+        btn.className = 'fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition ' + (
+          active ? 'bg-[#0284C7] border-[#0284C7] text-white shadow-sm' : 'bg-white border-[#BAE6FD] text-[#0C4A6E]'
+        );
+      });
+    }
+
+    function pickFishForCast(zone, bait) {
+      const night = isRealTimeNight();
+      const timeOk = f => f.time === 'any' || (night ? f.time === 'night' : f.time === 'day');
+      let rates = { common: 0.56, rare: 0.30, epic: 0.11, legendary: 0.03 };
+      if (zone === 'reef') rates = { common: 0.36, rare: 0.38, epic: 0.19, legendary: 0.07 };
+      if (zone === 'deep') rates = { common: 0.18, rare: 0.36, epic: 0.28, legendary: 0.18 };
+      if (bait === 'berry') { rates.common *= 0.45; rates.rare *= 1.2; rates.epic *= 1.4; rates.legendary *= 1.4; }
+      if (bait === 'star') { rates.common *= 0.12; rates.rare *= 0.9; rates.epic *= 1.5; rates.legendary *= 2.4; }
+      const sum = rates.common + rates.rare + rates.epic + rates.legendary;
+      let r = Math.random() * sum;
+      let rarity = 'common';
+      if (r < rates.legendary) rarity = 'legendary';
+      else if (r < rates.legendary + rates.epic) rarity = 'epic';
+      else if (r < rates.legendary + rates.epic + rates.rare) rarity = 'rare';
+
+      let pool = FISH_SPECIES_CATALOG.filter(f => f.rarity === rarity && timeOk(f) && (f.zone === zone || zone === 'deep'));
+      if (!pool.length) pool = FISH_SPECIES_CATALOG.filter(f => f.rarity === rarity && timeOk(f));
+      if (!pool.length) pool = FISH_SPECIES_CATALOG.filter(timeOk);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function resetFishingRound() {
+      fishMg.phase = 'ready';
+      fishMg.charge = 0;
+      fishMg.chargeDir = 1;
+      fishMg.reeling = false;
+      fishMg.fish = null;
+      fishMg.progress = 0;
+      fishMg.tension = 0;
+      fishMg.jumpTapReady = false;
+      fishMg.ripples = [];
+      updateFishBaitUI();
+      if (elFishSub) elFishSub.textContent = `${isRealTimeNight() ? '🌙 Marea Nocturna' : '☀️ Marea Diurna'} • Elige cebo y lanza`;
+      if (elFishStatus) elFishStatus.textContent = 'Mantén pulsado para cargar la distancia del lance (Orilla / Arrecife / Alta Mar)';
+      if (elBtnFishAction) elBtnFishAction.textContent = '🎣 Mantener para lanzar';
+    }
+
+    function openFishingModal() {
+      ensureBeachDefaults();
+      audio.init();
+      audio.playUiClick();
+      syncFishingCanvasDpr();
+      fishMg.active = true;
+      fishMg.lastTs = 0;
+      fishMg.fx = [];
+      if (elFishCatchCard) elFishCatchCard.classList.add('hidden');
+      resetFishingRound();
+      if (elFishingModal) elFishingModal.classList.remove('hidden');
+      fishMg.rafId = requestAnimationFrame(fishingTick);
+    }
+
+    function closeFishingModal() {
+      if (fishMg.rafId) cancelAnimationFrame(fishMg.rafId);
+      fishMg.rafId = 0;
+      fishMg.active = false;
+      fishMg.reeling = false;
+      if (elFishingModal) elFishingModal.classList.add('hidden');
+    }
+
+    function completeFishCatch() {
+      ensureBeachDefaults();
+      const f = fishMg.fish;
+      const cm = Math.round(f.minCm + Math.random() * (f.maxCm - f.minCm));
+      const prev = state.beach.caughtFish[f.id];
+      const isNew = !prev;
+      const isRecord = !prev || cm > prev.bestCm;
+      state.beach.caughtFish[f.id] = { count: (prev ? prev.count : 0) + 1, bestCm: isRecord ? cm : prev.bestCm };
+      state.beach.totalCatches += 1;
+      state.beach.shells += f.shells;
+
+      const bonuses = [`+${f.shells} 🐚`];
+      if (f.bonusGold) {
+        state.goldenCurrency = (state.goldenCurrency || 0) + f.bonusGold;
+        state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + f.bonusGold;
+        bonuses.push(`+${f.bonusGold} 🌟`);
+      }
+      if (f.bonusTickets) {
+        ensureGachaDefaults();
+        state.gacha.tickets += f.bonusTickets;
+        bonuses.push(`+${f.bonusTickets} 🎟️`);
+      }
+      if (f.bonusDiamond) {
+        state.diamondCurrency = (state.diamondCurrency || 0) + f.bonusDiamond;
+        state.totalDiamondCurrencyEarned = (state.totalDiamondCurrencyEarned || 0) + f.bonusDiamond;
+        bonuses.push(`+${f.bonusDiamond} 💎`);
+      }
+
+      if (f.rarity === 'legendary') audio.playRankUp();
+      else if (f.rarity === 'epic') audio.playGolden();
+      else audio.playBuy();
+
+      const rm = GACHA_RARITY_META[f.rarity];
+      if (elFishCatchCard) {
+        elFishCatchCard.classList.remove('hidden');
+        elFishCatchCard.innerHTML = `
+          <div class="w-11 h-11 rounded-2xl bg-[#F0F9FF] flex items-center justify-center text-2xl shrink-0">${f.icon}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-display font-extrabold text-xs text-[#0C4A6E]">¡${f.name}! (${cm} cm)</span>
+              <span class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold ${rm.pill}">${rm.label}</span>
+              ${isNew ? '<span class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold bg-[#FF5A8A] text-white">¡NUEVO!</span>' : ''}
+            </div>
+            <div class="text-[11px] font-extrabold text-[#0284C7] mt-0.5">${bonuses.join(' • ')}</div>
+          </div>
+        `;
+      }
+      renderBeachStatusBar();
+      updateHUD();
+      saveGame();
+      resetFishingRound();
+    }
+
+    function failFishCatch(reason) {
+      audio.playError();
+      if (elFishStatus) elFishStatus.textContent = reason;
+      setTimeout(() => { if (fishMg.active && fishMg.phase === 'ready') resetFishingRound(); }, 1100);
+      fishMg.phase = 'ready';
+      fishMg.reeling = false;
+      if (elBtnFishAction) elBtnFishAction.textContent = '🎣 Mantener para lanzar';
+    }
+
+    function handleFishActionDown() {
+      if (!fishMg.active) return;
+      audio.init();
+      if (fishMg.phase === 'ready') {
+        fishMg.phase = 'charging';
+        fishMg.charge = 0.05;
+        fishMg.chargeDir = 1;
+        if (elFishStatus) elFishStatus.textContent = '¡Suelta en Orilla, Arrecife o Alta Mar!';
+        if (elBtnFishAction) elBtnFishAction.textContent = '🎯 Suelta para lanzar';
+      } else if (fishMg.phase === 'waiting') {
+        failFishCatch('💨 Tiraste demasiado pronto, ¡espera a que se hunda la boya!');
+      } else if (fishMg.phase === 'bite') {
+        fishMg.phase = 'fight';
+        fishMg.reeling = true;
+        fishMg.progress = 20;
+        fishMg.tension = 18;
+        fishMg.fishMood = 'calm';
+        fishMg.moodTimer = 1.6 + Math.random() * 0.9;
+        fishMg.fishX = fishMg.bobberX;
+        fishMg.fishY = fishMg.bobberY + 12;
+        audio.playPop(780, 1180, 0.07, 0.09);
+        if (elFishStatus) elFishStatus.textContent = '🟢 ¡Recoge ahora! Suelta cuando el pez embista en ROJO';
+        if (elBtnFishAction) elBtnFishAction.textContent = '🎣 Mantén para recoger (Suelta en Rojo)';
+      } else if (fishMg.phase === 'fight') {
+        fishMg.reeling = true;
+      }
+    }
+
+    function handleFishActionUp() {
+      if (!fishMg.active) return;
+      if (fishMg.phase === 'charging') {
+        if (fishMg.bait === 'berry' && !state.debugInfinite && state.beach.baits.berry > 0) state.beach.baits.berry--;
+        if (fishMg.bait === 'star' && !state.debugInfinite && state.beach.baits.star > 0) state.beach.baits.star--;
+        updateFishBaitUI();
+
+        fishMg.zone = fishMg.charge > 0.68 ? 'deep' : (fishMg.charge > 0.34 ? 'reef' : 'shore');
+        fishMg.bobberX = 115 + fishMg.charge * 255;
+        fishMg.bobberY = 218 - fishMg.charge * 62;
+        fishMg.fish = pickFishForCast(fishMg.zone, fishMg.bait);
+        fishMg.phase = 'waiting';
+        fishMg.waitTimer = 1.6 + Math.random() * 1.9;
+        fishMg.ripples.push({ x: fishMg.bobberX, y: fishMg.bobberY, r: 4, maxR: 32, life: 0.7 });
+        audio.playPop(420, 620, 0.06, 0.06);
+        const zName = fishMg.zone === 'deep' ? 'Alta Mar 🌊' : (fishMg.zone === 'reef' ? 'Arrecife 🪸' : 'Orilla 🏖️');
+        if (elFishStatus) elFishStatus.textContent = `Lanzado a ${zName}... ¡Espera a que se hunda la boya!`;
+        if (elBtnFishAction) elBtnFishAction.textContent = '⏳ Esperando picada...';
+      } else if (fishMg.phase === 'fight') {
+        fishMg.reeling = false;
+      }
+    }
+
+    function fishingTick(ts) {
+      if (!fishMg.active || !elFishingCanvas) return;
+      if (!fishMg.lastTs) fishMg.lastTs = ts;
+      const dt = Math.min(0.05, (ts - fishMg.lastTs) / 1000);
+      fishMg.lastTs = ts;
+
+      if (fishMg.phase === 'charging') {
+        fishMg.charge += dt * 1.05 * fishMg.chargeDir;
+        if (fishMg.charge >= 1) { fishMg.charge = 1; fishMg.chargeDir = -1; }
+        if (fishMg.charge <= 0.05) { fishMg.charge = 0.05; fishMg.chargeDir = 1; }
+      } else if (fishMg.phase === 'waiting') {
+        fishMg.waitTimer -= dt;
+        if (Math.random() < dt * 1.8) {
+          fishMg.ripples.push({ x: fishMg.bobberX, y: fishMg.bobberY, r: 4, maxR: 24, life: 0.65 });
+        }
+        if (fishMg.waitTimer <= 0) {
+          fishMg.phase = 'bite';
+          fishMg.biteWindow = 1.45;
+          fishMg.ripples.push({ x: fishMg.bobberX, y: fishMg.bobberY, r: 6, maxR: 46, life: 0.7 });
+          audio.playBell(880, 0.25, 0.1, 0);
+          if (elFishStatus) elFishStatus.textContent = '❗ ¡PICADA! ¡Pulsa YA para clavar el pez!';
+          if (elBtnFishAction) elBtnFishAction.textContent = '⚡ ¡CLAVAR AHORA!';
+        }
+      } else if (fishMg.phase === 'bite') {
+        fishMg.biteWindow -= dt;
+        if (fishMg.biteWindow <= 0) {
+          failFishCatch('🌊 ¡Se escapó! Hay que clavar rápido cuando se hunde la boya.');
+        }
+      } else if (fishMg.phase === 'fight' && fishMg.fish) {
+        const f = fishMg.fish;
+        fishMg.moodTimer -= dt;
+        if (fishMg.moodTimer <= 0) {
+          const roll = Math.random();
+          if (roll < 0.24) {
+            fishMg.fishMood = 'jump';
+            fishMg.moodTimer = 1.35;
+            fishMg.jumpTapReady = true;
+            audio.playGolden();
+            if (elFishStatus) elFishStatus.textContent = '✨ ¡SALTO DORADO! Toca al pez en el agua para aturdirlo (+22%)';
+          } else if (roll < 0.62) {
+            fishMg.fishMood = 'thrash';
+            fishMg.moodTimer = 1.15 + Math.random() * 0.75;
+            fishMg.jumpTapReady = false;
+            if (elFishStatus) elFishStatus.textContent = '🔴 ¡Embiste! SUELTA el carrete para no romper el sedal';
+          } else {
+            fishMg.fishMood = 'calm';
+            fishMg.moodTimer = 1.45 + Math.random() * 0.85;
+            fishMg.jumpTapReady = false;
+            if (elFishStatus) elFishStatus.textContent = '🟢 Pez tranquilo — ¡Mantén pulsado para recoger!';
+          }
+        }
+
+        fishMg.fishX = Math.max(95, Math.min(375, fishMg.fishX + Math.sin(ts * 0.005 * f.speed) * 65 * dt));
+        fishMg.fishY = 178 + Math.cos(ts * 0.004) * 14 - (fishMg.fishMood === 'jump' ? 36 : 0);
+
+        if (fishMg.reeling) {
+          if (fishMg.fishMood === 'thrash') {
+            fishMg.tension += dt * 44 * f.speed;
+            fishMg.progress += dt * 4;
+          } else {
+            fishMg.tension += dt * 13 * f.speed;
+            fishMg.progress += (dt * 24) / f.stamina;
+          }
+        } else {
+          fishMg.tension = Math.max(0, fishMg.tension - dt * 36);
+          fishMg.progress = Math.max(0, fishMg.progress - dt * (fishMg.fishMood === 'thrash' ? 6.5 : 3.2));
+        }
+
+        if (fishMg.tension >= 100) {
+          failFishCatch('💥 ¡Se rompió el sedal! Suelta el botón cuando el pez embista en rojo.');
+        } else if (fishMg.progress >= 100) {
+          completeFishCatch();
+        }
+      }
+
+      for (let i = fishMg.ripples.length - 1; i >= 0; i--) {
+        const rp = fishMg.ripples[i];
+        rp.life -= dt;
+        if (rp.life <= 0) fishMg.ripples.splice(i, 1);
+      }
+
+      syncFishingCanvasDpr();
+      const ctx = elFishingCanvas.getContext('2d');
+      const dpr = elFishingCanvas.width / FISH_W;
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const night = isRealTimeNight();
+
+      const sky = ctx.createLinearGradient(0, 0, 0, 128);
+      if (night) {
+        sky.addColorStop(0, '#0F172A');
+        sky.addColorStop(1, '#1E3A8A');
+      } else {
+        sky.addColorStop(0, '#7DD3FC');
+        sky.addColorStop(1, '#FEF3C7');
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, FISH_W, 128);
+
+      ctx.fillStyle = night ? '#FEF9C3' : '#FDE047';
+      ctx.beginPath(); ctx.arc(356, 44, 20, 0, Math.PI * 2); ctx.fill();
+      if (night) {
+        ctx.fillStyle = '#FFFFFF';
+        [[40, 24], [115, 38], [210, 22], [285, 42], [160, 56]].forEach(([sx, sy]) => {
+          ctx.beginPath(); ctx.arc(sx, sy, 1.8, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      const sea = ctx.createLinearGradient(0, 128, 0, FISH_H);
+      sea.addColorStop(0, night ? '#0E4C75' : '#0284C7');
+      sea.addColorStop(0.5, night ? '#0B395B' : '#0EA5E9');
+      sea.addColorStop(1, night ? '#082742' : '#38BDF8');
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, 128, FISH_W, FISH_H - 128);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.62)';
+      ctx.font = 'bold 10px sans-serif';
+      ctx.fillText('Orilla', 120, 276);
+      ctx.fillText('Arrecife', 225, 276);
+      ctx.fillText('Alta Mar ✨', 330, 276);
+
+      ctx.fillStyle = '#9A6338';
+      ctx.fillRect(0, 152, 86, 16);
+      ctx.fillStyle = '#714322';
+      ctx.fillRect(16, 168, 12, 60);
+      ctx.fillRect(62, 168, 12, 60);
+      ctx.fillStyle = '#FCE181';
+      ctx.strokeStyle = '#6B3E26';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(44, 134, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7A4426';
+      ctx.beginPath(); ctx.ellipse(44, 116, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#92400E';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(58, 136); ctx.lineTo(106, 98); ctx.stroke();
+
+      if (fishMg.phase === 'charging') {
+        const targetX = 115 + fishMg.charge * 255;
+        const targetY = 218 - fishMg.charge * 62;
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.9)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(106, 98); ctx.quadraticCurveTo(185, 70, targetX, targetY); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(targetX, targetY, 10, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      if (fishMg.phase === 'waiting' || fishMg.phase === 'bite') {
+        const by = fishMg.bobberY + (fishMg.phase === 'bite' ? 10 : Math.sin(ts * 0.005) * 3);
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(106, 98); ctx.lineTo(fishMg.bobberX, by); ctx.stroke();
+        ctx.fillStyle = 'rgba(12, 74, 110, 0.38)';
+        const approach = Math.max(0, fishMg.waitTimer / 3.5);
+        ctx.beginPath(); ctx.ellipse(fishMg.bobberX + approach * 55, by + 16, 18, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FF5A5F';
+        ctx.beginPath(); ctx.arc(fishMg.bobberX, by, 7, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(fishMg.bobberX, by, 7, 0, Math.PI); ctx.fill();
+        if (fishMg.phase === 'bite') {
+          ctx.fillStyle = '#FDE047';
+          ctx.font = 'bold 22px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('❗ ¡YA!', fishMg.bobberX, by - 18);
+          ctx.textAlign = 'left';
+        }
+      } else if (fishMg.phase === 'fight' && fishMg.fish) {
+        ctx.strokeStyle = fishMg.fishMood === 'thrash' ? '#EF4444' : '#FFFFFF';
+        ctx.lineWidth = fishMg.reeling ? 2.4 : 1.5;
+        ctx.beginPath(); ctx.moveTo(106, 98); ctx.lineTo(fishMg.fishX, fishMg.fishY); ctx.stroke();
+
+        const haloCol = fishMg.fishMood === 'jump' ? 'rgba(253, 224, 71, 0.65)' : (fishMg.fishMood === 'thrash' ? 'rgba(239, 68, 68, 0.5)' : 'rgba(52, 211, 153, 0.45)');
+        ctx.fillStyle = haloCol;
+        ctx.beginPath(); ctx.arc(fishMg.fishX, fishMg.fishY, fishMg.fishMood === 'jump' ? 28 : 22, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(fishMg.fish.icon, fishMg.fishX, fishMg.fishY);
+        if (fishMg.fishMood === 'jump' && fishMg.jumpTapReady) {
+          ctx.fillStyle = '#FEF08A';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText('✨ ¡TÓCAME!', fishMg.fishX, fishMg.fishY - 30);
+        }
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+        ctx.beginPath(); ctx.roundRect(12, 12, 185, 24, 12); ctx.fill();
+        ctx.fillStyle = '#34D399';
+        ctx.beginPath(); ctx.roundRect(16, 16, Math.max(4, (fishMg.progress / 100) * 177), 16, 8); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.fillText(`🐟 Captura ${Math.round(fishMg.progress)}%`, 24, 28);
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+        ctx.beginPath(); ctx.roundRect(222, 12, 185, 24, 12); ctx.fill();
+        ctx.fillStyle = fishMg.tension > 72 ? '#EF4444' : (fishMg.tension > 45 ? '#F59E0B' : '#38BDF8');
+        ctx.beginPath(); ctx.roundRect(226, 16, Math.max(4, (fishMg.tension / 100) * 177), 16, 8); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(`⚡ Tensión ${Math.round(fishMg.tension)}%`, 234, 28);
+      }
+
+      fishMg.ripples.forEach(rp => {
+        const a = Math.max(0, rp.life / 0.7);
+        const rr = rp.r + (rp.maxR - rp.r) * (1 - a);
+        ctx.strokeStyle = `rgba(255,255,255,${0.7 * a})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rr, rr * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
+      });
+
+      ctx.restore();
+      fishMg.rafId = requestAnimationFrame(fishingTick);
+    }
+
+    if (elBtnFishAction) {
+      elBtnFishAction.addEventListener('pointerdown', (e) => { e.preventDefault(); handleFishActionDown(); });
+      window.addEventListener('pointerup', () => { if (fishMg.active) handleFishActionUp(); });
+    }
+    if (elFishingCanvas) {
+      elFishingCanvas.addEventListener('pointerdown', (e) => {
+        if (!fishMg.active) return;
+        const r = elFishingCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - r.left) / Math.max(1, r.width)) * FISH_W;
+        const cy = ((e.clientY - r.top) / Math.max(1, r.height)) * FISH_H;
+        if (fishMg.phase === 'fight' && fishMg.fishMood === 'jump' && fishMg.jumpTapReady && Math.hypot(cx - fishMg.fishX, cy - fishMg.fishY) < 42) {
+          fishMg.jumpTapReady = false;
+          fishMg.progress = Math.min(100, fishMg.progress + 22);
+          fishMg.tension = Math.max(0, fishMg.tension - 25);
+          audio.playRankUp();
+          if (elFishStatus) elFishStatus.textContent = '💥 ¡GOLPE MAESTRO! +22% captura y tensión relajada';
+          if (fishMg.progress >= 100) completeFishCatch();
+          return;
+        }
+        handleFishActionDown();
+      });
+    }
+    if (elFishingModal) {
+      const btnCF = document.getElementById('btn-close-fishing');
+      if (btnCF) btnCF.addEventListener('click', closeFishingModal);
+      elFishingModal.addEventListener('click', (e) => { if (e.target === elFishingModal) closeFishingModal(); });
+      elFishingModal.querySelectorAll('.fish-bait-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (fishMg.phase !== 'ready') return;
+          const b = btn.dataset.fishBait;
+          if (b === 'berry' && !state.debugInfinite && state.beach.baits.berry <= 0) {
+            showToast('🍓', 'Sin Cebo de Fresa', 'Compra cebos con 🐚 en el Chiringuito.');
+            return;
+          }
+          if (b === 'star' && !state.debugInfinite && state.beach.baits.star <= 0) {
+            showToast('⭐', 'Sin Cebo Estelar', 'Compra cebos con 🐚 en el Chiringuito.');
+            return;
+          }
+          fishMg.bait = b;
+          audio.playUiClick();
+          updateFishBaitUI();
+        });
+      });
+    }
+    if (elBeachShopModal) {
+      const btnCB = document.getElementById('btn-close-beach-shop');
+      if (btnCB) btnCB.addEventListener('click', closeBeachShopModal);
+      elBeachShopModal.addEventListener('click', (e) => { if (e.target === elBeachShopModal) closeBeachShopModal(); });
+      elBeachShopModal.querySelectorAll('.beach-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBeachShopTab = btn.dataset.beachTab;
+          audio.playUiClick();
+          renderBeachShopModal();
+        });
+      });
+    }
 
     // === HUERTO 3D EN LA TERRAZA JARDÍN (INTERACCIÓN DIRECTA EN MACETAS 3D) ===
     const gardenGroup = new THREE.Group();
@@ -19642,6 +20802,27 @@
     }
 
     function updateCafeOrders(dt) {
+      if (travelBeachGroup && travelBeachGroup.visible) {
+        travelBeachGroup.traverse(o => {
+          if (o.name === 'beachWaveFoam') {
+            o.position.z = -2.25 + Math.sin(elapsed * 1.9 + (o.userData.wavePhase || 0)) * 0.14;
+          } else if (o.name === 'beachBuoy') {
+            o.position.y = 0.24 + Math.sin(elapsed * 3.1) * 0.05;
+            o.rotation.z = Math.sin(elapsed * 2.3) * 0.12;
+          } else if (o.name === 'beachShellSpark') {
+            o.rotation.y += dt * 2.2;
+            o.position.y = 0.16 + Math.sin(elapsed * 3.6 + (o.userData.shellPhase || 0)) * 0.04;
+          } else if (o.name === 'beachFireFlame') {
+            const sc = 0.88 + Math.sin(elapsed * 9.5) * 0.16;
+            o.scale.set(1, sc, 1);
+          } else if (o.name === 'beachAqFish') {
+            const a = elapsed * 1.4 + (o.userData.fishPhase || 0);
+            o.position.x = Math.cos(a) * 0.26;
+            o.position.z = Math.sin(a) * 0.12;
+            o.rotation.y = -a;
+          }
+        });
+      }
       if (travelArcadeGroup && travelArcadeGroup.visible) {
         travelArcadeGroup.traverse(o => {
           if (o.name === 'arcadeGachaStar') {
