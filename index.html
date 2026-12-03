@@ -1107,12 +1107,18 @@
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FCE7F3] to-[#FDE68A] border-2 border-[#F472B6] flex items-center justify-center text-2xl shadow-sm">🎡</div>
           <div>
             <h3 class="font-display text-lg font-extrabold text-[#831843] leading-tight">Cita en la Noria VIP</h3>
-            <div id="park-date-sub" class="text-[11px] font-extrabold text-[#BE185D]">Invita a un cliente VIP una vez al día (+35 XP 💖)</div>
+            <div id="park-date-sub" class="text-[11px] font-extrabold text-[#BE185D]">Invita a un cliente VIP una vez al día (+15 XP 💖)</div>
           </div>
         </div>
         <button id="btn-close-park-date" type="button" class="w-8 h-8 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#831843] font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
-      <div id="park-date-scene" class="hidden rounded-3xl p-4 border-2 border-[#FBCFE8] bg-gradient-to-b from-[#FFF5FA] to-[#EDE9FE] text-center flex flex-col items-center gap-2"></div>
+      <div id="park-date-scene" class="hidden rounded-3xl p-3 border-2 border-[#FBCFE8] bg-gradient-to-b from-[#FFF5FA] to-[#EDE9FE] text-center flex flex-col items-center gap-2">
+        <div class="w-full rounded-2xl overflow-hidden border-2 border-[#F9A8D4] shadow-inner bg-[#1E1B4B]">
+          <canvas id="park-date-canvas" width="400" height="210" class="w-full h-auto block"></canvas>
+        </div>
+        <div id="park-date-dialogue" class="w-full rounded-2xl px-3 py-2 bg-white/95 border border-[#FBCFE8] text-xs font-bold text-[#831843] min-h-[44px] flex items-center justify-center leading-snug"></div>
+        <div id="park-date-reward-pill" class="hidden px-3 py-1 rounded-full bg-[#FEF08A] text-[#854D0E] text-[11px] font-extrabold">+15 XP Amistad 💖 • +3 🎟️ Tickets • +20% Ánimo</div>
+      </div>
       <div id="park-date-list" class="flex flex-col gap-2"></div>
     </div>
   </div>
@@ -1131,9 +1137,10 @@
         <button id="btn-close-park-fair" type="button" class="w-8 h-8 rounded-full bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#7C2D12] font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
 
-      <div class="grid grid-cols-2 gap-1.5">
-        <button type="button" data-fair-game="balloons" class="fair-game-tab px-2.5 py-1.5 rounded-2xl font-display font-bold text-xs border-2 transition">🎯 Tiro a Globos</button>
-        <button type="button" data-fair-game="whack" class="fair-game-tab px-2.5 py-1.5 rounded-2xl font-display font-bold text-xs border-2 transition">🔨 Pudin-Pop 3×3</button>
+      <div class="grid grid-cols-3 gap-1.5">
+        <button type="button" data-fair-game="balloons" class="fair-game-tab px-1.5 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition">🎯 Globos</button>
+        <button type="button" data-fair-game="whack" class="fair-game-tab px-1.5 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition">🔨 Pudin-Pop</button>
+        <button type="button" data-fair-game="hoops" class="fair-game-tab px-1.5 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition">🏀 Canasta</button>
       </div>
 
       <div class="flex items-center justify-between gap-2 text-xs font-extrabold px-1">
@@ -2051,6 +2058,10 @@
       playMinigameHit() {
         this.playPop(540, 880, 0.075, 0.08, 0);
         this.playBell(1046.50, 0.20, 0.06, 0.015);
+      },
+
+      playError() {
+        this.playMinigameMiss();
       },
 
       playMinigameMiss() {
@@ -4771,7 +4782,8 @@
           ownedDecor: [],
           activeDecor: [],
           fireworksDay: '',
-          fireworksToday: 0
+          fireworksToday: 0,
+          gachaPackDay: ''
         },
         photo: {
           ownedPoses: ['pose_normal', 'pose_wave'],
@@ -13345,7 +13357,8 @@
               ownedDecor: Array.isArray(pk.ownedDecor) ? [...new Set(pk.ownedDecor.map(String))] : [],
               activeDecor: Array.isArray(pk.activeDecor) ? [...new Set(pk.activeDecor.map(String))] : [],
               fireworksDay: typeof pk.fireworksDay === 'string' ? pk.fireworksDay : '',
-              fireworksToday: Math.max(0, Math.floor(Number(pk.fireworksToday) || 0))
+              fireworksToday: Math.max(0, Math.floor(Number(pk.fireworksToday) || 0)),
+              gachaPackDay: typeof pk.gachaPackDay === 'string' ? pk.gachaPackDay : ''
             };
           })(),
           photo: {
@@ -13846,7 +13859,8 @@
             ownedDecor: Array.isArray(rp.ownedDecor) ? [...new Set(rp.ownedDecor.map(String))] : [],
             activeDecor: Array.isArray(rp.activeDecor) ? [...new Set(rp.activeDecor.map(String))] : [],
             fireworksDay: typeof rp.fireworksDay === 'string' ? rp.fireworksDay : '',
-            fireworksToday: Math.max(0, Math.floor(Number(rp.fireworksToday) || 0))
+            fireworksToday: Math.max(0, Math.floor(Number(rp.fireworksToday) || 0)),
+            gachaPackDay: typeof rp.gachaPackDay === 'string' ? rp.gachaPackDay : ''
           };
         })(),
         photo: {
@@ -20121,7 +20135,7 @@
 
     function ensureParkDefaults() {
       if (!state.park || typeof state.park !== 'object') {
-        state.park = { tickets: 0, lastDateDay: '', totalDates: 0, ownedDecor: [], activeDecor: [], fireworksDay: '', fireworksToday: 0 };
+        state.park = { tickets: 0, lastDateDay: '', totalDates: 0, ownedDecor: [], activeDecor: [], fireworksDay: '', fireworksToday: 0, gachaPackDay: '' };
       }
       state.park.tickets = Math.max(0, Math.floor(Number(state.park.tickets) || 0));
       if (typeof state.park.lastDateDay !== 'string') state.park.lastDateDay = '';
@@ -20130,6 +20144,7 @@
       if (!Array.isArray(state.park.activeDecor)) state.park.activeDecor = [];
       if (typeof state.park.fireworksDay !== 'string') state.park.fireworksDay = '';
       state.park.fireworksToday = Math.max(0, Math.floor(Number(state.park.fireworksToday) || 0));
+      if (typeof state.park.gachaPackDay !== 'string') state.park.gachaPackDay = '';
       if (state.park.fireworksDay !== getTodayDateKey()) {
         state.park.fireworksDay = getTodayDateKey();
         state.park.fireworksToday = 0;
@@ -20278,42 +20293,66 @@
     }
     buildPark3DScene();
 
-    function spawnParkFireworkBurst3D() {
+    let parkAutoFwTimer = 1.8;
+
+    function spawnParkFireworkBurst3D(grantAutoReward = false) {
       if (!travelParkGroup) return;
-      const cx = (Math.random() - 0.5) * 4.2;
-      const cy = 2.6 + Math.random() * 1.4;
-      const cz = -2.2 + (Math.random() - 0.5) * 1.2;
-      const cols = ['#FDE047', '#FF66B2', '#38BDF8', '#C084FC', '#34D399'];
+      // Siempre en el cielo del fondo detrás de la noria
+      const cx = (Math.random() - 0.5) * 6.2;
+      const cy = 3.25 + Math.random() * 1.45;
+      const cz = -3.85 - Math.random() * 0.75;
+      const cols = ['#FDE047', '#FF66B2', '#38BDF8', '#C084FC', '#34D399', '#FB923C'];
       const col = cols[Math.floor(Math.random() * cols.length)];
-      const count = state.park?.activeDecor?.includes('park_fireworks_launcher') ? 20 : 12;
+      const count = state.park?.activeDecor?.includes('park_fireworks_launcher') ? 22 : 14;
       const mat = new THREE.MeshBasicMaterial({ color: col });
-      const geo = new THREE.SphereGeometry(0.065, 8, 8);
+      const geo = new THREE.SphereGeometry(0.075, 8, 8);
       for (let i = 0; i < count; i++) {
         const mesh = new THREE.Mesh(geo, mat);
         mesh.position.set(cx, cy, cz);
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.random() * Math.PI;
-        const spd = 1.6 + Math.random() * 1.4;
+        const spd = 1.8 + Math.random() * 1.5;
         travelParkGroup.add(mesh);
         parkFireworkParticles.push({
           mesh,
           vx: Math.sin(phi) * Math.cos(theta) * spd,
-          vy: Math.cos(phi) * spd + 0.5,
-          vz: Math.sin(phi) * Math.sin(theta) * spd,
-          life: 1.15
+          vy: Math.cos(phi) * spd + 0.45,
+          vz: Math.sin(phi) * Math.sin(theta) * spd * 0.4,
+          life: 1.35
         });
+      }
+      if (grantAutoReward) {
+        ensureParkDefaults();
+        if (state.park.fireworksToday < 5) {
+          state.park.fireworksToday += 1;
+          state.goldenCurrency = (state.goldenCurrency || 0) + 1;
+          state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 1;
+          state.park.tickets += 1;
+          audio.playGolden();
+          showToast('🎆✨', `¡Fuegos Nocturnos (${state.park.fireworksToday}/5 hoy)!`, '+1 🌟 Estrella Dorada • +1 🎟️ Ticket de Feria');
+          updateHUD();
+          renderParkStatusBar();
+          saveGame();
+        }
       }
     }
 
     function updateParkFireworks3D(dt) {
+      if (isRealTimeNight() && activeTravelId === 'park') {
+        parkAutoFwTimer -= dt;
+        if (parkAutoFwTimer <= 0) {
+          parkAutoFwTimer = 3.8 + Math.random() * 2.2;
+          spawnParkFireworkBurst3D(true);
+        }
+      }
       for (let i = parkFireworkParticles.length - 1; i >= 0; i--) {
         const p = parkFireworkParticles[i];
         p.life -= dt;
-        p.vy -= 1.8 * dt;
+        p.vy -= 1.65 * dt;
         p.mesh.position.x += p.vx * dt;
         p.mesh.position.y += p.vy * dt;
         p.mesh.position.z += p.vz * dt;
-        const sc = Math.max(0.01, p.life / 1.15);
+        const sc = Math.max(0.01, p.life / 1.35);
         p.mesh.scale.set(sc, sc, sc);
         if (p.life <= 0) {
           if (p.mesh.parent) p.mesh.parent.remove(p.mesh);
@@ -20326,25 +20365,15 @@
       ensureParkDefaults();
       if (!isRealTimeNight() && !state.debugInfinite) {
         audio.playUiClick();
-        showToast('🎆', 'Espectáculo Nocturno (20:00–06:59)', 'Los fuegos artificiales se encienden al anochecer según tu reloj real.');
+        showToast('🎆', 'Espectáculo Nocturno (20:00–06:59)', 'Por la noche salen fuegos automáticamente en el cielo del fondo (hasta 5 recompensas/noche).');
         return;
       }
       audio.init();
-      audio.playRankUp();
-      spawnParkFireworkBurst3D();
-      setTimeout(spawnParkFireworkBurst3D, 260);
-      triggerPurinJoyHop(1.2);
-      if (state.park.fireworksToday < 5) {
-        state.park.fireworksToday += 1;
-        state.goldenCurrency = (state.goldenCurrency || 0) + 1;
-        state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 1;
-        state.park.tickets += 2;
-        showToast('🎆✨', `¡Fuegos Artificiales (${state.park.fireworksToday}/5 hoy)!`, '+1 🌟 Estrella Dorada • +2 🎟️ Tickets de Feria');
-        updateHUD();
-        renderParkStatusBar();
-        saveGame();
-      } else {
-        showToast('🎆', '¡Qué espectáculo!', 'Ya recogiste las 5 recompensas nocturnas de hoy, ¡pero puedes lanzar todos los fuegos que quieras!');
+      spawnParkFireworkBurst3D(state.park.fireworksToday < 5);
+      setTimeout(() => spawnParkFireworkBurst3D(false), 260);
+      triggerPurinJoyHop(1.1);
+      if (state.park.fireworksToday >= 5) {
+        showToast('🎆', '¡Cielo iluminado!', 'Los fuegos siguen brillando toda la noche (5/5 recompensas diarias ya recogidas).');
       }
     }
 
@@ -20390,8 +20419,178 @@
       document.getElementById('btn-bar-park-fireworks').addEventListener('click', () => triggerParkFireworks());
     }
 
-    // === CITAS DIARIAS CON VIP EN LA NORIA ===
+    // === CITAS DIARIAS CON VIP EN LA NORIA (MINI CINEMÁTICA + DIÁLOGOS VARIADOS + 15 XP) ===
+    const VIP_DATE_SCRIPTS = {
+      pochacco: [
+        ['"¡Qué vistas desde arriba! Se ve hasta la cancha donde entreno ⚽"', '"¿Echamos una carrera hasta el carrito de helados al bajar?"', '"¡Contigo cualquier paseo en la Noria es el mejor plan! 🐶💛"'],
+        ['"¡Guau! Desde aquí las luces de la feria parecen estrellas de verdad ✨"', '"Toma, te guardé un trocito de algodón de azúcar de plátano 🍌"', '"¡Gracias por invitarme hoy, me lo he pasado genial! 🎡"'],
+        ['"Al principio la altura impresiona un poco... ¡pero es súper divertido! 😆"', '"Mira qué pequeño se ve el tejado de SMORS CAFE desde la cima."', '"¡Prométeme que volveremos a subir otro día! 🐶💖"']
+      ],
+      cinnamoroll: [
+        ['"¡Aquí arriba parece que estamos flotando entre nubecitas de algodón! ☁️"', '"Huele a rollitos de canela recién hechos desde la plaza..."', '"¡Es el paseo más dulce y tranquilo del mundo! 🩵✨"'],
+        ['"¡Mira, nuestras orejitas ondean con la brisa de la Noria! 🌬️"', '"Cuando lleguemos arriba del todo, ¡pedimos un deseo juntos!"', '"¡Gracias por compartir este momento tan mágico conmigo! ☁️💖"'],
+        ['"Desde las nubes nunca había visto una feria tan brillante 🎡"', '"¿Me dejas hacerte una foto en la góndola para mi álbum?"', '"¡Qué suerte tengo de tener un amigo tan adorable! 🩵"']
+      ],
+      keroppi: [
+        ['"¡Kero-kero! ¡Mira qué alto subimos, casi toco las nubes! 🐸"', '"Desde aquí se ve hasta el estanque Donut brillando a lo lejos."', '"¡Esto supera incluso a una tarde cantando bajo la lluvia! 💚✨"'],
+        ['"¡Oye, la góndola se balancea como un nenúfar en el agua! 🌿"', '"Si ganamos tickets luego, ¡te invito a unas palomitas!"', '"¡Eres el mejor compañero de aventuras de la feria! 🐸💛"'],
+        ['"¡A la de tres saludamos a todo el parque desde arriba! 1... 2... ¡3! 👋"', '"¡Qué bien sienta descansar un ratito mirando el paisaje!"', '"¡Kero-genial! ¡Repetimos seguro! 🐸💖"']
+      ],
+      kuromi: [
+        ['"Hmph... no creas que me emociona la Noria, ¡solo vine por las vistas! 😈"', '"...Bueno, vale, admito que la feria se ve bastante chula desde aquí."', '"¡No le digas a nadie que me lo pasé bien contigo, eh! 💜✨"'],
+        ['"¡Oye, en la cima saca una pose guay que quiero un recuerdo épico! 📸"', '"Este algodón de azúcar morado tiene mi aprobación oficial 🍭"', '"Bah... gracias por la invitación, bolita de pudin. 😈💖"'],
+        ['"Si esta góndola fuera un poco más rápida sería una montaña rusa 🎢"', '"Pero oye... charlar aquí tranquilos tampoco está nada mal."', '"¡La próxima vez te retaré en el puesto de globos! 💜"']
+      ],
+      badtzmaru: [
+        ['"Je, una estrella como yo merece el mejor asiento de toda la Noria 🐧"', '"Mira eso, todo el parque a nuestros pies... nada mal."', '"Oye, gracias por invitarme. Tienes buen gusto para los planes. ⭐"'],
+        ['"¿Algodón de azúcar? Bueno, solo si nadie me ve comer algo tan dulce... 😎"', '"¡Vaya! Desde la cima las luces se ven brutales 🎡"', '"Cuenta conmigo cuando quieras volver a la feria, colega. 🐧💛"'],
+        ['"Te aviso que no me da vértigo... ¡yo nací para las alturas! 😤"', '"La verdad es que aquí arriba se desconecta genial del jaleo."', '"¡Choca esos cinco, gran paseo! 🐧✨"']
+      ]
+    };
+
+    const dateCine = { rafId: 0, startTs: 0, vip: null, lines: [] };
+
+    function stopParkDateCinematic() {
+      if (dateCine.rafId) cancelAnimationFrame(dateCine.rafId);
+      dateCine.rafId = 0;
+    }
+
+    function startParkDateCinematic(vip) {
+      stopParkDateCinematic();
+      const elCanvas = document.getElementById('park-date-canvas');
+      const elDial = document.getElementById('park-date-dialogue');
+      const elRew = document.getElementById('park-date-reward-pill');
+      if (!elCanvas || !elParkDateScene) return;
+
+      const scripts = VIP_DATE_SCRIPTS[vip.id] || [['"¡Qué paseo tan bonito en la Noria! 🎡"', '"¡Las vistas son increíbles!"', '"¡Gracias por invitarme! 💖"']];
+      dateCine.vip = vip;
+      dateCine.lines = scripts[Math.floor(Math.random() * scripts.length)];
+      dateCine.startTs = performance.now();
+
+      elParkDateScene.classList.remove('hidden');
+      if (elRew) elRew.classList.add('hidden');
+
+      const W = 400, H = 210;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      elCanvas.width = Math.round(W * dpr);
+      elCanvas.height = Math.round(H * dpr);
+
+      const tick = (now) => {
+        if (!elParkDateModal || elParkDateModal.classList.contains('hidden')) {
+          stopParkDateCinematic();
+          return;
+        }
+        const elapsedSec = (now - dateCine.startTs) / 1000;
+        const stepIdx = Math.min(2, Math.floor(elapsedSec / 1.9));
+        if (elDial) elDial.textContent = `${vip.icon} ${vip.name}: ${dateCine.lines[stepIdx]}`;
+        if (elRew && elapsedSec >= 3.8) elRew.classList.remove('hidden');
+
+        const ctx = elCanvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        const night = isRealTimeNight();
+
+        // Cielo panorámico día/noche
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        if (night) { sky.addColorStop(0, '#130F3A'); sky.addColorStop(1, '#4C1D95'); }
+        else { sky.addColorStop(0, '#7DD3FC'); sky.addColorStop(0.6, '#FDE68A'); sky.addColorStop(1, '#FBCFE8'); }
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Estrellitas o nubecitas suaves
+        if (night) {
+          ctx.fillStyle = '#FEF9C3';
+          [[40, 30], [95, 55], [160, 24], [260, 36], [330, 52], [370, 25], [220, 62]].forEach(([sx, sy], i) => {
+            const r = 1.4 + Math.abs(Math.sin(elapsedSec * 3 + i)) * 1.4;
+            ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+          });
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,0.72)';
+          const cs = (elapsedSec * 8) % 440;
+          [[60, 42], [240, 36], [340, 56]].forEach(([cx, cy]) => {
+            const x = (cx + cs) % 440 - 20;
+            ctx.beginPath(); ctx.arc(x, cy, 14, 0, Math.PI * 2); ctx.arc(x + 14, cy - 4, 16, 0, Math.PI * 2); ctx.arc(x + 28, cy, 13, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        // Silueta de la Noria girando al fondo
+        const wheelCx = 82, wheelCy = 128, wheelR = 72;
+        ctx.save();
+        ctx.translate(wheelCx, wheelCy);
+        ctx.strokeStyle = night ? 'rgba(253, 224, 71, 0.55)' : 'rgba(255, 255, 255, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, wheelR, 0, Math.PI * 2); ctx.stroke();
+        const rot = elapsedSec * 0.45;
+        for (let i = 0; i < 8; i++) {
+          const a = rot + (i / 8) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * wheelR, Math.sin(a) * wheelR); ctx.stroke();
+          ctx.fillStyle = ['#FF7EB6', '#7DD3FC', '#FDE047', '#C084FC'][i % 4];
+          ctx.beginPath(); ctx.arc(Math.cos(a) * wheelR, Math.sin(a) * wheelR, 6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+
+        // Cabina / Góndola en primer plano subiendo suavemente hacia la cima
+        const lift = Math.min(1, elapsedSec / 3.2);
+        const gx = 245;
+        const gy = 136 - lift * 22 + Math.sin(elapsedSec * 2.4) * 3.5;
+        ctx.save();
+        ctx.translate(gx, gy);
+        ctx.rotate(Math.sin(elapsedSec * 1.8) * 0.035);
+        // Gancho superior
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(0, -68); ctx.lineTo(0, -52); ctx.stroke();
+        // Techo de la góndola
+        ctx.fillStyle = '#FF6B9D';
+        ctx.strokeStyle = '#9D174D';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(-78, -54, 156, 18, [12, 12, 4, 4]); ctx.fill(); ctx.stroke();
+        // Ventana de cristal
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.strokeStyle = '#FDE68A';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(-70, -36, 140, 56, 6); ctx.fill(); ctx.stroke();
+        // Pompompurin (izquierda)
+        ctx.fillStyle = '#FCE181';
+        ctx.strokeStyle = '#6B3E26';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(-28, -4, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#7A4426';
+        ctx.beginPath(); ctx.ellipse(-28, -24, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3B2314';
+        ctx.beginPath(); ctx.arc(-34, -6, 2.4, 0, Math.PI * 2); ctx.arc(-22, -6, 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FF9EB5';
+        ctx.beginPath(); ctx.arc(-39, -1, 3.5, 0, Math.PI * 2); ctx.arc(-17, -1, 3.5, 0, Math.PI * 2); ctx.fill();
+        // VIP invitado (derecha)
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#6B3E26';
+        ctx.beginPath(); ctx.arc(28, -4, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(vip.icon, 28, -4);
+        // Base de la góndola
+        ctx.fillStyle = '#FFF8EB';
+        ctx.strokeStyle = '#D97706';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(-76, 18, 152, 34, [6, 6, 18, 18]); ctx.fill(); ctx.stroke();
+        // Corazones flotando entre los dos
+        for (let k = 0; k < 3; k++) {
+          const prog = (elapsedSec * 0.75 + k * 0.33) % 1;
+          ctx.globalAlpha = 1 - prog;
+          ctx.font = '15px sans-serif';
+          ctx.fillText('💖', Math.sin(elapsedSec * 3 + k) * 14, -18 - prog * 42);
+        }
+        ctx.restore();
+
+        ctx.restore();
+        dateCine.rafId = requestAnimationFrame(tick);
+      };
+      dateCine.rafId = requestAnimationFrame(tick);
+    }
+
     function closeParkDateModal() {
+      stopParkDateCinematic();
       if (elParkDateModal) elParkDateModal.classList.add('hidden');
     }
 
@@ -20400,6 +20599,7 @@
       ensureFriendshipDefaults();
       audio.init();
       audio.playUiClick();
+      stopParkDateCinematic();
       if (elParkDateScene) elParkDateScene.classList.add('hidden');
       renderParkDateModal();
       if (elParkDateModal) elParkDateModal.classList.remove('hidden');
@@ -20413,7 +20613,7 @@
       if (elParkDateSub) {
         elParkDateSub.textContent = alreadyDatedToday
           ? '✅ Ya disfrutaste tu cita VIP de hoy • Vuelve mañana'
-          : 'Elige un cliente VIP conocido para subir a la Noria (+35 XP 💖 y +6 🎟️)';
+          : 'Elige un cliente VIP conocido para subir a la Noria (+15 XP 💖 y +3 🎟️)';
       }
 
       const knownVips = VIP_CUSTOMERS_CATALOG.filter(v => (state.friendship.xp[v.id] || 0) > 0);
@@ -20449,22 +20649,14 @@
             if (!vip) return;
             state.park.lastDateDay = getTodayDateKey();
             state.park.totalDates += 1;
-            state.park.tickets += 6;
+            state.park.tickets += 3;
             state.mood = Math.min(100, (state.mood || 50) + 20);
-            if (typeof addVipFriendshipXp === 'function') addVipFriendshipXp(vip.id, 35);
-            else state.friendship.xp[vip.id] = (state.friendship.xp[vip.id] || 0) + 35;
+            if (typeof addVipFriendshipXp === 'function') addVipFriendshipXp(vip.id, 15);
+            else state.friendship.xp[vip.id] = (state.friendship.xp[vip.id] || 0) + 15;
 
             audio.playRankUp();
             triggerPurinJoyHop(1.3);
-            if (elParkDateScene) {
-              elParkDateScene.classList.remove('hidden');
-              elParkDateScene.innerHTML = `
-                <div class="text-4xl animate-bounce">🎡 ${vip.icon} 💖 🍮</div>
-                <div class="font-display font-extrabold text-sm text-[#831843]">¡Paseo inolvidable con ${vip.name}!</div>
-                <p class="text-xs font-bold text-[#9D174D]">"${vip.name} compartió algodón de azúcar con ${getPetName()} desde lo más alto de la Noria."</p>
-                <div class="px-3 py-1 rounded-full bg-[#FEF08A] text-[#854D0E] text-xs font-extrabold">+35 XP Amistad 💖 • +6 🎟️ Tickets • +20% Ánimo</div>
-              `;
-            }
+            startParkDateCinematic(vip);
             renderParkDateModal();
             renderParkStatusBar();
             updateHUD();
@@ -20474,20 +20666,26 @@
       }
     }
 
-    // === 2 PUESTOS DE FERIA HiDPI: TIRO A GLOBOS (🎯) Y PUDIN-POP 3×3 (🔨) ===
+    // === 3 PUESTOS DE FERIA HiDPI VISTOSOS: GLOBOS (🎯), PUDIN-POP (🔨) Y CANASTA ESTELAR (🏀) ===
     const FAIR_W = 420;
     const FAIR_H = 280;
     const fairMg = {
       active: false,
       running: false,
-      game: 'balloons', // 'balloons' | 'whack'
+      game: 'balloons', // 'balloons' | 'whack' | 'hoops'
       rafId: 0,
       lastTs: 0,
       timeLeft: 20.0,
       score: 0,
       combo: 1,
-      items: [], // globos
-      holes: [], // 9 huecos 3x3
+      items: [],
+      holes: [],
+      hoopX: 210,
+      hoopDir: 1,
+      hoopGold: false,
+      hoopNetShake: 0,
+      balls: [],
+      confetti: [],
       spawnCd: 0,
       fx: []
     };
@@ -20506,10 +20704,27 @@
       if (!elParkFairModal) return;
       elParkFairModal.querySelectorAll('.fair-game-tab').forEach(btn => {
         const active = btn.dataset.fairGame === fairMg.game;
-        btn.className = 'fair-game-tab px-2.5 py-1.5 rounded-2xl font-display font-bold text-xs border-2 transition ' + (
+        btn.className = 'fair-game-tab px-1.5 py-1.5 rounded-2xl font-display font-bold text-[11px] border-2 transition ' + (
           active ? 'bg-[#C2410C] border-[#C2410C] text-white shadow-sm' : 'bg-white border-[#FDBA74] text-[#7C2D12]'
         );
       });
+    }
+
+    function spawnFairConfetti(x, y, count = 10) {
+      const cols = ['#FF6B9D', '#FDE047', '#38BDF8', '#C084FC', '#34D399', '#FB923C'];
+      for (let i = 0; i < count; i++) {
+        if (fairMg.confetti.length > 90) fairMg.confetti.shift();
+        const a = Math.random() * Math.PI * 2;
+        const spd = 45 + Math.random() * 95;
+        fairMg.confetti.push({
+          x, y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 40,
+          col: cols[i % cols.length],
+          sz: 3 + Math.random() * 3.5,
+          life: 0.65
+        });
+      }
     }
 
     function openParkFairModal(game = 'balloons') {
@@ -20519,15 +20734,20 @@
       fairMg.running = false;
       fairMg.score = 0;
       fairMg.combo = 1;
-      fairMg.timeLeft = game === 'whack' ? 22.0 : 20.0;
+      fairMg.timeLeft = game === 'balloons' ? 20.0 : 22.0;
       fairMg.items = [];
+      fairMg.balls = [];
+      fairMg.confetti = [];
       fairMg.fx = [];
+      fairMg.hoopX = 210;
+      fairMg.hoopGold = false;
+      fairMg.hoopNetShake = 0;
       fairMg.holes = Array.from({ length: 9 }, () => ({ kind: '', timer: 0, maxTimer: 1 }));
       audio.init();
       audio.playUiClick();
       syncFairCanvasDpr();
       updateFairTabsUI();
-      if (elParkFairScore) elParkFairScore.textContent = 'Puntos: 0 • Combo ×1';
+      if (elParkFairScore) elParkFairScore.textContent = 'Puntos: 0 • Combo ×1.0';
       if (elParkFairTimer) elParkFairTimer.textContent = `⏱️ ${fairMg.timeLeft.toFixed(1)}s`;
       if (elBtnStartFair) elBtnStartFair.textContent = '▶ ¡Jugar ahora!';
       if (elParkFairModal) elParkFairModal.classList.remove('hidden');
@@ -20548,32 +20768,39 @@
       fairMg.running = true;
       fairMg.score = 0;
       fairMg.combo = 1;
-      fairMg.timeLeft = fairMg.game === 'whack' ? 22.0 : 20.0;
+      fairMg.timeLeft = fairMg.game === 'balloons' ? 20.0 : 22.0;
       fairMg.items = [];
+      fairMg.balls = [];
+      fairMg.confetti = [];
       fairMg.fx = [];
       fairMg.spawnCd = 0.05;
+      fairMg.hoopX = 210;
+      fairMg.hoopGold = false;
       fairMg.holes = Array.from({ length: 9 }, () => ({ kind: '', timer: 0, maxTimer: 1 }));
       audio.playUiClick();
+      if (elParkFairScore) elParkFairScore.textContent = 'Puntos: 0 • Combo ×1.0';
       if (elBtnStartFair) elBtnStartFair.textContent = '🎪 ¡En juego!';
     }
 
     function finishFairRound() {
       fairMg.running = false;
       ensureParkDefaults();
-      const tickets = Math.max(3, Math.min(16, Math.floor(fairMg.score / 25) + 3));
+      // ~30% de los tickets anteriores: cuesta más ganar tickets (1 a 5 por partida)
+      const oldTickets = Math.max(3, Math.min(16, Math.floor(fairMg.score / 25) + 3));
+      const tickets = fairMg.score >= 15 ? Math.max(1, Math.min(5, Math.round(oldTickets * 0.30))) : 0;
       state.park.tickets += tickets;
-      const pudGain = Math.max(1000, Math.round(getEffectivePPS() * 14 + fairMg.score * 45));
+      const pudGain = Math.max(800, Math.round(getEffectivePPS() * 10 + fairMg.score * 35));
       addPuddings(pudGain);
       audio.playRankUp();
-      if (elBtnStartFair) elBtnStartFair.textContent = `🔄 Jugar otra vez (+${tickets} 🎟️ ganados)`;
-      showToast('🎪🎟️', `¡Fin del puesto! (${fairMg.score} pts)`, `Ganaste +${tickets} 🎟️ Tickets de Feria y +${formatNum(pudGain)} 🍮`);
+      if (elBtnStartFair) elBtnStartFair.textContent = `🔄 Jugar otra vez (+${tickets} 🎟️)`;
+      showToast('🎪🎟️', `¡Fin del puesto! (${fairMg.score} pts)`, `Ganaste +${tickets} 🎟️ Ticket${tickets !== 1 ? 's' : ''} de Feria y +${formatNum(pudGain)} 🍮`);
       renderParkStatusBar();
       updateHUD();
       saveGame();
     }
 
     function spawnFairFx(x, y, text, color) {
-      fairMg.fx.push({ x, y, text, color, life: 0.7 });
+      fairMg.fx.push({ x, y, text, color, life: 0.75 });
     }
 
     function handleFairTap(x, y) {
@@ -20594,6 +20821,7 @@
               const pts = Math.round(b.pts * fairMg.combo);
               fairMg.score += pts;
               fairMg.combo = Math.min(3, Number((fairMg.combo + 0.25).toFixed(2)));
+              spawnFairConfetti(b.x, b.y, b.kind === 'star' ? 14 : 8);
               if (b.kind === 'star' || b.kind === 'gold') audio.playGolden();
               else audio.playPop(620, 980, 0.05, 0.06);
               spawnFairFx(b.x, b.y, `+${pts}`, b.kind === 'star' ? '#D97706' : '#0284C7');
@@ -20602,12 +20830,11 @@
           }
         }
         if (!hit) fairMg.combo = 1;
-      } else {
-        // Pudin-Pop 3x3
+      } else if (fairMg.game === 'whack') {
         for (let idx = 0; idx < 9; idx++) {
           const col = idx % 3, row = Math.floor(idx / 3);
           const hx = 95 + col * 115;
-          const hy = 72 + row * 78;
+          const hy = 86 + row * 74;
           const h = fairMg.holes[idx];
           if (h.kind && Math.hypot(x - hx, y - hy) < 38) {
             const k = h.kind;
@@ -20623,12 +20850,33 @@
               const pts = Math.round(base * fairMg.combo);
               fairMg.score += pts;
               fairMg.combo = Math.min(3, Number((fairMg.combo + 0.25).toFixed(2)));
+              spawnFairConfetti(hx, hy - 6, k === 'gold' ? 14 : 8);
               if (k === 'gold') audio.playGolden();
               else audio.playPop(680, 1020, 0.05, 0.06);
               spawnFairFx(hx, hy - 10, `+${pts}`, k === 'gold' ? '#D97706' : '#DB2777');
             }
             break;
           }
+        }
+      } else if (fairMg.game === 'hoops') {
+        // Lanzar pelota caramelo hacia el punto tocado con arco parabólico
+        if (fairMg.balls.length < 3) {
+          const startX = FAIR_W / 2;
+          const startY = FAIR_H - 26;
+          const flightT = 0.62;
+          const g = 620;
+          const aimX = Math.max(55, Math.min(FAIR_W - 55, x));
+          const aimY = 92;
+          fairMg.balls.push({
+            x: startX,
+            y: startY,
+            vx: (aimX - startX) / flightT,
+            vy: (aimY - startY - 0.5 * g * flightT * flightT) / flightT,
+            scored: false,
+            prevY: startY,
+            rot: 0
+          });
+          audio.playPop(460, 680, 0.04, 0.05);
         }
       }
       if (elParkFairScore) elParkFairScore.textContent = `Puntos: ${fairMg.score} • Combo ×${fairMg.combo.toFixed(1)}`;
@@ -20659,7 +20907,7 @@
             fairMg.items.push({
               kind, pts, col, r,
               x: fromLeft ? -25 : FAIR_W + 25,
-              y: 78 + row * 68,
+              y: 84 + row * 66,
               vx: (fromLeft ? 1 : -1) * spd,
               wobble: Math.random() * Math.PI * 2
             });
@@ -20668,11 +20916,10 @@
             const b = fairMg.items[i];
             b.x += b.vx * dt;
             b.wobble += dt * 4;
-            b.y += Math.sin(b.wobble) * 16 * dt;
+            b.y += Math.sin(b.wobble) * 14 * dt;
             if (b.x < -45 || b.x > FAIR_W + 45) fairMg.items.splice(i, 1);
           }
-        } else {
-          // Pudin-Pop 3x3
+        } else if (fairMg.game === 'whack') {
           fairMg.spawnCd -= dt;
           if (fairMg.spawnCd <= 0) {
             fairMg.spawnCd = 0.42;
@@ -20691,80 +20938,203 @@
               if (h.timer <= 0) h.kind = '';
             }
           });
+        } else if (fairMg.game === 'hoops') {
+          const spd = fairMg.hoopGold ? 155 : 105;
+          fairMg.hoopX += fairMg.hoopDir * spd * dt;
+          if (fairMg.hoopX > FAIR_W - 76) { fairMg.hoopX = FAIR_W - 76; fairMg.hoopDir = -1; }
+          if (fairMg.hoopX < 76) { fairMg.hoopX = 76; fairMg.hoopDir = 1; }
+          if (fairMg.hoopNetShake > 0) fairMg.hoopNetShake = Math.max(0, fairMg.hoopNetShake - dt * 3);
+          for (let i = fairMg.balls.length - 1; i >= 0; i--) {
+            const bl = fairMg.balls[i];
+            bl.prevY = bl.y;
+            bl.vy += 620 * dt;
+            bl.x += bl.vx * dt;
+            bl.y += bl.vy * dt;
+            bl.rot += dt * 7;
+            // Comprobar enceste al bajar por el aro (y ≈ 108)
+            if (!bl.scored && bl.vy > 0 && bl.prevY <= 112 && bl.y >= 104 && Math.abs(bl.x - fairMg.hoopX) < 30) {
+              bl.scored = true;
+              const base = fairMg.hoopGold ? 35 : 18;
+              const pts = Math.round(base * fairMg.combo);
+              fairMg.score += pts;
+              fairMg.combo = Math.min(3, Number((fairMg.combo + 0.35).toFixed(2)));
+              fairMg.hoopNetShake = 1;
+              fairMg.hoopGold = Math.random() < 0.32;
+              spawnFairConfetti(fairMg.hoopX, 108, 16);
+              if (base > 20) audio.playGolden();
+              else audio.playPop(740, 1120, 0.06, 0.07);
+              spawnFairFx(fairMg.hoopX, 86, `+${pts} 🏀`, base > 20 ? '#D97706' : '#0284C7');
+              if (elParkFairScore) elParkFairScore.textContent = `Puntos: ${fairMg.score} • Combo ×${fairMg.combo.toFixed(1)}`;
+            }
+            if (bl.y > FAIR_H + 30) {
+              if (!bl.scored) fairMg.combo = 1;
+              fairMg.balls.splice(i, 1);
+            }
+          }
         }
       }
 
+      for (let i = fairMg.confetti.length - 1; i >= 0; i--) {
+        const c = fairMg.confetti[i];
+        c.life -= dt;
+        c.vy += 220 * dt;
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        if (c.life <= 0) fairMg.confetti.splice(i, 1);
+      }
       for (let i = fairMg.fx.length - 1; i >= 0; i--) {
         fairMg.fx[i].life -= dt;
         fairMg.fx[i].y -= 38 * dt;
         if (fairMg.fx[i].life <= 0) fairMg.fx.splice(i, 1);
       }
 
-      // Render HiDPI caseta de feria
+      // === RENDER CASETA DE FERIA VISTOSA HiDPI ===
       syncFairCanvasDpr();
       const ctx = elParkFairCanvas.getContext('2d');
       const dpr = elParkFairCanvas.width / FAIR_W;
       ctx.save();
       ctx.scale(dpr, dpr);
 
+      // Fondo luminoso cálido con degradado de feria
       const bg = ctx.createLinearGradient(0, 0, 0, FAIR_H);
-      bg.addColorStop(0, '#FFF5FA');
-      bg.addColorStop(1, '#FFECC8');
+      bg.addColorStop(0, '#3B1D66');
+      bg.addColorStop(0.35, '#7C2D6D');
+      bg.addColorStop(1, '#FDE6C4');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, FAIR_W, FAIR_H);
 
-      // Toldo de feria a rayas arriba
-      for (let sx = 0; sx < FAIR_W; sx += 30) {
-        ctx.fillStyle = (Math.floor(sx / 30) % 2 === 0) ? '#FF6B8B' : '#FFFDF5';
-        ctx.beginPath();
-        ctx.roundRect(sx, 0, 30, 26, [0, 0, 12, 12]);
-        ctx.fill();
+      // Cortinas laterales de terciopelo rojo-fresa
+      ctx.fillStyle = '#BE185D';
+      ctx.beginPath(); ctx.moveTo(0, 24); ctx.quadraticCurveTo(32, 120, 14, FAIR_H); ctx.lineTo(0, FAIR_H); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(FAIR_W, 24); ctx.quadraticCurveTo(FAIR_W - 32, 120, FAIR_W - 14, FAIR_H); ctx.lineTo(FAIR_W, FAIR_H); ctx.closePath(); ctx.fill();
+
+      // Toldo a rayas rojo-crema + guirnalda de bombillas parpadeantes
+      for (let sx = 0; sx < FAIR_W; sx += 28) {
+        ctx.fillStyle = (Math.floor(sx / 28) % 2 === 0) ? '#FF5A8A' : '#FFFDF5';
+        ctx.beginPath(); ctx.roundRect(sx, 0, 28, 28, [0, 0, 12, 12]); ctx.fill();
+      }
+      for (let i = 0; i < 11; i++) {
+        const lx = 20 + i * 38;
+        const glow = 0.55 + 0.45 * Math.sin(ts * 0.007 + i * 0.9);
+        ctx.fillStyle = `rgba(254, 240, 138, ${glow})`;
+        ctx.beginPath(); ctx.arc(lx, 32, 5.5, 0, Math.PI * 2); ctx.fill();
       }
 
       if (fairMg.game === 'balloons') {
-        // 3 repisas de madera de caseta
-        [102, 170, 238].forEach(ry => {
-          ctx.fillStyle = '#E6B882';
-          ctx.fillRect(0, ry, FAIR_W, 8);
+        [108, 174, 240].forEach(ry => {
+          ctx.fillStyle = '#D99B58';
+          ctx.fillRect(14, ry, FAIR_W - 28, 8);
+          ctx.fillStyle = '#F6D399';
+          ctx.fillRect(14, ry, FAIR_W - 28, 3);
         });
         fairMg.items.forEach(b => {
-          ctx.fillStyle = b.col;
-          ctx.strokeStyle = '#6B3E26';
-          ctx.lineWidth = 2.2;
+          // Hilito colgante
+          ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(b.x, b.y + b.r); ctx.lineTo(b.x, b.y + b.r + 13); ctx.stroke();
+          const g = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, 3, b.x, b.y, b.r);
+          g.addColorStop(0, '#FFFFFF');
+          g.addColorStop(0.35, b.col);
+          g.addColorStop(1, '#5B2333');
+          ctx.fillStyle = g;
+          ctx.strokeStyle = '#FFFDF5';
+          ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = 'rgba(255,255,255,0.65)';
-          ctx.beginPath(); ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.25, 0, Math.PI * 2); ctx.fill();
           ctx.font = '16px sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(b.kind === 'bomb' ? '🌶️' : (b.kind === 'star' ? '⭐' : (b.kind === 'gold' ? '🍮' : '🎈')), b.x, b.y + 1);
         });
-      } else {
-        // Tablero 3x3 de tacitas pastel
+      } else if (fairMg.game === 'whack') {
         for (let idx = 0; idx < 9; idx++) {
           const col = idx % 3, row = Math.floor(idx / 3);
           const hx = 95 + col * 115;
-          const hy = 72 + row * 78;
-          ctx.fillStyle = '#F3D2A2';
-          ctx.strokeStyle = '#B87B4B';
+          const hy = 86 + row * 74;
+          // Platillo pastel + tacita
+          ctx.fillStyle = '#FFF8EB';
+          ctx.strokeStyle = '#D97706';
           ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.ellipse(hx, hy + 16, 36, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(hx, hy + 18, 38, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FDE68A';
+          ctx.beginPath(); ctx.ellipse(hx, hy + 14, 29, 9, 0, 0, Math.PI * 2); ctx.fill();
           const h = fairMg.holes[idx];
           if (h.kind) {
-            ctx.fillStyle = h.kind === 'chili' ? '#FEE2E2' : (h.kind === 'gold' ? '#FEF08A' : '#FFF8EB');
+            const pop = Math.min(1, h.timer / Math.max(0.1, h.maxTimer) * 2.5);
+            const py = hy - 4 + (1 - pop) * 14;
+            ctx.fillStyle = h.kind === 'chili' ? '#FEE2E2' : (h.kind === 'gold' ? '#FEF08A' : '#FFFDF5');
             ctx.strokeStyle = h.kind === 'chili' ? '#EF4444' : '#B45309';
-            ctx.beginPath(); ctx.arc(hx, hy - 2, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(hx, py, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.font = '26px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(h.kind === 'chili' ? '🌶️' : (h.kind === 'gold' ? '🌟' : '🍮'), hx, hy);
+            ctx.fillText(h.kind === 'chili' ? '🌶️' : (h.kind === 'gold' ? '🌟' : '🍮'), hx, py + 1);
           }
         }
+      } else if (fairMg.game === 'hoops') {
+        // Tablero y aro luminoso móvil
+        const hx = fairMg.hoopX;
+        const shake = Math.sin(ts * 0.04) * fairMg.hoopNetShake * 5;
+        ctx.fillStyle = fairMg.hoopGold ? '#FEF08A' : '#FFF8EB';
+        ctx.strokeStyle = fairMg.hoopGold ? '#F59E0B' : '#FF5A8A';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.roundRect(hx - 44, 52, 88, 56, 12); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = fairMg.hoopGold ? '#D97706' : '#38BDF8';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(hx - 20, 68, 40, 26);
+        // Red del aro
+        ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+        ctx.lineWidth = 1.8;
+        for (let ni = -3; ni <= 3; ni++) {
+          ctx.beginPath();
+          ctx.moveTo(hx + ni * 8, 108);
+          ctx.lineTo(hx + ni * 5 + shake, 138);
+          ctx.stroke();
+        }
+        // Aro principal
+        ctx.strokeStyle = fairMg.hoopGold ? '#F59E0B' : '#EF4444';
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(hx - 28, 108); ctx.lineTo(hx + 28, 108); ctx.stroke();
+        if (fairMg.hoopGold) {
+          ctx.fillStyle = '#B45309';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('✨ ARO DORADO ×2', hx, 46);
+        }
+        // Pelotitas en vuelo
+        fairMg.balls.forEach(bl => {
+          ctx.save();
+          ctx.translate(bl.x, bl.y);
+          ctx.rotate(bl.rot);
+          ctx.fillStyle = '#FB923C';
+          ctx.strokeStyle = '#7C2D12';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(14, 0); ctx.moveTo(0, -14); ctx.lineTo(0, 14); ctx.stroke();
+          ctx.restore();
+        });
+        // Pelota lista abajo
+        ctx.fillStyle = '#FB923C';
+        ctx.strokeStyle = '#FFFDF5';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(FAIR_W / 2, FAIR_H - 22, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#7C2D12';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('👆 Toca hacia dónde lanzar', FAIR_W / 2, FAIR_H - 44);
       }
 
+      // Confeti de colores + textos flotantes
+      fairMg.confetti.forEach(c => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, c.life / 0.65);
+        ctx.fillStyle = c.col;
+        ctx.fillRect(c.x, c.y, c.sz, c.sz);
+        ctx.restore();
+      });
       fairMg.fx.forEach(f => {
         ctx.save();
-        ctx.globalAlpha = Math.max(0, f.life / 0.7);
+        ctx.globalAlpha = Math.max(0, f.life / 0.75);
         ctx.fillStyle = f.color;
         ctx.font = 'bold 16px sans-serif';
         ctx.textAlign = 'center';
@@ -20773,12 +21143,15 @@
       });
 
       if (!fairMg.running) {
-        ctx.fillStyle = 'rgba(255, 253, 245, 0.82)';
-        ctx.beginPath(); ctx.roundRect(70, 108, 280, 66, 20); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 253, 245, 0.90)';
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(56, 108, 308, 68, 20); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#7C2D12';
-        ctx.font = 'bold 14px sans-serif';
+        ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(fairMg.game === 'balloons' ? '🎯 Explota globos y evita 🌶️' : '🔨 Toca 🍮 y 🌟 antes de que bajen', FAIR_W / 2, 134);
+        const intro = fairMg.game === 'balloons' ? '🎯 Explota globos y evita 🌶️' : (fairMg.game === 'whack' ? '🔨 Toca 🍮 y 🌟 antes de que bajen' : '🏀 Toca encima del aro móvil para encestar');
+        ctx.fillText(intro, FAIR_W / 2, 134);
         ctx.font = 'bold 11px sans-serif';
         ctx.fillStyle = '#B45309';
         ctx.fillText('Pulsa "¡Jugar ahora!" para empezar', FAIR_W / 2, 156);
@@ -20816,13 +21189,14 @@
       if (!elParkShopBody) return;
 
       if (activeParkShopTab === 'treats') {
+        const gachaBoughtToday = !state.debugInfinite && state.park.gachaPackDay === getTodayDateKey();
         const items = [
           { id: 'cotton', icon: '🍭', name: 'Algodón de Azúcar Nube', cost: 6, desc: '+40% 💖 Ánimo, +30% ⚡ Energía y Brillo +45% 🍮/s (120s).' },
           { id: 'popcorn', icon: '🍿', name: 'Palomitas de Caramelo', cost: 8, desc: 'Llena 🍽️ Panza al 100% y otorga +2 🌟 Estrellas Doradas.' },
-          { id: 'gacha_pack', icon: '🎟️', name: 'Bono 3 Fichas Gachapon', cost: 12, desc: 'Añade +3 🎟️ Fichas para canjear premios en el Gachapon.' }
+          { id: 'gacha_pack', icon: '🎟️', name: 'Bono 3 Fichas Gachapon (1/día)', cost: 12, dailyLocked: gachaBoughtToday, desc: 'Añade +3 🎟️ Fichas para canjear premios en el Gachapon (máx. 1 compra al día).' }
         ];
         elParkShopBody.innerHTML = items.map(it => {
-          const can = state.debugInfinite || state.park.tickets >= it.cost;
+          const can = !it.dailyLocked && (state.debugInfinite || state.park.tickets >= it.cost);
           return `
             <div class="rounded-2xl p-3 border-2 border-[#FBCFE8] bg-white flex items-center gap-3">
               <div class="w-11 h-11 rounded-2xl bg-[#FFF1F7] flex items-center justify-center text-2xl shrink-0">${it.icon}</div>
@@ -20830,13 +21204,18 @@
                 <div class="font-display font-bold text-xs text-[#831843]">${it.name}</div>
                 <div class="text-[10px] font-bold text-[#9D174D]">${it.desc}</div>
               </div>
-              <button type="button" data-park-treat="${it.id}" class="px-3 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${can ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">${it.cost} 🎟️</button>
+              <button type="button" data-park-treat="${it.id}" class="px-3 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${can ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">${it.dailyLocked ? 'Mañana ✓' : `${it.cost} 🎟️`}</button>
             </div>
           `;
         }).join('');
         elParkShopBody.querySelectorAll('button[data-park-treat]').forEach(btn => {
           btn.addEventListener('click', () => {
             const tid = btn.dataset.parkTreat;
+            if (tid === 'gacha_pack' && !state.debugInfinite && state.park.gachaPackDay === getTodayDateKey()) {
+              audio.playError();
+              showToast('🎟️', 'Límite diario alcanzado', 'Solo puedes comprar el Bono de Fichas Gachapon 1 vez al día.');
+              return;
+            }
             const costMap = { cotton: 6, popcorn: 8, gacha_pack: 12 };
             const c = costMap[tid] || 6;
             if (!state.debugInfinite && state.park.tickets < c) { audio.playError(); return; }
@@ -20855,7 +21234,8 @@
             } else if (tid === 'gacha_pack') {
               ensureGachaDefaults();
               state.gacha.tickets += 3;
-              showToast('🎟️', '¡Bono Gachapon!', '+3 🎟️ Fichas Gachapon añadidas.');
+              state.park.gachaPackDay = getTodayDateKey();
+              showToast('🎟️', '¡Bono Gachapon (1/día)!', '+3 🎟️ Fichas Gachapon añadidas.');
             }
             audio.playBuy();
             renderParkShopModal();
