@@ -607,8 +607,8 @@
     </div>
   </header>
 
-  <!-- Pista inicial discreta -->
-  <div id="pet-hint" class="fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-10 pointer-events-none transition-opacity duration-700">
+  <!-- Pista inicial discreta (solo aparece hasta la primera caricia; arriba para no solapar con las salas) -->
+  <div id="pet-hint" class="hidden fixed top-[108px] sm:top-[120px] left-1/2 -translate-x-1/2 z-10 max-w-[92vw] pointer-events-none transition-opacity duration-500">
     <div class="cozy-panel rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold text-[#6E3B23] flex items-center gap-1.5 animate-gentle-bounce">
       <span>👆</span> <span id="pet-hint-text">¡Toca a Pompompurin para acariciarlo • Gira 360°!</span>
     </div>
@@ -11297,10 +11297,24 @@
     // =========================================================================
     // 10. ACCIONES TAMAGOTCHI (Acariciar / Mantener en el aire, Dar Pudin, Jugar, Siesta)
     // =========================================================================
+    function syncPetHintVisibility() {
+      const el = document.getElementById('pet-hint');
+      if (!el) return;
+      const done = hasPetOnce || (state.totalPets || 0) >= 1;
+      const inPhoto = typeof photoStudio !== 'undefined' && photoStudio.active;
+      const shouldShow = !done && !arrangeMode && !inPhoto;
+      el.classList.toggle('hidden', !shouldShow);
+      el.style.opacity = shouldShow ? '1' : '0';
+    }
+
     function petPurin(clientX = null, clientY = null) {
       if (!hasPetOnce) {
         hasPetOnce = true;
-        document.getElementById('pet-hint').style.opacity = '0';
+        const elHint = document.getElementById('pet-hint');
+        if (elHint) {
+          elHint.style.opacity = '0';
+          setTimeout(() => elHint.classList.add('hidden'), 520);
+        }
       }
 
       const power = getPetPower();
@@ -12374,7 +12388,7 @@
       // Ocultar necesidades, ganancias, botones superiores y barra inferior para maximizar la vista de la sala
       if (elHudHeaderRef) elHudHeaderRef.classList.toggle('hidden', arrangeMode);
       if (elHudNavRef) elHudNavRef.classList.toggle('hidden', arrangeMode);
-      if (elHudPetHintRef) elHudPetHintRef.classList.toggle('hidden', arrangeMode);
+      if (typeof syncPetHintVisibility === 'function') syncPetHintVisibility();
       if (elRoomSwitcherBar) elRoomSwitcherBar.classList.toggle('hidden', arrangeMode);
       if (elDreamBubble && arrangeMode) elDreamBubble.classList.add('hidden');
       if (elDreamRestorePill && arrangeMode) elDreamRestorePill.classList.add('hidden');
@@ -13633,6 +13647,8 @@
       applyRoomTheme();
       applyRoomLayout();
       if (typeof renderRoomSwitcherBar === 'function') renderRoomSwitcherBar();
+      hasPetOnce = (state.totalPets || 0) >= 1;
+      if (typeof syncPetHintVisibility === 'function') syncPetHintVisibility();
       checkRankUp(true);
       updateAchievementBadgeUI();
       if (typeof updateDailyBadgeUI === 'function') updateDailyBadgeUI();
@@ -21071,7 +21087,7 @@
       if (elMainHeader) elMainHeader.classList.toggle('hidden', photoStudio.active);
       if (elBottomNav) elBottomNav.classList.toggle('hidden', photoStudio.active);
       if (elRoomSwitcherBar) elRoomSwitcherBar.classList.toggle('hidden', photoStudio.active);
-      if (elPetHintBox) elPetHintBox.classList.toggle('hidden', photoStudio.active);
+      if (typeof syncPetHintVisibility === 'function') syncPetHintVisibility();
       if (elPhotoStudioPanel) elPhotoStudioPanel.classList.toggle('hidden', !photoStudio.active);
       if (elPhotoOverlayCanvas) elPhotoOverlayCanvas.classList.toggle('hidden', !photoStudio.active);
 
