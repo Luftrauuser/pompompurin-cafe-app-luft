@@ -1052,11 +1052,13 @@
         <button id="btn-close-fishing" type="button" class="w-8 h-8 rounded-full bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0C4A6E] font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
 
-      <!-- Selector de cebos -->
-      <div id="fish-bait-row" class="grid grid-cols-3 gap-1.5">
-        <button type="button" data-fish-bait="bread" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🍞 Pan (∞)</button>
-        <button type="button" data-fish-bait="berry" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🍓 Fresa (0)</button>
-        <button type="button" data-fish-bait="star" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">⭐ Estelar (0)</button>
+      <!-- Selector de 5 niveles de cebo -->
+      <div id="fish-bait-row" class="flex items-center gap-1 overflow-x-auto cozy-scroll pb-0.5">
+        <button type="button" data-fish-bait="bread" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 shrink-0 transition">🍞 Pan</button>
+        <button type="button" data-fish-bait="berry" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 shrink-0 transition">🍓 Fresa</button>
+        <button type="button" data-fish-bait="shrimp" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 shrink-0 transition">🦐 Camarón</button>
+        <button type="button" data-fish-bait="star" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 shrink-0 transition">⭐ Estelar</button>
+        <button type="button" data-fish-bait="royal" class="fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 shrink-0 transition">💎 Real</button>
       </div>
 
       <!-- Escena de Pesca HiDPI -->
@@ -4768,7 +4770,7 @@
         },
         beach: {
           shells: 0,
-          baits: { berry: 0, star: 0 },
+          baits: { berry: 0, shrimp: 0, star: 0, royal: 0 },
           ownedDecor: [],
           activeDecor: [],
           caughtFish: {},
@@ -13339,7 +13341,9 @@
               shells: Math.max(0, Math.floor(Number(b.shells) || 0)),
               baits: {
                 berry: Math.max(0, Math.floor(Number(b.baits?.berry) || 0)),
-                star: Math.max(0, Math.floor(Number(b.baits?.star) || 0))
+                shrimp: Math.max(0, Math.floor(Number(b.baits?.shrimp) || 0)),
+                star: Math.max(0, Math.floor(Number(b.baits?.star) || 0)),
+                royal: Math.max(0, Math.floor(Number(b.baits?.royal) || 0))
               },
               ownedDecor: Array.isArray(b.ownedDecor) ? [...new Set(b.ownedDecor.map(String))] : [],
               activeDecor: Array.isArray(b.activeDecor) ? [...new Set(b.activeDecor.map(String))] : [],
@@ -13841,7 +13845,9 @@
             shells: Math.max(0, Math.floor(Number(rb.shells) || 0)),
             baits: {
               berry: Math.max(0, Math.floor(Number(rb.baits?.berry) || 0)),
-              star: Math.max(0, Math.floor(Number(rb.baits?.star) || 0))
+              shrimp: Math.max(0, Math.floor(Number(rb.baits?.shrimp) || 0)),
+              star: Math.max(0, Math.floor(Number(rb.baits?.star) || 0)),
+              royal: Math.max(0, Math.floor(Number(rb.baits?.royal) || 0))
             },
             ownedDecor: Array.isArray(rb.ownedDecor) ? [...new Set(rb.ownedDecor.map(String))] : [],
             activeDecor: Array.isArray(rb.activeDecor) ? [...new Set(rb.activeDecor.map(String))] : [],
@@ -19155,29 +19161,29 @@
     ];
 
     const FISH_SPECIES_CATALOG = [
-      { id: 'fish_anchovy', name: 'Boquerón Caramelo', icon: '🐟', rarity: 'common', zone: 'shore', time: 'any', shells: 2, minCm: 10, maxCm: 18, color: '#60A5FA', speed: 0.75, stamina: 1.0 },
-      { id: 'fish_clown', name: 'Pez Payaso Dulce', icon: '🐠', rarity: 'common', zone: 'shore', time: 'any', shells: 2, minCm: 12, maxCm: 22, color: '#FB923C', speed: 0.85, stamina: 1.0 },
-      { id: 'fish_starfish', name: 'Estrella Pastel', icon: '⭐', rarity: 'common', zone: 'shore', time: 'any', shells: 3, minCm: 14, maxCm: 24, color: '#F472B6', speed: 0.65, stamina: 0.95 },
-      { id: 'fish_crab', name: 'Cangrejito Nata', icon: '🦀', rarity: 'common', zone: 'shore', time: 'day', shells: 3, minCm: 15, maxCm: 26, color: '#F87171', speed: 0.9, stamina: 1.05 },
-      { id: 'fish_jelly', name: 'Medusa Algodón', icon: '🪼', rarity: 'common', zone: 'reef', time: 'night', shells: 3, minCm: 18, maxCm: 32, color: '#C084FC', speed: 0.8, stamina: 1.05 },
-      { id: 'fish_puffer', name: 'Pez Globo Vainilla', icon: '🐡', rarity: 'rare', zone: 'reef', time: 'any', shells: 5, minCm: 20, maxCm: 36, color: '#FDE047', speed: 1.05, stamina: 1.2 },
-      { id: 'fish_seahorse', name: 'Caballito Rosa', icon: '🦄', rarity: 'rare', zone: 'reef', time: 'any', shells: 5, minCm: 14, maxCm: 25, color: '#F9A8D4', speed: 1.0, stamina: 1.15 },
-      { id: 'fish_turtle', name: 'Tortuguita Matcha', icon: '🐢', rarity: 'rare', zone: 'reef', time: 'day', shells: 6, minCm: 30, maxCm: 52, color: '#34D399', speed: 0.95, stamina: 1.3 },
-      { id: 'fish_ray', name: 'Manta Luminosa', icon: '🪽', rarity: 'rare', zone: 'deep', time: 'night', shells: 6, minCm: 55, maxCm: 95, color: '#38BDF8', speed: 1.15, stamina: 1.3 },
-      { id: 'fish_octopus', name: 'Pulpo Barista', icon: '🐙', rarity: 'rare', zone: 'reef', time: 'any', shells: 6, minCm: 35, maxCm: 65, color: '#FB7185', speed: 1.15, stamina: 1.25 },
-      { id: 'fish_koi', name: 'Pez Koi Dorado', icon: '🎏', rarity: 'epic', zone: 'reef', time: 'day', shells: 10, bonusGold: 2, minCm: 45, maxCm: 78, color: '#F59E0B', speed: 1.28, stamina: 1.45 },
-      { id: 'fish_narwhal', name: 'Narval Helado', icon: '🐳', rarity: 'epic', zone: 'deep', time: 'any', shells: 11, bonusGold: 2, minCm: 90, maxCm: 150, color: '#7DD3FC', speed: 1.32, stamina: 1.55 },
-      { id: 'fish_lantern', name: 'Pez Linterna Estelar', icon: '✨', rarity: 'epic', zone: 'deep', time: 'night', shells: 12, bonusGold: 3, minCm: 32, maxCm: 58, color: '#FACC15', speed: 1.35, stamina: 1.5 },
-      { id: 'fish_pudding_gold', name: 'Pez Pudin Dorado', icon: '🍮', rarity: 'legendary', zone: 'deep', time: 'day', shells: 18, bonusGold: 5, bonusTickets: 2, minCm: 60, maxCm: 110, color: '#FBBF24', speed: 1.45, stamina: 1.75 },
-      { id: 'fish_dolphin_star', name: 'Delfín Galáctico', icon: '🐬', rarity: 'legendary', zone: 'deep', time: 'night', shells: 20, bonusGold: 5, bonusDiamond: 1, minCm: 130, maxCm: 210, color: '#818CF8', speed: 1.52, stamina: 1.85 },
-      { id: 'fish_whale_cloud', name: 'Ballena Nube Celestial', icon: '🐋', rarity: 'legendary', zone: 'deep', time: 'any', shells: 24, bonusGold: 6, bonusDiamond: 1, minCm: 220, maxCm: 360, color: '#BAE6FD', speed: 1.48, stamina: 1.95 }
+      { id: 'fish_anchovy', name: 'Boquerón Caramelo', icon: '🐟', rarity: 'common', zone: 'shore', time: 'any', shells: 1, minCm: 10, maxCm: 18, color: '#60A5FA', speed: 0.75, stamina: 1.0 },
+      { id: 'fish_clown', name: 'Pez Payaso Dulce', icon: '🐠', rarity: 'common', zone: 'shore', time: 'any', shells: 1, minCm: 12, maxCm: 22, color: '#FB923C', speed: 0.85, stamina: 1.0 },
+      { id: 'fish_starfish', name: 'Estrella Pastel', icon: '⭐', rarity: 'common', zone: 'shore', time: 'any', shells: 1, minCm: 14, maxCm: 24, color: '#F472B6', speed: 0.65, stamina: 0.95 },
+      { id: 'fish_crab', name: 'Cangrejito Nata', icon: '🦀', rarity: 'common', zone: 'shore', time: 'day', shells: 1, minCm: 15, maxCm: 26, color: '#F87171', speed: 0.9, stamina: 1.05 },
+      { id: 'fish_jelly', name: 'Medusa Algodón', icon: '🪼', rarity: 'common', zone: 'reef', time: 'night', shells: 1, minCm: 18, maxCm: 32, color: '#C084FC', speed: 0.8, stamina: 1.05 },
+      { id: 'fish_puffer', name: 'Pez Globo Vainilla', icon: '🐡', rarity: 'rare', zone: 'reef', time: 'any', shells: 2, minCm: 20, maxCm: 36, color: '#FDE047', speed: 1.05, stamina: 1.2 },
+      { id: 'fish_seahorse', name: 'Caballito Rosa', icon: '🦄', rarity: 'rare', zone: 'reef', time: 'any', shells: 2, minCm: 14, maxCm: 25, color: '#F9A8D4', speed: 1.0, stamina: 1.15 },
+      { id: 'fish_turtle', name: 'Tortuguita Matcha', icon: '🐢', rarity: 'rare', zone: 'reef', time: 'day', shells: 2, minCm: 30, maxCm: 52, color: '#34D399', speed: 0.95, stamina: 1.3 },
+      { id: 'fish_ray', name: 'Manta Luminosa', icon: '🪽', rarity: 'rare', zone: 'deep', time: 'night', shells: 2, minCm: 55, maxCm: 95, color: '#38BDF8', speed: 1.15, stamina: 1.3 },
+      { id: 'fish_octopus', name: 'Pulpo Barista', icon: '🐙', rarity: 'rare', zone: 'reef', time: 'any', shells: 2, minCm: 35, maxCm: 65, color: '#FB7185', speed: 1.15, stamina: 1.25 },
+      { id: 'fish_koi', name: 'Pez Koi Dorado', icon: '🎏', rarity: 'epic', zone: 'reef', time: 'day', shells: 4, bonusGold: 2, minCm: 45, maxCm: 78, color: '#F59E0B', speed: 1.28, stamina: 1.45 },
+      { id: 'fish_narwhal', name: 'Narval Helado', icon: '🐳', rarity: 'epic', zone: 'deep', time: 'any', shells: 4, bonusGold: 2, minCm: 90, maxCm: 150, color: '#7DD3FC', speed: 1.32, stamina: 1.55 },
+      { id: 'fish_lantern', name: 'Pez Linterna Estelar', icon: '✨', rarity: 'epic', zone: 'deep', time: 'night', shells: 5, bonusGold: 3, minCm: 32, maxCm: 58, color: '#FACC15', speed: 1.35, stamina: 1.5 },
+      { id: 'fish_pudding_gold', name: 'Pez Pudin Dorado', icon: '🍮', rarity: 'legendary', zone: 'deep', time: 'day', shells: 8, bonusGold: 5, bonusTickets: 2, minCm: 60, maxCm: 110, color: '#FBBF24', speed: 1.45, stamina: 1.75 },
+      { id: 'fish_dolphin_star', name: 'Delfín Galáctico', icon: '🐬', rarity: 'legendary', zone: 'deep', time: 'night', shells: 9, bonusGold: 5, bonusDiamond: 1, minCm: 130, maxCm: 210, color: '#818CF8', speed: 1.52, stamina: 1.85 },
+      { id: 'fish_whale_cloud', name: 'Ballena Nube Celestial', icon: '🐋', rarity: 'legendary', zone: 'deep', time: 'any', shells: 10, bonusGold: 6, bonusDiamond: 1, minCm: 220, maxCm: 360, color: '#BAE6FD', speed: 1.48, stamina: 1.95 }
     ];
 
     const BEACH_SHELL_SPOTS = [
-      { x: -1.65, z: 1.35 },
-      { x: 1.45, z: 1.55 },
-      { x: -0.55, z: 1.95 },
-      { x: 2.35, z: 0.45 }
+      { x: -1.25, z: 2.25 },
+      { x: 1.35, z: 2.20 },
+      { x: -0.95, z: -1.65 },
+      { x: 2.35, z: -0.35 }
     ];
     let beachShellActive = [true, true, true, true];
     let activeBeachShopTab = 'decor';
@@ -19189,9 +19195,11 @@
         state.beach = { shells: 0, baits: { berry: 0, star: 0 }, ownedDecor: [], activeDecor: [], caughtFish: {}, totalCatches: 0, lastShellSpawnAt: 0 };
       }
       state.beach.shells = Math.max(0, Math.floor(Number(state.beach.shells) || 0));
-      if (!state.beach.baits || typeof state.beach.baits !== 'object') state.beach.baits = { berry: 0, star: 0 };
+      if (!state.beach.baits || typeof state.beach.baits !== 'object') state.beach.baits = { berry: 0, shrimp: 0, star: 0, royal: 0 };
       state.beach.baits.berry = Math.max(0, Math.floor(Number(state.beach.baits.berry) || 0));
+      state.beach.baits.shrimp = Math.max(0, Math.floor(Number(state.beach.baits.shrimp) || 0));
       state.beach.baits.star = Math.max(0, Math.floor(Number(state.beach.baits.star) || 0));
+      state.beach.baits.royal = Math.max(0, Math.floor(Number(state.beach.baits.royal) || 0));
       if (!Array.isArray(state.beach.ownedDecor)) state.beach.ownedDecor = [];
       if (!Array.isArray(state.beach.activeDecor)) state.beach.activeDecor = [];
       if (!state.beach.caughtFish || typeof state.beach.caughtFish !== 'object') state.beach.caughtFish = {};
@@ -19303,16 +19311,16 @@
         travelBeachGroup.add(g);
       };
 
-      regDecor('beach_towel', -0.95, 0.55, 0.22, g => {
+      regDecor('beach_towel', -1.95, 1.55, 0.35, g => {
         addP(g, new THREE.BoxGeometry(1.05, 0.03, 1.65), m('#FFF5F8', 0.9), 0, 0.02, 0);
         [-0.52, 0, 0.52].forEach(z => addP(g, new THREE.BoxGeometry(1.06, 0.035, 0.24), m('#FF8FB8', 0.88), 0, 0.022, z));
       });
-      regDecor('beach_umbrella', -1.55, 0.18, 0.15, g => {
+      regDecor('beach_umbrella', -2.55, 1.15, 0.25, g => {
         addP(g, new THREE.CylinderGeometry(0.04, 0.04, 2.05, 10), creamM, 0, 1.02, 0, 0, 0, -0.08);
         addP(g, new THREE.ConeGeometry(1.18, 0.42, 12), m('#38BDF8', 0.65), 0.08, 2.02, 0, 0, 0, -0.08);
         addP(g, new THREE.SphereGeometry(0.08, 10, 10), m('#FDE047', 0.35), 0.10, 2.24, 0);
       });
-      regDecor('beach_sandcastle', 1.25, 0.55, -0.25, g => {
+      regDecor('beach_sandcastle', 1.95, 1.45, -0.30, g => {
         const sand = m('#ECC576', 0.92);
         addP(g, new THREE.BoxGeometry(0.76, 0.36, 0.76), sand, 0, 0.18, 0);
         [[-0.35, -0.35], [0.35, -0.35], [-0.35, 0.35], [0.35, 0.35]].forEach(([cx, cz]) => {
@@ -19322,20 +19330,20 @@
         addP(g, new THREE.CylinderGeometry(0.015, 0.015, 0.42, 8), creamM, 0, 0.56, 0);
         addP(g, new THREE.BoxGeometry(0.22, 0.12, 0.02), m('#EF4444', 0.5), 0.11, 0.70, 0);
       });
-      regDecor('beach_surfboard', 0.75, -1.65, -0.18, g => {
+      regDecor('beach_surfboard', 1.10, -2.05, -0.18, g => {
         const board = addP(g, new THREE.CylinderGeometry(0.24, 0.24, 1.55, 16), m('#FDE047', 0.35), 0, 0.75, 0, 0.15, 0, 0.14);
         board.scale.set(1.0, 1.0, 0.22);
         const stripe = addP(g, new THREE.BoxGeometry(0.12, 1.48, 0.12), m('#FF5A8A', 0.4), 0, 0.75, 0, 0.15, 0, 0.14);
         stripe.scale.set(1, 1, 1.02);
       });
-      regDecor('beach_flamingo', -0.45, -2.55, 0.4, g => {
+      regDecor('beach_flamingo', -0.35, -2.85, 0.4, g => {
         const pink = m('#FF7EB6', 0.35);
         addP(g, new THREE.TorusGeometry(0.38, 0.14, 12, 24), pink, 0, 0.18, 0, Math.PI / 2, 0, 0);
         addP(g, new THREE.CylinderGeometry(0.06, 0.08, 0.52, 12), pink, 0.34, 0.42, 0, 0, 0, -0.2);
         addP(g, new THREE.SphereGeometry(0.12, 12, 10), pink, 0.40, 0.70, 0);
         addP(g, new THREE.ConeGeometry(0.06, 0.16, 10), m('#1F2937', 0.4), 0.50, 0.67, 0, 0, 0, -1.4);
       });
-      regDecor('beach_palm_hammock', -2.75, 0.55, 0.65, g => {
+      regDecor('beach_palm_hammock', -3.20, 0.15, 0.85, g => {
         [-0.95, 0.95].forEach(px => {
           addP(g, new THREE.CylinderGeometry(0.11, 0.15, 2.2, 12), darkWoodM, px, 1.1, 0, 0, 0, px < 0 ? 0.12 : -0.12);
           for (let i = 0; i < 5; i++) {
@@ -19348,14 +19356,14 @@
         const ham = addP(g, new THREE.CylinderGeometry(0.36, 0.36, 1.55, 16, 1, true, 0, Math.PI), m('#FFE4EC', 0.85), 0, 0.88, 0, 0, 0, Math.PI / 2);
         ham.material.side = THREE.DoubleSide;
       });
-      regDecor('beach_lounger', 2.45, 0.95, -0.75, g => {
+      regDecor('beach_lounger', 3.05, 0.75, -0.95, g => {
         addP(g, new THREE.BoxGeometry(0.76, 0.16, 1.42), creamM, 0, 0.28, 0);
         addP(g, new THREE.BoxGeometry(0.76, 0.52, 0.14), m('#7DD3FC', 0.75), 0, 0.56, -0.58, -0.42, 0, 0);
         addP(g, new THREE.CylinderGeometry(0.24, 0.24, 0.06, 16), woodM, -0.68, 0.44, 0.15);
         addP(g, new THREE.CylinderGeometry(0.05, 0.05, 0.42, 10), darkWoodM, -0.68, 0.21, 0.15);
         addP(g, new THREE.CylinderGeometry(0.07, 0.05, 0.18, 12), m('#FB923C', 0.35), -0.68, 0.56, 0.15);
       });
-      regDecor('beach_lanterns', 0, -1.85, 0, g => {
+      regDecor('beach_lanterns', 0, -2.15, 0, g => {
         [-1.3, 1.3].forEach(px => addP(g, new THREE.CylinderGeometry(0.05, 0.06, 2.1, 10), darkWoodM, px, 1.05, 0));
         for (let i = 0; i < 5; i++) {
           const lx = -1.0 + i * 0.5;
@@ -19363,7 +19371,7 @@
           addP(g, new THREE.SphereGeometry(0.11, 12, 10), m('#FEF08A', 0.2, 0.1, '#F59E0B', 0.9), lx, ly, 0);
         }
       });
-      regDecor('beach_bonfire', 0.2, 1.55, 0, g => {
+      regDecor('beach_bonfire', 0.15, 2.35, 0, g => {
         for (let i = 0; i < 8; i++) {
           const a = (i / 8) * Math.PI * 2;
           addP(g, new THREE.SphereGeometry(0.11, 10, 8), m('#94A3B8', 0.85), Math.cos(a) * 0.42, 0.08, Math.sin(a) * 0.42);
@@ -19373,7 +19381,7 @@
         const flame = addP(g, new THREE.ConeGeometry(0.22, 0.56, 10), m('#FF8C2B', 0.2, 0, '#FF5500', 1.0), 0, 0.36, 0);
         flame.name = 'beachFireFlame';
       });
-      regDecor('beach_aquarium', -2.45, -0.75, 0.48, g => {
+      regDecor('beach_aquarium', -2.75, -1.05, 0.55, g => {
         addP(g, new THREE.BoxGeometry(1.08, 0.56, 0.58), creamM, 0, 0.28, 0);
         const tank = new THREE.Mesh(
           new THREE.BoxGeometry(1.02, 0.74, 0.52),
@@ -19536,43 +19544,41 @@
           });
         });
       } else if (activeBeachShopTab === 'baits') {
-        const canBerry = state.debugInfinite || state.beach.shells >= 4;
-        const canStar = state.debugInfinite || state.beach.shells >= 10;
-        elBeachShopBody.innerHTML = `
-          <div class="rounded-2xl p-3 border-2 border-[#FBCFE8] bg-white flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-[#FFF1F2] flex items-center justify-center text-2xl shrink-0">🍓</div>
-            <div class="flex-1 min-w-0">
-              <div class="font-display font-bold text-xs text-[#831843]">Cebo de Fresa (×3) • Tienes ${state.beach.baits.berry}</div>
-              <div class="text-[10px] font-bold text-[#9D174D]">Atrae peces Raros y Épicos en Arrecife y Alta Mar.</div>
+        const baitDefs = [
+          { id: 'berry', lvl: 'Nv.2', icon: '🍓', name: 'Cebo de Fresa (×3)', qty: 3, cost: 4, border: 'border-[#FBCFE8] bg-white', desc: 'Atrae peces Raros y Épicos en Orilla y Arrecife.' },
+          { id: 'shrimp', lvl: 'Nv.3', icon: '🦐', name: 'Camarón Caramelo (×3)', qty: 3, cost: 7, border: 'border-[#FDBA74] bg-[#FFF7ED]', desc: 'Especial para Arrecife y Alta Mar: +Épicos y peces de marea.' },
+          { id: 'star', lvl: 'Nv.4', icon: '⭐', name: 'Cebo Estelar (×2)', qty: 2, cost: 12, border: 'border-[#FDE047] bg-[#FFFBEB]', desc: 'Alta probabilidad de Legendarios y -15% tensión del sedal.' },
+          { id: 'royal', lvl: 'Nv.5', icon: '💎', name: 'Cebo Dorado Real (×2)', qty: 2, cost: 18, border: 'border-[#7DD3FC] bg-gradient-to-r from-[#EFF6FF] to-[#FFFBEB]', desc: 'Máxima tasa de Legendarios, +20% captura y sedal reforzado (-25% tensión).' }
+        ];
+        elBeachShopBody.innerHTML = baitDefs.map(bd => {
+          const can = state.debugInfinite || state.beach.shells >= bd.cost;
+          const owned = state.beach.baits[bd.id] || 0;
+          return `
+            <div class="rounded-2xl p-2.5 border-2 ${bd.border} flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-white/90 flex items-center justify-center text-2xl shrink-0">${bd.icon}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.2 rounded-full bg-[#E0F2FE] text-[#0369A1] text-[9px] font-extrabold">${bd.lvl}</span>
+                  <span class="font-display font-bold text-xs text-[#0C4A6E]">${bd.name} • Tienes ${owned}</span>
+                </div>
+                <div class="text-[10px] font-bold text-[#475569] leading-snug mt-0.5">${bd.desc}</div>
+              </div>
+              <button type="button" data-buy-bait="${bd.id}" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${can ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">${bd.cost} 🐚</button>
             </div>
-            <button type="button" id="btn-buy-bait-berry" class="px-3 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${canBerry ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">4 🐚</button>
-          </div>
-          <div class="rounded-2xl p-3 border-2 border-[#FDE047] bg-[#FFFBEB] flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-[#FEF9C3] flex items-center justify-center text-2xl shrink-0">⭐</div>
-            <div class="flex-1 min-w-0">
-              <div class="font-display font-bold text-xs text-[#92400E]">Cebo Estelar (×2) • Tienes ${state.beach.baits.star}</div>
-              <div class="text-[10px] font-bold text-[#B45309]">Gran probabilidad de Legendarios (Pez Pudin, Delfín, Ballena).</div>
-            </div>
-            <button type="button" id="btn-buy-bait-star" class="px-3 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${canStar ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">10 🐚</button>
-          </div>
-        `;
-        const b1 = document.getElementById('btn-buy-bait-berry');
-        if (b1 && canBerry) b1.addEventListener('click', () => {
-          if (!state.debugInfinite) state.beach.shells -= 4;
-          state.beach.baits.berry += 3;
-          audio.playBuy();
-          renderBeachStatusBar();
-          renderBeachShopModal();
-          saveGame();
-        });
-        const b2 = document.getElementById('btn-buy-bait-star');
-        if (b2 && canStar) b2.addEventListener('click', () => {
-          if (!state.debugInfinite) state.beach.shells -= 10;
-          state.beach.baits.star += 2;
-          audio.playBuy();
-          renderBeachStatusBar();
-          renderBeachShopModal();
-          saveGame();
+          `;
+        }).join('');
+        elBeachShopBody.querySelectorAll('button[data-buy-bait]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const bd = baitDefs.find(x => x.id === btn.dataset.buyBait);
+            if (!bd) return;
+            if (!state.debugInfinite && state.beach.shells < bd.cost) { audio.playError(); return; }
+            if (!state.debugInfinite) state.beach.shells -= bd.cost;
+            state.beach.baits[bd.id] = (state.beach.baits[bd.id] || 0) + bd.qty;
+            audio.playBuy();
+            renderBeachStatusBar();
+            renderBeachShopModal();
+            saveGame();
+          });
         });
       } else {
         const zoneLbl = { shore: 'Orilla', reef: 'Arrecife', deep: 'Alta Mar' };
@@ -19640,19 +19646,22 @@
 
     function updateFishBaitUI() {
       ensureBeachDefaults();
-      if (fishMg.bait === 'berry' && state.beach.baits.berry <= 0 && !state.debugInfinite) fishMg.bait = 'bread';
-      if (fishMg.bait === 'star' && state.beach.baits.star <= 0 && !state.debugInfinite) fishMg.bait = 'bread';
+      ['berry', 'shrimp', 'star', 'royal'].forEach(k => {
+        if (fishMg.bait === k && (state.beach.baits[k] || 0) <= 0 && !state.debugInfinite) fishMg.bait = 'bread';
+      });
       if (!elFishingModal) return;
       const labels = {
         bread: '🍞 Pan (∞)',
         berry: `🍓 Fresa (${state.debugInfinite ? '∞' : state.beach.baits.berry})`,
-        star: `⭐ Estelar (${state.debugInfinite ? '∞' : state.beach.baits.star})`
+        shrimp: `🦐 Camarón (${state.debugInfinite ? '∞' : state.beach.baits.shrimp})`,
+        star: `⭐ Estelar (${state.debugInfinite ? '∞' : state.beach.baits.star})`,
+        royal: `💎 Real (${state.debugInfinite ? '∞' : state.beach.baits.royal})`
       };
       elFishingModal.querySelectorAll('.fish-bait-btn').forEach(btn => {
         const b = btn.dataset.fishBait;
         btn.textContent = labels[b];
         const active = fishMg.bait === b;
-        btn.className = 'fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition ' + (
+        btn.className = 'fish-bait-btn px-2 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 shrink-0 transition ' + (
           active ? 'bg-[#0284C7] border-[#0284C7] text-white shadow-sm' : 'bg-white border-[#BAE6FD] text-[#0C4A6E]'
         );
       });
@@ -19664,8 +19673,10 @@
       let rates = { common: 0.56, rare: 0.30, epic: 0.11, legendary: 0.03 };
       if (zone === 'reef') rates = { common: 0.36, rare: 0.38, epic: 0.19, legendary: 0.07 };
       if (zone === 'deep') rates = { common: 0.18, rare: 0.36, epic: 0.28, legendary: 0.18 };
-      if (bait === 'berry') { rates.common *= 0.45; rates.rare *= 1.2; rates.epic *= 1.4; rates.legendary *= 1.4; }
-      if (bait === 'star') { rates.common *= 0.12; rates.rare *= 0.9; rates.epic *= 1.5; rates.legendary *= 2.4; }
+      if (bait === 'berry') { rates.common *= 0.50; rates.rare *= 1.25; rates.epic *= 1.35; rates.legendary *= 1.25; }
+      if (bait === 'shrimp') { rates.common *= 0.28; rates.rare *= 1.2; rates.epic *= 1.75; rates.legendary *= 1.65; }
+      if (bait === 'star') { rates.common *= 0.12; rates.rare *= 0.85; rates.epic *= 1.6; rates.legendary *= 2.5; }
+      if (bait === 'royal') { rates.common *= 0.03; rates.rare *= 0.55; rates.epic *= 1.6; rates.legendary *= 3.8; }
       const sum = rates.common + rates.rare + rates.epic + rates.legendary;
       let r = Math.random() * sum;
       let rarity = 'common';
@@ -19810,8 +19821,9 @@
     function handleFishActionUp() {
       if (!fishMg.active) return;
       if (fishMg.phase === 'charging') {
-        if (fishMg.bait === 'berry' && !state.debugInfinite && state.beach.baits.berry > 0) state.beach.baits.berry--;
-        if (fishMg.bait === 'star' && !state.debugInfinite && state.beach.baits.star > 0) state.beach.baits.star--;
+        if (fishMg.bait !== 'bread' && !state.debugInfinite && (state.beach.baits[fishMg.bait] || 0) > 0) {
+          state.beach.baits[fishMg.bait]--;
+        }
         updateFishBaitUI();
 
         fishMg.zone = fishMg.charge > 0.68 ? 'deep' : (fishMg.charge > 0.34 ? 'reef' : 'shore');
@@ -19885,13 +19897,15 @@
         fishMg.fishX = Math.max(95, Math.min(375, fishMg.fishX + Math.sin(ts * 0.005 * f.speed) * 65 * dt));
         fishMg.fishY = 178 + Math.cos(ts * 0.004) * 14 - (fishMg.fishMood === 'jump' ? 36 : 0);
 
+        const tensionMult = fishMg.bait === 'royal' ? 0.75 : (fishMg.bait === 'star' ? 0.85 : 1.0);
+        const catchMult = fishMg.bait === 'royal' ? 1.20 : 1.0;
         if (fishMg.reeling) {
           if (fishMg.fishMood === 'thrash') {
-            fishMg.tension += dt * 44 * f.speed;
-            fishMg.progress += dt * 4;
+            fishMg.tension += dt * 44 * f.speed * tensionMult;
+            fishMg.progress += dt * 4 * catchMult;
           } else {
-            fishMg.tension += dt * 13 * f.speed;
-            fishMg.progress += (dt * 24) / f.stamina;
+            fishMg.tension += dt * 13 * f.speed * tensionMult;
+            fishMg.progress += (dt * 24 * catchMult) / f.stamina;
           }
         } else {
           fishMg.tension = Math.max(0, fishMg.tension - dt * 36);
@@ -19918,77 +19932,178 @@
       ctx.scale(dpr, dpr);
       const night = isRealTimeNight();
 
-      const sky = ctx.createLinearGradient(0, 0, 0, 128);
+      // 1. Cielo pintado con degradado rico + nubes/estrellas + islote en el horizonte
+      const sky = ctx.createLinearGradient(0, 0, 0, 130);
       if (night) {
-        sky.addColorStop(0, '#0F172A');
-        sky.addColorStop(1, '#1E3A8A');
+        sky.addColorStop(0, '#0B1126');
+        sky.addColorStop(0.6, '#1E295A');
+        sky.addColorStop(1, '#312E81');
       } else {
-        sky.addColorStop(0, '#7DD3FC');
+        sky.addColorStop(0, '#38BDF8');
+        sky.addColorStop(0.55, '#BAE6FD');
         sky.addColorStop(1, '#FEF3C7');
       }
       ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, FISH_W, 128);
+      ctx.fillRect(0, 0, FISH_W, 130);
 
+      const orbX = 345, orbY = 46;
+      const halo = ctx.createRadialGradient(orbX, orbY, 8, orbX, orbY, 44);
+      halo.addColorStop(0, night ? 'rgba(254, 249, 195, 0.55)' : 'rgba(254, 240, 138, 0.75)');
+      halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(orbX, orbY, 44, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = night ? '#FEF9C3' : '#FDE047';
-      ctx.beginPath(); ctx.arc(356, 44, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(orbX, orbY, 18, 0, Math.PI * 2); ctx.fill();
+
       if (night) {
-        ctx.fillStyle = '#FFFFFF';
-        [[40, 24], [115, 38], [210, 22], [285, 42], [160, 56]].forEach(([sx, sy]) => {
-          ctx.beginPath(); ctx.arc(sx, sy, 1.8, 0, Math.PI * 2); ctx.fill();
+        [[36, 22], [92, 42], [156, 20], [218, 38], [278, 24], [392, 34], [130, 62]].forEach(([sx, sy], i) => {
+          const r = 1.2 + Math.abs(Math.sin(ts * 0.003 + i)) * 1.4;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+        });
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,0.84)';
+        const drift = (ts * 0.006) % 480;
+        [[60, 44], [210, 32], [320, 62]].forEach(([cx, cy]) => {
+          const x = (cx + drift) % 480 - 30;
+          ctx.beginPath(); ctx.arc(x, cy, 12, 0, Math.PI * 2); ctx.arc(x + 13, cy - 4, 15, 0, Math.PI * 2); ctx.arc(x + 26, cy, 11, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.strokeStyle = 'rgba(12, 74, 110, 0.45)';
+        ctx.lineWidth = 1.5;
+        [[145, 58], [166, 66]].forEach(([gx, gy], gi) => {
+          const flap = Math.sin(ts * 0.006 + gi) * 3;
+          ctx.beginPath(); ctx.moveTo(gx - 6, gy + flap); ctx.quadraticCurveTo(gx - 2, gy - 4, gx, gy); ctx.quadraticCurveTo(gx + 2, gy - 4, gx + 6, gy + flap); ctx.stroke();
         });
       }
 
+      // Islote tropical en el horizonte derecho
+      ctx.fillStyle = night ? '#1E3A5F' : '#F3C978';
+      ctx.beginPath(); ctx.ellipse(365, 130, 42, 12, 0, Math.PI, 0); ctx.fill();
+      ctx.strokeStyle = night ? '#0F2540' : '#9A6338';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(368, 122); ctx.quadraticCurveTo(374, 106, 370, 96); ctx.stroke();
+      ctx.fillStyle = night ? '#14532D' : '#34D399';
+      for (let li = -2; li <= 2; li++) {
+        ctx.beginPath(); ctx.ellipse(370 + li * 5, 96 + Math.abs(li) * 2, 7, 2.8, li * 0.4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 2. Mar cristalino con reflejos titilantes, ondas y corales en el fondo
       const sea = ctx.createLinearGradient(0, 128, 0, FISH_H);
-      sea.addColorStop(0, night ? '#0E4C75' : '#0284C7');
-      sea.addColorStop(0.5, night ? '#0B395B' : '#0EA5E9');
-      sea.addColorStop(1, night ? '#082742' : '#38BDF8');
+      sea.addColorStop(0, night ? '#0D3B66' : '#0284C7');
+      sea.addColorStop(0.42, night ? '#0A2E52' : '#0EA5E9');
+      sea.addColorStop(1, night ? '#071D38' : '#38BDF8');
       ctx.fillStyle = sea;
       ctx.fillRect(0, 128, FISH_W, FISH_H - 128);
 
-      ctx.fillStyle = 'rgba(255,255,255,0.62)';
-      ctx.font = 'bold 10px sans-serif';
-      ctx.fillText('Orilla', 120, 276);
-      ctx.fillText('Arrecife', 225, 276);
-      ctx.fillText('Alta Mar ✨', 330, 276);
+      for (let ri = 0; ri < 6; ri++) {
+        const ry = 136 + ri * 14;
+        const rw = 36 - ri * 4 + Math.sin(ts * 0.005 + ri) * 5;
+        ctx.fillStyle = night ? 'rgba(254, 249, 195, 0.22)' : 'rgba(254, 240, 138, 0.34)';
+        ctx.beginPath(); ctx.roundRect(orbX - rw / 2, ry, rw, 4, 2); ctx.fill();
+      }
 
-      ctx.fillStyle = '#9A6338';
-      ctx.fillRect(0, 152, 86, 16);
+      [[135, 286, '#34D399'], [152, 286, '#F472B6'], [248, 286, '#2DD4BF'], [342, 286, '#A78BFA']].forEach(([ax, ay, col], ai) => {
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.quadraticCurveTo(ax + Math.sin(ts * 0.003 + ai) * 7, ay - 16, ax + Math.sin(ts * 0.003 + ai) * 10, ay - 30);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 1.6;
+      for (let wi = 0; wi < 4; wi++) {
+        const wy = 148 + wi * 32;
+        ctx.beginPath();
+        for (let wx = 86; wx <= FISH_W; wx += 22) {
+          const y = wy + Math.sin(wx * 0.045 + ts * 0.0035 + wi) * 2.5;
+          if (wx === 86) ctx.moveTo(wx, y); else ctx.lineTo(wx, y);
+        }
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = 'bold 10px sans-serif';
+      ctx.fillText('🏖️ Orilla', 112, 278);
+      ctx.fillText('🪸 Arrecife', 216, 278);
+      ctx.fillText('🌊 Alta Mar ✨', 322, 278);
+
+      // 3. Muelle de madera detallado + farolillo nocturno + Pompompurin pescando
       ctx.fillStyle = '#714322';
-      ctx.fillRect(16, 168, 12, 60);
-      ctx.fillRect(62, 168, 12, 60);
+      ctx.fillRect(14, 166, 12, 72);
+      ctx.fillRect(66, 166, 12, 72);
+      ctx.fillStyle = '#B07442';
+      ctx.strokeStyle = '#6B3E26';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-4, 150, 96, 18, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#714322';
+      ctx.fillRect(10, 114, 7, 36);
+      ctx.fillStyle = night ? '#FEF08A' : '#FDE68A';
+      ctx.beginPath(); ctx.arc(13.5, 112, 6, 0, Math.PI * 2); ctx.fill();
+      if (night) {
+        const lg = ctx.createRadialGradient(13.5, 112, 2, 13.5, 112, 22);
+        lg.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+        lg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        ctx.fillStyle = lg;
+        ctx.beginPath(); ctx.arc(13.5, 112, 22, 0, Math.PI * 2); ctx.fill();
+      }
+
+      const pBob = Math.sin(ts * 0.004) * 1.4;
+      ctx.save();
+      ctx.translate(48, 132 + pBob);
       ctx.fillStyle = '#FCE181';
       ctx.strokeStyle = '#6B3E26';
       ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.arc(44, 134, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(-18, -2, 6, 11, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(18, -2, 6, 11, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 2, 20, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#7A4426';
-      ctx.beginPath(); ctx.ellipse(44, 116, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -15, 12, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FF9EB5';
+      ctx.beginPath(); ctx.arc(-9, 3, 3, 0, Math.PI * 2); ctx.arc(9, 3, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3B2314';
+      ctx.beginPath(); ctx.arc(-6, -1, 2, 0, Math.PI * 2); ctx.arc(6, -1, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      const bend = fishMg.phase === 'fight' ? (fishMg.tension / 100) * 26 : 0;
+      const rodTipX = 114;
+      const rodTipY = 92 + bend;
       ctx.strokeStyle = '#92400E';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(58, 136); ctx.lineTo(106, 98); ctx.stroke();
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(62, 134);
+      ctx.quadraticCurveTo(92, 100, rodTipX, rodTipY);
+      ctx.stroke();
 
       if (fishMg.phase === 'charging') {
         const targetX = 115 + fishMg.charge * 255;
         const targetY = 218 - fishMg.charge * 62;
-        ctx.strokeStyle = 'rgba(254, 240, 138, 0.9)';
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.92)';
         ctx.lineWidth = 2.5;
         ctx.setLineDash([5, 4]);
-        ctx.beginPath(); ctx.moveTo(106, 98); ctx.quadraticCurveTo(185, 70, targetX, targetY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(rodTipX, rodTipY); ctx.quadraticCurveTo(190, 62, targetX, targetY); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.beginPath(); ctx.arc(targetX, targetY, 10, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.28)';
+        ctx.beginPath(); ctx.arc(targetX, targetY, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
 
       if (fishMg.phase === 'waiting' || fishMg.phase === 'bite') {
         const by = fishMg.bobberY + (fishMg.phase === 'bite' ? 10 : Math.sin(ts * 0.005) * 3);
         ctx.strokeStyle = 'rgba(255,255,255,0.85)';
         ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(106, 98); ctx.lineTo(fishMg.bobberX, by); ctx.stroke();
-        ctx.fillStyle = 'rgba(12, 74, 110, 0.38)';
+        ctx.beginPath(); ctx.moveTo(rodTipX, rodTipY); ctx.lineTo(fishMg.bobberX, by); ctx.stroke();
+        ctx.fillStyle = 'rgba(12, 74, 110, 0.36)';
         const approach = Math.max(0, fishMg.waitTimer / 3.5);
         ctx.beginPath(); ctx.ellipse(fishMg.bobberX + approach * 55, by + 16, 18, 8, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#FF5A5F';
-        ctx.beginPath(); ctx.arc(fishMg.bobberX, by, 7, Math.PI, 0); ctx.fill();
+        ctx.beginPath(); ctx.arc(fishMg.bobberX, by, 7.5, Math.PI, 0); ctx.fill();
         ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath(); ctx.arc(fishMg.bobberX, by, 7, 0, Math.PI); ctx.fill();
+        ctx.beginPath(); ctx.arc(fishMg.bobberX, by, 7.5, 0, Math.PI); ctx.fill();
         if (fishMg.phase === 'bite') {
           ctx.fillStyle = '#FDE047';
           ctx.font = 'bold 22px sans-serif';
@@ -19999,24 +20114,24 @@
       } else if (fishMg.phase === 'fight' && fishMg.fish) {
         ctx.strokeStyle = fishMg.fishMood === 'thrash' ? '#EF4444' : '#FFFFFF';
         ctx.lineWidth = fishMg.reeling ? 2.4 : 1.5;
-        ctx.beginPath(); ctx.moveTo(106, 98); ctx.lineTo(fishMg.fishX, fishMg.fishY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(rodTipX, rodTipY); ctx.lineTo(fishMg.fishX, fishMg.fishY); ctx.stroke();
 
-        const haloCol = fishMg.fishMood === 'jump' ? 'rgba(253, 224, 71, 0.65)' : (fishMg.fishMood === 'thrash' ? 'rgba(239, 68, 68, 0.5)' : 'rgba(52, 211, 153, 0.45)');
+        const haloCol = fishMg.fishMood === 'jump' ? 'rgba(253, 224, 71, 0.7)' : (fishMg.fishMood === 'thrash' ? 'rgba(239, 68, 68, 0.55)' : 'rgba(52, 211, 153, 0.48)');
         ctx.fillStyle = haloCol;
-        ctx.beginPath(); ctx.arc(fishMg.fishX, fishMg.fishY, fishMg.fishMood === 'jump' ? 28 : 22, 0, Math.PI * 2); ctx.fill();
-        ctx.font = '28px sans-serif';
+        ctx.beginPath(); ctx.arc(fishMg.fishX, fishMg.fishY, fishMg.fishMood === 'jump' ? 30 : 23, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '30px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(fishMg.fish.icon, fishMg.fishX, fishMg.fishY);
         if (fishMg.fishMood === 'jump' && fishMg.jumpTapReady) {
           ctx.fillStyle = '#FEF08A';
           ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('✨ ¡TÓCAME!', fishMg.fishX, fishMg.fishY - 30);
+          ctx.fillText('✨ ¡TÓCAME!', fishMg.fishX, fishMg.fishY - 32);
         }
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
 
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.68)';
         ctx.beginPath(); ctx.roundRect(12, 12, 185, 24, 12); ctx.fill();
         ctx.fillStyle = '#34D399';
         ctx.beginPath(); ctx.roundRect(16, 16, Math.max(4, (fishMg.progress / 100) * 177), 16, 8); ctx.fill();
@@ -20024,7 +20139,7 @@
         ctx.font = 'bold 10px sans-serif';
         ctx.fillText(`🐟 Captura ${Math.round(fishMg.progress)}%`, 24, 28);
 
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.68)';
         ctx.beginPath(); ctx.roundRect(222, 12, 185, 24, 12); ctx.fill();
         ctx.fillStyle = fishMg.tension > 72 ? '#EF4444' : (fishMg.tension > 45 ? '#F59E0B' : '#38BDF8');
         ctx.beginPath(); ctx.roundRect(226, 16, Math.max(4, (fishMg.tension / 100) * 177), 16, 8); ctx.fill();
@@ -20035,7 +20150,7 @@
       fishMg.ripples.forEach(rp => {
         const a = Math.max(0, rp.life / 0.7);
         const rr = rp.r + (rp.maxR - rp.r) * (1 - a);
-        ctx.strokeStyle = `rgba(255,255,255,${0.7 * a})`;
+        ctx.strokeStyle = `rgba(255,255,255,${0.72 * a})`;
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rr, rr * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
       });
@@ -20074,12 +20189,8 @@
         btn.addEventListener('click', () => {
           if (fishMg.phase !== 'ready') return;
           const b = btn.dataset.fishBait;
-          if (b === 'berry' && !state.debugInfinite && state.beach.baits.berry <= 0) {
-            showToast('🍓', 'Sin Cebo de Fresa', 'Compra cebos con 🐚 en el Chiringuito.');
-            return;
-          }
-          if (b === 'star' && !state.debugInfinite && state.beach.baits.star <= 0) {
-            showToast('⭐', 'Sin Cebo Estelar', 'Compra cebos con 🐚 en el Chiringuito.');
+          if (b !== 'bread' && !state.debugInfinite && (state.beach.baits[b] || 0) <= 0) {
+            showToast('🪱', 'Sin unidades de este cebo', 'Compra más cebos con 🐚 en el Chiringuito.');
             return;
           }
           fishMg.bait = b;
