@@ -10470,7 +10470,8 @@
       if (typeof itemId === 'string' && itemId.startsWith('vip_portrait_')) {
         const vipId = itemId.replace('vip_portrait_', '');
         const vipDef = VIP_CUSTOMERS_CATALOG.find(v => v.id === vipId) || VIP_CUSTOMERS_CATALOG[0];
-        return createVipPortraitMesh(THREE, vipDef);
+        const vipThumb = typeof getVipThumb === 'function' ? getVipThumb(vipDef.id) : null;
+        return createVipPortraitMesh(THREE, vipDef, vipThumb);
       }
       if (typeof itemId === 'string' && itemId.startsWith('vip_plush_')) {
         const vipId = itemId.replace('vip_plush_', '');
@@ -12507,12 +12508,13 @@
             <span class="text-[10px] font-extrabold text-[#4A2618] leading-tight line-clamp-2">${ch.label}</span>
             <span class="px-1.5 py-0.5 rounded-lg bg-[#FFF0C2] text-[#7A4400] text-[9px] font-extrabold">${ch.locked || ch.badge}</span>`;
           const th = btn.querySelector('[data-thumb]');
-          const url = ch.builderId ? getFurnitureThumb(ch.builderId) : null;
+          const url = ch.builderId ? getFurnitureThumb(ch.builderId) : getClassicRoomThumb(ch.id);
           if (url && th) th.innerHTML = `<img src="${url}" alt="" class="w-full h-full object-contain">`;
         } else {
+          const url = ch.builderId ? getFurnitureThumb(ch.builderId) : getClassicRoomThumb(ch.id);
           btn.className = 'shrink-0 px-2.5 py-1.5 rounded-2xl bg-white hover:bg-[#FFF5D9] border-2 border-[#EBD3AE] flex items-center gap-1.5 text-left transition active:scale-95';
           btn.innerHTML = `
-            <span class="text-base leading-none">${ch.icon}</span>
+            <span class="w-6 h-6 rounded-lg bg-[#FFF5DF] flex items-center justify-center text-base leading-none overflow-hidden shrink-0">${renderThumbHtml(url, ch.icon, 'w-6 h-6')}</span>
             <span class="text-[11px] font-extrabold text-[#4A2618] max-w-[110px] truncate">${ch.label}</span>
             <span class="px-1.5 py-0.5 rounded-lg bg-[#FFF0C2] text-[#7A4400] text-[9px] font-extrabold">${ch.badge}</span>`;
         }
@@ -12521,38 +12523,132 @@
       });
     }
 
-    const furnitureThumbCache = new Map();
+    const modelThumbCache = new Map();
+    const furnitureThumbCache = modelThumbCache;
     let thumbRenderer = null;
-    function getFurnitureThumb(itemId) {
-      if (furnitureThumbCache.has(itemId)) return furnitureThumbCache.get(itemId);
+
+    function renderThumbHtml(url, fallbackIcon, sizeCls = 'w-10 h-10') {
+      if (url) {
+        return `<img src="${url}" alt="" class="${sizeCls} object-contain drop-shadow-sm pointer-events-none select-none" />`;
+      }
+      return fallbackIcon || '✨';
+    }
+
+    function renderMeshToThumbDataUrl(cacheKey, buildFn, opts = {}) {
+      if (modelThumbCache.has(cacheKey)) return modelThumbCache.get(cacheKey);
+      const { camMode = 'iso', disposeGeo = true, size = 128 } = opts;
       let url = null;
       try {
-        const S = 112;
         if (!thumbRenderer) {
           thumbRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-          thumbRenderer.setSize(S, S);
           thumbRenderer.setPixelRatio(1);
         }
+        thumbRenderer.setSize(size, size);
         const sc = new THREE.Scene();
-        sc.add(new THREE.HemisphereLight(0xffffff, 0xd9b98a, 1.1));
-        const dl = new THREE.DirectionalLight(0xffffff, 1.2); dl.position.set(3, 5, 4); sc.add(dl);
-        const mesh = buildFurnitureMeshForItem(itemId);
+        sc.add(new THREE.HemisphereLight(0xffffff, 0xe8cfa8, 1.25));
+        const dl = new THREE.DirectionalLight(0xffffff, 1.15);
+        dl.position.set(2.8, 5.2, 4.6);
+        sc.add(dl);
+        const rim = new THREE.DirectionalLight(0xfff1d6, 0.45);
+        rim.position.set(-3, 2.5, -2.5);
+        sc.add(rim);
+
+        const mesh = buildFn();
         if (!mesh) throw new Error('no mesh');
         sc.add(mesh);
+        sc.updateMatrixWorld(true);
+
         const box = new THREE.Box3().setFromObject(mesh);
-        const size = box.getSize(new THREE.Vector3());
+        if (box.isEmpty()) throw new Error('empty box');
+        const bSize = box.getSize(new THREE.Vector3());
         const ctr = box.getCenter(new THREE.Vector3());
-        const r = Math.max(size.x, size.y, size.z, 0.1);
-        const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-        const d = r * 2.1;
-        cam.position.set(ctr.x + d * 0.7, ctr.y + d * 0.55, ctr.z + d * 0.8);
-        cam.lookAt(ctr);
+        const r = Math.max(bSize.x, bSize.y, bSize.z, 0.12);
+        const cam = new THREE.PerspectiveCamera(34, 1, 0.05, 120);
+
+        if (camMode === 'front') {
+          const d = r * 1.95;
+          cam.position.set(ctr.x + d * 0.14, ctr.y + d * 0.14, ctr.z + d * 1.28);
+          cam.lookAt(ctr.x, ctr.y + bSize.y * 0.04, ctr.z);
+        } else if (camMode === 'cloth') {
+          const d = r * 1.95;
+          cam.position.set(ctr.x + d * 0.42, ctr.y + d * 0.36, ctr.z + d * 1.12);
+          cam.lookAt(ctr);
+        } else {
+          const d = r * 2.05;
+          cam.position.set(ctr.x + d * 0.68, ctr.y + d * 0.52, ctr.z + d * 0.82);
+          cam.lookAt(ctr);
+        }
+
         thumbRenderer.render(sc, cam);
         url = thumbRenderer.domElement.toDataURL('image/png');
-        sc.traverse(o => { if (o.geometry) o.geometry.dispose(); });
-      } catch (e) { url = null; }
-      furnitureThumbCache.set(itemId, url);
+        if (disposeGeo) {
+          sc.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+        }
+      } catch (e) {
+        url = null;
+      }
+      modelThumbCache.set(cacheKey, url);
       return url;
+    }
+
+    function cloneForThumb(sourceObj) {
+      if (!sourceObj) return null;
+      const clone = sourceObj.clone(true);
+      clone.visible = true;
+      clone.position.set(0, 0, 0);
+      clone.rotation.set(0, 0, 0);
+      const wrap = new THREE.Group();
+      wrap.add(clone);
+      return wrap;
+    }
+
+    function getVipThumb(vipId) {
+      const vipDef = VIP_CUSTOMERS_CATALOG.find(v => v.id === vipId);
+      if (!vipDef) return null;
+      return renderMeshToThumbDataUrl(`vip:${vipId}`, () => createCustomerMesh(THREE, vipDef, 'portrait'), { camMode: 'front', disposeGeo: true });
+    }
+
+    function getCustomerThumb(customerDef) {
+      if (!customerDef) return null;
+      if (customerDef.isVip && customerDef.id) return getVipThumb(customerDef.id);
+      const key = `cust:${customerDef.id || customerDef.name || 'reg'}`;
+      return renderMeshToThumbDataUrl(key, () => createCustomerMesh(THREE, customerDef, 'portrait'), { camMode: 'front', disposeGeo: true });
+    }
+
+    function getFurnitureThumb(itemId) {
+      if (!itemId) return null;
+      const mode = (typeof itemId === 'string' && (itemId.startsWith('vip_portrait_') || itemId.startsWith('gacha_art_'))) ? 'front' : 'iso';
+      return renderMeshToThumbDataUrl(`furn:${itemId}`, () => buildFurnitureMeshForItem(itemId), { camMode: mode, disposeGeo: true });
+    }
+
+    function getClassicRoomThumb(itemId) {
+      if (!itemId) return null;
+      const src = unlockable3D[itemId] || (itemId === 'table' ? tableGroup : (itemId === 'roomLamp' ? roomLampGroup : null));
+      if (!src) return null;
+      const mode = (itemId === 'purinGirlfriend' || itemId === 'muffin' || itemId === 'sconeFriend' || itemId === 'macaronFriend') ? 'front' : 'iso';
+      return renderMeshToThumbDataUrl(`classic:${itemId}`, () => cloneForThumb(src), { camMode: mode, disposeGeo: false });
+    }
+
+    function getClothThumb(clothId) {
+      if (!clothId) return null;
+      const src = headMeshes[clothId] || topMeshes[clothId] || (shoeMeshes && shoeMeshes.left ? shoeMeshes.left[clothId] : null);
+      if (!src) return null;
+      return renderMeshToThumbDataUrl(`cloth:${clothId}`, () => cloneForThumb(src), { camMode: 'cloth', disposeGeo: false });
+    }
+
+    function getBeachDecorThumb(decorId) {
+      if (!decorId || typeof beachDecorMeshes === 'undefined' || !beachDecorMeshes[decorId]) return null;
+      return renderMeshToThumbDataUrl(`beach:${decorId}`, () => cloneForThumb(beachDecorMeshes[decorId]), { camMode: 'iso', disposeGeo: false });
+    }
+
+    function getParkDecorThumb(decorId) {
+      if (!decorId || typeof parkDecorMeshes === 'undefined' || !parkDecorMeshes[decorId]) return null;
+      return renderMeshToThumbDataUrl(`park:${decorId}`, () => cloneForThumb(parkDecorMeshes[decorId]), { camMode: 'iso', disposeGeo: false });
+    }
+
+    function getDishThumb(recipeId) {
+      if (!recipeId) return null;
+      return renderMeshToThumbDataUrl(`dish:${recipeId}`, () => createFoodDishMesh(THREE, recipeId), { camMode: 'iso', disposeGeo: true });
     }
 
     function setEditorSheetOpen(open) {
@@ -14675,7 +14771,7 @@
                     : (isDiamond ? 'bg-gradient-to-r from-[#EDF9FF] to-[#E2EEFF] border-[#66AFF5]' : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FFFDF7] border-[#EFE0C5]')))
             }`;
             card.innerHTML = `
-              <div class="w-11 h-11 rounded-2xl ${isDiamond ? 'bg-[#D6F1FF]' : (isGold ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0">${item.icon}</div>
+              <div class="w-11 h-11 rounded-2xl ${isDiamond ? 'bg-[#D6F1FF]' : (isGold ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0 overflow-hidden">${renderThumbHtml(getFurnitureThumb(item.id), item.icon, 'w-10 h-10')}</div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-center flex-wrap gap-1">
                   <span class="font-display font-bold text-sm text-[#4A2618] leading-tight">${item.name}</span>
@@ -14708,8 +14804,8 @@
                   : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FFFDF7] border-[#EFE0C5]'))
           }`;
           card.innerHTML = `
-            <div class="w-12 h-12 rounded-2xl ${owned ? 'bg-[#E3F5D8]' : (isGold ? 'bg-[#FFE78A] border-[#D9A226]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0">
-              ${item.icon}
+            <div class="w-12 h-12 rounded-2xl ${owned ? 'bg-[#E3F5D8]' : (isGold ? 'bg-[#FFE78A] border-[#D9A226]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0 overflow-hidden">
+              ${renderThumbHtml(getClassicRoomThumb(item.id), item.icon, 'w-11 h-11')}
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center flex-wrap gap-1">
@@ -14897,8 +14993,8 @@
                   : (isDiamond ? 'bg-gradient-to-r from-[#EDF9FF] to-[#E2EEFF] border-[#66AFF5]' : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF3CC] border-[#E8BE54]' : 'bg-[#FFFDF7] border-[#EFE0C5]')))
           }`;
           card.innerHTML = `
-            <div class="w-11 h-11 rounded-2xl ${isDiamond ? 'bg-[#D6F1FF] border-[#5CA7F2]' : (isGold ? 'bg-[#FFE78A] border-[#D9A226]' : 'bg-[#FFF3D4] border-[#EBD3AE]')} border flex items-center justify-center text-2xl shrink-0">
-              ${item.icon}
+            <div class="w-11 h-11 rounded-2xl ${isDiamond ? 'bg-[#D6F1FF] border-[#5CA7F2]' : (isGold ? 'bg-[#FFE78A] border-[#D9A226]' : 'bg-[#FFF3D4] border-[#EBD3AE]')} border flex items-center justify-center text-2xl shrink-0 overflow-hidden">
+              ${renderThumbHtml(getClothThumb(item.id), item.icon, 'w-10 h-10')}
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center flex-wrap gap-1">
@@ -17151,7 +17247,7 @@
             <span class="px-2.5 py-1 rounded-full bg-[#FFE49A] text-[#6B3B00] font-display font-bold text-xs">❤️ Nivel ${level} / 4</span>
           </div>
           <div class="rounded-2xl border-2 border-[#D8B4FE] bg-gradient-to-r from-[#FFFDF7] to-[#FAF5FF] p-3 flex items-center gap-3">
-            <div class="w-14 h-14 rounded-2xl bg-[#F3E8FF] border-2 border-[#C084FC] flex items-center justify-center text-3xl shrink-0">${vipDef.icon}</div>
+            <div class="w-14 h-14 rounded-2xl bg-[#F3E8FF] border-2 border-[#C084FC] flex items-center justify-center text-3xl shrink-0 overflow-hidden">${renderThumbHtml(getVipThumb(vipDef.id), vipDef.icon, 'w-12 h-12')}</div>
             <div class="flex-1 min-w-0">
               <div class="font-display font-bold text-base text-[#4A2618]">${vipDef.name}</div>
               <div class="text-[11px] font-bold text-[#7E22CE]">${vipDef.title}</div>
@@ -17164,6 +17260,9 @@
           <div class="space-y-2">
             ${milestones.map(m => {
               const unlocked = xp >= m.xp;
+              const mThumb = unlocked
+                ? (m.type === 'cloth' ? getClothThumb(m.rewardId) : (m.type === 'furniture' ? getFurnitureThumb(m.rewardId) : (m.type === 'miniature' ? getVipThumb(vipDef.id) : null)))
+                : null;
               let actionBtn = '';
               if (unlocked && m.type === 'cloth') {
                 const eq = state.equippedHead === m.rewardId;
@@ -17178,7 +17277,7 @@
               }
               return `
                 <div class="rounded-2xl border-2 p-2.5 flex items-center gap-2.5 ${unlocked ? 'bg-[#FFFDF7] border-[#C084FC]' : 'bg-[#FAF7FC] border-[#E9DCF7] opacity-85'}">
-                  <div class="w-10 h-10 rounded-xl ${unlocked ? 'bg-[#F3E8FF]' : 'bg-[#EFE8F6]'} flex items-center justify-center text-xl shrink-0">${unlocked ? m.icon : '❓'}</div>
+                  <div class="w-10 h-10 rounded-xl ${unlocked ? 'bg-[#F3E8FF]' : 'bg-[#EFE8F6]'} flex items-center justify-center text-xl shrink-0 overflow-hidden">${unlocked ? renderThumbHtml(mThumb, m.icon, 'w-9 h-9') : '❓'}</div>
                   <div class="flex-1 min-w-0">
                     <div class="font-display font-bold text-xs text-[#4A2618]">Nv.${m.level} • ${unlocked ? m.name : '???'}</div>
                     <p class="text-[10px] font-bold text-[#7A5C8A] leading-snug">${unlocked ? m.desc : 'Sigue atendiendo a este cliente VIP para descubrir esta recompensa secreta.'}</p>
@@ -17209,7 +17308,7 @@
             : 'bg-[#F5F1F8] border-[#E2D6EE] opacity-75 cursor-not-allowed'
         }`;
         card.innerHTML = `
-          <div class="w-14 h-14 rounded-2xl ${met ? 'bg-[#F3E8FF] border-2 border-[#D8B4FE]' : 'bg-[#E9E1F0] border border-[#D4C5E2]'} flex items-center justify-center text-3xl">${met ? v.icon : '❓'}</div>
+          <div class="w-14 h-14 rounded-2xl ${met ? 'bg-[#F3E8FF] border-2 border-[#D8B4FE]' : 'bg-[#E9E1F0] border border-[#D4C5E2]'} flex items-center justify-center text-3xl overflow-hidden">${met ? renderThumbHtml(getVipThumb(v.id), v.icon, 'w-12 h-12') : '❓'}</div>
           <div class="font-display font-bold text-xs text-[#4A2618]">${met ? v.name : '???'}</div>
           <div class="text-[10px] font-extrabold ${met ? 'text-[#7E22CE]' : 'text-[#8E7B9C]'}">${met ? `❤️ Nv.${level}/4 • ${xp} pts` : 'Sin conocer aún'}</div>
           ${met ? `<div class="w-full h-1.5 rounded-full bg-[#EFE2FA] overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-[#C084FC] to-[#EC4899]" style="width:${pct}%"></div></div>` : ''}
@@ -18864,9 +18963,10 @@
           : (it.kind === 'cloth'
               ? (it.slot === 'top' ? '👕 Ropa 3D' : (it.slot === 'shoes' ? '👟 Calzado 3D' : '👒 Gorro 3D'))
               : '🪑 Mueble 3D');
+        const gThumb = it.kind === 'cloth' ? getClothThumb(it.id) : getFurnitureThumb(it.id);
         html += `
           <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${owned ? rm.bg : 'bg-white/75 border-dashed border-[#D8B4FE]'}">
-            <div class="w-10 h-10 rounded-xl bg-white/85 flex items-center justify-center text-xl shrink-0 ${owned ? '' : 'grayscale opacity-65'}">${it.icon}</div>
+            <div class="w-10 h-10 rounded-xl bg-white/85 flex items-center justify-center text-xl shrink-0 overflow-hidden ${owned ? '' : 'grayscale opacity-65'}">${renderThumbHtml(gThumb, it.icon, 'w-9 h-9')}</div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-display font-bold text-xs text-[#4A2618] truncate">${it.name}</span>
@@ -19073,9 +19173,10 @@
             <div class="flex flex-col gap-1.5">
               ${results.map(res => {
                 const rm = GACHA_RARITY_META[res.rarity];
+                const rThumb = res.id ? (res.kind === 'cloth' ? getClothThumb(res.id) : getFurnitureThumb(res.id)) : null;
                 return `
                   <div class="rounded-xl p-2 border-2 flex items-center gap-2 ${rm.bg}">
-                    <span class="text-xl shrink-0">${res.icon}</span>
+                    <span class="w-10 h-10 rounded-xl bg-white/85 flex items-center justify-center text-xl shrink-0 overflow-hidden">${renderThumbHtml(rThumb, res.icon, 'w-9 h-9')}</span>
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="font-display font-bold text-xs truncate">${res.name}</span>
@@ -19496,7 +19597,7 @@
             const canBuy = state.debugInfinite || state.beach.shells >= d.cost;
             return `
               <div class="rounded-2xl p-2.5 border-2 flex items-center gap-2.5 ${owned ? 'bg-white border-[#7DD3FC]' : 'bg-white/80 border-[#E2E8F0]'}">
-                <div class="w-10 h-10 rounded-xl bg-[#F0F9FF] flex items-center justify-center text-xl shrink-0">${d.icon}</div>
+                <div class="w-10 h-10 rounded-xl bg-[#F0F9FF] flex items-center justify-center text-xl shrink-0 overflow-hidden">${renderThumbHtml(getBeachDecorThumb(d.id), d.icon, 'w-9 h-9')}</div>
                 <div class="flex-1 min-w-0">
                   <div class="font-display font-bold text-xs text-[#0C4A6E] truncate">${d.name}</div>
                   <div class="text-[10px] font-bold text-[#64748B] leading-snug">${d.desc}</div>
@@ -20577,6 +20678,13 @@
       dateCine.vip = vip;
       dateCine.lines = scripts[Math.floor(Math.random() * scripts.length)];
       dateCine.startTs = performance.now();
+      dateCine.vipImg = null;
+      const vipThumbUrl = getVipThumb(vip.id);
+      if (vipThumbUrl) {
+        const im = new Image();
+        im.onload = () => { dateCine.vipImg = im; };
+        im.src = vipThumbUrl;
+      }
 
       elParkDateScene.classList.remove('hidden');
       if (elRew) elRew.classList.add('hidden');
@@ -20593,7 +20701,7 @@
         }
         const elapsedSec = (now - dateCine.startTs) / 1000;
         const stepIdx = Math.min(2, Math.floor(elapsedSec / 1.9));
-        if (elDial) elDial.textContent = `${vip.icon} ${vip.name}: ${dateCine.lines[stepIdx]}`;
+        if (elDial) elDial.textContent = `${vip.name}: ${dateCine.lines[stepIdx]}`;
         if (elRew && elapsedSec >= 3.8) elRew.classList.remove('hidden');
 
         const ctx = elCanvas.getContext('2d');
@@ -20672,14 +20780,21 @@
         ctx.beginPath(); ctx.arc(-34, -6, 2.4, 0, Math.PI * 2); ctx.arc(-22, -6, 2.4, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#FF9EB5';
         ctx.beginPath(); ctx.arc(-39, -1, 3.5, 0, Math.PI * 2); ctx.arc(-17, -1, 3.5, 0, Math.PI * 2); ctx.fill();
-        // VIP invitado (derecha)
+        // VIP invitado (derecha — modelo 3D real)
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#6B3E26';
         ctx.beginPath(); ctx.arc(28, -4, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.font = '26px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(vip.icon, 28, -4);
+        if (dateCine.vipImg) {
+          ctx.save();
+          ctx.beginPath(); ctx.arc(28, -4, 19.5, 0, Math.PI * 2); ctx.clip();
+          ctx.drawImage(dateCine.vipImg, 7, -25, 42, 42);
+          ctx.restore();
+        } else {
+          ctx.font = '26px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(vip.icon, 28, -4);
+        }
         // Base de la góndola
         ctx.fillStyle = '#FFF8EB';
         ctx.strokeStyle = '#D97706';
@@ -20743,7 +20858,7 @@
         const info = getVipFriendshipLevel(v.id);
         return `
           <div class="rounded-2xl p-2.5 border-2 border-[#FBCFE8] bg-white flex items-center gap-2.5 shadow-sm">
-            <div class="w-11 h-11 rounded-2xl bg-[#FFF1F7] flex items-center justify-center text-2xl shrink-0">${v.icon}</div>
+            <div class="w-11 h-11 rounded-2xl bg-[#FFF1F7] flex items-center justify-center text-2xl shrink-0 overflow-hidden">${renderThumbHtml(getVipThumb(v.id), v.icon, 'w-10 h-10')}</div>
             <div class="flex-1 min-w-0">
               <div class="font-display font-extrabold text-xs text-[#4A2618]">${v.name}</div>
               <div class="text-[10px] font-bold text-[#BE185D]">Amistad Nv.${info.level} • ${info.xp} XP</div>
@@ -21362,7 +21477,7 @@
           const can = state.debugInfinite || state.park.tickets >= d.cost;
           return `
             <div class="rounded-2xl p-2.5 border-2 flex items-center gap-2.5 ${owned ? 'bg-white border-[#F472B6]' : 'bg-white/85 border-[#FBCFE8]'}">
-              <div class="w-10 h-10 rounded-xl bg-[#FFF1F7] flex items-center justify-center text-xl shrink-0">${d.icon}</div>
+              <div class="w-10 h-10 rounded-xl bg-[#FFF1F7] flex items-center justify-center text-xl shrink-0 overflow-hidden">${renderThumbHtml(getParkDecorThumb(d.id), d.icon, 'w-9 h-9')}</div>
               <div class="flex-1 min-w-0">
                 <div class="font-display font-bold text-xs text-[#831843] truncate">${d.name}</div>
                 <div class="text-[10px] font-bold text-[#9D174D] leading-snug">${d.desc}</div>
@@ -22633,7 +22748,7 @@
                           : 'bg-white border-[#EAD2A5]'
                       }">
                         <div class="flex items-center justify-between gap-1 text-[11px] font-extrabold text-[#4A2618]">
-                          <span class="truncate">${o.isVip ? '👑 ' : ''}${o.customer.icon} ${o.customer.name} <span class="text-[#8D5B3C] font-bold">(M${o.tableIndex + 1})</span></span>
+                          <span class="truncate flex items-center gap-1"><span class="w-6 h-6 rounded-lg bg-white/90 border border-[#E6CFA6] inline-flex items-center justify-center overflow-hidden shrink-0">${renderThumbHtml(getCustomerThumb(o.customer), o.customer.icon, 'w-6 h-6')}</span><span class="truncate">${o.isVip ? '👑 ' : ''}${o.customer.name} <span class="text-[#8D5B3C] font-bold">(M${o.tableIndex + 1})</span></span></span>
                           ${isEating
                             ? `<span class="shrink-0 text-[#BE185D]" data-eat-timer="${o.id}">😋 ${Math.max(1, Math.ceil(o.eatTimeLeft))}s</span>`
                             : `<span class="shrink-0 text-[#B45309]" data-order-timer="${o.id}">⏱️ ${formatOrderTime(o.timeLeft)}</span>`
@@ -22729,8 +22844,8 @@
                 : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF5EB] border-[#E6D7BE]'))
         }`;
         card.innerHTML = `
-          <div class="w-12 h-12 rounded-2xl ${urgentOrder ? (urgentOrder.isVip ? 'bg-[#E9D5FF]' : 'bg-[#FFE082]') : (isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0 relative">
-            ${r.icon}
+          <div class="w-12 h-12 rounded-2xl ${urgentOrder ? (urgentOrder.isVip ? 'bg-[#E9D5FF]' : 'bg-[#FFE082]') : (isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0 relative overflow-visible">
+            <span class="w-11 h-11 flex items-center justify-center overflow-hidden rounded-xl">${renderThumbHtml(getDishThumb(r.id), r.icon, 'w-11 h-11')}</span>
             ${urgentOrder ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full ${urgentOrder.isVip ? 'bg-[#9333EA]' : 'bg-[#FF5A5F]'} text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-white shadow">${urgentOrder.isVip ? '👑' : '!'}</span>` : ''}
           </div>
           <div class="flex-1 min-w-0">

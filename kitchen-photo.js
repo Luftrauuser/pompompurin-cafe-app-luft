@@ -1262,26 +1262,28 @@ export function createCustomerMesh(THREE, customerDef, status = 'waiting') {
   // Indicador flotante sobre la cabeza:
   // - Esperando pedido: diamante dorado (o corona VIP morada/dorada)
   // - Comiendo: corazón rosa/dorado flotante
-  if (status === 'eating') {
-    const heart = createFloatingHeartMesh(THREE, customerDef?.isVip ? 0xffb703 : 0xff6b9d);
-    heart.position.y = 1.78;
-    heart.name = 'orderBadge';
-    g.add(heart);
-  } else if (customerDef?.isVip) {
-    const crown = new THREE.Group();
-    const baseC = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.08, 6), yellowMat);
-    crown.add(baseC);
-    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.075, 0), new THREE.MeshToonMaterial({ color: 0xc084fc, emissive: 0x9333ea, emissiveIntensity: 0.35 }));
-    gem.position.y = 0.08;
-    crown.add(gem);
-    crown.position.y = 1.80;
-    crown.name = 'orderBadge';
-    g.add(crown);
-  } else {
-    const badge = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshToonMaterial({ color: 0xffc83d, emissive: 0xffa600, emissiveIntensity: 0.2 }));
-    badge.position.y = 1.75;
-    badge.name = 'orderBadge';
-    g.add(badge);
+  if (status !== 'portrait') {
+    if (status === 'eating') {
+      const heart = createFloatingHeartMesh(THREE, customerDef?.isVip ? 0xffb703 : 0xff6b9d);
+      heart.position.y = 1.78;
+      heart.name = 'orderBadge';
+      g.add(heart);
+    } else if (customerDef?.isVip) {
+      const crown = new THREE.Group();
+      const baseC = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.08, 6), yellowMat);
+      crown.add(baseC);
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.075, 0), new THREE.MeshToonMaterial({ color: 0xc084fc, emissive: 0x9333ea, emissiveIntensity: 0.35 }));
+      gem.position.y = 0.08;
+      crown.add(gem);
+      crown.position.y = 1.80;
+      crown.name = 'orderBadge';
+      g.add(crown);
+    } else {
+      const badge = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshToonMaterial({ color: 0xffc83d, emissive: 0xffa600, emissiveIntensity: 0.2 }));
+      badge.position.y = 1.75;
+      badge.name = 'orderBadge';
+      g.add(badge);
+    }
   }
 
   return g;
@@ -1567,7 +1569,7 @@ export const VIP_FRIENDSHIP_MILESTONES = {
 };
 
 // Cuadro 3D con retrato pintado en canvas del cliente VIP (sobre caballete elegante)
-export function createVipPortraitMesh(THREE, vipDef) {
+export function createVipPortraitMesh(THREE, vipDef, vipThumbUrl = null) {
   const g = new THREE.Group();
   const woodMat = new THREE.MeshToonMaterial({ color: 0x8b5a2b });
   const goldMat = new THREE.MeshToonMaterial({ color: 0xe6b84c });
@@ -1596,7 +1598,7 @@ export function createVipPortraitMesh(THREE, vipDef) {
   frame.castShadow = true;
   g.add(frame);
 
-  // Retrato 2D kawaii pintado en canvas
+  // Retrato 2D kawaii pintado en canvas (con render 3D real del VIP)
   const cv = document.createElement('canvas');
   cv.width = 256;
   cv.height = 300;
@@ -1609,29 +1611,50 @@ export function createVipPortraitMesh(THREE, vipDef) {
     badtzmaru: ['#FEF3C7', '#E5E7EB']
   };
   const [c1, c2] = bgMap[vipDef?.id] || ['#FFF3D4', '#FFE4B5'];
-  const gr = ctx.createLinearGradient(0, 0, 0, 300);
-  gr.addColorStop(0, c1); gr.addColorStop(1, c2);
-  ctx.fillStyle = gr;
-  ctx.fillRect(0, 0, 256, 300);
 
-  // Halo circular
-  ctx.fillStyle = 'rgba(255,255,255,0.65)';
-  ctx.beginPath(); ctx.arc(128, 130, 86, 0, Math.PI * 2); ctx.fill();
+  const drawPortraitBase = (portraitImg = null) => {
+    const gr = ctx.createLinearGradient(0, 0, 0, 300);
+    gr.addColorStop(0, c1); gr.addColorStop(1, c2);
+    ctx.fillStyle = gr;
+    ctx.fillRect(0, 0, 256, 300);
 
-  // Icono grande + estrellitas + firma
-  ctx.font = '88px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(vipDef?.icon || '👑', 128, 132);
+    // Halo circular
+    ctx.fillStyle = 'rgba(255,255,255,0.72)';
+    ctx.beginPath(); ctx.arc(128, 130, 86, 0, Math.PI * 2); ctx.fill();
 
-  ctx.fillStyle = '#4A2618';
-  ctx.font = 'bold 26px Fredoka, sans-serif';
-  ctx.fillText(vipDef?.name || 'VIP', 128, 244);
-  ctx.fillStyle = '#8D5B3C';
-  ctx.font = 'bold 14px sans-serif';
-  ctx.fillText('★ AMIGO VIP SMORS ★', 128, 272);
+    if (portraitImg) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(128, 130, 84, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(portraitImg, 44, 46, 168, 168);
+      ctx.restore();
+    } else {
+      ctx.font = '88px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(vipDef?.icon || '👑', 128, 132);
+    }
 
+    ctx.fillStyle = '#4A2618';
+    ctx.font = 'bold 26px Fredoka, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(vipDef?.name || 'VIP', 128, 244);
+    ctx.fillStyle = '#8D5B3C';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('★ AMIGO VIP SMORS ★', 128, 272);
+  };
+
+  drawPortraitBase(null);
   const tex = new THREE.CanvasTexture(cv);
+  if (vipThumbUrl && typeof Image !== 'undefined') {
+    const img = new Image();
+    img.onload = () => {
+      drawPortraitBase(img);
+      tex.needsUpdate = true;
+    };
+    img.src = vipThumbUrl;
+  }
+
   const art = new THREE.Mesh(
     new THREE.PlaneGeometry(0.70, 0.84),
     new THREE.MeshBasicMaterial({ map: tex })
