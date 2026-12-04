@@ -1629,6 +1629,7 @@
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
     import { HOUSE_ROOMS_CATALOG, ROOM_EXPANSION_TIERS, BUILDER_FURNITURE_CATALOG, createBuilderFurnitureMesh } from './house-furniture.js';
+    import { createFishMesh } from './fish-models.js';
     import { MIDI_TRACKS } from './midi-tracks.js';
     import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas, MAX_DINING_TABLES, DINING_TABLES_CONFIG, CAFE_CUSTOMERS_CATALOG, VIP_CUSTOMERS_CATALOG, calculateCafeOrderReward, createDiningTableMesh, createCustomerMesh, GARDEN_PLOTS_CONFIG, GARDEN_CROPS_CATALOG, createGardenPlotMesh, VIP_FRIENDSHIP_MILESTONES, getVipFriendshipXpForQuality, createVipPortraitMesh, createVipPlushieMesh, createVipHatMesh } from './kitchen-photo.js';
 
@@ -3858,7 +3859,11 @@
       { id: 'gacha_shoes_pastel', slot: 'shoes', name: 'Deportivas Pastel Gacha', icon: '👟', style: 'Gachapon 🎰', desc: 'Zapatillas crema y rosa chicle con suela esponjosa.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 240, clickBonus: 7 },
       { id: 'gacha_shoes_lucky', slot: 'shoes', name: 'Zapatos Trébol Dorado', icon: '🍀', style: 'Gachapon 🎰', desc: 'Botitas verde esmeralda con hebilla dorada de la suerte.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 680, clickBonus: 16 },
       { id: 'gacha_shoes_neon', slot: 'shoes', name: 'Botines Neón Arcade', icon: '⚡', style: 'Gachapon 🎰', desc: 'Botines morados con suela neón luminosa del Centro Lúdico.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 1450, clickBonus: 32 },
-      { id: 'gacha_shoes_crystal', slot: 'shoes', name: 'Zapatitos de Cristal Zafiro', icon: '👠', style: 'Gachapon 💎', desc: 'Exclusivo 💎: calzado cristalino brillante con gema celeste.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 3100, clickBonus: 58 }
+      { id: 'gacha_shoes_crystal', slot: 'shoes', name: 'Zapatitos de Cristal Zafiro', icon: '👠', style: 'Gachapon 💎', desc: 'Exclusivo 💎: calzado cristalino brillante con gema celeste.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 3100, clickBonus: 58 },
+      // Traje de Pescador Maestro (efectos especiales en Playa Caramelo 🏖️)
+      { id: 'head_fisher_hat', slot: 'head', setId: 'set_fisher', name: 'Sombrero de Pescador', icon: '🎣', style: 'Playa 🏖️', desc: 'Gorro impermeable amarillo con cinta marina y flotador rojo. ¡Potencia tu pesca en Playa Caramelo!', cost: 12000, currency: 'puddings', ppsBonus: 260, clickBonus: 12 },
+      { id: 'top_fisher_vest', slot: 'top', setId: 'set_fisher', name: 'Chaleco de Pescador', icon: '🦺', style: 'Playa 🏖️', desc: 'Chaleco multibolsillos caqui-crema con pañuelo marinero. Reduce la tensión del sedal al pescar.', cost: 22000, currency: 'puddings', ppsBonus: 480, clickBonus: 22 },
+      { id: 'shoes_fisher_boots', slot: 'shoes', setId: 'set_fisher', name: 'Botas de Agua Amarillas', icon: '🥾', style: 'Playa 🏖️', desc: 'Botitas impermeables para pisar la orilla sin resbalar. ¡Con el traje completo ganas +1 🐚 extra por pez!', cost: 16000, currency: 'puddings', ppsBonus: 340, clickBonus: 16 }
     ];
 
     // 20 Trajes Completos combinados (13 por 🍮 + 3 exclusivos por 🌟 + 4 desbloqueables con Minijuegos 🎮)
@@ -3952,6 +3957,8 @@
         name: 'Traje K-Pop Idol Debut',
         icon: '🎤',
         desc: '¡Listo para brillar en el escenario de Seúl con micro y cadenas!',
+        travelLocation: 'park',
+        travelPerkText: '🎡 Parque: +35% tickets 🎟️ en puestos de feria y +5 XP 💖 extra en citas VIP',
         pieces: { head: 'head_kpop_beret', top: 'top_kpop_stage', shoes: 'shoes_kpop_platforms' },
         bonusMult: 0.26,
         exclusive: false,
@@ -4140,6 +4147,8 @@
         name: 'Traje Suerte de Caramelo',
         icon: '🍀',
         desc: 'Exclusivo 🌟 (3 victorias en Bingo Dulce): +65% puesto y +6,5% pasivo permanente en tu armario.',
+        travelLocation: 'arcade',
+        travelPerkText: '🎰 Casino: +1 🎟️ ficha Gacha extra al sacar repetidos y bonus de suerte en el Centro Lúdico',
         pieces: { head: 'head_clover_beret', top: 'top_lucky_cardigan', shoes: 'shoes_lucky_sneakers' },
         bonusMult: 0.65,
         exclusive: true,
@@ -4149,6 +4158,22 @@
           '¡BINGO! ¡Hoy tengo una suerte de caramelo imparable! 🎱🍀',
           '¡Con mi trébol de cuatro hojas cada pudin sabe el doble de bien! ✨🍮',
           '¡Cantamos línea y luego celebramos con flan fresquito! 🍀💛'
+        ]
+      },
+      {
+        id: 'set_fisher',
+        name: 'Traje de Pescador Maestro',
+        icon: '🎣',
+        desc: 'Equipación marina completa para Playa Caramelo con sombrero impermeable, chaleco y botas de agua.',
+        travelLocation: 'beach',
+        travelPerkText: '🏖️ Playa: +25% peces raros/legendarios, -22% tensión del sedal y +1 🐚 extra por pez',
+        pieces: { head: 'head_fisher_hat', top: 'top_fisher_vest', shoes: 'shoes_fisher_boots' },
+        bonusMult: 0.25,
+        exclusive: false,
+        speechLines: [
+          '¡Al agua patos! ¡Hoy pescamos un Pez Pudin Dorado seguro! 🎣🏖️',
+          'Con mis botitas impermeables y mi sombrero no se me escapa ni un boquerón 🐟💛',
+          '¡Brisa marina, caña lista y a llenar el cubo de conchas! 🐚✨'
         ]
       },
       {
@@ -4167,6 +4192,16 @@
         ]
       }
     ];
+
+    function getTravelOutfitBonus(locationId) {
+      const set = OUTFIT_SETS.find(s => s.travelLocation === locationId);
+      if (!set || !set.pieces) return { active: false, pieces: 0, ratio: 0, full: false, set: null };
+      let pieces = 0;
+      if (state.equippedHead === set.pieces.head) pieces++;
+      if (state.equippedTop === set.pieces.top) pieces++;
+      if (state.equippedShoes === set.pieces.shoes) pieces++;
+      return { active: pieces > 0, pieces, ratio: pieces / 3, full: pieces === 3, set };
+    }
 
     // 15 Skins de Pompompurin (9 clásicas por 🍮 + 6 exclusivas por 🌟 Pudines Dorados)
     const SKINS_CATALOG = [
@@ -5673,6 +5708,15 @@
     let travelBeachGroup = null;
     let travelParkGroup = null;
 
+    function isOutdoorLocation() {
+      if (activeTravelId) {
+        const dest = typeof TRAVEL_DESTINATIONS !== 'undefined' ? TRAVEL_DESTINATIONS.find(d => d.id === activeTravelId) : null;
+        return Boolean(dest && dest.outdoor);
+      }
+      const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === getCurrentRoomId());
+      return Boolean(rm && rm.outdoor);
+    }
+
     function applyRoomTheme() {
       let wallObj, floorObj, winObj;
       if (activeTravelId === 'arcade') {
@@ -5713,6 +5757,12 @@
       if (winGlassMat.map) winGlassMat.map.dispose();
       winGlassMat.map = createWindowTexture(winObj);
       winGlassMat.needsUpdate = true;
+
+      const outdoor = isOutdoorLocation();
+      backBackdropGroup.visible = !outdoor && camera.position.z > -2.0;
+      if (typeof rugGroup !== 'undefined' && rugGroup) {
+        rugGroup.visible = !outdoor;
+      }
 
       applyHouseRoomSize();
     }
@@ -7380,6 +7430,30 @@
       hatPivot.add(g);
     }
 
+    // 7ad. head_fisher_hat — Sombrero de Pescador Maestro (Playa Caramelo 🏖️)
+    {
+      const g = new THREE.Group();
+      const yellowMat = new THREE.MeshStandardMaterial({ color: '#FACC15', roughness: 0.45 });
+      const navyMat = new THREE.MeshStandardMaterial({ color: '#1E3A8A', roughness: 0.55 });
+      const redMat = new THREE.MeshStandardMaterial({ color: '#EF4444', roughness: 0.35 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.4 });
+      const brim = createOutlinedMesh(new THREE.CylinderGeometry(0.46, 0.56, 0.08, 24), yellowMat, outlineThinMat);
+      brim.position.y = 0.07;
+      const crown = createOutlinedMesh(new THREE.CylinderGeometry(0.30, 0.38, 0.28, 22), yellowMat, outlineThinMat);
+      crown.position.y = 0.22;
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.365, 0.385, 0.08, 22), navyMat);
+      band.position.y = 0.14;
+      // Flotador de pesca rojo-blanco decorativo en el lateral
+      const bobTop = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), redMat);
+      bobTop.position.set(0.35, 0.19, 0.16);
+      const bobBot = new THREE.Mesh(new THREE.SphereGeometry(0.064, 12, 10), whiteMat);
+      bobBot.position.set(0.35, 0.13, 0.16);
+      g.add(brim, crown, band, bobTop, bobBot);
+      g.visible = false;
+      headMeshes.head_fisher_hat = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
+
     // Gorros exclusivos del Libro de Amistad VIP
     ['vip_hat_pochacco', 'vip_hat_cinnamoroll', 'vip_hat_keroppi', 'vip_hat_kuromi', 'vip_hat_badtzmaru'].forEach(hid => {
       const hg = createVipHatMesh(THREE, hid);
@@ -8726,6 +8800,33 @@
       purinPivot.add(g);
     });
 
+    // top_fisher_vest — Chaleco de Pescador Maestro (Playa Caramelo 🏖️)
+    {
+      const g = new THREE.Group();
+      const khakiMat = new THREE.MeshStandardMaterial({ color: '#D6B884', roughness: 0.72 });
+      const navyMat = new THREE.MeshStandardMaterial({ color: '#1D4ED8', roughness: 0.55 });
+      const pocketMat = new THREE.MeshStandardMaterial({ color: '#B8955A', roughness: 0.75 });
+      const redMat = new THREE.MeshStandardMaterial({ color: '#EF4444', roughness: 0.45 });
+      const shell = createOutlinedMesh(createTorsoShellGeometry(0.28, 0.90, 0.048, 22), khakiMat, outlineThinMat);
+      const scarf = new THREE.Mesh(new THREE.TorusGeometry(getBodyRadiusAtY(0.90) + 0.056, 0.056, 10, 30), navyMat);
+      scarf.rotation.x = Math.PI / 2;
+      scarf.scale.set(BODY_SCALE_X, BODY_SCALE_Z, 1.0);
+      scarf.position.y = 0.90 * BODY_SCALE_Y;
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), redMat);
+      knot.position.copy(getSurfacePoint(0, 0.85, 0.09));
+      g.add(shell, scarf, knot);
+      [-0.36, 0.36].forEach(ang => {
+        const pkt = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.06), pocketMat);
+        pkt.position.copy(getSurfacePoint(ang, 0.54, 0.075));
+        pkt.rotation.y = ang;
+        g.add(pkt);
+      });
+      addArmSleeves('top_fisher_vest', '#E8D5B0', '#1D4ED8', 0.66);
+      g.visible = false;
+      topMeshes.top_fisher_vest = markAsPurinInteractive(g);
+      purinPivot.add(g);
+    }
+
     // ==================== C) ZAPATILLAS / CALZADO: 22 PARES CON SUELAS REDONDEADAS ====================
     // Helper de suela ovalada suave (reemplaza todas las antiguas cajas planas tipo tabla)
     function createRoundedSole(rx, h, rz, mat, outlined = true) {
@@ -8746,12 +8847,13 @@
       shoeMeshes.right[shoeId] = rightShoe;
     }
 
-    // Calzado exclusivo de Gachapon (4 pares 3D)
+    // Calzado exclusivo de Gachapon (4 pares 3D) + Botas de Agua de Pescador
     [
       { id: 'gacha_shoes_pastel', body: '#FFF5F8', sole: '#FF8FB8', trim: '#FFE066', crystal: false },
       { id: 'gacha_shoes_lucky', body: '#15803D', sole: '#FEF08A', trim: '#F59E0B', crystal: false },
       { id: 'gacha_shoes_neon', body: '#4C1D95', sole: '#38BDF8', trim: '#FF5AA5', crystal: true },
-      { id: 'gacha_shoes_crystal', body: '#BAE6FD', sole: '#38BDF8', trim: '#FDE047', crystal: true }
+      { id: 'gacha_shoes_crystal', body: '#BAE6FD', sole: '#38BDF8', trim: '#FDE047', crystal: true },
+      { id: 'shoes_fisher_boots', body: '#FACC15', sole: '#1E3A8A', trim: '#EF4444', crystal: false }
     ].forEach(sc => {
       registerShoePair(sc.id, () => {
         const g = new THREE.Group();
@@ -12651,6 +12753,12 @@
       return renderMeshToThumbDataUrl(`dish:${recipeId}`, () => createFoodDishMesh(THREE, recipeId), { camMode: 'iso', disposeGeo: true });
     }
 
+    function getFishThumb(fishId) {
+      if (!fishId) return null;
+      const fDef = typeof FISH_SPECIES_CATALOG !== 'undefined' ? FISH_SPECIES_CATALOG.find(f => f.id === fishId) : null;
+      return renderMeshToThumbDataUrl(`fish:${fishId}`, () => createFishMesh(THREE, fDef || fishId), { camMode: 'iso', disposeGeo: true });
+    }
+
     function setEditorSheetOpen(open) {
       editorSheetOpen = !!open;
       if (open) editorWarehouseCollapsed = false;
@@ -14890,7 +14998,7 @@
               return `
                 <div class="flex items-center justify-between gap-2 rounded-xl px-2 py-1.5 ${pOwned ? 'bg-[#F2FBF0] border border-[#CBE5BE]' : 'bg-white/80 border border-[#EDE0CA]'}">
                   <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="text-base shrink-0">${piece.icon}</span>
+                    <span class="w-6 h-6 rounded-lg bg-[#FFF8EA] flex items-center justify-center text-base shrink-0 overflow-hidden">${renderThumbHtml(getClothThumb(piece.id), piece.icon, 'w-6 h-6')}</span>
                     <span class="text-[11px] font-bold text-[#4A2618] truncate">${piece.name}</span>
                   </div>
                   ${
@@ -14911,8 +15019,8 @@
             card.innerHTML = `
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <div class="w-10 h-10 rounded-2xl ${set.diamondExclusive ? 'bg-[#D6F1FF] border-[#5CA7F2]' : (set.exclusive ? 'bg-[#FFE58A] border-[#D99B16]' : 'bg-[#FFF3D4] border-[#EBD3AE]')} border flex items-center justify-center text-xl shrink-0">
-                    ${set.icon}
+                  <div class="w-10 h-10 rounded-2xl ${set.diamondExclusive ? 'bg-[#D6F1FF] border-[#5CA7F2]' : (set.exclusive ? 'bg-[#FFE58A] border-[#D99B16]' : 'bg-[#FFF3D4] border-[#EBD3AE]')} border flex items-center justify-center text-xl shrink-0 overflow-hidden">
+                    ${renderThumbHtml(getClothThumb(set.pieces.head), set.icon, 'w-9 h-9')}
                   </div>
                   <div class="min-w-0">
                     <div class="flex items-center flex-wrap gap-1">
@@ -14921,6 +15029,7 @@
                       ${mgObj ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EDE7FF] text-[#4C3285] text-[9px] font-extrabold">🎮 ${mgObj.name} (${Math.min(mgWins, set.reqWins || 3)}/${set.reqWins || 3})</span>` : ''}
                       <span class="px-1.5 py-0.5 rounded-md bg-[#FFE6F2] text-[#A62865] text-[9px] font-extrabold">+${Math.round(set.bonusMult * 100)}% puesto</span>
                       ${setPassivePct ? `<span class="px-1.5 py-0.5 rounded-md ${allOwned && !isEquipped ? 'bg-[#DFF9E3] text-[#1E6B29]' : 'bg-[#EFE7FF] text-[#5B3B96]'} text-[9px] font-extrabold">${allOwned && !isEquipped ? '✨ ' : ''}+${setPassivePct}% pasivo</span>` : ''}
+                      ${set.travelPerkText ? `<span class="px-1.5 py-0.5 rounded-md bg-[#E0F2FE] text-[#0369A1] text-[9px] font-extrabold">✨ ${set.travelPerkText}</span>` : ''}
                     </div>
                     <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${set.desc}</p>
                   </div>
@@ -18425,7 +18534,7 @@
         name: 'Mi Cafetería (Casa)',
         icon: '🏠',
         tag: 'Hogar',
-        desc: 'Regresa a tus estancias: Salón, Cocina, Comedor, Dormitorio, Baño y Terraza Jardín.',
+        desc: 'Regresa a tus estancias: Salón, Cocina, Comedor, Dormitorio, Baño y Jardín.',
         accent: 'from-[#FFF9EB] to-[#FFF0CC] border-[#E8C587]'
       },
       {
@@ -18433,6 +18542,7 @@
         name: 'Centro Lúdico • Casino Purin',
         icon: '🎰',
         tag: '¡Abierto!',
+        outdoor: false,
         desc: 'Máquinas Gachapon (🌟 y 💎), cabina Ritmo K-Pop 🎤, Bingo Dulce 🎱 y recreativas arcade 🕹️.',
         accent: 'from-[#F5EEFF] to-[#FFE8F7] border-[#C084FC]'
       },
@@ -18441,6 +18551,7 @@
         name: 'Playa Caramelo',
         icon: '🏖️',
         tag: '¡Abierto!',
+        outdoor: true,
         desc: 'Pesca en el muelle 🎣 (16 especies día/noche), conchas en la arena 🐚 y personalización exclusiva de tu playa ⛱️.',
         accent: 'from-[#EFFBFF] to-[#FFF6D6] border-[#7DD3FC]'
       },
@@ -18449,7 +18560,8 @@
         name: 'Parque de Atracciones',
         icon: '🎡',
         tag: '¡Abierto!',
-        desc: 'Citas VIP en la Noria 💖, 2 puestos de feria (Globos 🎯 y Pudin-Pop 🔨), premios y fuegos artificiales nocturnos 🎆.',
+        outdoor: true,
+        desc: 'Citas VIP en la Noria 💖, 3 puestos de feria (Globos 🎯, Pudin-Pop 🔨 y Canasta 🏀), premios y fuegos nocturnos 🎆.',
         accent: 'from-[#FFF1F6] to-[#FEF3C7] border-[#F472B6]'
       }
     ];
@@ -18726,13 +18838,16 @@
       const inArcade = activeTravelId === 'arcade' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
       barEl.classList.toggle('hidden', !inArcade);
       if (!inArcade) return;
-      if (barEl.dataset.built === '1') return;
-      barEl.dataset.built = '1';
+      const ab = getTravelOutfitBonus('arcade');
+      const key = `arc_${ab.pieces}`;
+      if (barEl.dataset.lastKey === key) return;
+      barEl.dataset.lastKey = key;
       barEl.innerHTML = `
         <button type="button" id="btn-bar-gachapon" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#FFE6A3] to-[#F7C96B] border border-[#D99B16] text-[#4A2618] shadow-sm active:scale-95">🎰 Gachapon</button>
         <button type="button" id="btn-bar-kpop" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#FFE4F2] hover:bg-[#FFD0E8] border border-[#F472B6] text-[#831843] active:scale-95">🎤 K-Pop</button>
         <button type="button" id="btn-bar-bingo" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#DCFCE7] hover:bg-[#BBF7D0] border border-[#4ADE80] text-[#14532D] active:scale-95">🎱 Bingo</button>
         <button type="button" id="btn-bar-arcade-more" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#EDE9FE] hover:bg-[#DDD6FE] border border-[#A78BFA] text-[#4C1D95] active:scale-95">🕹️ Más</button>
+        ${ab.active ? `<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] border border-[#4ADE80] text-[10px] font-extrabold text-[#14532D]">🍀 Suerte ${ab.pieces}/3</span>` : ''}
       `;
       document.getElementById('btn-bar-gachapon').addEventListener('click', () => openGachaponModal());
       document.getElementById('btn-bar-kpop').addEventListener('click', () => openMinigamesModal('rhythm'));
@@ -19100,7 +19215,9 @@
           isNew: true
         };
       } else {
-        const tGain = GACHA_RARITY_META[rarity].dupTickets;
+        const ab = getTravelOutfitBonus('arcade');
+        const extraT = ab.full ? 1 : (ab.active && Math.random() < 0.5 ? 1 : 0);
+        const tGain = GACHA_RARITY_META[rarity].dupTickets + extraT;
         state.gacha.tickets += tGain;
         return {
           rarity,
@@ -19108,7 +19225,7 @@
           kind: chosen.kind,
           icon: chosen.icon,
           name: chosen.name,
-          sub: `Repetido → +${tGain} 🎟️ Fichas Gacha`,
+          sub: `Repetido → +${tGain} 🎟️ Fichas Gacha${extraT ? ' (🍀 Bonus Traje)' : ''}`,
           isNew: false
         };
       }
@@ -19544,7 +19661,8 @@
       if (!inBeach) return;
       const shellsLeft = beachShellActive.filter(Boolean).length;
       const caughtCnt = Object.keys(state.beach.caughtFish || {}).length;
-      const key = `${state.beach.shells}_${shellsLeft}_${caughtCnt}`;
+      const fb = getTravelOutfitBonus('beach');
+      const key = `${state.beach.shells}_${shellsLeft}_${caughtCnt}_${fb.pieces}`;
       if (barEl.dataset.lastKey === key) return;
       barEl.dataset.lastKey = key;
       barEl.innerHTML = `
@@ -19552,6 +19670,7 @@
         <button type="button" id="btn-bar-beach-decor" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#5C3419] active:scale-95">⛱️ Mi Playa</button>
         <button type="button" id="btn-bar-beach-dex" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#E0F2FE] hover:bg-[#BAE6FD] border border-[#7DD3FC] text-[#0C4A6E] active:scale-95">📖 ${caughtCnt}/${FISH_SPECIES_CATALOG.length}</button>
         <span class="px-2 py-0.5 rounded-full bg-white/90 border border-[#BAE6FD] text-[11px] font-extrabold text-[#0369A1]">🐚 ${state.beach.shells}${shellsLeft > 0 ? ` • ✨${shellsLeft}` : ''}</span>
+        ${fb.active ? `<span class="px-2 py-0.5 rounded-full bg-[#FEF08A] border border-[#EAB308] text-[10px] font-extrabold text-[#713F12]">🎣 Pescador ${fb.pieces}/3</span>` : ''}
       `;
       document.getElementById('btn-bar-fish').addEventListener('click', () => openFishingModal());
       document.getElementById('btn-bar-beach-decor').addEventListener('click', () => openBeachShopModal('decor'));
@@ -19687,9 +19806,13 @@
         elBeachShopBody.innerHTML = FISH_SPECIES_CATALOG.map(f => {
           const rec = state.beach.caughtFish[f.id];
           const rm = GACHA_RARITY_META[f.rarity];
+          const fThumb = getFishThumb(f.id);
+          const fImgHtml = fThumb
+            ? `<img src="${fThumb}" alt="" class="w-10 h-10 object-contain pointer-events-none select-none ${rec ? 'drop-shadow-sm' : 'brightness-0 opacity-25'}" />`
+            : (rec ? f.icon : '❓');
           return `
             <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${rec ? rm.bg : 'bg-white/75 border-dashed border-[#BAE6FD]'}">
-              <div class="w-10 h-10 rounded-xl bg-white/90 flex items-center justify-center text-xl shrink-0">${rec ? f.icon : '❓'}</div>
+              <div class="w-11 h-11 rounded-xl bg-white/90 flex items-center justify-center text-xl shrink-0 overflow-hidden">${fImgHtml}</div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="font-display font-bold text-xs text-[#0C4A6E]">${rec ? f.name : 'Especie desconocida'}</span>
@@ -19778,6 +19901,13 @@
       if (bait === 'shrimp') { rates.common *= 0.28; rates.rare *= 1.2; rates.epic *= 1.75; rates.legendary *= 1.65; }
       if (bait === 'star') { rates.common *= 0.12; rates.rare *= 0.85; rates.epic *= 1.6; rates.legendary *= 2.5; }
       if (bait === 'royal') { rates.common *= 0.03; rates.rare *= 0.55; rates.epic *= 1.6; rates.legendary *= 3.8; }
+      const fb = getTravelOutfitBonus('beach');
+      if (fb.active) {
+        rates.common *= (1 - 0.25 * fb.ratio);
+        rates.rare *= (1 + 0.18 * fb.ratio);
+        rates.epic *= (1 + 0.28 * fb.ratio);
+        rates.legendary *= (1 + 0.35 * fb.ratio);
+      }
       const sum = rates.common + rates.rare + rates.epic + rates.legendary;
       let r = Math.random() * sum;
       let rarity = 'common';
@@ -19838,9 +19968,12 @@
       const isRecord = !prev || cm > prev.bestCm;
       state.beach.caughtFish[f.id] = { count: (prev ? prev.count : 0) + 1, bestCm: isRecord ? cm : prev.bestCm };
       state.beach.totalCatches += 1;
-      state.beach.shells += f.shells;
+      const fb = getTravelOutfitBonus('beach');
+      const outfitShells = fb.full ? 1 : 0;
+      const totalShells = f.shells + outfitShells;
+      state.beach.shells += totalShells;
 
-      const bonuses = [`+${f.shells} 🐚`];
+      const bonuses = [`+${totalShells} 🐚${outfitShells ? ' (🎣)' : ''}`];
       if (f.bonusGold) {
         state.goldenCurrency = (state.goldenCurrency || 0) + f.bonusGold;
         state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + f.bonusGold;
@@ -19865,7 +19998,7 @@
       if (elFishCatchCard) {
         elFishCatchCard.classList.remove('hidden');
         elFishCatchCard.innerHTML = `
-          <div class="w-11 h-11 rounded-2xl bg-[#F0F9FF] flex items-center justify-center text-2xl shrink-0">${f.icon}</div>
+          <div class="w-12 h-12 rounded-2xl bg-[#F0F9FF] flex items-center justify-center text-2xl shrink-0 overflow-hidden">${renderThumbHtml(getFishThumb(f.id), f.icon, 'w-11 h-11')}</div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-display font-extrabold text-xs text-[#0C4A6E]">¡${f.name}! (${cm} cm)</span>
@@ -19998,7 +20131,8 @@
         fishMg.fishX = Math.max(95, Math.min(375, fishMg.fishX + Math.sin(ts * 0.005 * f.speed) * 65 * dt));
         fishMg.fishY = 178 + Math.cos(ts * 0.004) * 14 - (fishMg.fishMood === 'jump' ? 36 : 0);
 
-        const tensionMult = fishMg.bait === 'royal' ? 0.75 : (fishMg.bait === 'star' ? 0.85 : 1.0);
+        const fbFish = getTravelOutfitBonus('beach');
+        const tensionMult = (fishMg.bait === 'royal' ? 0.75 : (fishMg.bait === 'star' ? 0.85 : 1.0)) * (1 - 0.22 * fbFish.ratio);
         const catchMult = fishMg.bait === 'royal' ? 1.20 : 1.0;
         if (fishMg.reeling) {
           if (fishMg.fishMood === 'thrash') {
@@ -20616,7 +20750,8 @@
       if (!inPark) return;
       const night = isRealTimeNight();
       const dateReady = state.park.lastDateDay !== getTodayDateKey();
-      const key = `${state.park.tickets}_${night ? 1 : 0}_${dateReady ? 1 : 0}_${state.park.fireworksToday}`;
+      const pb = getTravelOutfitBonus('park');
+      const key = `${state.park.tickets}_${night ? 1 : 0}_${dateReady ? 1 : 0}_${state.park.fireworksToday}_${pb.pieces}`;
       if (barEl.dataset.lastKey === key) return;
       barEl.dataset.lastKey = key;
       barEl.innerHTML = `
@@ -20624,6 +20759,7 @@
         <button type="button" id="btn-bar-park-fair" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#FFE6A3] to-[#F7C96B] border border-[#D99B16] text-[#4A2618] shadow-sm active:scale-95">🎯 Feria</button>
         <button type="button" id="btn-bar-park-shop" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-white hover:bg-[#FFF5FA] border border-[#F9A8D4] text-[#831843] active:scale-95">🎟️ ${state.park.tickets}</button>
         <button type="button" id="btn-bar-park-fireworks" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] ${night ? 'bg-gradient-to-b from-[#6366F1] to-[#4338CA] text-white shadow-sm' : 'bg-[#F1F5F9] text-[#64748B]'} active:scale-95">🎆 ${night ? `Fuegos (${Math.max(0, 5 - state.park.fireworksToday)})` : 'Noche 20h'}</button>
+        ${pb.active ? `<span class="px-2 py-0.5 rounded-full bg-[#FFE4F2] border border-[#F472B6] text-[10px] font-extrabold text-[#831843]">🎤 Feria ${pb.pieces}/3</span>` : ''}
       `;
       document.getElementById('btn-bar-park-date').addEventListener('click', () => openParkDateModal());
       document.getElementById('btn-bar-park-fair').addEventListener('click', () => openParkFairModal('balloons'));
@@ -20877,8 +21013,10 @@
             state.park.totalDates += 1;
             state.park.tickets += 3;
             state.mood = Math.min(100, (state.mood || 50) + 20);
-            if (typeof addVipFriendshipXp === 'function') addVipFriendshipXp(vip.id, 15);
-            else state.friendship.xp[vip.id] = (state.friendship.xp[vip.id] || 0) + 15;
+            const pbDate = getTravelOutfitBonus('park');
+            const dateXpGain = 15 + Math.round(5 * pbDate.ratio);
+            if (typeof addVipFriendshipXp === 'function') addVipFriendshipXp(vip.id, dateXpGain);
+            else state.friendship.xp[vip.id] = (state.friendship.xp[vip.id] || 0) + dateXpGain;
 
             audio.playRankUp();
             triggerPurinJoyHop(1.3);
@@ -21012,14 +21150,16 @@
       fairMg.running = false;
       ensureParkDefaults();
       // ~30% de los tickets anteriores: cuesta más ganar tickets (1 a 5 por partida)
+      const pbFair = getTravelOutfitBonus('park');
       const oldTickets = Math.max(3, Math.min(16, Math.floor(fairMg.score / 25) + 3));
-      const tickets = fairMg.score >= 15 ? Math.max(1, Math.min(5, Math.round(oldTickets * 0.30))) : 0;
+      const baseTickets = fairMg.score >= 15 ? Math.max(1, Math.min(5, Math.round(oldTickets * 0.30))) : 0;
+      const tickets = baseTickets > 0 ? Math.max(baseTickets, Math.round(baseTickets * (1 + 0.35 * pbFair.ratio))) : 0;
       state.park.tickets += tickets;
       const pudGain = Math.max(800, Math.round(getEffectivePPS() * 10 + fairMg.score * 35));
       addPuddings(pudGain);
       audio.playRankUp();
       if (elBtnStartFair) elBtnStartFair.textContent = `🔄 Jugar otra vez (+${tickets} 🎟️)`;
-      showToast('🎪🎟️', `¡Fin del puesto! (${fairMg.score} pts)`, `Ganaste +${tickets} 🎟️ Ticket${tickets !== 1 ? 's' : ''} de Feria y +${formatNum(pudGain)} 🍮`);
+      showToast('🎪🎟️', `¡Fin del puesto! (${fairMg.score} pts)`, `Ganaste +${tickets} 🎟️ Ticket${tickets !== 1 ? 's' : ''} de Feria${pbFair.active ? ' (🎤 Bonus Traje)' : ''} y +${formatNum(pudGain)} 🍮`);
       renderParkStatusBar();
       updateHUD();
       saveGame();
@@ -21853,7 +21993,7 @@
       state.garden.plotCount = Math.min(GARDEN_PLOTS_CONFIG.length, state.garden.plotCount + 1);
       audio.playRankUp();
       triggerPurinJoyHop(1.1);
-      showToast('🪴', `¡${nextPlot.name} instalada!`, `Ahora tienes ${state.garden.plotCount}/${GARDEN_PLOTS_CONFIG.length} macetas 3D en la Terraza Jardín.`);
+      showToast('🪴', `¡${nextPlot.name} instalada!`, `Ahora tienes ${state.garden.plotCount}/${GARDEN_PLOTS_CONFIG.length} macetas 3D en el Jardín.`);
       syncGardenVisual();
       renderGardenStatusBar();
       renderGardenModal();
@@ -22135,7 +22275,7 @@
         syncGardenVisual();
         renderRoomSwitcherBar();
         if (newlyReadyCrop) {
-          showToast('🧺', `¡${newlyReadyCrop.icon} ${newlyReadyCrop.name} listo para cosechar!`, 'Toca la maceta 3D en la 🌸 Terraza Jardín para recoger tu cosecha.');
+          showToast('🧺', `¡${newlyReadyCrop.icon} ${newlyReadyCrop.name} listo para cosechar!`, 'Toca la maceta 3D en el 🌸 Jardín para recoger tu cosecha.');
         }
       }
     }
@@ -24291,7 +24431,7 @@
       }
 
       // 2. Ocultar pared trasera al girar 360° detrás de Purin + Detectar Logro Secreto (*)
-      backBackdropGroup.visible = camera.position.z > -2.0;
+      backBackdropGroup.visible = !isOutdoorLocation() && camera.position.z > -2.0;
 
       if (!state.sawBackSecret) {
         tmpCamVec.set(camera.position.x - purinRoot.position.x, 0, camera.position.z - purinRoot.position.z).normalize();

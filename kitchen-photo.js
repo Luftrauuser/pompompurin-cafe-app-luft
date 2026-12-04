@@ -158,7 +158,7 @@ export const RECIPES_CATALOG = [
     requiresKitchen: true,
     speech: '¡Soufflé Dorado! ¡El manjar más lujoso de SMORS CAFE! ✨🍮👑'
   },
-  // === RECETAS DEL HUERTO (Se desbloquean al cosechar su cultivo en la Terraza Jardín y se cocinan con esos ingredientes) ===
+  // === RECETAS DEL HUERTO (Se desbloquean al cosechar su cultivo en el Jardín y se cocinan con esos ingredientes) ===
   {
     id: 'recipe_garden_strawberry_tart',
     name: 'Tarta de Fresas del Huerto',
@@ -1390,7 +1390,7 @@ export const GARDEN_CROPS_CATALOG = [
   }
 ];
 
-// Parcela / macetero elevado 3D para el Huerto en la Terraza Jardín
+// Parcela / macetero elevado 3D para el Huerto en el Jardín
 export function createGardenPlotMesh(THREE, plotState, cropDef, progress = 0) {
   const g = new THREE.Group();
   const woodMat = new THREE.MeshToonMaterial({ color: 0xb37444 });
