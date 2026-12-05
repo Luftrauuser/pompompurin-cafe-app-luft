@@ -856,7 +856,10 @@ export const VIP_CUSTOMERS_CATALOG = [
   { id: 'cinnamoroll', name: 'Cinnamoroll', title: 'VIP • Cachorro Nube', icon: '☁️🐶', isVip: true, vipStyle: 'cinnamoroll', bodyColor: 0xffffff, bellyColor: 0xffffff, scarfColor: 0x7dd3fc, shirtColor: 0xe0f2fe, minDishes: 2, maxDishes: 3 },
   { id: 'keroppi', name: 'Keroppi', title: 'VIP • La Rana Alegre', icon: '🐸✨', isVip: true, vipStyle: 'keroppi', bodyColor: 0x7ed957, bellyColor: 0xe8fcd8, scarfColor: 0xe63946, shirtColor: 0xffffff, minDishes: 2, maxDishes: 3 },
   { id: 'kuromi', name: 'Kuromi', title: 'VIP • Rebelde Kawaii', icon: '😈🎀', isVip: true, vipStyle: 'kuromi', bodyColor: 0xffffff, bellyColor: 0xffffff, scarfColor: 0xf472b6, shirtColor: 0x26232b, minDishes: 2, maxDishes: 3 },
-  { id: 'badtzmaru', name: 'Badtz-Maru', title: 'VIP • El Cuervo Travieso', icon: '🐧🖤', isVip: true, vipStyle: 'badtzmaru', bodyColor: 0x222228, bellyColor: 0xffffff, scarfColor: 0xef4444, shirtColor: 0x222228, minDishes: 2, maxDishes: 3 }
+  { id: 'badtzmaru', name: 'Badtz-Maru', title: 'VIP • El Cuervo Travieso', icon: '🐧🖤', isVip: true, vipStyle: 'badtzmaru', bodyColor: 0x222228, bellyColor: 0xffffff, scarfColor: 0xef4444, shirtColor: 0x222228, minDishes: 2, maxDishes: 3 },
+  { id: 'mymelody', name: 'My Melody', title: 'VIP • Conejita Pastel', icon: '🐰🌸', isVip: true, vipStyle: 'mymelody', bodyColor: 0xffffff, bellyColor: 0xffffff, scarfColor: 0xff8fab, shirtColor: 0xffb3c6, minDishes: 2, maxDishes: 3 },
+  { id: 'hellokitty', name: 'Hello Kitty', title: 'VIP • Icono del Lazo Rojo', icon: '🎀🐱', isVip: true, vipStyle: 'hellokitty', bodyColor: 0xffffff, bellyColor: 0xffffff, scarfColor: 0xe63946, shirtColor: 0x3b82f6, minDishes: 2, maxDishes: 3 },
+  { id: 'tuxedosam', name: 'Tuxedosam', title: 'VIP • Pingüino Marinero', icon: '🐧🎀', isVip: true, vipStyle: 'tuxedosam', bodyColor: 0x7dd3fc, bellyColor: 0xffffff, scarfColor: 0xe63946, shirtColor: 0x7dd3fc, minDishes: 2, maxDishes: 3 }
 ];
 
 // Calcula recompensas según receta, precisión del minijuego, racha y si es cliente VIP
@@ -1226,6 +1229,98 @@ export function createCustomerMesh(THREE, customerDef, status = 'waiting') {
     tail.rotation.x = -Math.PI / 2;
     tail.position.set(0, 0.56, -0.32);
     g.add(tail);
+  } else if (vipStyle === 'mymelody') {
+    // Capucha rosa pastel con largas orejitas de conejo y florecita blanca/amarilla
+    const hoodMat = new THREE.MeshToonMaterial({ color: 0xff8fab });
+    const hood = new THREE.Mesh(new THREE.SphereGeometry(0.33, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.65), hoodMat);
+    hood.position.set(0, 1.11, -0.02);
+    hood.rotation.x = -0.38;
+    g.add(hood);
+    [-1, 1].forEach(side => {
+      const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.34, 8, 12), hoodMat);
+      ear.position.set(side * 0.14, 1.54, -0.02);
+      ear.rotation.z = side === 1 ? -0.35 : 0.12;
+      ear.castShadow = true;
+      g.add(ear);
+    });
+    // Florecita blanca con centro amarillo sobre la capucha
+    const flCenter = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), yellowMat);
+    flCenter.position.set(-0.20, 1.32, 0.24);
+    g.add(flCenter);
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      const pet = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), whiteMat);
+      pet.position.set(-0.20 + Math.cos(a) * 0.05, 1.32 + Math.sin(a) * 0.05, 0.23);
+      g.add(pet);
+    }
+    const tail = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), whiteMat);
+    tail.position.set(0, 0.56, -0.28);
+    g.add(tail);
+  } else if (vipStyle === 'hellokitty') {
+    // Orejitas puntiagudas blancas + icónico lazo rojo + naricita amarilla + bigotitos
+    const redMat = new THREE.MeshToonMaterial({ color: 0xe63946 });
+    [-1, 1].forEach(side => {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.22, 10), whiteMat);
+      ear.position.set(side * 0.21, 1.36, 0);
+      ear.rotation.z = -side * 0.28;
+      ear.castShadow = true;
+      g.add(ear);
+      // Bigotitos
+      [-0.035, 0, 0.035].forEach(wy => {
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.11, 6), blackMat);
+        w.rotation.z = Math.PI / 2 + side * (wy * 4);
+        w.position.set(side * 0.27, 1.07 + wy, 0.18);
+        g.add(w);
+      });
+    });
+    // Naricita amarilla ovalada
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), yellowMat);
+    nose.scale.set(1.3, 0.85, 0.7);
+    nose.position.set(0, 1.07, 0.305);
+    g.add(nose);
+    // Lazo rojo icónico en su oreja izquierda
+    const bowC = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 10), redMat);
+    bowC.position.set(-0.20, 1.33, 0.14);
+    const bowL = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 10), redMat);
+    bowL.scale.set(1.2, 0.85, 0.6);
+    bowL.position.set(-0.28, 1.36, 0.14);
+    const bowR = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 10), redMat);
+    bowR.scale.set(1.2, 0.85, 0.6);
+    bowR.position.set(-0.12, 1.30, 0.14);
+    g.add(bowC, bowL, bowR);
+    // Peto azul con botones amarillos
+    const overall = new THREE.Mesh(new THREE.SphereGeometry(0.29, 16, 14), new THREE.MeshToonMaterial({ color: 0x3b82f6 }));
+    overall.scale.set(1.01, 0.82, 0.93);
+    overall.position.y = 0.58;
+    g.add(overall);
+  } else if (vipStyle === 'tuxedosam') {
+    // Barriguita blanca + pico amarillo + pajarita roja + gorrito marinero blanco
+    const redMat = new THREE.MeshToonMaterial({ color: 0xe63946 });
+    const navyMat = new THREE.MeshToonMaterial({ color: 0x1d4ed8 });
+    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.21, 14, 14), whiteMat);
+    belly.scale.set(0.95, 1.05, 0.58);
+    belly.position.set(0, 0.63, 0.17);
+    g.add(belly);
+    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.12, 10), yellowMat);
+    beak.rotation.x = Math.PI / 2;
+    beak.position.set(0, 1.06, 0.34);
+    g.add(beak);
+    // Pajarita roja elegante
+    const bMid = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), redMat);
+    bMid.position.set(0, 0.86, 0.27);
+    [-1, 1].forEach(s => {
+      const wing = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.11, 8), redMat);
+      wing.rotation.z = s * Math.PI / 2;
+      wing.position.set(s * 0.065, 0.86, 0.27);
+      g.add(wing);
+    });
+    g.add(bMid);
+    // Gorrito marinero blanco con cinta azul
+    const hatBase = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.10, 16), whiteMat);
+    hatBase.position.set(0, 1.43, 0.02);
+    const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.04, 16), navyMat);
+    hatBand.position.set(0, 1.39, 0.02);
+    g.add(hatBase, hatBand);
   } else if (!vipStyle) {
     const style = customerDef?.earStyle || 'round';
     const innerEarMat = new THREE.MeshToonMaterial({ color: 0xffc2d1 });
@@ -1565,6 +1660,24 @@ export const VIP_FRIENDSHIP_MILESTONES = {
     { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_badtzmaru', icon: '🧸', name: 'Peluche de Badtz-Maru', desc: 'Peluche 3D de Badtz-Maru con sus 4 mechones en punta.' },
     { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_badtzmaru', icon: '🐧', name: 'Corona Rebelde de Badtz-Maru', desc: 'Gorro negro con mechones en punta y estrella dorada para Pompompurin.' },
     { level: 4, xp: 270, type: 'miniature', rewardId: 'badtzmaru', icon: '✨', name: 'Miniatura Interactiva de Badtz-Maru', desc: 'Badtz-Maru en miniatura te acompaña en la sala con frases traviesas.' }
+  ],
+  mymelody: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_mymelody', icon: '🖼️', name: 'Cuadro Retrato de My Melody', desc: 'Cuadro 3D dulcísimo con el retrato firmado de My Melody.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_mymelody', icon: '🧸', name: 'Peluche de My Melody', desc: 'Adorable peluche 3D de My Melody con su capucha rosa pastel.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_mymelody', icon: '🐰', name: 'Capucha Rosa de My Melody', desc: 'Capucha 3D rosa con orejitas de conejo y florecita blanca para Purin.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'mymelody', icon: '✨', name: 'Miniatura Interactiva de My Melody', desc: 'My Melody en miniatura te acompaña en la sala con frases dulces.' }
+  ],
+  hellokitty: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_hellokitty', icon: '🖼️', name: 'Cuadro Retrato de Hello Kitty', desc: 'Cuadro 3D icónico con el retrato de Hello Kitty.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_hellokitty', icon: '🧸', name: 'Peluche de Hello Kitty', desc: 'Peluche 3D de Hello Kitty con su lazo rojo y peto azul.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_hellokitty', icon: '🎀', name: 'Diadema Lazo de Hello Kitty', desc: 'Orejitas blancas y el famoso lazo rojo de Hello Kitty para Purin.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'hellokitty', icon: '✨', name: 'Miniatura Interactiva de Hello Kitty', desc: 'Hello Kitty en miniatura te acompaña en la sala con frases cariñosas.' }
+  ],
+  tuxedosam: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_tuxedosam', icon: '🖼️', name: 'Cuadro Retrato de Tuxedosam', desc: 'Cuadro 3D marinero con el retrato de Tuxedosam.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_tuxedosam', icon: '🧸', name: 'Peluche de Tuxedosam', desc: 'Peluche 3D de Tuxedosam con su pajarita roja y gorrito marinero.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_tuxedosam', icon: '⛵', name: 'Gorrito Marinero de Tuxedosam', desc: 'Elegante gorrito marinero blanco con cinta azul de Tuxedosam.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'tuxedosam', icon: '✨', name: 'Miniatura Interactiva de Tuxedosam', desc: 'Tuxedosam en miniatura te acompaña en la sala con estilo elegante.' }
   ]
 };
 
@@ -1608,7 +1721,10 @@ export function createVipPortraitMesh(THREE, vipDef, vipThumbUrl = null) {
     cinnamoroll: ['#E0F2FE', '#BAE6FD'],
     keroppi: ['#DCFCE7', '#BBF7D0'],
     kuromi: ['#F3E8FF', '#E9D5FF'],
-    badtzmaru: ['#FEF3C7', '#E5E7EB']
+    badtzmaru: ['#FEF3C7', '#E5E7EB'],
+    mymelody: ['#FFE4F2', '#FBCFE8'],
+    hellokitty: ['#FFF1F2', '#FECDD3'],
+    tuxedosam: ['#E0F2FE', '#DBEAFE']
   };
   const [c1, c2] = bgMap[vipDef?.id] || ['#FFF3D4', '#FFE4B5'];
 
@@ -1748,6 +1864,46 @@ export function createVipHatMesh(THREE, hatId) {
     skull.scale.set(1.15, 0.95, 0.45);
     skull.position.set(0, 0.24, 0.46);
     g.add(skull);
+  } else if (hatId === 'vip_hat_mymelody') {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.51, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.54), pinkMat);
+    cap.position.y = 0.02;
+    g.add(cap);
+    [-1, 1].forEach(side => {
+      const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.10, 0.42, 8, 12), pinkMat);
+      ear.position.set(side * 0.22, 0.54, -0.02);
+      ear.rotation.z = side === 1 ? -0.35 : 0.14;
+      g.add(ear);
+    });
+    const flower = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), whiteMat);
+    flower.position.set(-0.28, 0.30, 0.34);
+    const center = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), goldMat);
+    center.position.set(-0.28, 0.30, 0.41);
+    g.add(flower, center);
+  } else if (hatId === 'vip_hat_hellokitty') {
+    [-1, 1].forEach(side => {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.30, 10), whiteMat);
+      ear.position.set(side * 0.34, 0.34, 0);
+      ear.rotation.z = -side * 0.28;
+      g.add(ear);
+    });
+    const bowC = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), redMat);
+    bowC.position.set(-0.30, 0.32, 0.20);
+    const bowL = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), redMat);
+    bowL.scale.set(1.25, 0.85, 0.65);
+    bowL.position.set(-0.42, 0.36, 0.20);
+    const bowR = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), redMat);
+    bowR.scale.set(1.25, 0.85, 0.65);
+    bowR.position.set(-0.18, 0.28, 0.20);
+    g.add(bowC, bowL, bowR);
+  } else if (hatId === 'vip_hat_tuxedosam') {
+    const navyMat = new THREE.MeshToonMaterial({ color: 0x1d4ed8 });
+    const hatBase = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.30, 0.22, 18), whiteMat);
+    hatBase.position.y = 0.22;
+    const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.08, 18), navyMat);
+    hatBand.position.y = 0.14;
+    const bow = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), redMat);
+    bow.position.set(0, 0.14, 0.32);
+    g.add(hatBase, hatBand, bow);
   } else {
     // vip_hat_badtzmaru
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.18, 18), blackMat);
