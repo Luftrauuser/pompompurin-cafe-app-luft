@@ -1284,6 +1284,10 @@
             <span id="gacha-cost-5" class="text-[10px] font-extrabold opacity-90">22 🌟</span>
           </button>
         </div>
+        <button id="btn-gacha-pull-ticket" type="button" class="tama-btn bg-gradient-to-b from-[#FEF08A] to-[#FACC15] border-[#CA8A04] py-2 px-3 rounded-2xl font-display font-bold text-xs text-[#713F12] flex items-center justify-center gap-1.5">
+          <span>🎟️ Tirar ×1 con Fichas</span>
+          <span id="gacha-cost-ticket" class="px-1.5 py-0.5 rounded-full bg-white/85 text-[10px] font-extrabold">2 🎟️</span>
+        </button>
 
         <!-- Resultados de la última tirada -->
         <div id="gacha-results-box" class="hidden rounded-2xl p-2.5 border-2 border-[#E9D5FF] bg-white/90 flex flex-col gap-2"></div>
@@ -18776,6 +18780,7 @@
         symbol: '🌟',
         cost1: 5,
         cost5: 22,
+        ticketCost: 2,
         pityMax: 10,
         bodyGrad: 'from-[#FF6B8B] to-[#D93860]',
         odds: '32 premios (muebles, cuadros y ropa) • 45% Común • 35% Raro • 15% Épico • 5% Legendario (garantía cada 10)',
@@ -18788,6 +18793,7 @@
         symbol: '💎',
         cost1: 2,
         cost5: 9,
+        ticketCost: 5,
         pityMax: 5,
         bodyGrad: 'from-[#38BDF8] to-[#2563EB]',
         odds: '¡Sin comunes! Incluye 11 premios exclusivos 💎 (Piano, Fuente, Trono, Cuadros y Moda Gala) • Garantía Legendario cada 5',
@@ -19139,6 +19145,8 @@
         if (elGachaOddsText) elGachaOddsText.textContent = m.odds;
         if (elGachaCost1) elGachaCost1.textContent = `${m.cost1} ${m.symbol}`;
         if (elGachaCost5) elGachaCost5.textContent = `${m.cost5} ${m.symbol}`;
+        const elGachaCostTicket = document.getElementById('gacha-cost-ticket');
+        if (elGachaCostTicket) elGachaCostTicket.textContent = `${m.ticketCost || 2} 🎟️`;
         if (elGachaBodyBase) {
           elGachaBodyBase.className = `w-28 h-16 -mt-2 rounded-b-2xl bg-gradient-to-b ${m.bodyGrad} border-4 border-[#FDE68A] flex items-center justify-around px-2 shadow-md`;
         }
@@ -19168,8 +19176,6 @@
       if (!elGachaCollectionView) return;
       ensureGachaDefaults();
       const ownedCount = GACHA_COLLECTIBLES.filter(isGachaItemOwned).length;
-      const missing = GACHA_COLLECTIBLES.filter(it => !isGachaItemOwned(it));
-      const canRedeem = state.gacha.tickets >= 10;
 
       const filters = [
         { id: 'all', label: `Todos (${GACHA_COLLECTIBLES.length})` },
@@ -19193,7 +19199,7 @@
         <div class="rounded-2xl p-2.5 border-2 border-[#E9D5FF] bg-white flex items-center justify-between gap-2">
           <div>
             <div class="font-display font-extrabold text-xs text-[#581C87]">📚 Colección Gachapon: ${ownedCount} / ${GACHA_COLLECTIBLES.length}</div>
-            <div class="text-[10px] font-bold text-[#7C3AED]">Repetidos dan 🎟️ Fichas • Canjea 10 🎟️ por cualquier premio</div>
+            <div class="text-[10px] font-bold text-[#7C3AED]">Repetidos dan 🎟️ Fichas • Tira con 2 🎟️ en 🌟 o 5 🎟️ en 💎</div>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-[#FEF08A] text-[#854D0E] font-display font-extrabold text-xs shrink-0">🎟️ ${state.gacha.tickets}</span>
         </div>
@@ -19207,15 +19213,6 @@
           `).join('')}
         </div>
       `;
-
-      if (missing.length === 0) {
-        html += `
-          <div class="rounded-2xl p-2.5 border-2 border-[#FDE047] bg-[#FFFBEB] flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#92400E]">🏆 ¡Colección completa! Canjea 10 🎟️ por +3 💎</span>
-            <button type="button" id="btn-gacha-redeem-diamonds" class="px-3 py-1.5 rounded-xl font-display font-bold text-[11px] ${canRedeem ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">Canjear 10 🎟️</button>
-          </div>
-        `;
-      }
 
       html += `<div class="grid grid-cols-1 gap-1.5">`;
       visibleItems.forEach(it => {
@@ -19243,9 +19240,7 @@
               ? (it.kind === 'cloth'
                   ? `<button type="button" data-gacha-equip="${it.id}" class="px-2.5 py-1 rounded-xl bg-[#4A2618] text-white font-display font-bold text-[10px] shrink-0">${isGachaClothEquipped(it.id) ? 'Puesto ✓' : 'Equipar'}</button>`
                   : `<span class="px-2 py-1 rounded-xl bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">✓ En almacén</span>`)
-              : (canRedeem
-                  ? `<button type="button" data-gacha-redeem="${it.id}" class="tama-btn tama-btn-gold px-2.5 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">10 🎟️</button>`
-                  : `<span class="text-[11px] font-bold text-[#94A3B8] shrink-0">🔒</span>`)
+              : `<span class="text-[11px] font-bold text-[#94A3B8] shrink-0">🔒</span>`
             }
           </div>
         `;
@@ -19267,34 +19262,6 @@
           }
         });
       });
-      elGachaCollectionView.querySelectorAll('button[data-gacha-redeem]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (state.gacha.tickets < 10) return;
-          const it = GACHA_COLLECTIBLES.find(x => x.id === btn.dataset.gachaRedeem);
-          if (!it || isGachaItemOwned(it)) return;
-          state.gacha.tickets -= 10;
-          grantGachaCollectible(it);
-          audio.playRankUp();
-          showToast(it.icon, `¡Canjeado: ${it.name}!`, it.kind === 'cloth' ? 'Ya está en tu Armario.' : 'Ya está en tu almacén del Editor 3D.');
-          renderGachaponModal();
-          updateHUD();
-          saveGame();
-        });
-      });
-      const btnRedeemDia = document.getElementById('btn-gacha-redeem-diamonds');
-      if (btnRedeemDia && canRedeem) {
-        btnRedeemDia.addEventListener('click', () => {
-          if (state.gacha.tickets < 10) return;
-          state.gacha.tickets -= 10;
-          state.diamondCurrency = (state.diamondCurrency || 0) + 3;
-          state.totalDiamondCurrencyEarned = (state.totalDiamondCurrencyEarned || 0) + 3;
-          audio.playGolden();
-          showToast('💎', '¡Canje completado!', '+3 💎 Pudines de Diamante.');
-          renderGachaponModal();
-          updateHUD();
-          saveGame();
-        });
-      }
     }
 
     function rollSingleGacha(machineId) {
@@ -19380,25 +19347,34 @@
       }
     }
 
-    function performGachaPull(count = 1) {
+    function performGachaPull(count = 1, useTickets = false) {
       if (gachaRolling) return;
       ensureGachaDefaults();
       const m = GACHA_MACHINES[activeGachaTab] || GACHA_MACHINES.gold;
-      const cost = count === 5 ? m.cost5 : m.cost1;
+      const cost = useTickets ? (m.ticketCost || 2) : (count === 5 ? m.cost5 : m.cost1);
 
       if (!state.debugInfinite) {
-        if (m.currency === 'golden' && (state.goldenCurrency || 0) < cost) {
-          audio.playError();
-          showToast('🌟', 'Faltan Pudines Dorados', `Necesitas ${cost} 🌟 para tirar en ${m.title}.`);
-          return;
+        if (useTickets) {
+          if ((state.gacha.tickets || 0) < cost) {
+            audio.playError();
+            showToast('🎟️', 'Faltan Fichas Gachapon', `Necesitas ${cost} 🎟️ para tirar en ${m.title}.`);
+            return;
+          }
+          state.gacha.tickets -= cost;
+        } else {
+          if (m.currency === 'golden' && (state.goldenCurrency || 0) < cost) {
+            audio.playError();
+            showToast('🌟', 'Faltan Pudines Dorados', `Necesitas ${cost} 🌟 para tirar en ${m.title}.`);
+            return;
+          }
+          if (m.currency === 'diamond' && (state.diamondCurrency || 0) < cost) {
+            audio.playError();
+            showToast('💎', 'Faltan Pudines de Diamante', `Necesitas ${cost} 💎 para tirar en ${m.title}.`);
+            return;
+          }
+          if (m.currency === 'golden') state.goldenCurrency -= cost;
+          else state.diamondCurrency -= cost;
         }
-        if (m.currency === 'diamond' && (state.diamondCurrency || 0) < cost) {
-          audio.playError();
-          showToast('💎', 'Faltan Pudines de Diamante', `Necesitas ${cost} 💎 para tirar en ${m.title}.`);
-          return;
-        }
-        if (m.currency === 'golden') state.goldenCurrency -= cost;
-        else state.diamondCurrency -= cost;
       }
 
       gachaRolling = true;
@@ -19500,8 +19476,10 @@
     }
     const elBtnGacha1 = document.getElementById('btn-gacha-pull-1');
     const elBtnGacha5 = document.getElementById('btn-gacha-pull-5');
-    if (elBtnGacha1) elBtnGacha1.addEventListener('click', () => performGachaPull(1));
-    if (elBtnGacha5) elBtnGacha5.addEventListener('click', () => performGachaPull(5));
+    const elBtnGachaTicket = document.getElementById('btn-gacha-pull-ticket');
+    if (elBtnGacha1) elBtnGacha1.addEventListener('click', () => performGachaPull(1, false));
+    if (elBtnGacha5) elBtnGacha5.addEventListener('click', () => performGachaPull(5, false));
+    if (elBtnGachaTicket) elBtnGachaTicket.addEventListener('click', () => performGachaPull(1, true));
 
     // === PLAYA CARAMELO 3D, PESCA PROFUNDA (🎣), CONCHAS (🐚) Y PERSONALIZACIÓN EXCLUSIVA DE PLAYA (⛱️) ===
     const elFishingModal = document.getElementById('fishing-modal');
@@ -20907,13 +20885,12 @@
         <button type="button" id="btn-bar-park-date" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#FCE7F3] hover:bg-[#FBCFE8] border border-[#F472B6] text-[#831843] active:scale-95">🎡 Cita VIP${dateReady ? ' ✨' : ''}</button>
         <button type="button" id="btn-bar-park-fair" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#FFE6A3] to-[#F7C96B] border border-[#D99B16] text-[#4A2618] shadow-sm active:scale-95">🎯 Feria</button>
         <button type="button" id="btn-bar-park-shop" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-white hover:bg-[#FFF5FA] border border-[#F9A8D4] text-[#831843] active:scale-95">🎟️ ${state.park.tickets}</button>
-        <button type="button" id="btn-bar-park-fireworks" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] ${night ? 'bg-gradient-to-b from-[#6366F1] to-[#4338CA] text-white shadow-sm' : 'bg-[#F1F5F9] text-[#64748B]'} active:scale-95">🎆 ${night ? `Fuegos (${Math.max(0, 5 - state.park.fireworksToday)})` : 'Noche 20h'}</button>
+        <span id="badge-bar-park-fireworks" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] ${night ? 'bg-gradient-to-b from-[#6366F1] to-[#4338CA] text-white shadow-sm' : 'bg-[#F1F5F9] text-[#64748B]'}">🎆 ${night ? `Auto (${Math.max(0, 5 - state.park.fireworksToday)}/5)` : 'Noche 20h'}</span>
         ${pb.active ? `<span class="px-2 py-0.5 rounded-full bg-[#FFE4F2] border border-[#F472B6] text-[10px] font-extrabold text-[#831843]">🎤 Feria ${pb.pieces}/3</span>` : ''}
       `;
       document.getElementById('btn-bar-park-date').addEventListener('click', () => openParkDateModal());
       document.getElementById('btn-bar-park-fair').addEventListener('click', () => openParkFairModal('balloons'));
       document.getElementById('btn-bar-park-shop').addEventListener('click', () => openParkShopModal('treats'));
-      document.getElementById('btn-bar-park-fireworks').addEventListener('click', () => triggerParkFireworks());
     }
 
     // === CITAS DIARIAS CON VIP EN LA NORIA (MINI CINEMÁTICA + DIÁLOGOS VARIADOS + 15 XP) ===
@@ -24092,10 +24069,8 @@
       cookMg.elapsed += dt;
 
       if (cookMg.stepType === 'timing') {
-        const wobbleMult = cookMg.cfg.wobble > 0
-          ? (1 + Math.sin(cookMg.elapsed * (3.2 + cookMg.cfg.difficulty * 0.6)) * cookMg.cfg.wobble)
-          : 1;
-        cookMg.cursorPos += cookMg.dir * cookMg.cfg.speed * wobbleMult * dt;
+        // Velocidad 100% constante y fluida (sin acelerones erráticos)
+        cookMg.cursorPos += cookMg.dir * cookMg.cfg.speed * dt;
         if (cookMg.cursorPos >= 0.97) { cookMg.cursorPos = 0.97; cookMg.dir = -1; }
         else if (cookMg.cursorPos <= 0.03) { cookMg.cursorPos = 0.03; cookMg.dir = 1; }
         if (elCookMgCursor) elCookMgCursor.style.left = `${cookMg.cursorPos * 100}%`;
@@ -24123,7 +24098,10 @@
         if (elCookMgHeatTime) elCookMgHeatTime.textContent = `⏱️ ${cookMg.heatTimeLeft.toFixed(1)}s`;
         const pct = Math.min(100, (cookMg.heatInZoneTime / Math.max(0.5, cookMg.heatMaxTime * 0.55)) * 100);
         if (elCookMgHeatProg) elCookMgHeatProg.style.width = `${pct}%`;
-        if (cookMg.heatTimeLeft <= 0) {
+        if (pct >= 100) {
+          completeCookStep(100, '🌟 ¡Calor perfecto!', '#B45309');
+          if (!cookMg.active || cookMg.finishing) return;
+        } else if (cookMg.heatTimeLeft <= 0) {
           const ratio = cookMg.heatInZoneTime / Math.max(0.5, cookMg.heatMaxTime);
           if (ratio >= 0.52) completeCookStep(100, '🌟 ¡Calor perfecto!', '#B45309');
           else if (ratio >= 0.28) completeCookStep(65, '✅ ¡Buena temperatura!', '#1F6B2A');
@@ -25125,15 +25103,44 @@
         scene.fog.color.copy(scene.background);
       }
 
-      hemiLight.color.lerpColors(dayHemiSky, nightHemiSky, nightFactor);
-      hemiLight.intensity = THREE.MathUtils.lerp(1.32, 0.52, nightFactor);
+      const isLitIndoorTravel = activeTravelId === 'museum' || activeTravelId === 'arcade';
+      const effNight = isLitIndoorTravel ? nightFactor * 0.35 : nightFactor;
 
-      sunLight.color.lerpColors(daySunCol, nightSunCol, nightFactor);
-      sunLight.intensity = THREE.MathUtils.lerp(1.38, 0.38, nightFactor);
+      // Luces reales de muebles luminosos colocados en la habitación actual (lámparas, neones, chimeneas, farolillos)
+      let roomLampSources = [];
+      if (!activeTravelId && state.house && Array.isArray(state.house.placedBuilderItems)) {
+        const curRm = getCurrentRoomId();
+        roomLampSources = state.house.placedBuilderItems.filter(p =>
+          p.room === curRm && /lamp|light|neon|chandelier|fireplace|candle|lantern|star|arcade|fountain|tv/i.test(p.itemId || '')
+        );
+      }
+      if (!window._roomFurniturePointLights) {
+        window._roomFurniturePointLights = [0, 1, 2].map(() => {
+          const pl = new THREE.PointLight('#FFE2A8', 0, 8.5, 1.5);
+          roomGroup.add(pl);
+          return pl;
+        });
+      }
+      window._roomFurniturePointLights.forEach((pl, i) => {
+        const src = roomLampSources[i];
+        if (src) {
+          pl.position.set(src.x || 0, 1.45, src.z || 0);
+          pl.intensity = THREE.MathUtils.lerp(0.28, 1.45, nightFactor);
+        } else {
+          pl.intensity = 0;
+        }
+      });
+      const furnitureGlowBonus = Math.min(0.45, roomLampSources.length * 0.15) * nightFactor;
 
-      warmFillLight.intensity = THREE.MathUtils.lerp(0.42, 0.22, nightFactor);
+      hemiLight.color.lerpColors(dayHemiSky, nightHemiSky, effNight);
+      hemiLight.intensity = THREE.MathUtils.lerp(1.32, 0.88, effNight) + furnitureGlowBonus;
+
+      sunLight.color.lerpColors(daySunCol, nightSunCol, effNight);
+      sunLight.intensity = THREE.MathUtils.lerp(1.38, 0.68, effNight);
+
+      warmFillLight.intensity = THREE.MathUtils.lerp(0.42, 0.44, effNight) + furnitureGlowBonus * 0.6;
       const lampMult = state.lampOn === false ? 0 : 1;
-      cozyLampLight.intensity = THREE.MathUtils.lerp(0.35, 1.9, nightFactor) * lampMult;
+      cozyLampLight.intensity = THREE.MathUtils.lerp(0.35, 2.25, nightFactor) * lampMult;
 
       winGlassMat.color.lerpColors(daySkyWin, nightSkyWin, nightFactor);
       starMat.opacity = nightFactor * 0.92;
