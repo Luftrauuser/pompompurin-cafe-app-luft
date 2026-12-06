@@ -1220,6 +1220,45 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL EXCAVACIÓN SUBTERRÁNEA (⛏️ DIAMANTE Y PERLA) ==================== -->
+  <div id="excavation-modal" class="hidden fixed inset-0 z-50 bg-[#1C120B]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-md rounded-[28px] p-3.5 sm:p-4 border-2 border-[#D97706] bg-gradient-to-b from-[#FFFBEB] via-[#FEF3C7] to-[#FDE68A] shadow-2xl flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#B45309] border-2 border-[#78350F] flex items-center justify-center text-xl shadow-sm">⛏️</div>
+          <div>
+            <h3 id="excavation-title" class="font-display text-base font-extrabold text-[#78350F] leading-tight">Excavación Subterránea</h3>
+            <div class="text-[10px] font-bold text-[#92400E]">¡Descubre todos los fósiles antes de que ceda el muro!</div>
+          </div>
+        </div>
+        <button id="btn-close-excavation" type="button" class="w-8 h-8 rounded-full bg-[#FDE68A] hover:bg-[#FCD34D] text-[#78350F] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <!-- Barra de Grieta del Muro (Estilo Sinnoh) -->
+      <div class="rounded-xl overflow-hidden border-2 border-[#5C3A21] bg-[#3B2B22] shadow-inner">
+        <canvas id="excavation-crack-canvas" width="420" height="30" class="w-full h-[26px] block"></canvas>
+      </div>
+
+      <!-- Píldoras de tesoros ocultos / desenterrados -->
+      <div id="excavation-items-row" class="flex flex-wrap gap-1 justify-center"></div>
+
+      <!-- Muro interactivo 12x9 -->
+      <div class="rounded-2xl overflow-hidden border-[3px] border-[#5C3A21] bg-[#2D241E] shadow-lg select-none touch-none">
+        <canvas id="excavation-wall-canvas" width="420" height="315" class="w-full aspect-[4/3] block cursor-crosshair"></canvas>
+      </div>
+
+      <!-- Selector Pico Azul vs Martillo Rojo -->
+      <div class="flex gap-2">
+        <button id="btn-excav-pick" type="button" class="flex-1 py-2 px-3 rounded-2xl font-display font-extrabold text-xs border-2 transition">⛏️ Pico Azul (Preciso)</button>
+        <button id="btn-excav-hammer" type="button" class="flex-1 py-2 px-3 rounded-2xl font-display font-extrabold text-xs border-2 transition">🔨 Martillo Rojo (Potente)</button>
+      </div>
+
+      <div id="excavation-status" class="text-center text-[11px] font-extrabold text-[#78350F] bg-white/80 rounded-xl px-2.5 py-1.5 border border-[#F59E0B]/40">
+        ✨ ¡Algo brilla en el muro! Toca la roca para excavar.
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL MÁQUINAS GACHAPON (🎰 CAPSULAS) ==================== -->
   <div id="gachapon-modal" class="hidden fixed inset-0 z-50 bg-[#231036]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
     <div class="cozy-panel w-full max-w-md rounded-[30px] p-4 sm:p-5 border-2 border-[#F5C563] bg-gradient-to-b from-[#FFFDF8] via-[#FFF6FA] to-[#F6EEFF] shadow-2xl flex flex-col gap-2.5 max-h-[90vh] overflow-y-auto cozy-scroll">
@@ -1673,6 +1712,7 @@
     import { createFishMesh } from './fish-models.js';
     import { MUSEUM_RELICS_CATALOG, MUSEUM_MILESTONES, createMuseumRelicMesh } from './museum-models.js';
     import { MIDI_TRACKS } from './midi-tracks.js';
+    import { createExcavationMinigame } from './excavation-minigame.js';
     import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas, MAX_DINING_TABLES, DINING_TABLES_CONFIG, CAFE_CUSTOMERS_CATALOG, VIP_CUSTOMERS_CATALOG, calculateCafeOrderReward, createDiningTableMesh, createCustomerMesh, GARDEN_PLOTS_CONFIG, GARDEN_CROPS_CATALOG, createGardenPlotMesh, VIP_FRIENDSHIP_MILESTONES, getVipFriendshipXpForQuality, createVipPortraitMesh, createVipPlushieMesh, createVipHatMesh } from './kitchen-photo.js';
 
     // =========================================================================
@@ -2906,7 +2946,8 @@
       { id: 'music_royal', name: 'Vals Real del Caramelo VIP', icon: '👑', desc: 'Edición exclusiva de Pudines Dorados: arpa y cuerdas majestuosas.', cost: 15, currency: 'golden' },
       { id: 'music_wonderwall', name: 'Wonderwall (Oasis • Café)', icon: '🎸', desc: 'Clásico acústico de Oasis versionado al estilo cálido de la cafetería.', cost: 18, currency: 'golden' },
       { id: 'music_everlong', name: 'Everlong Acoustic (Foo Fighters)', icon: '🌟', desc: 'Edición Pudines Dorados: versión acústica y soñadora de Everlong para tardes tranquilas.', cost: 16, currency: 'golden' },
-      { id: 'music_wherever', name: 'Wherever You Will Go (The Calling)', icon: '🌙', desc: 'Edición Diamante: balada acústica nostálgica con melodía suave de cafetería.', cost: 12, currency: 'diamond' }
+      { id: 'music_wherever', name: 'Wherever You Will Go (The Calling)', icon: '🌙', desc: 'Edición Diamante: balada acústica nostálgica con melodía suave de cafetería.', cost: 12, currency: 'diamond' },
+      { id: 'music_pompom_beat', name: 'Pompom Beat☆ (Purin & Muffin)', icon: '🍮', desc: '¡El tema oficial de Pompompurin y Muffin en MIDI a 150 BPM! Alegre, saltarín y súper kawaii.', cost: 12, currency: 'golden' }
     ];
 
     // Fondos Editables 3D: Papel de Pared, Suelo y Ventana
@@ -13143,6 +13184,22 @@
       if (typeof gardenGroup !== 'undefined' && gardenGroup.visible && !(typeof photoStudio !== 'undefined' && photoStudio.active)) {
         const gHits = raycaster.intersectObjects(gardenGroup.children, true);
         if (gHits.length > 0) {
+          // 0) Si tocó un montículo brillante de excavación 3D en el Jardín
+          let digKey = '';
+          for (const h of gHits) {
+            let cur = h.object;
+            while (cur) {
+              if (cur.userData && cur.userData.digSpotKey) { digKey = cur.userData.digSpotKey; break; }
+              cur = cur.parent;
+            }
+            if (digKey) break;
+          }
+          if (digKey && typeof openExcavationModal === 'function') {
+            e.preventDefault();
+            openExcavationModal('garden', digKey);
+            return;
+          }
+
           // 1) Si tocó directamente la gota de agua 3D sobre la maceta -> regar al instante sin abrir el menú
           let waterIdx = -1;
           for (const h of gHits) {
@@ -13206,7 +13263,12 @@
           let curObj = bHits[0].object;
           let bAct = '';
           let shellIdx = -1;
+          let digKey = '';
           while (curObj) {
+            if (curObj.userData && curObj.userData.digSpotKey) {
+              digKey = curObj.userData.digSpotKey;
+              break;
+            }
             if (curObj.userData && typeof curObj.userData.beachShellIdx === 'number') {
               shellIdx = curObj.userData.beachShellIdx;
               break;
@@ -13216,6 +13278,11 @@
               break;
             }
             curObj = curObj.parent;
+          }
+          if (digKey && typeof openExcavationModal === 'function') {
+            e.preventDefault();
+            openExcavationModal('beach', digKey);
+            return;
           }
           if (shellIdx >= 0 && typeof collectBeachShell === 'function') {
             e.preventDefault();
@@ -19510,18 +19577,32 @@
       { id: 'fish_clown', name: 'Pez Payaso Dulce', icon: '🐠', rarity: 'common', zone: 'shore', time: 'any', shells: 1, minCm: 12, maxCm: 22, color: '#FB923C', speed: 0.85, stamina: 1.0 },
       { id: 'fish_starfish', name: 'Estrella Pastel', icon: '⭐', rarity: 'common', zone: 'shore', time: 'any', shells: 1, minCm: 14, maxCm: 24, color: '#F472B6', speed: 0.65, stamina: 0.95 },
       { id: 'fish_crab', name: 'Cangrejito Nata', icon: '🦀', rarity: 'common', zone: 'shore', time: 'day', shells: 1, minCm: 15, maxCm: 26, color: '#F87171', speed: 0.9, stamina: 1.05 },
+      { id: 'fish_sardine', name: 'Sardina Azúcar', icon: '🐟', rarity: 'common', zone: 'shore', time: 'any', shells: 1, minCm: 11, maxCm: 20, color: '#93C5FD', speed: 0.8, stamina: 0.95 },
+      { id: 'fish_shrimp', name: 'Camarón Fresa', icon: '🦐', rarity: 'common', zone: 'shore', time: 'any', shells: 1, minCm: 9, maxCm: 17, color: '#FDA4AF', speed: 0.82, stamina: 0.95 },
+      { id: 'fish_goby', name: 'Gobio Limón', icon: '🐠', rarity: 'common', zone: 'shore', time: 'day', shells: 1, minCm: 13, maxCm: 23, color: '#A3E635', speed: 0.88, stamina: 1.0 },
+      { id: 'fish_clam', name: 'Almeja Perla', icon: '🦪', rarity: 'common', zone: 'shore', time: 'night', shells: 1, minCm: 12, maxCm: 22, color: '#D8B4FE', speed: 0.7, stamina: 1.0 },
       { id: 'fish_jelly', name: 'Medusa Algodón', icon: '🪼', rarity: 'common', zone: 'reef', time: 'night', shells: 1, minCm: 18, maxCm: 32, color: '#C084FC', speed: 0.8, stamina: 1.05 },
+      { id: 'fish_tang', name: 'Cirujano Zafiro', icon: '🐠', rarity: 'common', zone: 'reef', time: 'day', shells: 1, minCm: 20, maxCm: 34, color: '#2563EB', speed: 0.92, stamina: 1.1 },
+      { id: 'fish_hermit', name: 'Ermitaño Caramelo', icon: '🐚', rarity: 'rare', zone: 'shore', time: 'day', shells: 2, minCm: 16, maxCm: 28, color: '#F97316', speed: 0.95, stamina: 1.15 },
       { id: 'fish_puffer', name: 'Pez Globo Vainilla', icon: '🐡', rarity: 'rare', zone: 'reef', time: 'any', shells: 2, minCm: 20, maxCm: 36, color: '#FDE047', speed: 1.05, stamina: 1.2 },
       { id: 'fish_seahorse', name: 'Caballito Rosa', icon: '🦄', rarity: 'rare', zone: 'reef', time: 'any', shells: 2, minCm: 14, maxCm: 25, color: '#F9A8D4', speed: 1.0, stamina: 1.15 },
       { id: 'fish_turtle', name: 'Tortuguita Matcha', icon: '🐢', rarity: 'rare', zone: 'reef', time: 'day', shells: 2, minCm: 30, maxCm: 52, color: '#34D399', speed: 0.95, stamina: 1.3 },
+      { id: 'fish_butterfly', name: 'Pez Mariposa Miel', icon: '🐠', rarity: 'rare', zone: 'reef', time: 'day', shells: 2, minCm: 18, maxCm: 30, color: '#FBBF24', speed: 1.08, stamina: 1.2 },
+      { id: 'fish_axolotl', name: 'Ajolote Marino', icon: '🦎', rarity: 'rare', zone: 'reef', time: 'night', shells: 2, minCm: 22, maxCm: 36, color: '#F472B6', speed: 1.05, stamina: 1.25 },
+      { id: 'fish_angel', name: 'Pez Ángel Nube', icon: '👼', rarity: 'rare', zone: 'reef', time: 'any', shells: 2, minCm: 24, maxCm: 42, color: '#E0F2FE', speed: 1.1, stamina: 1.25 },
       { id: 'fish_ray', name: 'Manta Luminosa', icon: '🪽', rarity: 'rare', zone: 'deep', time: 'night', shells: 2, minCm: 55, maxCm: 95, color: '#38BDF8', speed: 1.15, stamina: 1.3 },
       { id: 'fish_octopus', name: 'Pulpo Barista', icon: '🐙', rarity: 'rare', zone: 'reef', time: 'any', shells: 2, minCm: 35, maxCm: 65, color: '#FB7185', speed: 1.15, stamina: 1.25 },
       { id: 'fish_koi', name: 'Pez Koi Dorado', icon: '🎏', rarity: 'epic', zone: 'reef', time: 'day', shells: 4, bonusGold: 2, minCm: 45, maxCm: 78, color: '#F59E0B', speed: 1.28, stamina: 1.45 },
+      { id: 'fish_squid', name: 'Calamar Vainilla', icon: '🦑', rarity: 'epic', zone: 'reef', time: 'night', shells: 4, bonusGold: 2, minCm: 42, maxCm: 75, color: '#F9A8D4', speed: 1.28, stamina: 1.48 },
+      { id: 'fish_lobster', name: 'Langosta Real', icon: '🦞', rarity: 'epic', zone: 'reef', time: 'any', shells: 4, bonusGold: 2, minCm: 38, maxCm: 68, color: '#EF4444', speed: 1.26, stamina: 1.5 },
       { id: 'fish_narwhal', name: 'Narval Helado', icon: '🐳', rarity: 'epic', zone: 'deep', time: 'any', shells: 4, bonusGold: 2, minCm: 90, maxCm: 150, color: '#7DD3FC', speed: 1.32, stamina: 1.55 },
       { id: 'fish_lantern', name: 'Pez Linterna Estelar', icon: '✨', rarity: 'epic', zone: 'deep', time: 'night', shells: 5, bonusGold: 3, minCm: 32, maxCm: 58, color: '#FACC15', speed: 1.35, stamina: 1.5 },
+      { id: 'fish_swordfish', name: 'Pez Espada Turquesa', icon: '🗡️', rarity: 'epic', zone: 'deep', time: 'day', shells: 5, bonusGold: 3, minCm: 140, maxCm: 230, color: '#14B8A6', speed: 1.38, stamina: 1.6 },
+      { id: 'fish_sunfish', name: 'Pez Luna Pastel', icon: '🌙', rarity: 'epic', zone: 'deep', time: 'any', shells: 5, bonusGold: 3, minCm: 160, maxCm: 260, color: '#A5B4FC', speed: 1.3, stamina: 1.65 },
       { id: 'fish_pudding_gold', name: 'Pez Pudin Dorado', icon: '🍮', rarity: 'legendary', zone: 'deep', time: 'day', shells: 8, bonusGold: 5, bonusTickets: 2, minCm: 60, maxCm: 110, color: '#FBBF24', speed: 1.45, stamina: 1.75 },
       { id: 'fish_dolphin_star', name: 'Delfín Galáctico', icon: '🐬', rarity: 'legendary', zone: 'deep', time: 'night', shells: 9, bonusGold: 5, bonusDiamond: 1, minCm: 130, maxCm: 210, color: '#818CF8', speed: 1.52, stamina: 1.85 },
-      { id: 'fish_whale_cloud', name: 'Ballena Nube Celestial', icon: '🐋', rarity: 'legendary', zone: 'deep', time: 'any', shells: 10, bonusGold: 6, bonusDiamond: 1, minCm: 220, maxCm: 360, color: '#BAE6FD', speed: 1.48, stamina: 1.95 }
+      { id: 'fish_whale_cloud', name: 'Ballena Nube Celestial', icon: '🐋', rarity: 'legendary', zone: 'deep', time: 'any', shells: 10, bonusGold: 6, bonusDiamond: 1, minCm: 220, maxCm: 360, color: '#BAE6FD', speed: 1.48, stamina: 1.95 },
+      { id: 'fish_leviathan', name: 'Dragón Marino Estelar', icon: '🐉', rarity: 'legendary', zone: 'deep', time: 'night', shells: 10, bonusGold: 6, bonusDiamond: 1, minCm: 250, maxCm: 400, color: '#6366F1', speed: 1.55, stamina: 2.0 }
     ];
 
     const BEACH_SHELL_SPOTS = [
@@ -19757,6 +19838,7 @@
       Object.keys(beachDecorMeshes).forEach(id => {
         beachDecorMeshes[id].visible = state.beach.activeDecor.includes(id);
       });
+      if (typeof syncBeachDigMounds === 'function') syncBeachDigMounds();
       travelBeachGroup.updateMatrixWorld(true);
     }
 
@@ -19789,17 +19871,24 @@
       const shellsLeft = beachShellActive.filter(Boolean).length;
       const caughtCnt = Object.keys(state.beach.caughtFish || {}).length;
       const fb = getTravelOutfitBonus('beach');
-      const key = `${state.beach.shells}_${shellsLeft}_${caughtCnt}_${fb.pieces}`;
+      const beachDigsLeft = typeof getActiveDigSpots === 'function' ? getActiveDigSpots('beach').length : 0;
+      const key = `${state.beach.shells}_${shellsLeft}_${caughtCnt}_${fb.pieces}_${beachDigsLeft}`;
       if (barEl.dataset.lastKey === key) return;
       barEl.dataset.lastKey = key;
       barEl.innerHTML = `
         <button type="button" id="btn-bar-fish" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#38BDF8] to-[#0284C7] text-white shadow-sm active:scale-95">🎣 Pescar</button>
+        ${beachDigsLeft > 0 ? `<button type="button" id="btn-bar-beach-dig" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#F59E0B] to-[#D97706] text-white shadow-sm active:scale-95">⛏️ Montículos (${beachDigsLeft})</button>` : ''}
         <button type="button" id="btn-bar-beach-decor" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#5C3419] active:scale-95">⛱️ Mi Playa</button>
         <button type="button" id="btn-bar-beach-dex" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#E0F2FE] hover:bg-[#BAE6FD] border border-[#7DD3FC] text-[#0C4A6E] active:scale-95">📖 ${caughtCnt}/${FISH_SPECIES_CATALOG.length}</button>
         <span class="px-2 py-0.5 rounded-full bg-white/90 border border-[#BAE6FD] text-[11px] font-extrabold text-[#0369A1]">🐚 ${state.beach.shells}${shellsLeft > 0 ? ` • ✨${shellsLeft}` : ''}</span>
         ${fb.active ? `<span class="px-2 py-0.5 rounded-full bg-[#FEF08A] border border-[#EAB308] text-[10px] font-extrabold text-[#713F12]">🎣 Pescador ${fb.pieces}/3</span>` : ''}
       `;
       document.getElementById('btn-bar-fish').addEventListener('click', () => openFishingModal());
+      const bDig = document.getElementById('btn-bar-beach-dig');
+      if (bDig) bDig.addEventListener('click', () => {
+        const spots = getActiveDigSpots('beach');
+        if (spots.length) openExcavationModal('beach', spots[0]);
+      });
       document.getElementById('btn-bar-beach-decor').addEventListener('click', () => openBeachShopModal('decor'));
       document.getElementById('btn-bar-beach-dex').addEventListener('click', () => openBeachShopModal('fishdex'));
     }
@@ -20117,7 +20206,17 @@
         bonuses.push(`+${f.bonusDiamond} 💎`);
       }
 
-      if (f.rarity === 'legendary') audio.playRankUp();
+      // Probabilidad de pescar también un fósil/reliquia marina hundida para el Museo
+      const seaRelicChance = fishMg.zone === 'deep' ? 0.26 : (fishMg.zone === 'reef' ? 0.20 : 0.14);
+      let fishedRelic = null;
+      if (typeof grantDiscoveredRelic === 'function' && Math.random() < seaRelicChance) {
+        fishedRelic = grantDiscoveredRelic('sea', false);
+        if (fishedRelic) {
+          bonuses.push(fishedRelic.isNew ? `🏺 ¡Fósil: ${fishedRelic.relic.name}!` : `🏺 Repetido (+2 🌟)`);
+        }
+      }
+
+      if (f.rarity === 'legendary' || (fishedRelic && fishedRelic.isNew)) audio.playRankUp();
       else if (f.rarity === 'epic') audio.playGolden();
       else audio.playBuy();
 
@@ -20135,6 +20234,9 @@
             <div class="text-[11px] font-extrabold text-[#0284C7] mt-0.5">${bonuses.join(' • ')}</div>
           </div>
         `;
+      }
+      if (fishedRelic && fishedRelic.isNew) {
+        showToast('🏺✨', `¡Fósil marino pescado: ${fishedRelic.relic.name}!`, 'Llévalo al 🏛️ Museo para donarlo a la vitrina 3D.');
       }
       renderBeachStatusBar();
       updateHUD();
@@ -21815,7 +21917,7 @@
 
     function ensureMuseumDefaults() {
       if (!state.museum || typeof state.museum !== 'object') {
-        state.museum = { donatedFish: [], foundRelics: [], donatedRelics: [], claimedMilestones: [], digDay: '', digsToday: 0 };
+        state.museum = { donatedFish: [], foundRelics: [], donatedRelics: [], claimedMilestones: [], digDay: '', digsToday: 0, digSpots: null, lastDigRespawnAt: 0 };
       }
       if (!Array.isArray(state.museum.donatedFish)) state.museum.donatedFish = [];
       if (!Array.isArray(state.museum.foundRelics)) state.museum.foundRelics = [];
@@ -21824,11 +21926,240 @@
       if (typeof state.museum.digDay !== 'string') state.museum.digDay = '';
       state.museum.digsToday = Math.max(0, Math.floor(Number(state.museum.digsToday) || 0));
       const today = getTodayDateKey();
-      if (state.museum.digDay !== today) {
+      const now = Date.now();
+      const needInitSpots = !state.museum.digSpots || typeof state.museum.digSpots !== 'object';
+      const newDay = state.museum.digDay !== today;
+      if (newDay || needInitSpots) {
         state.museum.digDay = today;
         state.museum.digsToday = 0;
+        state.museum.digSpots = {
+          beach: ['beach_0', 'beach_1', 'beach_2'],
+          garden: ['garden_0', 'garden_1', 'garden_2']
+        };
+        state.museum.lastDigRespawnAt = now;
+      } else {
+        if (!Array.isArray(state.museum.digSpots.beach)) state.museum.digSpots.beach = ['beach_0', 'beach_1', 'beach_2'];
+        if (!Array.isArray(state.museum.digSpots.garden)) state.museum.digSpots.garden = ['garden_0', 'garden_1', 'garden_2'];
+        // Respawn automático cada 4 minutos si ya se excavaron todos los montículos de una zona
+        if (!state.museum.lastDigRespawnAt || now - state.museum.lastDigRespawnAt >= 4 * 60 * 1000) {
+          if (state.museum.digSpots.beach.length === 0) state.museum.digSpots.beach = ['beach_0', 'beach_1', 'beach_2'];
+          if (state.museum.digSpots.garden.length === 0) state.museum.digSpots.garden = ['garden_0', 'garden_1', 'garden_2'];
+          state.museum.lastDigRespawnAt = now;
+        }
       }
     }
+
+    const BEACH_DIG_COORDS = {
+      beach_0: { x: -2.45, z: 1.55 },
+      beach_1: { x: 2.35, z: 1.45 },
+      beach_2: { x: 0.15, z: -1.85 }
+    };
+    const GARDEN_DIG_COORDS = {
+      garden_0: { x: -2.65, z: 1.75 },
+      garden_1: { x: 2.65, z: 1.75 },
+      garden_2: { x: 0.0, z: -2.35 }
+    };
+    let beachDigGroup = null;
+
+    function getActiveDigSpots(zone) {
+      ensureMuseumDefaults();
+      return Array.isArray(state.museum.digSpots?.[zone]) ? state.museum.digSpots[zone] : [];
+    }
+
+    function createDigMoundMesh(theme, spotKey) {
+      const g = new THREE.Group();
+      const moundCol = theme === 'beach' ? 0xd4a359 : 0x7a4e2d;
+      const crackCol = 0x2d180a;
+      const mound = new THREE.Mesh(
+        new THREE.SphereGeometry(0.30, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55),
+        new THREE.MeshToonMaterial({ color: moundCol })
+      );
+      mound.scale.set(1.12, 0.52, 1.12);
+      g.add(mound);
+      // Grieta en forma de X estilo Animal Crossing
+      [-Math.PI / 4, Math.PI / 4].forEach(rot => {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 0.055), new THREE.MeshBasicMaterial({ color: crackCol }));
+        bar.position.y = 0.15;
+        bar.rotation.y = rot;
+        g.add(bar);
+      });
+      // Anillo brillante dorado
+      const halo = new THREE.Mesh(
+        new THREE.TorusGeometry(0.26, 0.025, 8, 20),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.85 })
+      );
+      halo.rotation.x = Math.PI / 2;
+      halo.position.y = 0.24;
+      halo.name = 'digSparkHalo';
+      const star = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.085, 0),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.65, roughness: 0.2 })
+      );
+      star.position.y = 0.42;
+      star.name = 'digSparkStar';
+      g.add(halo, star);
+      g.userData.digSpotKey = spotKey;
+      g.traverse(o => { o.userData.digSpotKey = spotKey; });
+      return g;
+    }
+
+    function syncBeachDigMounds() {
+      if (!travelBeachGroup) return;
+      ensureMuseumDefaults();
+      if (!beachDigGroup) {
+        beachDigGroup = new THREE.Group();
+        travelBeachGroup.add(beachDigGroup);
+      }
+      while (beachDigGroup.children.length) beachDigGroup.remove(beachDigGroup.children[0]);
+      getActiveDigSpots('beach').forEach(key => {
+        const pt = BEACH_DIG_COORDS[key];
+        if (!pt) return;
+        const m = createDigMoundMesh('beach', key);
+        m.position.set(pt.x, 0.04, pt.z);
+        beachDigGroup.add(m);
+      });
+    }
+
+    function addGardenDigMounds(targetGroup) {
+      if (!targetGroup) return;
+      ensureMuseumDefaults();
+      getActiveDigSpots('garden').forEach(key => {
+        const pt = GARDEN_DIG_COORDS[key];
+        if (!pt) return;
+        const m = createDigMoundMesh('garden', key);
+        m.position.set(pt.x, 0.02, pt.z);
+        targetGroup.add(m);
+      });
+    }
+
+    function grantDiscoveredRelic(source = 'dig', showPopup = true) {
+      ensureMuseumDefaults();
+      const missing = MUSEUM_RELICS_CATALOG.filter(r => !state.museum.foundRelics.includes(r.id));
+      const srcMissing = missing.filter(r => r.source === source);
+      const pool = (srcMissing.length && Math.random() < 0.72)
+        ? srcMissing
+        : (missing.length && Math.random() < 0.85 ? missing : MUSEUM_RELICS_CATALOG);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      if (!chosen) return null;
+      const isNew = !state.museum.foundRelics.includes(chosen.id);
+      if (isNew) {
+        state.museum.foundRelics.push(chosen.id);
+        if (showPopup) {
+          audio.playRankUp();
+          triggerPurinJoyHop(1.2);
+          showToast('🦕✨', `¡Fósil descubierto: ${chosen.name}!`, 'Llévalo al 🏛️ Museo para donarlo a la vitrina 3D.');
+        }
+      } else {
+        state.goldenCurrency = (state.goldenCurrency || 0) + 2;
+        state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 2;
+        if (showPopup) {
+          audio.playGolden();
+          showToast('🦕🌟', `Fósil repetido: ${chosen.name}`, 'Un coleccionista te dio +2 🌟 Estrellas Doradas.');
+        }
+      }
+      renderMuseumStatusBar();
+      return { relic: chosen, isNew };
+    }
+
+    // === MINIJUEGO DE EXCAVACIÓN SUBTERRÁNEA (ESTILO POKÉMON DIAMANTE Y PERLA) ===
+    const elExcavModal = document.getElementById('excavation-modal');
+    const elExcavTitle = document.getElementById('excavation-title');
+    const elExcavWallCanvas = document.getElementById('excavation-wall-canvas');
+    const elExcavCrackCanvas = document.getElementById('excavation-crack-canvas');
+    const elExcavStatus = document.getElementById('excavation-status');
+    const elExcavItemsRow = document.getElementById('excavation-items-row');
+    const elBtnExcavPick = document.getElementById('btn-excav-pick');
+    const elBtnExcavHammer = document.getElementById('btn-excav-hammer');
+    const elBtnCloseExcav = document.getElementById('btn-close-excavation');
+    let activeExcavSpot = { theme: 'beach', key: '' };
+
+    const excavationMg = createExcavationMinigame({
+      canvas: elExcavWallCanvas,
+      crackCanvas: elExcavCrackCanvas,
+      statusEl: elExcavStatus,
+      itemsEl: elExcavItemsRow,
+      toolPickBtn: elBtnExcavPick,
+      toolHammerBtn: elBtnExcavHammer,
+      closeBtn: elBtnCloseExcav,
+      audio,
+      relicsCatalog: MUSEUM_RELICS_CATALOG,
+      getFoundRelicIds: () => {
+        ensureMuseumDefaults();
+        return state.museum.foundRelics;
+      },
+      onComplete: ({ allCleared, foundItems, theme }) => {
+        ensureMuseumDefaults();
+        // Consumir el montículo excavado
+        if (activeExcavSpot.key && Array.isArray(state.museum.digSpots?.[theme])) {
+          state.museum.digSpots[theme] = state.museum.digSpots[theme].filter(k => k !== activeExcavSpot.key);
+          if (state.museum.digSpots[theme].length === 0) state.museum.lastDigRespawnAt = Date.now();
+        }
+        const summary = [];
+        foundItems.forEach(it => {
+          if (it.isRelic) {
+            const isNew = !state.museum.foundRelics.includes(it.id);
+            if (isNew) {
+              state.museum.foundRelics.push(it.id);
+              summary.push(`${it.icon} ${it.name} (¡NUEVO!)`);
+            } else {
+              state.goldenCurrency = (state.goldenCurrency || 0) + 3;
+              state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 3;
+              summary.push(`${it.icon} ${it.name} (+3 🌟)`);
+            }
+          } else if (it.kind === 'gold') {
+            state.goldenCurrency = (state.goldenCurrency || 0) + it.qty;
+            state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + it.qty;
+            summary.push(`+${it.qty} 🌟`);
+          } else if (it.kind === 'diamond') {
+            state.diamondCurrency = (state.diamondCurrency || 0) + it.qty;
+            state.totalDiamondCurrencyEarned = (state.totalDiamondCurrencyEarned || 0) + it.qty;
+            summary.push(`+${it.qty} 💎`);
+          } else if (it.kind === 'shells') {
+            ensureBeachDefaults();
+            state.beach.shells += it.qty;
+            summary.push(`+${it.qty} 🐚`);
+          } else if (it.kind === 'puddings') {
+            state.puddings += it.qty;
+            state.totalPuddings += it.qty;
+            summary.push(`+${formatNum(it.qty)} 🍮`);
+          }
+        });
+        if (elExcavModal) elExcavModal.classList.add('hidden');
+        excavationMg.stop();
+        if (summary.length) {
+          audio.playRankUp();
+          triggerPurinJoyHop(1.25);
+          showToast(allCleared ? '⛏️🎉' : '⛏️✨', allCleared ? '¡Excavación Perfecta!' : '¡Tesoros rescatados!', summary.join(' • '));
+        } else {
+          showToast('💥', 'El muro se derrumbó', 'Usa el ⛏️ Pico Azul cerca de los fósiles para no agrietar tanto la pared.');
+        }
+        if (theme === 'beach') { syncBeachVisual(); renderBeachStatusBar(); }
+        else { syncGardenVisual(); renderGardenStatusBar(); }
+        renderMuseumStatusBar();
+        updateHUD();
+        saveGame();
+      }
+    });
+
+    if (elBtnCloseExcav) {
+      elBtnCloseExcav.addEventListener('click', () => {
+        excavationMg.stop();
+        if (elExcavModal) elExcavModal.classList.add('hidden');
+      });
+    }
+
+    function openExcavationModal(theme = 'beach', spotKey = '') {
+      ensureMuseumDefaults();
+      audio.init();
+      audio.playUiClick();
+      activeExcavSpot = { theme, key: spotKey };
+      if (elExcavTitle) {
+        elExcavTitle.textContent = theme === 'beach' ? '⛏️ Subsuelo de Playa Caramelo' : '⛏️ Subsuelo del Jardín SMORS';
+      }
+      if (elExcavModal) elExcavModal.classList.remove('hidden');
+      excavationMg.start(theme);
+    }
+    window.openExcavationModal = openExcavationModal;
 
     function getMuseumStats() {
       ensureMuseumDefaults();
@@ -21886,21 +22217,23 @@
       tankGroup.add(tankBase, tankTrimB, tankTrimT, waterBack, sandBed, tankGlass, museumAquariumInner);
       grp.add(tankGroup);
 
-      // 2. Vitrina / Pedestales de Reliquias 3D (derecha-fondo)
+      // 2. Vitrina / Pedestales de Reliquias 3D de 2 niveles (derecha-fondo, hasta 20 reliquias)
       const relShowcase = new THREE.Group();
       relShowcase.position.set(2.05, 0, -2.15);
       relShowcase.rotation.y = -0.35;
       relShowcase.userData.museumAction = 'relics';
-      const relTable = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.78, 1.15), marbleMat);
+      const relTable = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.78, 1.25), marbleMat);
       relTable.position.y = 0.39;
       relTable.castShadow = true;
-      const relGoldTop = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.06, 1.22), goldMat);
+      const relGoldTop = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.06, 1.32), goldMat);
       relGoldTop.position.y = 0.79;
-      const relGlass = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.85, 1.08), new THREE.MeshPhysicalMaterial({ color: 0xfef9c3, transparent: true, opacity: 0.16, roughness: 0.1, depthWrite: false }));
-      relGlass.position.y = 1.24;
+      const relMidShelf = new THREE.Mesh(new THREE.BoxGeometry(2.24, 0.04, 0.52), goldMat);
+      relMidShelf.position.set(0, 1.30, -0.26);
+      const relGlass = new THREE.Mesh(new THREE.BoxGeometry(2.30, 1.15, 1.18), new THREE.MeshPhysicalMaterial({ color: 0xfef9c3, transparent: true, opacity: 0.16, roughness: 0.1, depthWrite: false }));
+      relGlass.position.y = 1.38;
       museumRelicsGroup = new THREE.Group();
       museumRelicsGroup.position.y = 0.82;
-      relShowcase.add(relTable, relGoldTop, relGlass, museumRelicsGroup);
+      relShowcase.add(relTable, relGoldTop, relMidShelf, relGlass, museumRelicsGroup);
       grp.add(relShowcase);
 
       // 3. Atril / Mostrador del Curador (izquierda-delante)
@@ -21944,10 +22277,10 @@
           const fDef = FISH_SPECIES_CATALOG.find(f => f.id === fid);
           if (!fDef) return;
           const m = createFishMesh(THREE, fDef);
-          m.scale.setScalar(fDef.rarity === 'legendary' ? 0.34 : 0.28);
-          const laneY = -0.45 + ((idx % 4) / 3) * 0.90;
-          const laneZ = -0.32 + ((idx % 3) / 2) * 0.64;
-          const speed = 0.45 + (idx % 5) * 0.12;
+          m.scale.setScalar(fDef.rarity === 'legendary' ? 0.30 : 0.24);
+          const laneY = -0.50 + ((idx % 5) / 4) * 1.00;
+          const laneZ = -0.34 + ((idx % 3) / 2) * 0.68;
+          const speed = 0.42 + (idx % 6) * 0.11;
           const phase = idx * 1.37;
           m.position.set(Math.sin(phase) * 0.95, laneY, laneZ);
           museumAquariumInner.add(m);
@@ -21956,18 +22289,39 @@
       }
       if (museumRelicsGroup) {
         while (museumRelicsGroup.children.length) museumRelicsGroup.remove(museumRelicsGroup.children[0]);
-        const slots = [[-0.68, -0.22], [0, -0.22], [0.68, -0.22], [-0.68, 0.24], [0, 0.24], [0.68, 0.24]];
+        // Hasta 20 reliquias en 3 filas (2 abajo + 1 balda superior)
         state.museum.donatedRelics.forEach((rid, idx) => {
-          const pos = slots[idx % slots.length];
           const rm = createMuseumRelicMesh(THREE, rid);
-          rm.scale.setScalar(0.68);
-          rm.position.set(pos[0], 0, pos[1]);
+          rm.scale.setScalar(0.46);
+          if (idx < 7) {
+            rm.position.set(-0.90 + idx * 0.30, 0, 0.28);
+          } else if (idx < 14) {
+            rm.position.set(-0.90 + (idx - 7) * 0.30, 0, -0.22);
+          } else {
+            const topIdx = idx - 14;
+            rm.position.set(-0.78 + topIdx * 0.31, 0.50, -0.26);
+          }
           museumRelicsGroup.add(rm);
         });
       }
     }
 
     function animateMuseumAquarium3D(t) {
+      // Animar destellos de los montículos 3D en Playa y Jardín
+      const animDig = (grp) => {
+        if (!grp || !grp.visible) return;
+        grp.traverse(o => {
+          if (o.name === 'digSparkHalo') {
+            o.scale.setScalar(0.9 + Math.sin(t * 4.0) * 0.14);
+          } else if (o.name === 'digSparkStar') {
+            o.rotation.y = t * 2.2;
+            o.position.y = 0.42 + Math.sin(t * 3.2) * 0.06;
+          }
+        });
+      };
+      if (typeof beachDigGroup !== 'undefined' && travelBeachGroup && travelBeachGroup.visible) animDig(beachDigGroup);
+      if (typeof gardenGroup !== 'undefined' && gardenGroup.visible) animDig(gardenGroup);
+
       if (!travelMuseumGroup || !travelMuseumGroup.visible) return;
       museumSwimmingFish.forEach(item => {
         const ang = t * item.speed + item.phase;
@@ -22012,13 +22366,13 @@
       barEl.classList.toggle('hidden', !inMuseum);
       if (!inMuseum) return;
       const st = getMuseumStats();
-      const digsLeft = Math.max(0, 2 - state.museum.digsToday);
-      const key = `${st.donatedCount}_${digsLeft}_${state.museum.claimedMilestones.length}`;
+      const readyRelics = state.museum.foundRelics.filter(id => !state.museum.donatedRelics.includes(id)).length;
+      const key = `${st.donatedCount}_${readyRelics}_${state.museum.claimedMilestones.length}`;
       if (barEl.dataset.lastKey === key) return;
       barEl.dataset.lastKey = key;
       barEl.innerHTML = `
         <button type="button" id="btn-bar-museum-aqua" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#38BDF8] to-[#0284C7] text-white shadow-sm active:scale-95">🐠 Acuario (${state.museum.donatedFish.length}/${FISH_SPECIES_CATALOG.length})</button>
-        <button type="button" id="btn-bar-museum-relics" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#78350F] active:scale-95">⛏️ Reliquias${digsLeft > 0 ? ` (${digsLeft})` : ''}</button>
+        <button type="button" id="btn-bar-museum-relics" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#78350F] active:scale-95">🦕 Fósiles (${state.museum.donatedRelics.length}/${MUSEUM_RELICS_CATALOG.length})${readyRelics > 0 ? ` • ✨${readyRelics}` : ''}</button>
         <button type="button" id="btn-bar-museum-ms" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#DBEAFE] hover:bg-[#BFDBFE] border border-[#60A5FA] text-[#1E3A8A] active:scale-95">🏆 ${st.pct}%</button>
       `;
       document.getElementById('btn-bar-museum-aqua').addEventListener('click', () => openMuseumModal('aquarium'));
@@ -22038,36 +22392,6 @@
       audio.playUiClick();
       renderMuseumModal();
       if (elMuseumModal) elMuseumModal.classList.remove('hidden');
-    }
-
-    function performMuseumDig() {
-      ensureMuseumDefaults();
-      if (!state.debugInfinite && state.museum.digsToday >= 2) {
-        audio.playError();
-        showToast('⛏️', 'Sin excavaciones hoy', 'Puedes excavar hasta 2 reliquias al día. ¡Vuelve mañana!');
-        return;
-      }
-      state.museum.digsToday += 1;
-      const missing = MUSEUM_RELICS_CATALOG.filter(r => !state.museum.foundRelics.includes(r.id));
-      const chosen = (missing.length && Math.random() < 0.78)
-        ? missing[Math.floor(Math.random() * missing.length)]
-        : MUSEUM_RELICS_CATALOG[Math.floor(Math.random() * MUSEUM_RELICS_CATALOG.length)];
-      const isNew = !state.museum.foundRelics.includes(chosen.id);
-      if (isNew) {
-        state.museum.foundRelics.push(chosen.id);
-        audio.playRankUp();
-        triggerPurinJoyHop(1.2);
-        showToast('⛏️✨', `¡Reliquia encontrada: ${chosen.name}!`, 'Ahora puedes donarla a la vitrina 3D del Museo.');
-      } else {
-        state.goldenCurrency = (state.goldenCurrency || 0) + 2;
-        state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 2;
-        audio.playGolden();
-        showToast('⛏️🌟', `Reliquia repetida: ${chosen.name}`, 'La vendiste a un coleccionista por +2 🌟 Estrellas Doradas.');
-      }
-      renderMuseumModal();
-      renderMuseumStatusBar();
-      updateHUD();
-      saveGame();
     }
 
     function renderMuseumModal() {
@@ -22151,14 +22475,18 @@
           });
         });
       } else if (activeMuseumTab === 'relics') {
-        const digsLeft = Math.max(0, 2 - state.museum.digsToday);
+        const donatableRelics = MUSEUM_RELICS_CATALOG.filter(r => state.museum.foundRelics.includes(r.id) && !state.museum.donatedRelics.includes(r.id));
+        const bDigs = getActiveDigSpots('beach').length;
+        const gDigs = getActiveDigSpots('garden').length;
         elMuseumBody.innerHTML = `
-          <div class="rounded-2xl p-3 bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] border-2 border-[#F59E0B] flex items-center justify-between gap-2">
-            <div>
-              <div class="font-display font-extrabold text-xs text-[#78350F]">⛏️ Expedición de Reliquias (2/día)</div>
-              <div class="text-[10px] font-bold text-[#92400E]">Excava fósiles antiguos 3D y dónalos a la vitrina. Quedan <b>${digsLeft}</b> hoy.</div>
+          <div class="rounded-2xl p-3 bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] border-2 border-[#F59E0B] flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-display font-extrabold text-xs text-[#78350F]">🦕 Galería de Fósiles (${state.museum.donatedRelics.length}/${MUSEUM_RELICS_CATALOG.length})</div>
+              ${donatableRelics.length ? `<button type="button" id="btn-museum-donate-all-relics" class="tama-btn tama-btn-gold px-2.5 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar todos (${donatableRelics.length})</button>` : ''}
             </div>
-            <button type="button" id="btn-museum-dig" class="px-3 py-2 rounded-xl font-display font-bold text-xs shrink-0 ${digsLeft > 0 || state.debugInfinite ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">⛏️ Excavar</button>
+            <div class="text-[10px] font-bold text-[#92400E] leading-snug">
+              Encuentra fósiles picando <b>⛏️ montículos brillantes</b> en 🏖️ Playa (${bDigs}) y 🪴 Jardín (${gDigs}), 🎣 pescando en el mar o 🌱 cosechando cultivos.
+            </div>
           </div>
           ${MUSEUM_RELICS_CATALOG.map(r => {
             const found = state.museum.foundRelics.includes(r.id);
@@ -22167,12 +22495,13 @@
             const imgHtml = rThumb
               ? `<img src="${rThumb}" alt="" class="w-10 h-10 object-contain pointer-events-none select-none ${found || donated ? 'drop-shadow-sm' : 'brightness-0 opacity-25'}" />`
               : (found ? r.icon : '❓');
+            const srcHint = r.source === 'sea' ? '🏖️ Montículos de Playa o 🎣 Pesca' : (r.source === 'garden' ? '🪴 Montículos del Jardín o 🌱 Cosecha' : '⛏️ Excavación en Playa o Jardín');
             return `
               <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${donated ? 'bg-[#F0FDF4] border-[#86EFAC]' : 'bg-white border-[#FDE68A]'}">
                 <div class="w-11 h-11 rounded-xl bg-[#FFFBEB] flex items-center justify-center shrink-0 overflow-hidden">${imgHtml}</div>
                 <div class="flex-1 min-w-0">
-                  <div class="font-display font-bold text-xs text-[#78350F] truncate">${found || donated ? r.name : 'Reliquia misteriosa'}</div>
-                  <div class="text-[10px] font-bold text-[#64748B] leading-snug">${found || donated ? r.desc : 'Excava en la expedición diaria para descubrirla.'}</div>
+                  <div class="font-display font-bold text-xs text-[#78350F] truncate">${found || donated ? r.name : 'Fósil misterioso'}</div>
+                  <div class="text-[10px] font-bold text-[#64748B] leading-snug">${found || donated ? r.desc : `Pista: ${srcHint}`}</div>
                 </div>
                 ${donated
                   ? '<span class="px-2 py-1 rounded-xl bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">En vitrina ✓</span>'
@@ -22183,8 +22512,26 @@
               </div>`;
           }).join('')}
         `;
-        const bDig = document.getElementById('btn-museum-dig');
-        if (bDig) bDig.addEventListener('click', () => performMuseumDig());
+        const bAllRel = document.getElementById('btn-museum-donate-all-relics');
+        if (bAllRel) {
+          bAllRel.addEventListener('click', () => {
+            let n = 0;
+            donatableRelics.forEach(r => {
+              if (!state.museum.donatedRelics.includes(r.id)) { state.museum.donatedRelics.push(r.id); n++; }
+            });
+            if (n > 0) {
+              state.goldenCurrency = (state.goldenCurrency || 0) + n * 2;
+              state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + n * 2;
+              audio.playRankUp();
+              rebuildMuseumExhibits3D();
+              renderMuseumModal();
+              renderMuseumStatusBar();
+              updateHUD();
+              saveGame();
+              showToast('🦕✨', `¡${n} fósiles donados al Museo!`, `+${n * 2} 🌟 Estrellas Doradas.`);
+            }
+          });
+        }
         elMuseumBody.querySelectorAll('button[data-donate-relic]').forEach(btn => {
           btn.addEventListener('click', () => {
             const rid = btn.dataset.donateRelic;
@@ -22433,6 +22780,7 @@
         });
         gardenGroup.add(mesh);
       }
+      if (typeof addGardenDigMounds === 'function') addGardenDigMounds(gardenGroup);
       gardenGroup.updateMatrixWorld(true);
     }
 
@@ -22447,10 +22795,17 @@
       let planted = 0;
       for (let i = 0; i < maxPlots; i++) if (state.garden.plots[i]) planted++;
       const ready = getGardenReadyCount();
+      const gardenDigsLeft = typeof getActiveDigSpots === 'function' ? getActiveDigSpots('garden').length : 0;
       elGardenStatusBar.innerHTML = `
-        <span class="text-[11px] font-extrabold text-[#2F5E34]">🪴 ${planted}/${maxPlots} macetas${ready > 0 ? ` • 🧺 ${ready} lista${ready > 1 ? 's' : ''}` : ''} • Toca una maceta 3D</span>
+        <span class="text-[11px] font-extrabold text-[#2F5E34]">🪴 ${planted}/${maxPlots} macetas${ready > 0 ? ` • 🧺 ${ready} lista${ready > 1 ? 's' : ''}` : ''}</span>
+        ${gardenDigsLeft > 0 ? `<button type="button" id="btn-bar-garden-dig" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#F59E0B] to-[#D97706] text-white shadow-sm active:scale-95">⛏️ Montículos (${gardenDigsLeft})</button>` : ''}
         <button type="button" id="btn-bar-open-garden" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#DDF7DF] hover:bg-[#C6F0C9] text-[#1F5E29] border border-[#86CF8E]">🛍️ Semillas y Macetas</button>
       `;
+      const bDig = document.getElementById('btn-bar-garden-dig');
+      if (bDig) bDig.addEventListener('click', () => {
+        const spots = getActiveDigSpots('garden');
+        if (spots.length) openExcavationModal('garden', spots[0]);
+      });
       const b = document.getElementById('btn-bar-open-garden');
       if (b) b.addEventListener('click', () => {
         audio.playUiClick();
@@ -22790,6 +23145,22 @@
         audio.playGolden();
         triggerPurinJoyHop(0.95);
         showToast('🧺', `¡Cosechado +${crop.yieldQty} ${crop.icon} ${crop.ingredientName}!`, `Tienes ${state.garden.ingredients[crop.id]} ${crop.icon} en tu despensa.`);
+      }
+
+      // Probabilidad de desenterrar un fósil/reliquia entre las raíces al cosechar (22%)
+      if (typeof grantDiscoveredRelic === 'function' && Math.random() < 0.22) {
+        const res = grantDiscoveredRelic('garden', false);
+        if (res) {
+          setTimeout(() => {
+            if (res.isNew) {
+              audio.playRankUp();
+              showToast('🦕🌱', `¡Fósil bajo las raíces: ${res.relic.name}!`, 'Llévalo al 🏛️ Museo para donarlo a la vitrina 3D.');
+            } else {
+              showToast('🦕🌟', `Fósil repetido entre raíces: ${res.relic.name}`, 'Recibiste +2 🌟 Estrellas Doradas.');
+            }
+            updateHUD();
+          }, 420);
+        }
       }
 
       syncGardenVisual();

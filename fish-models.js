@@ -232,13 +232,198 @@ export function createFishMesh(THREE, fishDef) {
     return g;
   }
 
-  // Peces hidrodinámicos y cetáceos (boquerón, pez payaso, koi, narval, linterna, pudin dorado, delfín, ballena)
+  // === 14 NUEVAS ESPECIES (TOTAL 30 PECES 3D) ===
+  if (id === 'fish_clam') {
+    const bot = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 12, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55), mainMat);
+    bot.scale.set(1.15, 0.72, 1.0);
+    const top = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), mainMat);
+    top.scale.set(1.15, 0.72, 1.0);
+    top.position.set(-0.06, 0.14, 0);
+    top.rotation.z = 0.55;
+    const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 14), new THREE.MeshStandardMaterial({ color: 0xfff8f0, roughness: 0.12, metalness: 0.25, emissive: 0xfde68a, emissiveIntensity: 0.2 }));
+    pearl.position.set(0.06, 0.04, 0);
+    g.add(bot, top, pearl);
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x24140d });
+    [-0.05, 0.05].forEach(ez => {
+      const e = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), eyeMat);
+      e.position.set(0.19, 0.06, ez);
+      g.add(e);
+    });
+    return g;
+  }
+
+  if (id === 'fish_shrimp') {
+    for (let i = 0; i < 5; i++) {
+      const a = -0.5 + i * 0.42;
+      const seg = new THREE.Mesh(new THREE.SphereGeometry(0.14 - i * 0.015, 14, 10), i % 2 === 0 ? mainMat : creamMat);
+      seg.position.set(Math.cos(a) * 0.22 - 0.04, Math.sin(a) * 0.18, 0);
+      g.add(seg);
+    }
+    const tailFan = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.22, 8), pinkMat);
+    tailFan.position.set(-0.28, 0.14, 0);
+    tailFan.rotation.z = 0.85;
+    g.add(tailFan);
+    [-1, 1].forEach(s => {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.42, 6), whiteMat);
+      w.position.set(0.32, -0.02, s * 0.08);
+      w.rotation.z = -1.1;
+      w.rotation.y = s * 0.25;
+      g.add(w);
+    });
+    addKawaiiEyes(THREE, g, 0.24, -0.04, 0.11, 0.042);
+    return g;
+  }
+
+  if (id === 'fish_hermit') {
+    const shell = new THREE.Mesh(new THREE.ConeGeometry(0.30, 0.56, 16), new THREE.MeshToonMaterial({ color: 0xd97706 }));
+    shell.rotation.z = 1.15;
+    shell.position.set(-0.14, 0.10, 0);
+    const band1 = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 8, 18), creamMat);
+    band1.rotation.y = Math.PI / 2;
+    band1.rotation.x = 0.4;
+    band1.position.set(-0.04, 0.04, 0);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 12), mainMat);
+    head.position.set(0.24, -0.04, 0);
+    g.add(shell, band1, head);
+    [-1, 1].forEach(s => {
+      const claw = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), mainMat);
+      claw.position.set(0.38, -0.10, s * 0.16);
+      const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.16, 6, 8), mainMat);
+      leg.position.set(0.22, -0.18, s * 0.18);
+      leg.rotation.z = 0.5;
+      g.add(claw, leg);
+    });
+    addKawaiiEyes(THREE, g, 0.34, 0.04, 0.10, 0.042);
+    return g;
+  }
+
+  if (id === 'fish_axolotl') {
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.44, 10, 14), mainMat);
+    body.rotation.z = Math.PI / 2;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 14), mainMat);
+    head.scale.set(1.05, 0.88, 1.12);
+    head.position.set(0.26, 0.02, 0);
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.46, 10), pinkMat);
+    tail.rotation.z = Math.PI / 2;
+    tail.scale.set(1, 1, 0.35);
+    tail.position.set(-0.46, 0.02, 0);
+    g.add(body, head, tail);
+    [-1, 1].forEach(s => {
+      for (let gi = -1; gi <= 1; gi++) {
+        const gill = new THREE.Mesh(new THREE.CapsuleGeometry(0.026, 0.15, 6, 8), new THREE.MeshToonMaterial({ color: 0xec4899 }));
+        gill.position.set(0.18, 0.04 + gi * 0.08, s * 0.25);
+        gill.rotation.x = s * (0.9 + gi * 0.22);
+        g.add(gill);
+      }
+      const legF = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.12, 6, 8), mainMat);
+      legF.position.set(0.10, -0.15, s * 0.14);
+      const legB = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.12, 6, 8), mainMat);
+      legB.position.set(-0.18, -0.15, s * 0.14);
+      g.add(legF, legB);
+    });
+    addKawaiiEyes(THREE, g, 0.38, 0.05, 0.13, 0.044);
+    return g;
+  }
+
+  if (id === 'fish_squid') {
+    const mantle = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.56, 16), mainMat);
+    mantle.rotation.z = -Math.PI / 2;
+    mantle.position.set(0.14, 0.02, 0);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.20, 14, 12), creamMat);
+    head.position.set(-0.12, 0.02, 0);
+    g.add(mantle, head);
+    [-1, 1].forEach(s => {
+      const fin = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.22, 8), pinkMat);
+      fin.position.set(0.32, 0.02, s * 0.16);
+      fin.rotation.x = s * Math.PI / 2;
+      g.add(fin);
+    });
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const t = new THREE.Mesh(new THREE.CapsuleGeometry(0.026, 0.30, 6, 8), i % 2 === 0 ? mainMat : pinkMat);
+      t.rotation.z = Math.PI / 2;
+      t.position.set(-0.36, 0.02 + Math.cos(a) * 0.10, Math.sin(a) * 0.10);
+      g.add(t);
+    }
+    addKawaiiEyes(THREE, g, -0.12, 0.06, 0.17, 0.048);
+    return g;
+  }
+
+  if (id === 'fish_lobster') {
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.48, 10, 14), mainMat);
+    body.rotation.z = Math.PI / 2;
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.24, 10), mainMat);
+    tail.rotation.z = -Math.PI / 2;
+    tail.scale.set(1, 1, 0.42);
+    tail.position.set(-0.44, 0, 0);
+    g.add(body, tail);
+    [-1, 1].forEach(s => {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.042, 0.26, 8), mainMat);
+      arm.rotation.z = -Math.PI / 2;
+      arm.position.set(0.34, 0.02, s * 0.18);
+      const claw = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), mainMat);
+      claw.scale.set(1.35, 0.78, 0.85);
+      claw.position.set(0.52, 0.04, s * 0.22);
+      const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.44, 6), goldMat);
+      ant.rotation.z = -1.2;
+      ant.position.set(0.46, 0.14, s * 0.08);
+      g.add(arm, claw, ant);
+    });
+    addKawaiiEyes(THREE, g, 0.26, 0.11, 0.10, 0.042);
+    return g;
+  }
+
+  if (id === 'fish_sunfish') {
+    const disc = new THREE.Mesh(new THREE.SphereGeometry(0.40, 20, 16), mainMat);
+    disc.scale.set(0.95, 1.18, 0.34);
+    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), creamMat);
+    belly.scale.set(0.85, 0.88, 0.36);
+    belly.position.set(0.04, -0.06, 0);
+    const topFin = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.42, 10), mainMat);
+    topFin.position.set(-0.14, 0.56, 0);
+    topFin.rotation.z = 0.25;
+    const botFin = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.42, 10), mainMat);
+    botFin.position.set(-0.14, -0.56, 0);
+    botFin.rotation.z = Math.PI - 0.25;
+    g.add(disc, belly, topFin, botFin);
+    addKawaiiEyes(THREE, g, 0.22, 0.10, 0.14, 0.052);
+    return g;
+  }
+
+  if (id === 'fish_leviathan') {
+    const cosmicMat = new THREE.MeshStandardMaterial({ color: baseHex, roughness: 0.22, metalness: 0.35, emissive: 0x4f46e5, emissiveIntensity: 0.32 });
+    for (let i = 0; i < 6; i++) {
+      const seg = new THREE.Mesh(new THREE.SphereGeometry(0.20 - i * 0.022, 14, 12), i === 0 ? cosmicMat : mainMat);
+      seg.position.set(0.32 - i * 0.16, Math.sin(i * 0.9) * 0.12, 0);
+      g.add(seg);
+    }
+    const crest = new THREE.Mesh(new THREE.OctahedronGeometry(0.12, 0), goldMat);
+    crest.position.set(0.34, 0.24, 0);
+    const tailStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), goldMat);
+    tailStar.position.set(-0.62, -0.08, 0);
+    g.add(crest, tailStar);
+    [-1, 1].forEach(s => {
+      const horn = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.24, 8), goldMat);
+      horn.position.set(0.26, 0.22, s * 0.11);
+      horn.rotation.z = 0.45;
+      const whisk = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.36, 6), goldMat);
+      whisk.position.set(0.48, -0.02, s * 0.14);
+      whisk.rotation.z = -1.1;
+      g.add(horn, whisk);
+    });
+    addKawaiiEyes(THREE, g, 0.40, 0.06, 0.15, 0.048);
+    return g;
+  }
+
+  // Peces hidrodinámicos y cetáceos (boquerón, pez payaso, koi, narval, linterna, pudin dorado, delfín, ballena, sardina, gobio, cirujano, mariposa, ángel, pez espada)
   const isWhale = id === 'fish_whale_cloud' || id === 'fish_narwhal';
   const isDolphin = id === 'fish_dolphin_star';
   const isPudding = id === 'fish_pudding_gold';
-  const sx = isWhale ? 1.48 : (isDolphin ? 1.55 : (isPudding ? 1.25 : 1.38));
-  const sy = isWhale ? 0.98 : (isDolphin ? 0.72 : (isPudding ? 1.05 : 0.84));
-  const sz = isWhale ? 0.92 : (isPudding ? 0.92 : 0.62);
+  const isTall = id === 'fish_angel' || id === 'fish_butterfly' || id === 'fish_tang';
+  const isSleek = id === 'fish_sardine' || id === 'fish_swordfish';
+  const sx = isWhale ? 1.48 : (isDolphin ? 1.55 : (isSleek ? 1.65 : (isTall ? 1.08 : (isPudding ? 1.25 : 1.38))));
+  const sy = isWhale ? 0.98 : (isDolphin ? 0.72 : (isTall ? 1.18 : (isSleek ? 0.62 : (isPudding ? 1.05 : 0.84))));
+  const sz = isWhale ? 0.92 : (isTall ? 0.42 : (isPudding ? 0.92 : 0.62));
 
   const body = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 16), mainMat);
   body.scale.set(sx, sy, sz);
@@ -251,7 +436,7 @@ export function createFishMesh(THREE, fishDef) {
   g.add(belly);
 
   // Cola
-  const tailMat = isPudding ? goldMat : mainMat;
+  const tailMat = (isPudding || id === 'fish_tang') ? goldMat : mainMat;
   const tailGeo = new THREE.ConeGeometry(isWhale ? 0.24 : 0.20, 0.34, 12);
   const tail = new THREE.Mesh(tailGeo, tailMat);
   tail.rotation.z = -Math.PI / 2;
@@ -260,8 +445,8 @@ export function createFishMesh(THREE, fishDef) {
   g.add(tail);
 
   // Aleta dorsal y laterales
-  const dorsal = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.24, 10), isPudding ? new THREE.MeshToonMaterial({ color: 0x8b4513 }) : mainMat);
-  dorsal.position.set(-0.04, 0.30 * sy + 0.06, 0);
+  const dorsal = new THREE.Mesh(new THREE.ConeGeometry(id === 'fish_swordfish' ? 0.16 : 0.11, id === 'fish_angel' ? 0.48 : (id === 'fish_swordfish' ? 0.38 : 0.24), 10), isPudding ? new THREE.MeshToonMaterial({ color: 0x8b4513 }) : mainMat);
+  dorsal.position.set(-0.04, 0.30 * sy + (id === 'fish_angel' ? 0.16 : 0.06), 0);
   dorsal.rotation.z = 0.35;
   g.add(dorsal);
 
@@ -274,14 +459,32 @@ export function createFishMesh(THREE, fishDef) {
   });
 
   // Detalles distintivos por especie
-  if (id === 'fish_clown') {
+  if (id === 'fish_clown' || id === 'fish_butterfly') {
     [-0.12, 0.14].forEach(bx => {
-      const band = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.042, 10, 22), whiteMat);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.042, 10, 22), id === 'fish_butterfly' ? goldMat : whiteMat);
       band.rotation.y = Math.PI / 2;
       band.scale.set(sz / sy, 1, 1);
       band.position.x = bx;
       g.add(band);
     });
+  } else if (id === 'fish_angel') {
+    const botFin = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.44, 10), whiteMat);
+    botFin.position.set(-0.08, -0.30 * sy - 0.14, 0);
+    botFin.rotation.z = Math.PI - 0.35;
+    g.add(botFin);
+  } else if (id === 'fish_swordfish') {
+    const sword = new THREE.Mesh(new THREE.ConeGeometry(0.038, 0.58, 10), new THREE.MeshToonMaterial({ color: 0xe0f2fe }));
+    sword.rotation.z = -Math.PI / 2;
+    sword.position.set(0.34 * sx + 0.25, 0.02, 0);
+    g.add(sword);
+  } else if (id === 'fish_sardine') {
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.055, sz * 0.72), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7, roughness: 0.2 }));
+    stripe.position.set(0, 0.04, 0);
+    g.add(stripe);
+  } else if (id === 'fish_goby') {
+    const fin2 = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 8), goldMat);
+    fin2.position.set(0.14, 0.28, 0);
+    g.add(fin2);
   } else if (id === 'fish_koi') {
     const redMat = new THREE.MeshToonMaterial({ color: 0xef4444 });
     [[-0.08, 0.16, 0.12], [0.16, 0.14, -0.10], [0.02, 0.22, 0]].forEach(([x, y, z]) => {
