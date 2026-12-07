@@ -258,6 +258,60 @@ export const RECIPES_CATALOG = [
     buffDuration: 165,
     requiresKitchen: true,
     speech: '¡Un Pudin Celestial de Fruta Estrella! ¡Brilla como el cielo entero! ⭐🍮👑'
+  },
+  {
+    id: 'recipe_fish_sushi',
+    name: 'Sushi Caramelo de Purin',
+    icon: '🍣',
+    desc: 'Receta Marinera 🐟: nigiris frescos y makis preparados con filetes de tu pesca en Playa Caramelo. +42% 🍮/s durante 85s.',
+    unlockCost: 22000,
+    unlockCurrency: 'puddings',
+    cookCost: 0,
+    ingredientsReq: [{ cropId: 'fish_fillet', qty: 2 }],
+    difficulty: 2,
+    tummy: 34,
+    mood: 24,
+    energy: 14,
+    buffMult: 0.42,
+    buffDuration: 85,
+    requiresKitchen: true,
+    speech: '¡Sushi fresquito recién pescado en Playa Caramelo! ¡Itadakimasu! 🍣🐟✨'
+  },
+  {
+    id: 'recipe_fish_chips',
+    name: 'Fish & Chips del Muelle',
+    icon: '🍤',
+    desc: 'Receta Marinera 🐟: filetes dorados y crujientes con patatitas y salsa tártara dulce. +55% 🍮/s durante 95s.',
+    unlockCost: 48000,
+    unlockCurrency: 'puddings',
+    cookCost: 0,
+    ingredientsReq: [{ cropId: 'fish_fillet', qty: 2 }],
+    difficulty: 3,
+    tummy: 44,
+    mood: 26,
+    energy: 16,
+    buffMult: 0.55,
+    buffDuration: 95,
+    requiresKitchen: true,
+    speech: '¡Crujiente por fuera y súper jugoso por dentro! ¡Vivan las tardes de playa! 🍤🍟💛'
+  },
+  {
+    id: 'recipe_fish_ramen',
+    name: 'Ramen Marinero SMORS',
+    icon: '🍲',
+    desc: 'Receta Marinera Especial 🐟: caldo caliente de mar con filetes tiernos, naruto y huevito. +78% 🍮/s durante 120s.',
+    unlockCost: 110000,
+    unlockCurrency: 'puddings',
+    cookCost: 0,
+    ingredientsReq: [{ cropId: 'fish_fillet', qty: 3 }],
+    difficulty: 4,
+    tummy: 58,
+    mood: 36,
+    energy: 24,
+    buffMult: 0.78,
+    buffDuration: 120,
+    requiresKitchen: true,
+    speech: '¡Caldito marino calentito y súper reconfortante! ¡El mejor ramen de la cafetería! 🍲🐟✨'
   }
 ];
 
@@ -723,6 +777,54 @@ export function createFoodDishMesh(THREE, recipeId) {
     const goldLeaf = new THREE.Mesh(new THREE.OctahedronGeometry(0.075, 0), mat('#FFF3A8', 0.15, 0.9, '#FFCC00', 0.65));
     goldLeaf.position.y = 0.72;
     jp.add(ramekin, puff, dome, goldLeaf);
+  } else if (recipeId === 'recipe_fish_sushi') {
+    const board = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.06, 0.42), mat('#C48A52', 0.6));
+    board.position.y = 0.03;
+    jp.add(board);
+    [-0.18, 0.0, 0.18].forEach((sx, si) => {
+      const rice = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.08, 0.22), mat('#FFFDF9', 0.5));
+      rice.position.set(sx, 0.10, 0);
+      const fishCol = si === 1 ? '#FBBF24' : '#FB7185';
+      const top = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.045, 0.25), mat(fishCol, 0.35));
+      top.position.set(sx, 0.155, 0);
+      const nori = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.10, 0.045), mat('#1E293B', 0.8));
+      nori.position.set(sx, 0.12, 0);
+      jp.add(rice, top, nori);
+    });
+  } else if (recipeId === 'recipe_fish_chips') {
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.32, 0.05, 24), mat('#FFF8EE', 0.3));
+    plate.position.y = 0.025;
+    jp.add(plate);
+    const fillet = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.28, 8, 12), mat('#D97706', 0.55));
+    fillet.rotation.z = Math.PI / 2;
+    fillet.scale.set(0.65, 1.0, 1.1);
+    fillet.position.set(-0.04, 0.12, 0.06);
+    jp.add(fillet);
+    for (let i = 0; i < 6; i++) {
+      const fry = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.22), mat('#FACC15', 0.5));
+      fry.position.set(-0.12 + i * 0.05, 0.08 + (i % 2) * 0.03, -0.10);
+      fry.rotation.y = (i - 2.5) * 0.18;
+      jp.add(fry);
+    }
+    const sauceCup = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.065, 0.08, 14), mat('#FFFFFF', 0.25));
+    sauceCup.position.set(0.20, 0.08, 0.08);
+    jp.add(sauceCup);
+  } else if (recipeId === 'recipe_fish_ramen') {
+    const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.34, 22, 14, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58), mat('#1E3A8A', 0.35));
+    bowl.position.y = 0.34;
+    const broth = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.04, 22), mat('#F59E0B', 0.25));
+    broth.position.y = 0.29;
+    const egg = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 10), mat('#FFFFFF', 0.3));
+    egg.scale.set(1, 0.45, 1.25);
+    egg.position.set(-0.11, 0.32, 0.06);
+    const yolk = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), mat('#FBBF24', 0.25));
+    yolk.scale.set(1, 0.55, 1);
+    yolk.position.set(-0.11, 0.345, 0.06);
+    const naruto = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.03, 14), mat('#FFF1F2', 0.3));
+    naruto.position.set(0.12, 0.32, -0.05);
+    const fishSlice = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.11), mat('#FB7185', 0.35));
+    fishSlice.position.set(0.08, 0.325, 0.11);
+    jp.add(bowl, broth, egg, yolk, naruto, fishSlice);
   } else {
     // Flan clásico
     const body = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 0.34, 24), mat('#FFE169', 0.35));

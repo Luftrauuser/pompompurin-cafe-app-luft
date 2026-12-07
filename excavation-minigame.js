@@ -5,15 +5,25 @@
 // =========================================================================
 
 const BONUS_GEMS_CATALOG = [
-  { id: 'gem_star', kind: 'gold', qty: 2, name: 'Esfera Dorada', icon: '🌟', color: '#FBBF24', shape: [[1, 1], [1, 1]] },
-  { id: 'gem_diamond', kind: 'diamond', qty: 1, name: 'Prisma Diamante', icon: '💎', color: '#38BDF8', shape: [[1, 1], [1, 1]] },
-  { id: 'gem_shell', kind: 'shells', qty: 4, name: 'Concha Fósil', icon: '🐚', color: '#F472B6', shape: [[1, 1]] },
-  { id: 'gem_pudding', kind: 'puddings', qty: 1500, name: 'Esfera Caramelo', icon: '🍮', color: '#FB923C', shape: [[1], [1]] }
+  { id: 'gem_pudding', kind: 'puddings', qty: 1500, name: 'Esfera Caramelo', icon: '🍮', color: '#FB923C', shape: [[1], [1]], weight: 46 },
+  { id: 'gem_shell', kind: 'shells', qty: 3, name: 'Concha Fósil', icon: '🐚', color: '#F472B6', shape: [[1, 1]], weight: 32 },
+  { id: 'gem_star', kind: 'gold', qty: 2, name: 'Esfera Dorada', icon: '🌟', color: '#FBBF24', shape: [[1, 1], [1, 1]], weight: 18 },
+  { id: 'gem_diamond', kind: 'diamond', qty: 1, name: 'Prisma Diamante', icon: '💎', color: '#38BDF8', shape: [[1, 1], [1, 1]], weight: 4 }
 ];
+
+function pickWeightedBonusGem() {
+  const total = BONUS_GEMS_CATALOG.reduce((acc, g) => acc + (g.weight || 10), 0);
+  let r = Math.random() * total;
+  for (const g of BONUS_GEMS_CATALOG) {
+    r -= (g.weight || 10);
+    if (r <= 0) return g;
+  }
+  return BONUS_GEMS_CATALOG[0];
+}
 
 const COLS = 12;
 const ROWS = 9;
-const MAX_CRACK = 52;
+const MAX_CRACK = 38;
 
 const THEME_PALETTES = {
   beach: {
@@ -274,7 +284,7 @@ export function createExcavationMinigame({
 
     playDigSfx(tool);
     shakeTime = tool === 'hammer' ? 0.18 : 0.08;
-    crack = Math.min(MAX_CRACK, crack + (tool === 'hammer' ? 4 : 2));
+    crack = Math.min(MAX_CRACK, crack + (tool === 'hammer' ? 5 : 2));
 
     if (brokeAny && statusEl) {
       const rem = items.filter(it => !it.uncovered).length;
@@ -501,49 +511,44 @@ export function createExcavationMinigame({
     shakeTime = 0;
     lastTs = 0;
 
-    // Generar capas de tierra/roca con relieve orgánico (2 a 4 capas)
+    // Generar capas de tierra/roca más duras (mayoría de 3 y 4 capas)
     grid = Array.from({ length: ROWS }, () =>
-      Array.from({ length: COLS }, () => 2 + Math.floor(Math.random() * 3))
+      Array.from({ length: COLS }, () => {
+        const r = Math.random();
+        return r < 0.36 ? 4 : (r < 0.78 ? 3 : 2);
+      })
     );
     ironGrid = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
     const occupied = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
     items = [];
 
-    // 1-2 Reliquias fósiles + 1-2 Esferas/Gemas extra
-    const relicCount = Math.random() < 0.55 ? 2 : 1;
-    const chosenRelics = pickRelicsForWall(relicCount, theme === 'beach' ? 'sea' : 'garden');
+    // Exactamente 1 Reliquia/Fósil por excavación + 1-2 Esferas/Gemas extra (Diamante muy raro: 4%)
+    const chosenRelics = pickRelicsForWall(1, theme === 'beach' ? 'sea' : 'garden');
     chosenRelics.forEach(rel => placeItem(rel, true, occupied));
 
-    const gemCount = 1 + (Math.random() < 0.65 ? 1 : 0);
+    const gemCount = 1 + (Math.random() < 0.55 ? 1 : 0);
     for (let i = 0; i < gemCount; i++) {
-      const gem = BONUS_GEMS_CATALOG[Math.floor(Math.random() * BONUS_GEMS_CATALOG.length)];
+      const gem = pickWeightedBonusGem();
       placeItem(gem, false, occupied);
     }
 
-    // 2 pequeñas placas de hierro indestructibles fuera de los tesoros
-    for (let i = 0; i < 2; i++) {
+    // 4 placas de hierro indestructibles fuera de los tesoros para añadir reto
+    let ironPlaced = 0;
+    for (let tries = 0; tries < 40 && ironPlaced < 4; tries++) {
       const r = 1 + Math.floor(Math.random() * (ROWS - 2));
       const c = 1 + Math.floor(Math.random() * (COLS - 2));
-      if (!occupied[r][c] && !occupied[r][c + 1]) {
+      if (!occupied[r][c] && !occupied[r][c + 1] && !ironGrid[r][c] && !ironGrid[r][c + 1]) {
         ironGrid[r][c] = true;
         ironGrid[r][c + 1] = true;
+        ironPlaced++;
       }
     }
-
-    // Ping inicial estilo Sinnoh ("¡Algo brilla en la pared!")
-    const cellW = canvas.width / COLS;
-    const cellH = canvas.height / ROWS;
-    items.forEach(it => {
-      const cx = (it.c0 + it.w / 2) * cellW;
-      const cy = (it.r0 + it.h / 2) * cellH;
-      flashRings.push({ x: cx, y: cy, r: 6, maxR: cellW * 1.4, life: 0.75, color: '#FEF08A' });
-    });
 
     syncToolUI();
     updateItemPills();
     drawCrackBar();
     if (statusEl) {
-      statusEl.textContent = `✨ ¡Algo brilla en el muro! Detectados ${items.length} tesoros ocultos.`;
+      statusEl.textContent = `⛏️ Detectados ${items.length} objetos ocultos en el muro. ¡Explora con cuidado!`;
     }
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(renderWall);
