@@ -47,16 +47,20 @@ export function createExcavationMinigame({
   itemsEl,
   toolPickBtn,
   toolHammerBtn,
+  radarBtn,
+  superHammerBtn,
   closeBtn,
   audio,
   relicsCatalog,
   getFoundRelicIds,
+  onSpendGold,
   onComplete
 }) {
   let active = false;
   let finished = false;
   let theme = 'beach';
-  let tool = 'pick'; // 'pick' (Azul, preciso) | 'hammer' (Rojo, potente)
+  let tool = 'pick'; // 'pick' | 'hammer' | 'super'
+  let superHammerUses = 0;
   let crack = 0;
   let grid = [];        // 0..4 layers
   let ironGrid = [];    // boolean indestructible iron plates
@@ -141,6 +145,19 @@ export function createExcavationMinigame({
           ? 'bg-gradient-to-b from-[#FB7185] to-[#E11D48] border-[#9F1239] text-white shadow-md scale-[1.02]'
           : 'bg-white border-[#FECDD3] text-[#9F1239]'
       );
+    }
+    if (superHammerBtn) {
+      if (superHammerUses > 0) {
+        superHammerBtn.textContent = `⚡ Super Martillo (${superHammerUses}/3)`;
+        superHammerBtn.className = 'flex-1 py-1.5 px-2.5 rounded-2xl font-display font-extrabold text-[11px] border-2 transition flex items-center justify-center gap-1 ' + (
+          tool === 'super'
+            ? 'bg-gradient-to-b from-[#FBBF24] to-[#D97706] border-[#92400E] text-white shadow-md scale-[1.02]'
+            : 'bg-[#FEF3C7] border-[#F59E0B] text-[#78350F]'
+        );
+      } else {
+        superHammerBtn.textContent = '⚡ Super Martillo x3 (5 🌟)';
+        superHammerBtn.className = 'flex-1 py-1.5 px-2.5 rounded-2xl font-display font-extrabold text-[11px] border-2 transition flex items-center justify-center gap-1 bg-white hover:bg-[#FFFBEB] border-[#F59E0B] text-[#78350F] active:scale-95';
+      }
     }
   }
 
@@ -245,6 +262,37 @@ export function createExcavationMinigame({
     const cellH = canvas.height / ROWS;
     const cx = (c + 0.5) * cellW;
     const cy = (r + 0.5) * cellH;
+
+    // ⚡ Super Martillo Dorado: 0 grieta y rompe TODA la dureza en un área 3x3
+    if (tool === 'super' && superHammerUses > 0) {
+      const pal = THEME_PALETTES[theme] || THEME_PALETTES.beach;
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          const nr = r + dr, nc = c + dc;
+          if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) continue;
+          const col = ironGrid[nr][nc] ? '#CBD5E1' : (pal.layers[grid[nr][nc]] || '#FDE047');
+          if (grid[nr][nc] > 0 || ironGrid[nr][nc]) {
+            spawnParticles((nc + 0.5) * cellW, (nr + 0.5) * cellH, col, 6, false);
+          }
+          grid[nr][nc] = 0;
+          ironGrid[nr][nc] = false;
+        }
+      }
+      superHammerUses--;
+      if (superHammerUses <= 0) tool = 'pick';
+      flashRings.push({ x: cx, y: cy, r: 8, maxR: cellW * 2.3, life: 0.45, color: '#FDE047' });
+      spawnParticles(cx, cy, '#FDE047', 16, true);
+      playDigSfx('uncover');
+      shakeTime = 0.22;
+      syncToolUI();
+      if (statusEl) {
+        statusEl.textContent = superHammerUses > 0
+          ? `⚡ ¡Super Martillo 3×3 sin grieta! Quedan ${superHammerUses} uso${superHammerUses === 1 ? '' : 's'}.`
+          : '⚡ ¡Último golpe del Super Martillo! Volviendo al Pico Azul.';
+      }
+      checkUncovered();
+      return;
+    }
 
     // Placa de acero indestructible
     if (ironGrid[r][c]) {
@@ -498,6 +546,45 @@ export function createExcavationMinigame({
   if (canvas) canvas.addEventListener('pointerdown', handlePointerDown);
   if (toolPickBtn) toolPickBtn.addEventListener('click', () => { tool = 'pick'; syncToolUI(); if (audio) audio.playUiClick(); });
   if (toolHammerBtn) toolHammerBtn.addEventListener('click', () => { tool = 'hammer'; syncToolUI(); if (audio) audio.playUiClick(); });
+  if (radarBtn) {
+    radarBtn.addEventListener('click', () => {
+      if (!active || finished) return;
+      const hiddenItems = items.filter(it => !it.uncovered);
+      if (!hiddenItems.length) return;
+      if (onSpendGold && !onSpendGold(5, 'Radar de Ondas')) return;
+      const cellW = canvas.width / COLS;
+      const cellH = canvas.height / ROWS;
+      hiddenItems.forEach(it => {
+        const cx = (it.c0 + it.w / 2) * cellW;
+        const cy = (it.r0 + it.h / 2) * cellH;
+        flashRings.push({ x: cx, y: cy, r: 6, maxR: cellW * 1.75, life: 0.95, color: '#FEF08A' });
+        setTimeout(() => {
+          if (active && !finished) {
+            flashRings.push({ x: cx, y: cy, r: 4, maxR: cellW * 1.45, life: 0.85, color: '#38BDF8' });
+          }
+        }, 240);
+      });
+      if (audio) audio.playGolden();
+      if (statusEl) statusEl.textContent = `📡 ¡Radar activado! Se muestran las ondas de los ${hiddenItems.length} objetos ocultos.`;
+    });
+  }
+  if (superHammerBtn) {
+    superHammerBtn.addEventListener('click', () => {
+      if (!active || finished) return;
+      if (superHammerUses > 0) {
+        tool = 'super';
+        syncToolUI();
+        if (audio) audio.playUiClick();
+        return;
+      }
+      if (onSpendGold && !onSpendGold(5, 'Super Martillo x3')) return;
+      superHammerUses = 3;
+      tool = 'super';
+      syncToolUI();
+      if (audio) audio.playRankUp();
+      if (statusEl) statusEl.textContent = '⚡ ¡Super Martillo activado (3 usos)! Rompe toda la dureza en 3×3 sin agrietar el muro.';
+    });
+  }
   if (closeBtn) closeBtn.addEventListener('click', () => stop());
 
   function start(newTheme = 'beach') {
@@ -505,6 +592,7 @@ export function createExcavationMinigame({
     active = true;
     finished = false;
     tool = 'pick';
+    superHammerUses = 0;
     crack = 0;
     particles = [];
     flashRings = [];

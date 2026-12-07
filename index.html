@@ -1261,6 +1261,12 @@
         <button id="btn-excav-hammer" type="button" class="flex-1 py-2 px-3 rounded-2xl font-display font-extrabold text-xs border-2 transition">🔨 Martillo Rojo (Potente)</button>
       </div>
 
+      <!-- Ayudas opcionales (5 🌟 cada una) -->
+      <div class="flex gap-2">
+        <button id="btn-excav-radar" type="button" class="flex-1 py-1.5 px-2.5 rounded-2xl font-display font-extrabold text-[11px] border-2 border-[#38BDF8] bg-white hover:bg-[#F0F9FF] text-[#0369A1] active:scale-95 transition">📡 Radar Ondas (5 🌟)</button>
+        <button id="btn-excav-super" type="button" class="flex-1 py-1.5 px-2.5 rounded-2xl font-display font-extrabold text-[11px] border-2 border-[#F59E0B] bg-white hover:bg-[#FFFBEB] text-[#78350F] active:scale-95 transition">⚡ Super Martillo x3 (5 🌟)</button>
+      </div>
+
       <div id="excavation-status" class="text-center text-[11px] font-extrabold text-[#78350F] bg-white/80 rounded-xl px-2.5 py-1.5 border border-[#F59E0B]/40">
         ✨ ¡Algo brilla en el muro! Toca la roca para excavar.
       </div>
@@ -22221,6 +22227,8 @@
     const elExcavItemsRow = document.getElementById('excavation-items-row');
     const elBtnExcavPick = document.getElementById('btn-excav-pick');
     const elBtnExcavHammer = document.getElementById('btn-excav-hammer');
+    const elBtnExcavRadar = document.getElementById('btn-excav-radar');
+    const elBtnExcavSuper = document.getElementById('btn-excav-super');
     const elBtnCloseExcav = document.getElementById('btn-close-excavation');
     let activeExcavSpot = { theme: 'beach', key: '' };
 
@@ -22231,12 +22239,25 @@
       itemsEl: elExcavItemsRow,
       toolPickBtn: elBtnExcavPick,
       toolHammerBtn: elBtnExcavHammer,
+      radarBtn: elBtnExcavRadar,
+      superHammerBtn: elBtnExcavSuper,
       closeBtn: elBtnCloseExcav,
       audio,
       relicsCatalog: MUSEUM_RELICS_CATALOG,
       getFoundRelicIds: () => {
         ensureMuseumDefaults();
         return state.museum.foundRelics;
+      },
+      onSpendGold: (cost, label) => {
+        if (!state.debugInfinite && (state.goldenCurrency || 0) < cost) {
+          audio.playError();
+          showToast('🌟', 'Faltan Estrellas Doradas', `Necesitas ${cost} 🌟 para usar ${label}.`);
+          return false;
+        }
+        if (!state.debugInfinite) state.goldenCurrency -= cost;
+        updateHUD();
+        saveGame();
+        return true;
       },
       onComplete: ({ allCleared, foundItems, theme }) => {
         ensureMuseumDefaults();
