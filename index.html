@@ -1224,10 +1224,8 @@
 
   <!-- ==================== OVERLAY VISTA PRIMER PLANO DEL MUSEO (👁️) ==================== -->
   <div id="aquarium-view-overlay" class="hidden fixed inset-x-0 top-3 z-40 flex items-center justify-center px-3 pointer-events-none">
-    <div class="cozy-panel pointer-events-auto rounded-full px-3 py-2 border-2 border-[#38BDF8] bg-[#0C4A6E]/88 backdrop-blur-md text-white shadow-xl flex items-center gap-2">
-      <button id="btn-closeup-prev" type="button" class="hidden w-7 h-7 rounded-full bg-white/20 hover:bg-white/35 text-white font-extrabold text-xs flex items-center justify-center active:scale-95">◀</button>
-      <span id="aquarium-view-label" class="font-display font-bold text-xs truncate max-w-[52vw]">🐠 Acuario 3D — 0/50 especies</span>
-      <button id="btn-closeup-next" type="button" class="hidden w-7 h-7 rounded-full bg-white/20 hover:bg-white/35 text-white font-extrabold text-xs flex items-center justify-center active:scale-95">▶</button>
+    <div class="cozy-panel pointer-events-auto rounded-full px-3.5 py-2 border-2 border-[#38BDF8] bg-[#0C4A6E]/88 backdrop-blur-md text-white shadow-xl flex items-center gap-2.5 max-w-[94vw]">
+      <span id="aquarium-view-label" class="font-display font-bold text-xs truncate max-w-[68vw]">🐠 Acuario 3D — 0/50 especies</span>
       <button id="btn-exit-aquarium-view" type="button" class="px-3 py-1 rounded-full bg-white hover:bg-[#E0F2FE] text-[#0C4A6E] font-display font-extrabold text-xs shadow-sm active:scale-95 shrink-0">✕ Salir</button>
     </div>
   </div>
@@ -10931,6 +10929,7 @@
 
     // Habla letra por letra con vocecita sintetizada y frases personalizadas por traje completo
     function showPurinSpeech(category, customText = null) {
+      if (!purinRoot.visible || (typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom)) return;
       let chosenText = customText;
       if (!chosenText) {
         const activeSet = getActiveOutfitSet();
@@ -11385,6 +11384,11 @@
 
     function updateDreamSystem(dt, elapsedSec) {
       if (!elDreamBubble) return;
+      if (!purinRoot.visible || (typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom)) {
+        elDreamBubble.classList.add('hidden');
+        if (elDreamRestorePill) elDreamRestorePill.classList.add('hidden');
+        return;
+      }
       if (!state.isNapping) {
         if (dreamState.active) hideDreamBubble();
         if (elDreamRestorePill) elDreamRestorePill.classList.add('hidden');
@@ -12184,6 +12188,7 @@
     // Transición suave de cámara para Vista Aérea <-> Vista 3D normal
     const savedNormalCamPos = camera.position.clone();
     const savedNormalCamTarget = controls.target.clone();
+    let museumFishFocusTimer = 0;
     const cameraTransition = {
       active: false,
       startPos: new THREE.Vector3(),
@@ -12249,6 +12254,7 @@
 
     controls.addEventListener('start', () => {
       cameraTransition.active = false;
+      museumFishFocusTimer = 0;
     });
 
     const elRoomPickerModal = document.getElementById('room-picker-modal');
@@ -13126,7 +13132,9 @@
       getPointerNDC(e.clientX, e.clientY);
       raycaster.setFromCamera(pointer, camera);
 
-      if (goldenPudding) {
+      const purinCanInteract = purinRoot.visible && purinRoot.parent === scene && !(typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom);
+
+      if (goldenPudding && purinCanInteract) {
         const gHits = raycaster.intersectObject(goldenPudding, true);
         if (gHits.length > 0) {
           const burst = Math.max(35, Math.floor(getEffectivePPS() * 14 + getPetPower() * 8));
@@ -13149,10 +13157,12 @@
         }
       }
 
-      const pHits = raycaster.intersectObject(purinPivot, true);
-      if (pHits.length > 0) {
-        petPurin(e.clientX, e.clientY);
-        return;
+      if (purinCanInteract) {
+        const pHits = raycaster.intersectObject(purinPivot, true);
+        if (pHits.length > 0) {
+          petPurin(e.clientX, e.clientY);
+          return;
+        }
       }
 
       // Interacción 3D directa con Amigos (Muffin, Scone, Macaron)
@@ -13341,6 +13351,31 @@
       if (travelMuseumGroup && travelMuseumGroup.visible && !(typeof photoStudio !== 'undefined' && photoStudio.active)) {
         const mHits = raycaster.intersectObjects(travelMuseumGroup.children, true);
         if (mHits.length > 0) {
+          if (typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom && activeMuseumRoom === 'aquarium') {
+            for (const h of mHits) {
+              let cur = h.object;
+              let hitFishId = '';
+              while (cur) {
+                if (cur.userData && cur.userData.museumFishId) {
+                  hitFishId = cur.userData.museumFishId;
+                  break;
+                }
+                cur = cur.parent;
+              }
+              if (hitFishId) {
+                const idx = FISH_SPECIES_CATALOG.findIndex(f => f.id === hitFishId);
+                if (idx >= 0) {
+                  e.preventDefault();
+                  audio.playUiClick();
+                  museumFishInspectIdx = idx;
+                  renderMuseumGalleryPanel();
+                  updateMuseumCloseUpLabel();
+                  focusMuseumCloseUpCamera(true);
+                  return;
+                }
+              }
+            }
+          }
           let curObj = mHits[0].object;
           let mAct = '';
           while (curObj) {
@@ -13387,11 +13422,12 @@
       raycaster.setFromCamera(pointer, camera);
 
       let interactive = false;
+      const purinClickable = purinRoot.visible && purinRoot.parent === scene && !(typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom);
       if (arrangeMode) {
         interactive = getAllEditableFurnitures().some(f => f.obj && f.obj.visible && raycaster.intersectObject(f.obj, true).length > 0);
-      } else if (goldenPudding && raycaster.intersectObject(goldenPudding, true).length > 0) {
+      } else if (goldenPudding && purinClickable && raycaster.intersectObject(goldenPudding, true).length > 0) {
         interactive = true;
-      } else if (raycaster.intersectObject(purinPivot, true).length > 0) {
+      } else if (purinClickable && raycaster.intersectObject(purinPivot, true).length > 0) {
         interactive = true;
       } else if (INTERACTIVE_FRIENDS.some(f => f.obj.visible && raycaster.intersectObject(f.obj, true).length > 0)) {
         interactive = true;
@@ -22550,27 +22586,109 @@
     travelMuseumGroup = buildTravelMuseum3D();
 
     let museumAquariumZoom = false;
+    let savedMuseumMinDistance = 3.2;
+    let museumAquariumDonatedOnly = false;
     const savedAquariumCamPos = new THREE.Vector3();
     const savedAquariumCamTarget = new THREE.Vector3();
+    const _tmpFishWorldPos = new THREE.Vector3();
+    const _tmpPrevTarget = new THREE.Vector3();
+    const _tmpTargetGoal = new THREE.Vector3();
+    const _tmpCamGoal = new THREE.Vector3();
     const elAquariumViewOverlay = document.getElementById('aquarium-view-overlay');
     const elAquariumViewLabel = document.getElementById('aquarium-view-label');
     const elBtnExitAquariumView = document.getElementById('btn-exit-aquarium-view');
-    const elBtnCloseUpPrev = document.getElementById('btn-closeup-prev');
-    const elBtnCloseUpNext = document.getElementById('btn-closeup-next');
+
+    function getFocusedSwimmingFishItem() {
+      if (activeMuseumRoom !== 'aquarium') return null;
+      const f = FISH_SPECIES_CATALOG[museumFishInspectIdx];
+      if (!f) return null;
+      return museumSwimmingFish.find(item => item.fishId === f.id) || null;
+    }
+
+    function focusMuseumCloseUpCamera(withTransition = true) {
+      if (!museumAquariumZoom) return;
+      const portraitBoost = Math.max(1, 0.85 / Math.max(0.42, camera.aspect));
+      if (activeMuseumRoom === 'aquarium') {
+        if (getFocusedSwimmingFishItem()) {
+          cameraTransition.active = false;
+          museumFishFocusTimer = withTransition ? 0.65 : 0.01;
+        } else {
+          museumFishFocusTimer = 0;
+          startCameraTransition(
+            new THREE.Vector3(0, 1.78, -2.45 + 2.65 * Math.min(1.55, portraitBoost)),
+            new THREE.Vector3(0, 1.55, -2.45),
+            withTransition ? 0.5 : 0.05
+          );
+        }
+      } else if (activeMuseumRoom === 'treasures') {
+        museumFishFocusTimer = 0;
+        startCameraTransition(
+          new THREE.Vector3(0, 1.48, -1.65 + 1.95 * Math.min(1.45, portraitBoost)),
+          new THREE.Vector3(0, 1.15, -1.65),
+          withTransition ? 0.5 : 0.05
+        );
+      } else if (activeMuseumRoom === 'fossils') {
+        museumFishFocusTimer = 0;
+        startCameraTransition(
+          new THREE.Vector3(0, 1.75, -1.90 + 2.95 * Math.min(1.55, portraitBoost)),
+          new THREE.Vector3(0, 1.20, -1.90),
+          withTransition ? 0.5 : 0.05
+        );
+      }
+    }
+
+    function stepMuseumInspector(delta) {
+      if (activeMuseumRoom === 'aquarium') {
+        if (museumAquariumDonatedOnly && state.museum.donatedFish.length > 0) {
+          const donatedIndices = FISH_SPECIES_CATALOG
+            .map((f, i) => (state.museum.donatedFish.includes(f.id) ? i : -1))
+            .filter(i => i >= 0);
+          if (donatedIndices.length > 0) {
+            const curPos = donatedIndices.indexOf(museumFishInspectIdx);
+            const nextPos = curPos >= 0
+              ? (((curPos + delta) % donatedIndices.length) + donatedIndices.length) % donatedIndices.length
+              : 0;
+            museumFishInspectIdx = donatedIndices[nextPos];
+          }
+        } else {
+          const len = FISH_SPECIES_CATALOG.length;
+          museumFishInspectIdx = (((museumFishInspectIdx + delta) % len) + len) % len;
+        }
+      } else if (activeMuseumRoom === 'treasures') {
+        const len = MUSEUM_RELICS_CATALOG.length;
+        museumTreasureInspectIdx = (((museumTreasureInspectIdx + delta) % len) + len) % len;
+        rebuildMuseumSpotlight3D();
+      } else if (activeMuseumRoom === 'fossils') {
+        const len = MUSEUM_FOSSIL_SETS.length;
+        museumFossilSetIdx = (((museumFossilSetIdx + delta) % len) + len) % len;
+        rebuildMuseumSpotlight3D();
+      }
+      renderMuseumGalleryPanel();
+      updateMuseumCloseUpLabel();
+      if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
+    }
 
     function updateMuseumCloseUpLabel() {
       if (!elAquariumViewLabel) return;
-      const showNav = activeMuseumRoom === 'treasures' || activeMuseumRoom === 'fossils';
-      if (elBtnCloseUpPrev) elBtnCloseUpPrev.classList.toggle('hidden', !showNav);
-      if (elBtnCloseUpNext) elBtnCloseUpNext.classList.toggle('hidden', !showNav);
       if (activeMuseumRoom === 'aquarium') {
-        elAquariumViewLabel.textContent = `🐠 Acuario 3D — ${state.museum.donatedFish.length}/${FISH_SPECIES_CATALOG.length} especies nadando`;
+        const len = FISH_SPECIES_CATALOG.length;
+        museumFishInspectIdx = ((museumFishInspectIdx % len) + len) % len;
+        const f = FISH_SPECIES_CATALOG[museumFishInspectIdx];
+        if (f && state.museum.donatedFish.includes(f.id)) {
+          const donatedIndices = FISH_SPECIES_CATALOG
+            .map((fx, i) => (state.museum.donatedFish.includes(fx.id) ? i : -1))
+            .filter(i => i >= 0);
+          const donIdx = donatedIndices.indexOf(museumFishInspectIdx);
+          elAquariumViewLabel.textContent = `🐠 ${f.name} (${donIdx + 1}/${donatedIndices.length})`;
+        } else {
+          elAquariumViewLabel.textContent = `🐠 Acuario (${state.museum.donatedFish.length}/${len})`;
+        }
       } else if (activeMuseumRoom === 'treasures') {
         const len = MUSEUM_RELICS_CATALOG.length;
         museumTreasureInspectIdx = ((museumTreasureInspectIdx % len) + len) % len;
         const r = MUSEUM_RELICS_CATALOG[museumTreasureInspectIdx];
         const known = r && (state.museum.foundRelics.includes(r.id) || state.museum.donatedRelics.includes(r.id));
-        elAquariumViewLabel.textContent = `👑 #${museumTreasureInspectIdx + 1}/${len} — ${known ? r.name : 'Tesoro misterioso ???'}`;
+        elAquariumViewLabel.textContent = `👑 ${known ? r.name : 'Tesoro ???'} (#${museumTreasureInspectIdx + 1}/${len})`;
       } else if (activeMuseumRoom === 'fossils') {
         const len = MUSEUM_FOSSIL_SETS.length;
         museumFossilSetIdx = ((museumFossilSetIdx % len) + len) % len;
@@ -22591,30 +22709,56 @@
         if (activeMuseumRoom === 'lobby') switchMuseumRoom('aquarium');
         savedAquariumCamPos.copy(camera.position);
         savedAquariumCamTarget.copy(controls.target);
+        savedMuseumMinDistance = controls.minDistance;
+        controls.minDistance = 0.85;
+
         purinRoot.visible = false;
-        updateMuseumCloseUpLabel();
-        if (elAquariumViewOverlay) elAquariumViewOverlay.classList.remove('hidden');
+        if (purinRoot.parent === scene) scene.remove(purinRoot);
+        stopSpeechTyping();
+        purinAnim.speechTimer = 0;
+        purinAnim.isTalking = false;
+        if (elSpeechBubble) elSpeechBubble.classList.add('hidden');
+        if (elDreamBubble) elDreamBubble.classList.add('hidden');
+        if (elDreamRestorePill) elDreamRestorePill.classList.add('hidden');
+
         if (elMainHeader) elMainHeader.classList.add('hidden');
         if (elBottomNav) elBottomNav.classList.add('hidden');
-        if (elRoomSwitcherBar) elRoomSwitcherBar.classList.add('hidden');
+        if (elRoomSwitcherPills) elRoomSwitcherPills.classList.add('hidden');
         const mBar = document.getElementById('museum-status-bar');
         if (mBar) mBar.classList.add('hidden');
-        const gPanel = document.getElementById('museum-gallery-panel');
-        if (gPanel) gPanel.classList.add('hidden');
-        closeMuseumModal();
-        if (activeMuseumRoom === 'treasures') {
-          startCameraTransition(new THREE.Vector3(0, 1.55, 0.35), new THREE.Vector3(0, 1.32, -1.65), 0.55);
-        } else if (activeMuseumRoom === 'fossils') {
-          startCameraTransition(new THREE.Vector3(0, 1.85, 1.15), new THREE.Vector3(0, 1.35, -1.90), 0.55);
-        } else {
-          startCameraTransition(new THREE.Vector3(0, 1.85, 1.15), new THREE.Vector3(0, 1.76, -2.45), 0.55);
+        if (elRoomSwitcherBar) {
+          elRoomSwitcherBar.classList.remove('bottom-24', 'sm:bottom-28', 'hidden');
+          elRoomSwitcherBar.classList.add('bottom-3', 'sm:bottom-5');
         }
+
+        if (activeMuseumRoom === 'aquarium' && state.museum.donatedFish.length > 0) {
+          museumAquariumDonatedOnly = true;
+          if (!state.museum.donatedFish.includes(FISH_SPECIES_CATALOG[museumFishInspectIdx]?.id)) {
+            const idx = FISH_SPECIES_CATALOG.findIndex(f => state.museum.donatedFish.includes(f.id));
+            if (idx >= 0) museumFishInspectIdx = idx;
+          }
+        }
+
+        if (elAquariumViewOverlay) elAquariumViewOverlay.classList.remove('hidden');
+        closeMuseumModal();
+        renderMuseumGalleryPanel();
+        updateMuseumCloseUpLabel();
+        focusMuseumCloseUpCamera(true);
       } else {
+        museumFishFocusTimer = 0;
+        museumAquariumDonatedOnly = false;
+        controls.minDistance = savedMuseumMinDistance;
+        if (purinRoot.parent !== scene) scene.add(purinRoot);
         purinRoot.visible = true;
         if (elAquariumViewOverlay) elAquariumViewOverlay.classList.add('hidden');
         if (elMainHeader) elMainHeader.classList.remove('hidden');
         if (elBottomNav) elBottomNav.classList.remove('hidden');
-        if (elRoomSwitcherBar) elRoomSwitcherBar.classList.remove('hidden');
+        if (elRoomSwitcherPills) elRoomSwitcherPills.classList.remove('hidden');
+        if (elRoomSwitcherBar) {
+          elRoomSwitcherBar.classList.remove('bottom-3', 'sm:bottom-5');
+          elRoomSwitcherBar.classList.add('bottom-24', 'sm:bottom-28');
+          elRoomSwitcherBar.classList.remove('hidden');
+        }
         startCameraTransition(savedAquariumCamPos.clone(), savedAquariumCamTarget.clone(), 0.48);
         renderMuseumStatusBar();
         renderMuseumGalleryPanel();
@@ -22622,20 +22766,6 @@
     }
     if (elBtnExitAquariumView) {
       elBtnExitAquariumView.addEventListener('click', () => setMuseumAquariumView(false));
-    }
-    if (elBtnCloseUpPrev) {
-      elBtnCloseUpPrev.addEventListener('click', () => {
-        audio.playUiClick();
-        if (activeMuseumRoom === 'treasures') { museumTreasureInspectIdx--; rebuildMuseumSpotlight3D(); updateMuseumCloseUpLabel(); }
-        else if (activeMuseumRoom === 'fossils') { museumFossilSetIdx--; rebuildMuseumSpotlight3D(); updateMuseumCloseUpLabel(); }
-      });
-    }
-    if (elBtnCloseUpNext) {
-      elBtnCloseUpNext.addEventListener('click', () => {
-        audio.playUiClick();
-        if (activeMuseumRoom === 'treasures') { museumTreasureInspectIdx++; rebuildMuseumSpotlight3D(); updateMuseumCloseUpLabel(); }
-        else if (activeMuseumRoom === 'fossils') { museumFossilSetIdx++; rebuildMuseumSpotlight3D(); updateMuseumCloseUpLabel(); }
-      });
     }
 
     function updateMuseumRoomVisibility() {
@@ -22686,7 +22816,9 @@
           const fDef = FISH_SPECIES_CATALOG.find(f => f.id === fid);
           if (!fDef) return;
           const m = createFishMesh(THREE, fDef);
-          m.scale.setScalar(fDef.rarity === 'legendary' ? 0.32 : 0.25);
+          const baseScale = fDef.rarity === 'legendary' ? 0.32 : 0.25;
+          m.scale.setScalar(baseScale);
+          m.userData.museumFishId = fid;
           const laneY = -0.74 + ((idx % 7) / 6) * 1.48;
           const laneZ = -0.46 + ((idx % 4) / 3) * 0.92;
           const speed = 0.34 + (idx % 6) * 0.09;
@@ -22694,7 +22826,7 @@
           const ampX = 1.55 + (idx % 3) * 0.22;
           m.position.set(Math.sin(phase) * ampX, laneY, laneZ);
           museumAquariumInner.add(m);
-          museumSwimmingFish.push({ mesh: m, baseY: laneY, baseZ: laneZ, speed, phase, ampX });
+          museumSwimmingFish.push({ fishId: fid, mesh: m, baseScale, baseY: laneY, baseZ: laneZ, speed, phase, ampX });
         });
       }
       if (museumRelicsGroup) {
@@ -22731,7 +22863,7 @@
     }
     window.switchMuseumRoom = switchMuseumRoom;
 
-    function animateMuseumAquarium3D(t) {
+    function animateMuseumAquarium3D(t, dt = 0.016) {
       // Animar destellos de los montículos 3D en Playa y Jardín
       const animDig = (grp) => {
         if (!grp || !grp.visible) return;
@@ -22749,6 +22881,8 @@
 
       if (!travelMuseumGroup || !travelMuseumGroup.visible) return;
       if (museumAquariumRoomGroup && museumAquariumRoomGroup.visible) {
+        const focusedItem = museumAquariumZoom ? getFocusedSwimmingFishItem() : null;
+        const scaleLerp = Math.min(1, dt * 8);
         museumSwimmingFish.forEach(item => {
           const ang = t * item.speed + item.phase;
           const x = Math.sin(ang) * item.ampX;
@@ -22757,7 +22891,28 @@
           item.mesh.position.y = item.baseY + Math.sin(t * 2.1 + item.phase) * 0.06;
           item.mesh.rotation.y = dx >= 0 ? 0 : Math.PI;
           item.mesh.rotation.z = Math.sin(t * 4.5 + item.phase) * 0.06;
+          const targetS = (focusedItem && item === focusedItem) ? item.baseScale * 1.32 : item.baseScale;
+          const curS = item.mesh.scale.x + (targetS - item.mesh.scale.x) * scaleLerp;
+          item.mesh.scale.setScalar(curS);
         });
+        if (focusedItem) {
+          focusedItem.mesh.updateMatrixWorld();
+          focusedItem.mesh.getWorldPosition(_tmpFishWorldPos);
+          _tmpTargetGoal.set(_tmpFishWorldPos.x, _tmpFishWorldPos.y - 0.08, _tmpFishWorldPos.z);
+          if (museumFishFocusTimer > 0) {
+            museumFishFocusTimer = Math.max(0, museumFishFocusTimer - dt);
+            const focusAlpha = 1 - Math.exp(-dt * 8.5);
+            const camDist = 1.38 * Math.min(1.22, Math.max(1, 0.72 / Math.max(0.42, camera.aspect)));
+            _tmpCamGoal.set(_tmpFishWorldPos.x, _tmpFishWorldPos.y + 0.04, Math.max(-1.32, _tmpFishWorldPos.z + camDist));
+            controls.target.lerp(_tmpTargetGoal, focusAlpha);
+            camera.position.lerp(_tmpCamGoal, focusAlpha);
+          } else {
+            const trackAlpha = 1 - Math.exp(-dt * 7.5);
+            _tmpPrevTarget.copy(controls.target);
+            controls.target.lerp(_tmpTargetGoal, trackAlpha);
+            camera.position.add(controls.target).sub(_tmpPrevTarget);
+          }
+        }
         museumBubbles.forEach(b => {
           b.position.y += 0.008 * (b.userData.speed || 0.3) * 2.2;
           if (b.position.y > 2.82) b.position.y = 0.86;
@@ -22803,7 +22958,7 @@
       if (!panel) return;
       ensureMuseumDefaults();
       ensureBeachDefaults();
-      const show = activeTravelId === 'museum' && !arrangeMode && !museumAquariumZoom && activeMuseumRoom !== 'lobby' && !(typeof photoStudio !== 'undefined' && photoStudio.active);
+      const show = activeTravelId === 'museum' && !arrangeMode && activeMuseumRoom !== 'lobby' && !(typeof photoStudio !== 'undefined' && photoStudio.active);
       panel.classList.toggle('hidden', !show);
       if (!show) return;
 
@@ -22818,6 +22973,10 @@
         const imgHtml = fThumb
           ? `<img src="${fThumb}" alt="" class="w-11 h-11 object-contain pointer-events-none select-none ${known ? '' : 'brightness-0 opacity-25'}" />`
           : `<span class="text-2xl">${known ? f.icon : '❓'}</span>`;
+        const donatedCount = state.museum.donatedFish.length;
+        const filterBtnHtml = donatedCount > 0
+          ? `<button type="button" id="btn-gal-fish-filter" class="px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold border shrink-0 transition active:scale-95 ${museumAquariumDonatedOnly ? 'bg-[#0284C7] border-[#0284C7] text-white' : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'}">${museumAquariumDonatedOnly ? `🐠 En acuario (${donatedCount})` : `📋 Todos (${len})`}</button>`
+          : '';
         panel.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <button type="button" id="btn-gal-prev" class="w-7 h-7 rounded-full bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0C4A6E] font-extrabold text-xs flex items-center justify-center shrink-0">◀</button>
@@ -22827,6 +22986,7 @@
                 <div class="flex items-center gap-1.5">
                   <span class="font-display font-extrabold text-xs text-[#0C4A6E] truncate">${known ? f.name : 'Especie desconocida ???'}</span>
                   <span class="text-[10px] font-bold text-[#64748B] shrink-0">#${museumFishInspectIdx + 1}/${len}</span>
+                  ${filterBtnHtml}
                 </div>
                 <div class="flex flex-wrap items-center gap-1 mt-0.5 text-[10px] font-bold">
                   <span class="px-1.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#0369A1]">🌊 ${f.habitat || 'Playa Caramelo'}</span>
@@ -22846,8 +23006,22 @@
                   : '<span class="text-[10px] font-bold text-[#94A3B8] shrink-0">🔒 Falta</span>')}
           </div>
         `;
-        document.getElementById('btn-gal-prev').addEventListener('click', () => { audio.playUiClick(); museumFishInspectIdx--; renderMuseumGalleryPanel(); });
-        document.getElementById('btn-gal-next').addEventListener('click', () => { audio.playUiClick(); museumFishInspectIdx++; renderMuseumGalleryPanel(); });
+        document.getElementById('btn-gal-prev').addEventListener('click', () => { audio.playUiClick(); stepMuseumInspector(-1); });
+        document.getElementById('btn-gal-next').addEventListener('click', () => { audio.playUiClick(); stepMuseumInspector(1); });
+        const bFilter = document.getElementById('btn-gal-fish-filter');
+        if (bFilter) {
+          bFilter.addEventListener('click', () => {
+            audio.playUiClick();
+            museumAquariumDonatedOnly = !museumAquariumDonatedOnly;
+            if (museumAquariumDonatedOnly && state.museum.donatedFish.length > 0 && !state.museum.donatedFish.includes(FISH_SPECIES_CATALOG[museumFishInspectIdx]?.id)) {
+              const idx = FISH_SPECIES_CATALOG.findIndex(fx => state.museum.donatedFish.includes(fx.id));
+              if (idx >= 0) museumFishInspectIdx = idx;
+            }
+            renderMuseumGalleryPanel();
+            updateMuseumCloseUpLabel();
+            if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
+          });
+        }
         const bDF = document.getElementById('btn-gal-donate-fish');
         if (bDF) {
           bDF.addEventListener('click', () => {
@@ -22859,6 +23033,8 @@
             rebuildMuseumExhibits3D();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
+            updateMuseumCloseUpLabel();
+            if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
             updateHUD();
             saveGame();
             showToast('🐠✨', `¡${f.name} donado al Acuario!`, '+1 🌟 Estrella Dorada.');
@@ -22903,8 +23079,8 @@
                   : '<span class="text-[10px] font-bold text-[#94A3B8] shrink-0">🔒 Falta</span>')}
           </div>
         `;
-        document.getElementById('btn-gal-prev').addEventListener('click', () => { audio.playUiClick(); museumTreasureInspectIdx--; rebuildMuseumSpotlight3D(); renderMuseumGalleryPanel(); });
-        document.getElementById('btn-gal-next').addEventListener('click', () => { audio.playUiClick(); museumTreasureInspectIdx++; rebuildMuseumSpotlight3D(); renderMuseumGalleryPanel(); });
+        document.getElementById('btn-gal-prev').addEventListener('click', () => { audio.playUiClick(); stepMuseumInspector(-1); });
+        document.getElementById('btn-gal-next').addEventListener('click', () => { audio.playUiClick(); stepMuseumInspector(1); });
         const bDR = document.getElementById('btn-gal-donate-relic');
         if (bDR) {
           bDR.addEventListener('click', () => {
@@ -22916,6 +23092,7 @@
             rebuildMuseumExhibits3D();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
+            updateMuseumCloseUpLabel();
             updateHUD();
             saveGame();
             showToast('👑✨', `¡${r.name} expuesto en Tesoros!`, '+2 🌟 Estrellas Doradas.');
@@ -22961,8 +23138,8 @@
             }).join('')}
           </div>
         `;
-        document.getElementById('btn-gal-prev').addEventListener('click', () => { audio.playUiClick(); museumFossilSetIdx--; rebuildMuseumSpotlight3D(); renderMuseumGalleryPanel(); });
-        document.getElementById('btn-gal-next').addEventListener('click', () => { audio.playUiClick(); museumFossilSetIdx++; rebuildMuseumSpotlight3D(); renderMuseumGalleryPanel(); });
+        document.getElementById('btn-gal-prev').addEventListener('click', () => { audio.playUiClick(); stepMuseumInspector(-1); });
+        document.getElementById('btn-gal-next').addEventListener('click', () => { audio.playUiClick(); stepMuseumInspector(1); });
         panel.querySelectorAll('button[data-gal-donate-fossil]').forEach(btn => {
           btn.addEventListener('click', () => {
             const fid = btn.dataset.galDonateFossil;
@@ -22976,6 +23153,7 @@
             rebuildMuseumExhibits3D();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
+            updateMuseumCloseUpLabel();
             updateHUD();
             saveGame();
             showToast(nowDone ? '🦕🏆' : '🦕✨', nowDone ? `¡Esqueleto ${set.name} COMPLETADO!` : '¡Pieza fósil ensamblada!', nowDone ? '¡Has completado las 5 piezas del esqueleto! +2 🌟' : '+2 🌟 Estrellas Doradas.');
@@ -26227,9 +26405,9 @@
 
       // 2. Ocultar pared trasera al girar 360° detrás de Purin + Detectar Logro Secreto (*)
       backBackdropGroup.visible = !isOutdoorLocation() && camera.position.z > -2.0;
-      if (typeof animateMuseumAquarium3D === 'function') animateMuseumAquarium3D(performance.now() * 0.001);
+      if (typeof animateMuseumAquarium3D === 'function') animateMuseumAquarium3D(performance.now() * 0.001, dt);
 
-      if (!state.sawBackSecret) {
+      if (!state.sawBackSecret && purinRoot.visible) {
         tmpCamVec.set(camera.position.x - purinRoot.position.x, 0, camera.position.z - purinRoot.position.z).normalize();
         tmpBackVec.set(-Math.sin(purinRoot.rotation.y), 0, -Math.cos(purinRoot.rotation.y)).normalize();
         if (tmpCamVec.dot(tmpBackVec) > 0.72) {
@@ -26631,7 +26809,7 @@
         purinAnim.zzzTimer -= dt;
         if (purinAnim.zzzTimer <= 0) {
           purinAnim.zzzTimer = 1.35 + Math.random() * 0.6;
-          spawnZzzParticle();
+          if (purinRoot.visible) spawnZzzParticle();
         }
       } else if (purinAnim.happyTimer > 0 || activeFeedPudding) {
         happyEyesGroup.visible = true;
