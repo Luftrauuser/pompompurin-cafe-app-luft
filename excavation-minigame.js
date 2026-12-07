@@ -52,7 +52,9 @@ export function createExcavationMinigame({
   closeBtn,
   audio,
   relicsCatalog,
+  fossilsCatalog = [],
   getFoundRelicIds,
+  getFoundFossilIds,
   onSpendGold,
   onComplete
 }) {
@@ -64,7 +66,7 @@ export function createExcavationMinigame({
   let crack = 0;
   let grid = [];        // 0..4 layers
   let ironGrid = [];    // boolean indestructible iron plates
-  let items = [];       // { id, isRelic, name, icon, color, kind, qty, cells: [[r,c],...], r0, c0, h, w, uncovered }
+  let items = [];       // { id, isRelic, isFossil, name, icon, color, kind, qty, cells, r0, c0, h, w, uncovered }
   let particles = [];
   let flashRings = [];
   let shakeTime = 0;
@@ -82,7 +84,7 @@ export function createExcavationMinigame({
     return true;
   }
 
-  function placeItem(def, isRelic, occupied) {
+  function placeItem(def, itemType, occupied) {
     const shape = def.shape || [[1, 1], [1, 1]];
     const h = shape.length, w = shape[0].length;
     for (let tries = 0; tries < 90; tries++) {
@@ -100,7 +102,8 @@ export function createExcavationMinigame({
       }
       items.push({
         id: def.id,
-        isRelic,
+        isRelic: itemType === 'relic',
+        isFossil: itemType === 'fossil',
         name: def.name,
         icon: def.icon,
         color: def.color || '#FBBF24',
@@ -116,19 +119,23 @@ export function createExcavationMinigame({
     return false;
   }
 
-  function pickRelicsForWall(count, preferredSource) {
-    const found = new Set(getFoundRelicIds ? getFoundRelicIds() : []);
-    const chosen = [];
-    for (let i = 0; i < count; i++) {
-      const pool = relicsCatalog.filter(r => !chosen.some(c => c.id === r.id));
-      const missing = pool.filter(r => !found.has(r.id));
-      const srcPool = missing.filter(r => r.source === preferredSource || r.source === 'dig');
-      const usePool = (srcPool.length && Math.random() < 0.72) ? srcPool : (missing.length && Math.random() < 0.82 ? missing : pool);
-      if (usePool.length) {
-        chosen.push(usePool[Math.floor(Math.random() * usePool.length)]);
-      }
-    }
-    return chosen;
+  function pickMainFindForWall(preferredSource) {
+    const foundRelics = new Set(getFoundRelicIds ? getFoundRelicIds() : []);
+    const foundFossils = new Set(getFoundFossilIds ? getFoundFossilIds() : []);
+    const missingRelics = relicsCatalog.filter(r => !foundRelics.has(r.id));
+    const missingFossils = fossilsCatalog.filter(f => !foundFossils.has(f.id));
+
+    // 50% Fósil de esqueleto / 50% Tesoro único (si falta de uno y del otro no, prioriza el que falta)
+    let wantFossil = fossilsCatalog.length > 0 && Math.random() < 0.5;
+    if (wantFossil && !missingFossils.length && missingRelics.length) wantFossil = false;
+    else if (!wantFossil && !missingRelics.length && missingFossils.length) wantFossil = true;
+
+    const catalog = wantFossil ? fossilsCatalog : relicsCatalog;
+    const missing = wantFossil ? missingFossils : missingRelics;
+    const srcPool = missing.filter(x => x.source === preferredSource || x.source === 'dig');
+    const usePool = (srcPool.length && Math.random() < 0.72) ? srcPool : (missing.length && Math.random() < 0.85 ? missing : catalog);
+    const chosen = usePool[Math.floor(Math.random() * usePool.length)];
+    return chosen ? { def: chosen, type: wantFossil ? 'fossil' : 'relic' } : null;
   }
 
   function syncToolUI() {
@@ -610,14 +617,14 @@ export function createExcavationMinigame({
     const occupied = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
     items = [];
 
-    // Exactamente 1 Reliquia/Fósil por excavación + 1-2 Esferas/Gemas extra (Diamante muy raro: 4%)
-    const chosenRelics = pickRelicsForWall(1, theme === 'beach' ? 'sea' : 'garden');
-    chosenRelics.forEach(rel => placeItem(rel, true, occupied));
+    // Exactamente 1 Fósil de esqueleto o Tesoro único por excavación + 1-2 Esferas/Gemas extra (Diamante 4%)
+    const mainFind = pickMainFindForWall(theme === 'beach' ? 'sea' : 'garden');
+    if (mainFind) placeItem(mainFind.def, mainFind.type, occupied);
 
     const gemCount = 1 + (Math.random() < 0.55 ? 1 : 0);
     for (let i = 0; i < gemCount; i++) {
       const gem = pickWeightedBonusGem();
-      placeItem(gem, false, occupied);
+      placeItem(gem, 'gem', occupied);
     }
 
     // 4 placas de hierro indestructibles fuera de los tesoros para añadir reto
