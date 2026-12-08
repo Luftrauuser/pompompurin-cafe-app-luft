@@ -386,13 +386,13 @@
             <span class="text-xs sm:text-sm leading-none">🍮</span>
             <h1 id="hud-pet-title" class="font-display text-[11px] sm:text-xs font-bold tracking-wide text-[#4A2618] truncate">SMORS CAFE • Purin</h1>
           </div>
-          <div id="rank-pill" class="cozy-panel rounded-full px-2.5 py-1 flex items-center gap-1.5 shadow-sm" title="Rango de Cafetería: sube acumulando Pudines, mejoras, decoración y armario (+5% 🍮/s permanente por rango y cofre de 🍮)">
+          <button id="rank-pill" type="button" class="cozy-panel rounded-full px-2.5 py-1 flex items-center gap-1.5 shadow-sm cursor-pointer hover:brightness-105 active:scale-95 transition" title="Ver Niveles (1-30) y elegir Título equipable">
             <span id="rank-icon" class="text-xs leading-none">🥄</span>
-            <span id="rank-badge-text" class="font-display text-[10px] sm:text-[11px] font-bold text-[#6E3B23]">Nv.1 Bolita de Flan</span>
-            <div class="w-10 sm:w-14 h-1.5 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
-              <div id="rank-bar" class="h-full bg-gradient-to-r from-[#FFCE54] to-[#F59E0B] rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
+            <span id="rank-badge-text" class="font-display text-[10px] sm:text-[11px] font-bold text-[#6E3B23]">Nv.1 • Bolita de Flan</span>
+            <span class="block w-10 sm:w-14 h-1.5 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
+              <span id="rank-bar" class="block h-full bg-gradient-to-r from-[#FFCE54] to-[#F59E0B] rounded-full transition-all duration-300" style="width: 0%"></span>
+            </span>
+          </button>
           <div id="air-streak-pill" class="hidden cozy-panel rounded-full px-2.5 py-1 flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold text-[#2B6CB0] border border-[#90CDF4] bg-[#EBF8FF] shadow-sm animate-pulse">
             <span>☁️</span><span id="air-streak-text">0s / 60s</span>
           </div>
@@ -609,6 +609,15 @@
             </div>
           </div>
         </div>
+
+        <!-- Clima Dinámico Real y Estrella Fugaz -->
+        <button id="weather-hud-pill" type="button" class="cozy-panel rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#1E3A8A] flex items-center gap-1 transition-all duration-300 hover:scale-105 cursor-pointer" title="Clima dinámico real (toca para cambiar ciudad o simular)">
+          <span id="weather-hud-icon">☀️</span>
+          <span id="weather-hud-text">Soleado</span>
+        </button>
+        <button id="shooting-star-pill" type="button" class="hidden cozy-panel rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#78350F] bg-gradient-to-r from-[#FEF08A] to-[#FDE047] border-2 border-[#F59E0B] flex items-center gap-1 animate-bounce shadow-md cursor-pointer">
+          🌠 ¡Estrella fugaz! +2 🌟
+        </button>
 
         <!-- Indicador de estado de sincronización -->
         <button id="save-indicator" class="cozy-panel rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#8A6228] flex items-center gap-1.5 transition-all duration-300 hover:scale-105" title="Abrir panel de guardado en la nube">
@@ -1032,6 +1041,7 @@
     <div id="park-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#F472B6] bg-gradient-to-r from-[#FFF1F6]/95 via-[#FFFBEB]/95 to-[#F5F3FF]/95"></div>
     <div id="museum-gallery-panel" class="hidden cozy-panel rounded-2xl px-3 py-2 w-[92vw] max-w-md shadow-lg border-2 border-[#60A5FA] bg-[#FFFDF9]/95 flex flex-col gap-1.5"></div>
     <div id="museum-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#60A5FA] bg-gradient-to-r from-[#EFF6FF]/95 via-[#FFFDF7]/95 to-[#FEF3C7]/95"></div>
+    <div id="forest-status-bar" class="hidden cozy-panel rounded-2xl px-2.5 py-1.5 flex items-center flex-wrap justify-center gap-1.5 shadow-md border-2 border-[#F472B6] bg-gradient-to-r from-[#FFF1F7]/95 via-[#ECFDF5]/95 to-[#FFFBEB]/95"></div>
     <div id="room-switcher-pills" class="cozy-panel rounded-full px-1.5 py-1 flex items-center gap-1.5 shadow-md"></div>
   </div>
 
@@ -1205,17 +1215,18 @@
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#DBEAFE] to-[#FEF08A] border-2 border-[#3B82F6] flex items-center justify-center text-2xl shadow-sm">🏛️</div>
           <div>
             <h3 class="font-display text-lg font-extrabold text-[#1E3A8A] leading-tight">Museo & Acuario 3D</h3>
-            <div id="museum-progress-sub" class="text-[11px] font-extrabold text-[#2563EB]">0 / 22 piezas donadas (0%)</div>
+            <div id="museum-progress-sub" class="text-[11px] font-extrabold text-[#2563EB]">0 / 200 piezas donadas (0%)</div>
           </div>
         </div>
         <button id="btn-close-museum" type="button" class="w-8 h-8 rounded-full bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#1E3A8A] font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
 
-      <div class="grid grid-cols-4 gap-1">
-        <button type="button" data-museum-tab="aquarium" class="museum-tab-btn px-1.5 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🐠 Peces</button>
-        <button type="button" data-museum-tab="relics" class="museum-tab-btn px-1.5 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">👑 Tesoros</button>
-        <button type="button" data-museum-tab="fossils" class="museum-tab-btn px-1.5 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🦕 Fósiles</button>
-        <button type="button" data-museum-tab="milestones" class="museum-tab-btn px-1.5 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🏆 Hitos</button>
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" data-museum-tab="aquarium" class="museum-tab-btn px-1 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🐠 Peces</button>
+        <button type="button" data-museum-tab="relics" class="museum-tab-btn px-1 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">👑 Tesoros</button>
+        <button type="button" data-museum-tab="fossils" class="museum-tab-btn px-1 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🦕 Fósiles</button>
+        <button type="button" data-museum-tab="bugs" class="museum-tab-btn px-1 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🦋 Bichos</button>
+        <button type="button" data-museum-tab="milestones" class="museum-tab-btn px-1 py-1.5 rounded-2xl font-display font-bold text-[10px] border-2 transition">🏆 Hitos</button>
       </div>
 
       <div id="museum-body" class="flex flex-col gap-2"></div>
@@ -1275,6 +1286,84 @@
       <div id="excavation-status" class="text-center text-[11px] font-extrabold text-[#78350F] bg-white/80 rounded-xl px-2.5 py-1.5 border border-[#F59E0B]/40">
         ✨ ¡Algo brilla en el muro! Toca la roca para excavar.
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NIVELES (1-30) Y TÍTULOS (🏆) ==================== -->
+  <div id="level-titles-modal" class="hidden fixed inset-0 z-50 bg-[#2C1A12]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-md rounded-[30px] p-4 sm:p-5 border-2 border-[#F59E0B] bg-gradient-to-b from-[#FFFDF7] via-[#FFFBEB] to-[#FEF3C7] shadow-2xl flex flex-col gap-2.5 max-h-[88vh] overflow-y-auto cozy-scroll">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FEF08A] to-[#F59E0B] border-2 border-[#B45309] flex items-center justify-center text-2xl shadow-sm shrink-0">🏆</div>
+          <div class="min-w-0">
+            <h3 class="font-display text-lg font-extrabold text-[#78350F] leading-tight truncate">Niveles y Títulos</h3>
+            <div id="level-titles-sub" class="text-[11px] font-extrabold text-[#B45309] truncate">Nivel 1/30</div>
+          </div>
+        </div>
+        <button id="btn-close-level-titles" type="button" class="w-8 h-8 rounded-full bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#78350F] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button type="button" data-lt-tab="level" class="lt-tab-btn px-3 py-1.5 rounded-2xl font-display font-bold text-xs border-2 transition">🏆 Niveles (1-30)</button>
+        <button type="button" data-lt-tab="titles" class="lt-tab-btn px-3 py-1.5 rounded-2xl font-display font-bold text-xs border-2 transition">🏷️ Títulos</button>
+      </div>
+      <div id="level-titles-body" class="flex flex-col gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CLIMA DINÁMICO REAL (🌦️) ==================== -->
+  <div id="weather-modal" class="hidden fixed inset-0 z-50 bg-[#0F1B33]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-md rounded-[30px] p-4 sm:p-5 border-2 border-[#60A5FA] bg-gradient-to-b from-[#FFFDF9] via-[#F0F9FF] to-[#DBEAFE] shadow-2xl flex flex-col gap-2.5 max-h-[88vh] overflow-y-auto cozy-scroll">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#BAE6FD] to-[#60A5FA] border-2 border-[#2563EB] flex items-center justify-center text-2xl shadow-sm shrink-0">🌦️</div>
+          <div class="min-w-0">
+            <h3 class="font-display text-lg font-extrabold text-[#1E3A8A] leading-tight truncate">Clima del Mundo Real</h3>
+            <div class="text-[11px] font-bold text-[#2563EB] truncate">Riego con lluvia, pesca y bichos dinámicos</div>
+          </div>
+        </div>
+        <button id="btn-close-weather" type="button" class="w-8 h-8 rounded-full bg-[#DBEAFE] hover:bg-[#BFDBFE] text-[#1E3A8A] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div id="weather-modal-body" class="flex flex-col gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL MINIJUEGO DE BICHOS (🦋 BOSQUE SAKURA) ==================== -->
+  <div id="bug-minigame-modal" class="hidden fixed inset-0 z-50 bg-[#1B1226]/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-md rounded-[28px] p-3.5 sm:p-4 border-2 border-[#F472B6] bg-gradient-to-b from-[#FFF9FB] via-[#FFF1F6] to-[#FCE7F3] shadow-2xl flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#F9A8D4] to-[#DB2777] border-2 border-[#9D174D] flex items-center justify-center text-xl shadow-sm shrink-0">🦋</div>
+          <div class="min-w-0">
+            <h3 id="bug-mg-title" class="font-display text-base font-extrabold text-[#831843] leading-tight truncate">Captura en Bosque Sakura</h3>
+            <div id="bug-mg-hint" class="text-[10px] font-bold text-[#9D174D] truncate">¡Prepárate para atrapar al insecto!</div>
+          </div>
+        </div>
+        <button id="btn-close-bug-mg" type="button" class="w-8 h-8 rounded-full bg-[#FBCFE8] hover:bg-[#F9A8D4] text-[#831843] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden border-[3px] border-[#DB2777] bg-[#14532D] shadow-lg select-none touch-none">
+        <canvas id="bug-mg-canvas" width="360" height="260" class="w-full aspect-[360/260] block cursor-pointer"></canvas>
+      </div>
+      <div id="bug-mg-status" class="text-center text-[11px] font-extrabold text-[#831843] bg-white/85 rounded-xl px-2.5 py-1.5 border border-[#F472B6]/40">
+        Listo para empezar...
+      </div>
+      <button id="btn-bug-mg-action" type="button" class="tama-btn tama-btn-gold w-full py-2 px-4 rounded-2xl font-display font-extrabold text-sm text-[#4A2618] shadow-md active:scale-95 transition">🥅 ¡Capturar!</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL BICHOPEDIA BOSQUE SAKURA (📖) ==================== -->
+  <div id="forest-dex-modal" class="hidden fixed inset-0 z-50 bg-[#1F1228]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel w-full max-w-md rounded-[30px] p-4 sm:p-5 border-2 border-[#F472B6] bg-gradient-to-b from-[#FFFDF9] via-[#FFF1F6] to-[#ECFDF5] shadow-2xl flex flex-col gap-2.5 max-h-[88vh] overflow-y-auto cozy-scroll">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FBCFE8] to-[#BBF7D0] border-2 border-[#DB2777] flex items-center justify-center text-2xl shadow-sm shrink-0">🦋</div>
+          <div class="min-w-0">
+            <h3 class="font-display text-lg font-extrabold text-[#831843] leading-tight truncate">Bichopedia Sakura</h3>
+            <div id="forest-dex-sub" class="text-[11px] font-extrabold text-[#9D174D] truncate">0 / 50 especies</div>
+          </div>
+        </div>
+        <button id="btn-close-forest-dex" type="button" class="w-8 h-8 rounded-full bg-[#FBCFE8] hover:bg-[#F9A8D4] text-[#831843] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div id="forest-dex-body" class="flex flex-col gap-2"></div>
     </div>
   </div>
 
@@ -1733,6 +1822,9 @@
     import { MIDI_TRACKS } from './midi-tracks.js';
     import { createExcavationMinigame } from './excavation-minigame.js';
     import { RECIPES_CATALOG, PHOTO_POSES_CATALOG, PHOTO_BGS_CATALOG, PHOTO_FRAMES_CATALOG, PHOTO_FILTERS_CATALOG, PHOTO_STICKERS_CATALOG, getCookingMinigameConfig, evaluateCookingQuality, createFoodDishMesh, drawPhotoOverlayOnCanvas, MAX_DINING_TABLES, DINING_TABLES_CONFIG, CAFE_CUSTOMERS_CATALOG, VIP_CUSTOMERS_CATALOG, calculateCafeOrderReward, createDiningTableMesh, createCustomerMesh, GARDEN_PLOTS_CONFIG, GARDEN_CROPS_CATALOG, createGardenPlotMesh, VIP_FRIENDSHIP_MILESTONES, getVipFriendshipXpForQuality, createVipPortraitMesh, createVipPlushieMesh, createVipHatMesh } from './kitchen-photo.js';
+    import { BUG_CATEGORIES, BUG_SPECIES_CATALOG, createBugMesh } from './bug-models.js';
+    import { createBugCaptureMinigame } from './bug-minigames.js';
+    import { WEATHER_TYPES, fetchRealWorldWeather, searchCityOpenMeteo, detectApproxLocation, getFallbackDynamicWeather, createWeather3DController } from './weather-system.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -1809,9 +1901,17 @@
             this.sfxBus.gain.value = 0.92 * this.sfxVolume;
             this.sfxBus.connect(comp);
 
+            const musicComp = ctx.createDynamicsCompressor();
+            musicComp.threshold.value = -14;
+            musicComp.knee.value = 18;
+            musicComp.ratio.value = 4;
+            musicComp.attack.value = 0.005;
+            musicComp.release.value = 0.15;
+            musicComp.connect(comp);
+
             this.musicBus = ctx.createGain();
             this.musicBus.gain.value = 0.45 * this.musicVolume;
-            this.musicBus.connect(comp);
+            this.musicBus.connect(musicComp);
 
             // Eco cálido filtrado (simula sala acogedora de madera)
             const delay = ctx.createDelay(0.6);
@@ -1941,15 +2041,15 @@
               const noteDur = Math.max(0.10, Math.min(2.2, ev[2] / 1000));
               const role = ev[3] || 0;
 
-              // Timbre cálido estilo cafetería/acústico acorde al resto de la Gramola
+              // Timbre cálido con ganancia nivelada al resto de la Gramola
               if (role === 2) {
-                this._playMusicVoice(freq, noteDur * 1.05, 0.046 * volScale, delay, 'sine', 520, false);
+                this._playMusicVoice(freq, noteDur * 1.05, 0.115 * volScale, delay, 'sine', 680, false);
               } else if (role === 1) {
-                const highAtten = midiNote > 74 ? 0.78 : 1.0;
-                this._playMusicVoice(freq, noteDur * 1.15, 0.042 * volScale * highAtten, delay, 'triangle', 2100, true);
+                const highAtten = midiNote > 74 ? 0.84 : 1.0;
+                this._playMusicVoice(freq, noteDur * 1.15, 0.112 * volScale * highAtten, delay, 'triangle', 2600, true);
               } else {
-                const highAtten = midiNote > 72 ? 0.80 : 1.0;
-                this._playMusicVoice(freq, noteDur * 1.08, 0.032 * volScale * highAtten, delay, 'triangle', 1350, false);
+                const highAtten = midiNote > 72 ? 0.85 : 1.0;
+                this._playMusicVoice(freq, noteDur * 1.08, 0.078 * volScale * highAtten, delay, 'triangle', 1700, false);
               }
             }
             this.bgmTimer = setTimeout(pumpMidi, 70);
@@ -4670,26 +4770,71 @@
       }
     ];
 
-    // 18 Rangos de Progresión de Cafetería (Títulos súper cute, +5% 🍮/s permanente por rango + cofre de 🍮)
-    const CAFE_RANKS = [
-      { level: 1, icon: '🥄', name: 'Bolita de Flan', scoreReq: 0, puddingReward: 0 },
-      { level: 2, icon: '🍮', name: 'Cucharita Dulce', scoreReq: 800, puddingReward: 150 },
-      { level: 3, icon: '🍓', name: 'Fresita Glaseada', scoreReq: 3800, puddingReward: 600 },
-      { level: 4, icon: '🧁', name: 'Pastelito de Nata', scoreReq: 15000, puddingReward: 2200 },
-      { level: 5, icon: '🍯', name: 'Corazón de Caramelo', scoreReq: 52000, puddingReward: 7500 },
-      { level: 6, icon: '🎀', name: 'Lacito Coquette', scoreReq: 175000, puddingReward: 24000 },
-      { level: 7, icon: '🧋', name: 'Burbujita de Boba', scoreReq: 560000, puddingReward: 72000 },
-      { level: 8, icon: '☁️', name: 'Nubecita de Vainilla', scoreReq: 1700000, puddingReward: 210000 },
-      { level: 9, icon: '🎤', name: 'Estrellita Pop', scoreReq: 5200000, puddingReward: 620000 },
-      { level: 10, icon: '🧸', name: 'Peluchito Dorado', scoreReq: 15500000, puddingReward: 1850000 },
-      { level: 11, icon: '🌙', name: 'Lunaluz de Miel', scoreReq: 46000000, puddingReward: 5400000 },
-      { level: 12, icon: '🍒', name: 'Cerecita Brillante', scoreReq: 135000000, puddingReward: 16000000 },
-      { level: 13, icon: '🌸', name: 'Pétalo de Sakura', scoreReq: 400000000, puddingReward: 46000000 },
-      { level: 14, icon: '🪐', name: 'Astropudin Cósmico', scoreReq: 1200000000, puddingReward: 135000000 },
-      { level: 15, icon: '👑', name: 'Principito del Flan', scoreReq: 3600000000, puddingReward: 400000000 },
-      { level: 16, icon: '💎', name: 'Tesoro de Caramelo', scoreReq: 11000000000, puddingReward: 1200000000 },
-      { level: 17, icon: '☀️', name: 'Solecito de Mantequilla', scoreReq: 34000000000, puddingReward: 3600000000 },
-      { level: 18, icon: '✨', name: 'Hada Suprema SMORS', scoreReq: 110000000000, puddingReward: 12000000000 }
+    // 30 Niveles de Progresión Global de Cafetería (+4% 🍮/s por nivel + recompensas en 🍮, 🌟, 💎 y 🎟️)
+    const CAFE_LEVELS = [
+      { level: 1, icon: '🥄', name: 'Bolita de Flan', xpReq: 0, scoreReq: 0, puddingReward: 0, goldReward: 0, diamondReward: 0, ticketReward: 0 },
+      { level: 2, icon: '🍮', name: 'Cucharita Dulce', xpReq: 180, scoreReq: 180, puddingReward: 120, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 3, icon: '🍓', name: 'Fresita Glaseada', xpReq: 420, scoreReq: 420, puddingReward: 320, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 4, icon: '🧁', name: 'Pastelito de Nata', xpReq: 780, scoreReq: 780, puddingReward: 850, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 5, icon: '🍯', name: 'Corazón de Caramelo', xpReq: 1300, scoreReq: 1300, puddingReward: 2400, goldReward: 2, diamondReward: 0, ticketReward: 1 },
+      { level: 6, icon: '🎀', name: 'Lacito Coquette', xpReq: 2000, scoreReq: 2000, puddingReward: 6500, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 7, icon: '🧋', name: 'Burbujita de Boba', xpReq: 2900, scoreReq: 2900, puddingReward: 16000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 8, icon: '☁️', name: 'Nubecita de Vainilla', xpReq: 4050, scoreReq: 4050, puddingReward: 42000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 9, icon: '🎤', name: 'Estrellita Pop', xpReq: 5500, scoreReq: 5500, puddingReward: 110000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 10, icon: '🧸', name: 'Peluchito Dorado', xpReq: 7300, scoreReq: 7300, puddingReward: 280000, goldReward: 4, diamondReward: 1, ticketReward: 0 },
+      { level: 11, icon: '🌙', name: 'Lunaluz de Miel', xpReq: 9500, scoreReq: 9500, puddingReward: 700000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 12, icon: '🍒', name: 'Cerecita Brillante', xpReq: 12200, scoreReq: 12200, puddingReward: 1800000, goldReward: 4, diamondReward: 0, ticketReward: 1 },
+      { level: 13, icon: '🌸', name: 'Pétalo de Sakura', xpReq: 15500, scoreReq: 15500, puddingReward: 4500000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 14, icon: '🪐', name: 'Astropudin Cósmico', xpReq: 19500, scoreReq: 19500, puddingReward: 11000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 15, icon: '👑', name: 'Principito del Flan', xpReq: 24500, scoreReq: 24500, puddingReward: 28000000, goldReward: 6, diamondReward: 2, ticketReward: 0 },
+      { level: 16, icon: '🍪', name: 'Galletita de Mantequilla', xpReq: 30500, scoreReq: 30500, puddingReward: 65000000, goldReward: 6, diamondReward: 0, ticketReward: 0 },
+      { level: 17, icon: '🦋', name: 'Guardián del Jardín', xpReq: 38000, scoreReq: 38000, puddingReward: 150000000, goldReward: 6, diamondReward: 0, ticketReward: 0 },
+      { level: 18, icon: '🌊', name: 'Marinero Caramelo', xpReq: 47000, scoreReq: 47000, puddingReward: 340000000, goldReward: 7, diamondReward: 0, ticketReward: 0 },
+      { level: 19, icon: '🥐', name: 'Bollito Dorado', xpReq: 58000, scoreReq: 58000, puddingReward: 750000000, goldReward: 7, diamondReward: 0, ticketReward: 0 },
+      { level: 20, icon: '🌠', name: 'Embajador Sanrio', xpReq: 71000, scoreReq: 71000, puddingReward: 1600000000, goldReward: 8, diamondReward: 3, ticketReward: 2 },
+      { level: 21, icon: '🎡', name: 'Anfitrión de la Feria', xpReq: 86000, scoreReq: 86000, puddingReward: 3200000000, goldReward: 8, diamondReward: 0, ticketReward: 0 },
+      { level: 22, icon: '🍵', name: 'Maestro Matcha Flan', xpReq: 104000, scoreReq: 104000, puddingReward: 6400000000, goldReward: 8, diamondReward: 0, ticketReward: 0 },
+      { level: 23, icon: '🌈', name: 'Prisma de Azúcar', xpReq: 125000, scoreReq: 125000, puddingReward: 12000000000, goldReward: 9, diamondReward: 0, ticketReward: 0 },
+      { level: 24, icon: '🐚', name: 'Oráculo de Caramelo', xpReq: 150000, scoreReq: 150000, puddingReward: 22000000000, goldReward: 9, diamondReward: 0, ticketReward: 0 },
+      { level: 25, icon: '💎', name: 'Soberano Caramelo', xpReq: 180000, scoreReq: 180000, puddingReward: 38000000000, goldReward: 10, diamondReward: 4, ticketReward: 0 },
+      { level: 26, icon: '🏛️', name: 'Mecenas del Gran Salón', xpReq: 215000, scoreReq: 215000, puddingReward: 62000000000, goldReward: 10, diamondReward: 0, ticketReward: 0 },
+      { level: 27, icon: '☄️', name: 'Cometa de Canela', xpReq: 255000, scoreReq: 255000, puddingReward: 98000000000, goldReward: 10, diamondReward: 0, ticketReward: 0 },
+      { level: 28, icon: '🦢', name: 'Duque del Suspiro', xpReq: 305000, scoreReq: 305000, puddingReward: 150000000000, goldReward: 11, diamondReward: 0, ticketReward: 0 },
+      { level: 29, icon: '☀️', name: 'Solecito Eterno', xpReq: 365000, scoreReq: 365000, puddingReward: 230000000000, goldReward: 11, diamondReward: 0, ticketReward: 0 },
+      { level: 30, icon: '✨', name: 'Hada Suprema SMORS', xpReq: 440000, scoreReq: 440000, puddingReward: 360000000000, goldReward: 12, diamondReward: 5, ticketReward: 3 }
+    ];
+    const CAFE_RANKS = CAFE_LEVELS;
+
+    // 28 Títulos Equipables Desbloqueables
+    const PLAYER_TITLES_CATALOG = [
+      { id: 'title_flan_novice', icon: '🥄', name: 'Aprendiz del Flan', desc: 'Disponible desde el Nivel 1.', isUnlocked: (s) => getCafeLevelOnly(s) >= 1 },
+      { id: 'title_level_5', icon: '🍯', name: 'Corazón de Caramelo', desc: 'Alcanza el Nivel 5 de Cafetería.', isUnlocked: (s) => getCafeLevelOnly(s) >= 5 },
+      { id: 'title_level_10', icon: '🧸', name: 'Peluchito Dorado', desc: 'Alcanza el Nivel 10 de Cafetería.', isUnlocked: (s) => getCafeLevelOnly(s) >= 10 },
+      { id: 'title_level_15', icon: '👑', name: 'Principito del Flan', desc: 'Alcanza el Nivel 15 de Cafetería.', isUnlocked: (s) => getCafeLevelOnly(s) >= 15 },
+      { id: 'title_level_20', icon: '🌠', name: 'Embajador Sanrio', desc: 'Alcanza el Nivel 20 de Cafetería.', isUnlocked: (s) => getCafeLevelOnly(s) >= 20 },
+      { id: 'title_level_25', icon: '💎', name: 'Soberano Caramelo', desc: 'Alcanza el Nivel 25 de Cafetería.', isUnlocked: (s) => getCafeLevelOnly(s) >= 25 },
+      { id: 'title_level_30', icon: '✨', name: 'Hada Suprema SMORS', desc: 'Alcanza el Nivel máximo (Nv.30).', isUnlocked: (s) => getCafeLevelOnly(s) >= 30 },
+      { id: 'title_fisher_10', icon: '🎣', name: 'Pescador del Muelle', desc: 'Pesca 10 especies distintas de peces.', isUnlocked: (s) => Object.keys(s.beach?.caughtFish || {}).length >= 10 },
+      { id: 'title_fisher_30', icon: '🐬', name: 'Capitán de Caramelo', desc: 'Pesca 30 especies distintas de peces.', isUnlocked: (s) => Object.keys(s.beach?.caughtFish || {}).length >= 30 },
+      { id: 'title_fisher_50', icon: '🐋', name: 'Leyenda de los 7 Mares', desc: 'Completa las 50 especies de peces.', isUnlocked: (s) => Object.keys(s.beach?.caughtFish || {}).length >= 50 },
+      { id: 'title_bug_1', icon: '🦋', name: 'Amigo del Prado', desc: 'Captura tu primer insecto en Bosque Sakura.', isUnlocked: (s) => Object.keys(s.forest?.caughtBugs || {}).length >= 1 },
+      { id: 'title_bug_15', icon: '🌿', name: 'Cazabichos Sakura', desc: 'Captura 15 especies distintas de insectos.', isUnlocked: (s) => Object.keys(s.forest?.caughtBugs || {}).length >= 15 },
+      { id: 'title_bug_35', icon: '🪲', name: 'Guardián del Bosque', desc: 'Captura 35 especies distintas de insectos.', isUnlocked: (s) => Object.keys(s.forest?.caughtBugs || {}).length >= 35 },
+      { id: 'title_bug_50', icon: '🌸', name: 'Emperador Entomólogo', desc: 'Completa las 50 especies de Bosque Sakura.', isUnlocked: (s) => Object.keys(s.forest?.caughtBugs || {}).length >= 50 },
+      { id: 'title_museum_50', icon: '🏛️', name: 'Mecenas del Museo', desc: 'Dona 50 piezas al Museo 3D.', isUnlocked: (s) => countDonatedTotal(s) >= 50 },
+      { id: 'title_museum_120', icon: '🔭', name: 'Conservador Estelar', desc: 'Dona 120 piezas al Museo 3D.', isUnlocked: (s) => countDonatedTotal(s) >= 120 },
+      { id: 'title_museum_200', icon: '🏺', name: 'Leyenda del Museo Total', desc: 'Completa las 200 piezas del Museo 3D.', isUnlocked: (s) => countDonatedTotal(s) >= 200 },
+      { id: 'title_fossils_3', icon: '🦴', name: 'Paleontólogo Curioso', desc: 'Completa 3 esqueletos de fósiles.', isUnlocked: (s) => countCompletedFossilSets(s) >= 3 },
+      { id: 'title_fossils_10', icon: '🦖', name: 'Maestro Jurásico', desc: 'Completa los 10 esqueletos de fósiles.', isUnlocked: (s) => countCompletedFossilSets(s) >= 10 },
+      { id: 'title_treasure_25', icon: '💍', name: 'Buscatesoros', desc: 'Encuentra 25 tesoros distintos.', isUnlocked: (s) => (s.museum?.foundRelics?.length || 0) >= 25 },
+      { id: 'title_treasure_50', icon: '💠', name: 'Cazador de Reliquias', desc: 'Reúne los 50 tesoros únicos.', isUnlocked: (s) => (s.museum?.foundRelics?.length || 0) >= 50 },
+      { id: 'title_chef_20', icon: '🍳', name: 'Chef de Pudines', desc: 'Sirve 20 pedidos en el Comedor.', isUnlocked: (s) => (s.cooking?.ordersServed || 0) >= 20 },
+      { id: 'title_chef_100', icon: '👨‍🍳', name: 'Chef 5 Estrellas', desc: 'Sirve 100 pedidos en el Comedor.', isUnlocked: (s) => (s.cooking?.ordersServed || 0) >= 100 },
+      { id: 'title_garden_6', icon: '🌻', name: 'Alma Botánica', desc: 'Cosecha 6 cultivos distintos en el Huerto.', isUnlocked: (s) => (s.garden?.harvestedCrops?.length || 0) >= 6 },
+      { id: 'title_fashion_25', icon: '👗', name: 'Icono de Moda', desc: 'Colecciona 25 prendas de ropa.', isUnlocked: (s) => (s.ownedClothes?.length || 0) >= 25 },
+      { id: 'title_room_15', icon: '🏰', name: 'Arquitecto Cozy', desc: 'Desbloquea 15 muebles de la sala.', isUnlocked: (s) => (s.ownedRoom?.length || 0) >= 15 },
+      { id: 'title_arcade_10', icon: '🕹️', name: 'As del Arcade', desc: 'Gana 10 partidas en los minijuegos Arcade.', isUnlocked: (s) => Object.values(s.minigameWins || {}).reduce((a, v) => a + (Number(v) || 0), 0) >= 10 },
+      { id: 'title_ach_30', icon: '🏆', name: 'Coleccionista Imparable', desc: 'Desbloquea 30 logros de la Cafetería.', isUnlocked: (s) => (s.unlockedAchievements?.length || 0) >= 30 }
     ];
 
     // Catálogo oficial de 46 Logros Recogibles en Castellano (Al recogerlos otorgan 🍮 y 🌟 Pudines Dorados)
@@ -4803,10 +4948,10 @@
       { id: 'skin_all', icon: '🌈', title: 'Coleccionista de Skins', desc: 'Desbloquea 6 skins distintas.', reward: 850000, goldenReward: 3, target: 6, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
       { id: 'skin_12', icon: '💎', title: 'Camaleón Legendario', desc: 'Desbloquea 12 skins distintas.', reward: 110000000, goldenReward: 5, target: 12, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
 
-      { id: 'rank_5', icon: '🏅', title: 'Cafetería Famosa', desc: 'Alcanza el Rango 5: Corazón de Caramelo.', reward: 9500, goldenReward: 2, target: 5, getProgress: (s) => getCafeRank(s).level },
-      { id: 'rank_10', icon: '🧸', title: 'Rango 10: Peluchito Dorado', desc: 'Alcanza el Rango 10 de Cafetería.', reward: 1800000, goldenReward: 3, target: 10, getProgress: (s) => getCafeRank(s).level },
-      { id: 'rank_15', icon: '👑', title: 'Rango 15: Principito del Flan', desc: 'Alcanza el Rango 15 de Cafetería.', reward: 260000000, goldenReward: 4, target: 15, getProgress: (s) => getCafeRank(s).level },
-      { id: 'rank_18', icon: '✨', title: 'Hada Suprema SMORS', desc: 'Alcanza el Rango máximo (Nv.18) de Cafetería.', reward: 5000000000, goldenReward: 5, target: 18, getProgress: (s) => getCafeRank(s).level },
+      { id: 'rank_5', icon: '🏅', title: 'Cafetería Famosa', desc: 'Alcanza el Nivel 5: Corazón de Caramelo.', reward: 9500, goldenReward: 2, target: 5, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_10', icon: '🧸', title: 'Nivel 10: Peluchito Dorado', desc: 'Alcanza el Nivel 10 de Cafetería.', reward: 1800000, goldenReward: 3, target: 10, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_15', icon: '👑', title: 'Nivel 15: Principito del Flan', desc: 'Alcanza el Nivel 15 de Cafetería.', reward: 260000000, goldenReward: 4, target: 15, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_18', icon: '✨', title: 'Veterano Nivel 18', desc: 'Alcanza el Nivel 18 de Cafetería (rumbo al Nv.30).', reward: 5000000000, goldenReward: 5, target: 18, getProgress: (s) => getCafeLevelOnly(s) },
 
       { id: 'secret_back', icon: '⭐', title: 'El Secreto de Pompompurin', desc: 'Gira la cámara 360° para ver su famoso detalle trasero (*).', reward: 400, goldenReward: 2, target: 1, getProgress: (s) => (s.sawBackSecret ? 1 : 0) },
       { id: 'pudding_10k', icon: '🏆', title: 'Maestro del Pudin', desc: 'Acumula 10k Puntos de Pudin en total.', reward: 3200, goldenReward: 1, target: 10000, getProgress: (s) => Math.floor(s.totalEarned) },
@@ -4967,6 +5112,32 @@
           ownedBgs: ['bg_room'],
           ownedFrames: ['frame_none', 'frame_polaroid']
         },
+        museum: {
+          donatedFish: [],
+          foundRelics: [],
+          donatedRelics: [],
+          foundFossils: [],
+          donatedFossils: [],
+          donatedBugs: [],
+          claimedMilestones: [],
+          digDay: '',
+          digsToday: 0
+        },
+        forest: {
+          caughtBugs: {},
+          bugBag: {},
+          totalCatches: 0
+        },
+        weatherPrefs: {
+          mode: 'real',
+          manualType: 'sunny',
+          city: '',
+          lat: null,
+          lon: null
+        },
+        profile: {
+          equippedTitleId: ''
+        },
         daily: {
           streak: 0,
           lastLoginClaimDate: '',
@@ -5091,31 +5262,99 @@
       ) || null;
     }
 
-    function getCafeScore(s = state) {
+    function ensureProfileDefaults() {
+      if (!state.profile || typeof state.profile !== 'object') {
+        state.profile = { equippedTitleId: '' };
+      }
+      if (typeof state.profile.equippedTitleId !== 'string') state.profile.equippedTitleId = '';
+    }
+
+    function countCompletedFossilSets(s = state) {
+      const don = Array.isArray(s?.museum?.donatedFossils) ? s.museum.donatedFossils : [];
+      if (typeof MUSEUM_FOSSIL_SETS === 'undefined' || typeof MUSEUM_FOSSILS_CATALOG === 'undefined') return 0;
+      let done = 0;
+      for (let i = 0; i < MUSEUM_FOSSIL_SETS.length; i++) {
+        const set = MUSEUM_FOSSIL_SETS[i];
+        const parts = MUSEUM_FOSSILS_CATALOG.filter(f => f.setId === set.id);
+        if (parts.length > 0 && parts.every(p => don.includes(p.id))) done++;
+      }
+      return done;
+    }
+
+    function countDonatedTotal(s = state) {
+      const m = s?.museum;
+      if (!m) return 0;
+      return (m.donatedFish?.length || 0) + (m.donatedRelics?.length || 0) + (m.donatedFossils?.length || 0) + (m.donatedBugs?.length || 0);
+    }
+
+    function getCafeXP(s = state) {
       const upgLevels = Object.values(s.upgrades || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
-      return Math.floor(
-        (Number(s.totalEarned) || 0) +
-        upgLevels * 150 +
-        (s.ownedRoom ? s.ownedRoom.length : 0) * 1000 +
-        (s.ownedClothes ? s.ownedClothes.length : 0) * 800 +
-        Math.max(0, (s.ownedSkins ? s.ownedSkins.length : 1) - 1) * 2500
-      );
+      const unlockedRooms = Array.isArray(s.house?.unlockedRooms) ? Math.max(0, s.house.unlockedRooms.length - 1) : 0;
+      const earnedLog = Math.max(0, Math.log10(Math.max(15, Number(s.totalEarned) || 15)) - 1.18);
+      const cafe = Math.floor(earnedLog * 1800) + upgLevels * 55 + unlockedRooms * 750;
+
+      const donatedTotal = countDonatedTotal(s);
+      const completedSets = countCompletedFossilSets(s);
+      const museum = donatedTotal * 450 + completedSets * 2400;
+
+      const totalMgWins = Object.values(s.minigameWins || {}).reduce((a, v) => a + (Number(v) || 0), 0);
+      const activities =
+        (Number(s.cooking?.ordersServed) || 0) * 90 +
+        (Number(s.beach?.totalCatches) || 0) * 65 +
+        (Number(s.forest?.totalCatches) || 0) * 80 +
+        Object.keys(s.beach?.caughtFish || {}).length * 260 +
+        Object.keys(s.forest?.caughtBugs || {}).length * 280 +
+        (Array.isArray(s.garden?.harvestedCrops) ? s.garden.harvestedCrops.length : 0) * 240 +
+        totalMgWins * 180;
+
+      const achievements = (Array.isArray(s.unlockedAchievements) ? s.unlockedAchievements.length : 0) * 600;
+      const unlockedRec = Array.isArray(s.cooking?.unlockedRecipes) ? Math.max(0, s.cooking.unlockedRecipes.length - 1) : 0;
+      const collection =
+        (Array.isArray(s.ownedRoom) ? s.ownedRoom.length : 0) * 320 +
+        (Array.isArray(s.ownedClothes) ? s.ownedClothes.length : 0) * 240 +
+        Math.max(0, (Array.isArray(s.ownedSkins) ? s.ownedSkins.length : 1) - 1) * 600 +
+        unlockedRec * 240;
+
+      const vipXpSum = Object.values(s.friendship?.xp || {}).reduce((a, v) => a + (Number(v) || 0), 0);
+      const vip = Math.floor(vipXpSum * 2.2) + (Number(s.park?.totalDates) || 0) * 400;
+
+      const total = cafe + museum + activities + achievements + collection + vip;
+      return { total, breakdown: { cafe, museum, activities, achievements, collection, vip } };
+    }
+
+    function getCafeScore(s = state) {
+      return getCafeXP(s).total;
+    }
+
+    function getCafeLevelOnly(s = state) {
+      const xp = getCafeXP(s).total;
+      let lv = CAFE_LEVELS[0].level;
+      for (let i = 0; i < CAFE_LEVELS.length; i++) {
+        if (xp >= CAFE_LEVELS[i].xpReq) lv = CAFE_LEVELS[i].level;
+      }
+      return lv;
     }
 
     function getCafeRank(s = state) {
-      const score = getCafeScore(s);
-      let current = CAFE_RANKS[0];
-      let next = CAFE_RANKS[1] || null;
-      for (let i = 0; i < CAFE_RANKS.length; i++) {
-        if (score >= CAFE_RANKS[i].scoreReq) {
-          current = CAFE_RANKS[i];
-          next = CAFE_RANKS[i + 1] || null;
+      const xpData = getCafeXP(s);
+      const xp = xpData.total;
+      let current = CAFE_LEVELS[0];
+      let next = CAFE_LEVELS[1] || null;
+      for (let i = 0; i < CAFE_LEVELS.length; i++) {
+        if (xp >= CAFE_LEVELS[i].xpReq) {
+          current = CAFE_LEVELS[i];
+          next = CAFE_LEVELS[i + 1] || null;
         }
       }
       const pct = next
-        ? Math.min(100, Math.max(0, Math.round(((score - current.scoreReq) / Math.max(1, next.scoreReq - current.scoreReq)) * 100)))
+        ? Math.min(100, Math.max(0, Math.round(((xp - current.xpReq) / Math.max(1, next.xpReq - current.xpReq)) * 100)))
         : 100;
-      return { ...current, score, next, pct, ppsMult: 1 + (current.level - 1) * 0.05 };
+      const eqId = s?.profile?.equippedTitleId || '';
+      const eqObj = eqId ? PLAYER_TITLES_CATALOG.find(t => t.id === eqId && t.isUnlocked(s)) : null;
+      const activeTitle = eqObj
+        ? { id: eqObj.id, icon: eqObj.icon, name: eqObj.name }
+        : { id: '', icon: current.icon, name: current.name };
+      return { ...current, xp, score: xp, next, pct, ppsMult: 1 + (current.level - 1) * 0.04, breakdown: xpData.breakdown, activeTitle };
     }
 
     function addGoldenCurrency(amount) {
@@ -5137,19 +5376,40 @@
       const prevClaimed = Math.max(1, Math.floor(Number(state.claimedRankLevel) || 1));
       if (rank.level > prevClaimed) {
         let totalPuddingBonus = 0;
+        let totalGoldBonus = 0;
+        let totalDiamondBonus = 0;
+        let totalTicketsBonus = 0;
         for (let lv = prevClaimed + 1; lv <= rank.level; lv++) {
-          const rObj = CAFE_RANKS.find(r => r.level === lv);
-          if (rObj) totalPuddingBonus += (rObj.puddingReward || 0);
+          const rObj = CAFE_LEVELS.find(r => r.level === lv);
+          if (rObj) {
+            totalPuddingBonus += (rObj.puddingReward || 0);
+            totalGoldBonus += (rObj.goldReward || 0);
+            totalDiamondBonus += (rObj.diamondReward || 0);
+            totalTicketsBonus += (rObj.ticketReward || 0);
+          }
         }
         state.claimedRankLevel = rank.level;
         if (totalPuddingBonus > 0) addPuddings(totalPuddingBonus);
+        if (totalGoldBonus > 0) addGoldenCurrency(totalGoldBonus);
+        if (totalDiamondBonus > 0) addDiamondCurrency(totalDiamondBonus);
+        if (totalTicketsBonus > 0) {
+          if (typeof ensureGachaDefaults === 'function') ensureGachaDefaults();
+          if (!state.gacha || typeof state.gacha !== 'object') state.gacha = { totalPulls: 0, goldPity: 0, diamondPity: 0, tickets: 0 };
+          state.gacha.tickets = (state.gacha.tickets || 0) + totalTicketsBonus;
+        }
         if (!silent) {
           audio.playRankUp();
-          triggerPurinJoyHop(1.2);
+          triggerPurinJoyHop(1.25);
+          const extraRewards = [
+            totalPuddingBonus > 0 ? `+${formatNum(totalPuddingBonus)} 🍮` : '',
+            totalGoldBonus > 0 ? `+${totalGoldBonus} 🌟` : '',
+            totalDiamondBonus > 0 ? `+${totalDiamondBonus} 💎` : '',
+            totalTicketsBonus > 0 ? `+${totalTicketsBonus} 🎟️` : ''
+          ].filter(Boolean).join(' • ');
           showToast(
             rank.icon,
-            `¡Subiste a Rango ${rank.level}: ${rank.name}!`,
-            `+${(rank.level - 1) * 5}% 🍮/s permanente${totalPuddingBonus > 0 ? ` y cofre de +${formatNum(totalPuddingBonus)} 🍮` : ''}`,
+            `¡Subiste a Nivel ${rank.level}: ${rank.name}!`,
+            `+${(rank.level - 1) * 4}% 🍮/s permanente${extraRewards ? ` • ${extraRewards}` : ''}`,
             true
           );
         }
@@ -5848,6 +6108,7 @@
     let travelBeachGroup = null;
     let travelParkGroup = null;
     let travelMuseumGroup = null;
+    let travelForestGroup = null;
 
     function isOutdoorLocation() {
       if (activeTravelId) {
@@ -5882,6 +6143,13 @@
           : { id: 'wall_park_day', bg: '#FFF0F6', stripe: '#FFE4F0', accent: '#F59E0B', pattern: 'stripes', curtain: '#F472B6', trim: '#D97706' };
         floorObj = { id: 'floor_park_plaza', c1: '#FFE9C7', c2: '#F6D7AE', line: '#DFB584', pattern: 'checker' };
         winObj = WINDOW_CATALOG.find(w => w.id === (isNight ? 'win_aurora' : 'win_sakura')) || WINDOW_CATALOG[0];
+      } else if (activeTravelId === 'forest') {
+        const isNight = (new Date().getHours() >= 20 || new Date().getHours() < 7);
+        wallObj = isNight
+          ? { id: 'wall_forest_night', bg: '#16283B', stripe: '#1E3A52', accent: '#F9A8D4', pattern: 'stars', curtain: '#F472B6', trim: '#86EFAC' }
+          : { id: 'wall_forest_day', bg: '#FFF0F6', stripe: '#E8FCEE', accent: '#F472B6', pattern: 'clouds', curtain: '#F9A8D4', trim: '#4ADE80' };
+        floorObj = { id: 'floor_forest_meadow', c1: '#7CE39B', c2: '#6AD78B', line: '#4FC676', pattern: 'planks' };
+        winObj = WINDOW_CATALOG.find(w => w.id === (isNight ? 'win_starry' : 'win_sakura')) || WINDOW_CATALOG[0];
       } else {
         const themeIds = getRoomThemeIds();
         wallObj = WALLPAPER_CATALOG.find(w => w.id === themeIds.wall) || WALLPAPER_CATALOG[0];
@@ -10798,6 +11066,7 @@
       if (typeof syncBeachVisual === 'function') syncBeachVisual();
       if (typeof syncParkVisual === 'function') syncParkVisual();
       if (typeof syncMuseumVisual === 'function') syncMuseumVisual();
+      if (typeof syncForestVisual === 'function') syncForestVisual();
       if (typeof syncDiningRoomVisual === 'function') syncDiningRoomVisual();
       if (typeof syncGardenVisual === 'function') syncGardenVisual();
       if (typeof syncVipMiniaturesVisual === 'function') syncVipMiniaturesVisual();
@@ -12431,6 +12700,7 @@
       if (typeof renderBeachStatusBar === 'function') renderBeachStatusBar();
       if (typeof renderParkStatusBar === 'function') renderParkStatusBar();
       if (typeof renderMuseumStatusBar === 'function') renderMuseumStatusBar();
+      if (typeof renderForestStatusBar === 'function') renderForestStatusBar();
       if (typeof renderDiningStatusBar === 'function') renderDiningStatusBar();
       if (typeof renderGardenStatusBar === 'function') renderGardenStatusBar();
       if (typeof renderBathStatusBar === 'function') renderBathStatusBar();
@@ -12919,6 +13189,13 @@
       return renderMeshToThumbDataUrl(`relic:${relicId}`, () => createMuseumRelicMesh(THREE, relicId), { camMode: 'iso', disposeGeo: true });
     }
 
+    function getBugThumb(bugId) {
+      if (!bugId) return null;
+      const bDef = BUG_SPECIES_CATALOG.find(b => b.id === bugId);
+      if (!bDef) return null;
+      return renderMeshToThumbDataUrl(`bug:${bugId}`, () => createBugMesh(THREE, bDef), { camMode: 'iso', disposeGeo: true });
+    }
+
     function setEditorSheetOpen(open) {
       editorSheetOpen = !!open;
       if (open) editorWarehouseCollapsed = false;
@@ -13375,6 +13652,30 @@
                 }
               }
             }
+          } else if (typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom && activeMuseumRoom === 'bugs') {
+            for (const h of mHits) {
+              let cur = h.object;
+              let hitBugId = '';
+              while (cur) {
+                if (cur.userData && cur.userData.museumBugId) {
+                  hitBugId = cur.userData.museumBugId;
+                  break;
+                }
+                cur = cur.parent;
+              }
+              if (hitBugId) {
+                const idx = BUG_SPECIES_CATALOG.findIndex(b => b.id === hitBugId);
+                if (idx >= 0) {
+                  e.preventDefault();
+                  audio.playUiClick();
+                  museumBugInspectIdx = idx;
+                  renderMuseumGalleryPanel();
+                  updateMuseumCloseUpLabel();
+                  focusMuseumCloseUpCamera(true);
+                  return;
+                }
+              }
+            }
           }
           let curObj = mHits[0].object;
           let mAct = '';
@@ -13388,6 +13689,40 @@
           if (mAct && typeof handleMuseum3DAction === 'function') {
             e.preventDefault();
             handleMuseum3DAction(mAct);
+            return;
+          }
+        }
+      }
+
+      if (travelForestGroup && travelForestGroup.visible && !(typeof photoStudio !== 'undefined' && photoStudio.active)) {
+        const fHits = raycaster.intersectObjects(travelForestGroup.children, true);
+        if (fHits.length > 0) {
+          for (const h of fHits) {
+            let cur = h.object;
+            while (cur) {
+              if (cur.userData && cur.userData.wildBugId) {
+                const bObj = BUG_SPECIES_CATALOG.find(b => b.id === cur.userData.wildBugId);
+                if (bObj && typeof openBugMinigame === 'function') {
+                  e.preventDefault();
+                  openBugMinigame(bObj);
+                  return;
+                }
+              }
+              cur = cur.parent;
+            }
+          }
+          let curObj = fHits[0].object;
+          let fAct = '';
+          while (curObj) {
+            if (curObj.userData && curObj.userData.forestAction) {
+              fAct = curObj.userData.forestAction;
+              break;
+            }
+            curObj = curObj.parent;
+          }
+          if (fAct && typeof handleForest3DAction === 'function') {
+            e.preventDefault();
+            handleForest3DAction(fAct);
             return;
           }
         }
@@ -13442,6 +13777,10 @@
       } else if (travelBeachGroup && travelBeachGroup.visible && raycaster.intersectObjects(travelBeachGroup.children, true).length > 0) {
         interactive = true;
       } else if (travelParkGroup && travelParkGroup.visible && raycaster.intersectObjects(travelParkGroup.children, true).length > 0) {
+        interactive = true;
+      } else if (travelMuseumGroup && travelMuseumGroup.visible && raycaster.intersectObjects(travelMuseumGroup.children, true).length > 0) {
+        interactive = true;
+      } else if (travelForestGroup && travelForestGroup.visible && raycaster.intersectObjects(travelForestGroup.children, true).length > 0) {
         interactive = true;
       }
       renderer.domElement.style.cursor = interactive ? 'pointer' : 'grab';
@@ -13819,6 +14158,7 @@
               donatedRelics: Array.isArray(ms.donatedRelics) ? [...new Set(ms.donatedRelics.map(String))] : [],
               foundFossils: Array.isArray(ms.foundFossils) ? [...new Set(ms.foundFossils.map(String))] : [],
               donatedFossils: Array.isArray(ms.donatedFossils) ? [...new Set(ms.donatedFossils.map(String))] : [],
+              donatedBugs: Array.isArray(ms.donatedBugs) ? [...new Set(ms.donatedBugs.map(String))] : [],
               claimedMilestones: Array.isArray(ms.claimedMilestones) ? [...new Set(ms.claimedMilestones.map(String))] : [],
               digDay: typeof ms.digDay === 'string' ? ms.digDay : '',
               digsToday: Math.max(0, Math.floor(Number(ms.digsToday) || 0))
@@ -13834,6 +14174,21 @@
             ownedFrames: Array.isArray(state.photo?.ownedFrames)
               ? [...new Set(['frame_none', 'frame_polaroid', ...state.photo.ownedFrames.map(String)])]
               : ['frame_none', 'frame_polaroid']
+          },
+          forest: {
+            caughtBugs: (state.forest?.caughtBugs && typeof state.forest.caughtBugs === 'object') ? state.forest.caughtBugs : {},
+            bugBag: (state.forest?.bugBag && typeof state.forest.bugBag === 'object') ? state.forest.bugBag : {},
+            totalCatches: Math.max(0, Math.floor(Number(state.forest?.totalCatches) || 0))
+          },
+          weatherPrefs: {
+            mode: state.weatherPrefs?.mode === 'manual' ? 'manual' : 'real',
+            manualType: typeof state.weatherPrefs?.manualType === 'string' ? state.weatherPrefs.manualType : 'sunny',
+            city: typeof state.weatherPrefs?.city === 'string' ? state.weatherPrefs.city : '',
+            lat: (typeof state.weatherPrefs?.lat === 'number' && isFinite(state.weatherPrefs.lat)) ? state.weatherPrefs.lat : null,
+            lon: (typeof state.weatherPrefs?.lon === 'number' && isFinite(state.weatherPrefs.lon)) ? state.weatherPrefs.lon : null
+          },
+          profile: {
+            equippedTitleId: typeof state.profile?.equippedTitleId === 'string' ? state.profile.equippedTitleId : ''
           }
         },
         lastSavedAt: now
@@ -14340,6 +14695,7 @@
             donatedRelics: Array.isArray(rm.donatedRelics) ? [...new Set(rm.donatedRelics.map(String))] : [],
             foundFossils: Array.isArray(rm.foundFossils) ? [...new Set(rm.foundFossils.map(String))] : [],
             donatedFossils: Array.isArray(rm.donatedFossils) ? [...new Set(rm.donatedFossils.map(String))] : [],
+            donatedBugs: Array.isArray(rm.donatedBugs) ? [...new Set(rm.donatedBugs.map(String))] : [],
             claimedMilestones: Array.isArray(rm.claimedMilestones) ? [...new Set(rm.claimedMilestones.map(String))] : [],
             digDay: typeof rm.digDay === 'string' ? rm.digDay : '',
             digsToday: Math.max(0, Math.floor(Number(rm.digsToday) || 0))
@@ -14355,6 +14711,27 @@
           ownedFrames: Array.isArray(rawExtras.photo?.ownedFrames)
             ? [...new Set(['frame_none', 'frame_polaroid', ...rawExtras.photo.ownedFrames.map(String)])]
             : ['frame_none', 'frame_polaroid']
+        },
+        forest: (() => {
+          const rf = (rawExtras.forest && typeof rawExtras.forest === 'object') ? rawExtras.forest : {};
+          return {
+            caughtBugs: (rf.caughtBugs && typeof rf.caughtBugs === 'object') ? { ...rf.caughtBugs } : {},
+            bugBag: (rf.bugBag && typeof rf.bugBag === 'object') ? { ...rf.bugBag } : {},
+            totalCatches: Math.max(0, Math.floor(Number(rf.totalCatches) || 0))
+          };
+        })(),
+        weatherPrefs: (() => {
+          const rw = (rawExtras.weatherPrefs && typeof rawExtras.weatherPrefs === 'object') ? rawExtras.weatherPrefs : {};
+          return {
+            mode: rw.mode === 'manual' ? 'manual' : 'real',
+            manualType: (typeof rw.manualType === 'string' && WEATHER_TYPES[rw.manualType]) ? rw.manualType : 'sunny',
+            city: typeof rw.city === 'string' ? rw.city : '',
+            lat: (typeof rw.lat === 'number' && isFinite(rw.lat)) ? rw.lat : null,
+            lon: (typeof rw.lon === 'number' && isFinite(rw.lon)) ? rw.lon : null
+          };
+        })(),
+        profile: {
+          equippedTitleId: typeof rawExtras.profile?.equippedTitleId === 'string' ? rawExtras.profile.equippedTitleId : ''
         },
         daily: srcDaily ? {
           streak: Math.max(0, Math.floor(Number(srcDaily.streak) || 0)),
@@ -14715,8 +15092,10 @@
       }
 
       const rank = getCafeRank();
-      if (elRankIcon) elRankIcon.textContent = rank.icon;
-      if (elRankBadgeText) elRankBadgeText.textContent = `Nv.${rank.level} ${rank.name}`;
+      const titleIcon = (rank.activeTitle && rank.activeTitle.icon) ? rank.activeTitle.icon : rank.icon;
+      const titleName = (rank.activeTitle && rank.activeTitle.name) ? rank.activeTitle.name : rank.name;
+      if (elRankIcon) elRankIcon.textContent = titleIcon;
+      if (elRankBadgeText) elRankBadgeText.textContent = `Nv.${rank.level} • ${titleName}`;
       if (elRankBar) elRankBar.style.width = `${rank.pct}%`;
 
       const tier = getMoodTier();
@@ -18824,7 +19203,7 @@
         icon: '🏖️',
         tag: '¡Abierto!',
         outdoor: true,
-        desc: 'Pesca en el muelle 🎣 (16 especies día/noche), conchas en la arena 🐚 y personalización exclusiva de tu playa ⛱️.',
+        desc: 'Pesca en el muelle 🎣 (50 especies día/noche y clima real), montículos de excavación ⛏️, filetes de pescado y conchas 🐚.',
         accent: 'from-[#EFFBFF] to-[#FFF6D6] border-[#7DD3FC]'
       },
       {
@@ -18840,10 +19219,19 @@
         id: 'museum',
         name: 'Museo & Acuario 3D',
         icon: '🏛️',
-        tag: '¡Nuevo!',
+        tag: '5 Salas',
         outdoor: false,
-        desc: 'Gran Acuario 3D en vivo con tus peces pescados 🐠, vitrina de reliquias excavadas 🦕 y premios por hitos 🏆.',
+        desc: '5 salas interactivas: Hall, Acuario 🐠, Tesoros 🏺, Fósiles 🦴 e Invernadero 🦋 (200 piezas) con Primer Plano y hitos 🏆.',
         accent: 'from-[#EFF6FF] to-[#FEF3C7] border-[#60A5FA]'
+      },
+      {
+        id: 'forest',
+        name: 'Bosque Sakura',
+        icon: '🌸',
+        tag: '¡Nuevo!',
+        outdoor: true,
+        desc: 'Prado mágico con 50 especies de insectos 🦋 en 4 minijuegos únicos, estanque zen y Bichopedia coleccionable 📖.',
+        accent: 'from-[#FFF1F7] to-[#ECFDF5] border-[#F472B6]'
       }
     ];
 
@@ -19236,6 +19624,17 @@
         audio.playGolden();
         triggerPurinJoyHop(1.2);
         showToast('🏛️', '¡Bienvenido al Museo & Acuario 3D!', 'Dona tus peces para verlos nadar en la pecera 🐠, excava reliquias 🦕 y reclama hitos 🏆.');
+      } else if (destId === 'forest') {
+        activeTravelId = 'forest';
+        selectedFurniture = null;
+        draggingFurniture = null;
+        applyRoomTheme();
+        applyRoomLayout();
+        renderRoomSwitcherBar();
+        if (typeof refreshForestWildBugs === 'function') refreshForestWildBugs();
+        audio.playGolden();
+        triggerPurinJoyHop(1.2);
+        showToast('🌸', '¡Bienvenido al Bosque Sakura!', 'Explora el prado, toca insectos salvajes para jugar sus 4 minijuegos 🦋 y completa la Bichopedia.');
       }
     }
 
@@ -20228,7 +20627,24 @@
       let pool = FISH_SPECIES_CATALOG.filter(f => f.rarity === rarity && timeOk(f) && (f.zone === zone || zone === 'deep'));
       if (!pool.length) pool = FISH_SPECIES_CATALOG.filter(f => f.rarity === rarity && timeOk(f));
       if (!pool.length) pool = FISH_SPECIES_CATALOG.filter(timeOk);
-      return pool[Math.floor(Math.random() * pool.length)];
+      const curW = (typeof getActiveWeatherId === 'function') ? getActiveWeatherId() : 'sunny';
+      const matchRe = (curW === 'rain' || curW === 'storm') ? /lluvia|tormenta|lluvioso/i
+        : curW === 'petals' ? /sakura|pétalo|petalo|viento|brisa|flor/i
+        : curW === 'snow' ? /nieve|frío|frio|hielo|invierno/i
+        : curW === 'starry' ? /noche|estrellada|luna|nocturno/i
+        : /sol|despejado|luminoso|cálido|calido/i;
+      let totalW = 0;
+      const weights = pool.map(f => {
+        const w = (f.weather && matchRe.test(String(f.weather))) ? 2.2 : 1.0;
+        totalW += w;
+        return w;
+      });
+      let rPick = Math.random() * totalW;
+      for (let i = 0; i < pool.length; i++) {
+        rPick -= weights[i];
+        if (rPick <= 0) return pool[i];
+      }
+      return pool[pool.length - 1];
     }
 
     function resetFishingRound() {
@@ -22090,13 +22506,14 @@
 
     function ensureMuseumDefaults() {
       if (!state.museum || typeof state.museum !== 'object') {
-        state.museum = { donatedFish: [], foundRelics: [], donatedRelics: [], foundFossils: [], donatedFossils: [], claimedMilestones: [], digDay: '', digsToday: 0, digSpots: null, lastDigRespawnAt: 0 };
+        state.museum = { donatedFish: [], foundRelics: [], donatedRelics: [], foundFossils: [], donatedFossils: [], donatedBugs: [], claimedMilestones: [], digDay: '', digsToday: 0, digSpots: null, lastDigRespawnAt: 0 };
       }
       if (!Array.isArray(state.museum.donatedFish)) state.museum.donatedFish = [];
       if (!Array.isArray(state.museum.foundRelics)) state.museum.foundRelics = [];
       if (!Array.isArray(state.museum.donatedRelics)) state.museum.donatedRelics = [];
       if (!Array.isArray(state.museum.foundFossils)) state.museum.foundFossils = [];
       if (!Array.isArray(state.museum.donatedFossils)) state.museum.donatedFossils = [];
+      if (!Array.isArray(state.museum.donatedBugs)) state.museum.donatedBugs = [];
       if (!Array.isArray(state.museum.claimedMilestones)) state.museum.claimedMilestones = [];
       if (typeof state.museum.digDay !== 'string') state.museum.digDay = '';
       state.museum.digsToday = Math.max(0, Math.floor(Number(state.museum.digsToday) || 0));
@@ -22382,8 +22799,8 @@
 
     function getMuseumStats() {
       ensureMuseumDefaults();
-      const totalItems = FISH_SPECIES_CATALOG.length + MUSEUM_RELICS_CATALOG.length + MUSEUM_FOSSILS_CATALOG.length;
-      const donatedCount = state.museum.donatedFish.length + state.museum.donatedRelics.length + state.museum.donatedFossils.length;
+      const totalItems = FISH_SPECIES_CATALOG.length + MUSEUM_RELICS_CATALOG.length + MUSEUM_FOSSILS_CATALOG.length + BUG_SPECIES_CATALOG.length;
+      const donatedCount = state.museum.donatedFish.length + state.museum.donatedRelics.length + state.museum.donatedFossils.length + state.museum.donatedBugs.length;
       const pct = Math.min(100, Math.round((donatedCount / Math.max(1, totalItems)) * 100));
       let completedSets = 0;
       MUSEUM_FOSSIL_SETS.forEach(set => {
@@ -22393,16 +22810,20 @@
       return { totalItems, donatedCount, pct, completedSets };
     }
 
-    let activeMuseumRoom = 'lobby'; // 'lobby' | 'aquarium' | 'treasures' | 'fossils'
+    let activeMuseumRoom = 'lobby'; // 'lobby' | 'aquarium' | 'treasures' | 'fossils' | 'bugs'
     let museumLobbyGroup = null;
     let museumAquariumRoomGroup = null;
     let museumTreasuresRoomGroup = null;
     let museumFossilsRoomGroup = null;
+    let museumBugsRoomGroup = null;
+    let museumBugsInner = null;
+    const museumLivingBugs = [];
     let museumTreasureSpotlight = null;
     let museumFossilSkeletonPivot = null;
     let museumFishInspectIdx = 0;
     let museumTreasureInspectIdx = 0;
     let museumFossilSetIdx = 0;
+    let museumBugInspectIdx = 0;
 
     function buildTravelMuseum3D() {
       const grp = new THREE.Group();
@@ -22578,6 +22999,48 @@
       museumFossilsRoomGroup.visible = false;
       grp.add(museumFossilsRoomGroup);
 
+      // === SALA 5: INVERNADERO DE INSECTOS (50 INSECTOS VIVOS) ===
+      museumBugsRoomGroup = new THREE.Group();
+      const consBase = new THREE.Group();
+      consBase.position.set(0, 0, -2.05);
+      consBase.userData.museumAction = 'bugs';
+      const consFloor = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.68, 0.16, 8), new THREE.MeshToonMaterial({ color: 0xbbf7d0 }));
+      consFloor.position.y = 0.08;
+      consFloor.receiveShadow = true;
+      const consRim = new THREE.Mesh(new THREE.CylinderGeometry(2.68, 2.74, 0.10, 8), marbleMat);
+      consRim.position.y = 0.05;
+      // Pilares de cristal del invernadero octagonal
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2 + Math.PI / 8;
+        const px = Math.cos(ang) * 2.45;
+        const pz = Math.sin(ang) * 2.45;
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 2.4, 8), goldMat);
+        post.position.set(px, 1.25, pz);
+        consBase.add(post);
+      }
+      const consGlass = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.42, 2.48, 2.3, 8, 1, true),
+        new THREE.MeshPhysicalMaterial({ color: 0xdcfce7, transparent: true, opacity: 0.12, roughness: 0.08, depthWrite: false })
+      );
+      consGlass.position.y = 1.25;
+      // Cerezo central y tronco musgoso en el invernadero
+      const centerTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 1.45, 10), new THREE.MeshStandardMaterial({ color: 0x6b3e26, roughness: 0.85 }));
+      centerTrunk.position.y = 0.80;
+      const sakuraMat = new THREE.MeshToonMaterial({ color: 0xf9a8d4 });
+      const canopy1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85, 1), sakuraMat);
+      canopy1.position.y = 1.85;
+      const canopy2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.62, 1), new THREE.MeshToonMaterial({ color: 0xf472b6 }));
+      canopy2.position.set(0.45, 1.65, 0.25);
+      const centerLog = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 1.4, 10), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 }));
+      centerLog.rotation.z = Math.PI / 2;
+      centerLog.position.set(0, 0.30, 0.85);
+      museumBugsInner = new THREE.Group();
+      museumBugsInner.position.set(0, 0, 0);
+      consBase.add(consFloor, consRim, consGlass, centerTrunk, canopy1, canopy2, centerLog, museumBugsInner);
+      museumBugsRoomGroup.add(consBase);
+      museumBugsRoomGroup.visible = false;
+      grp.add(museumBugsRoomGroup);
+
       grp.visible = false;
       roomGroup.add(grp);
       return grp;
@@ -22588,9 +23051,11 @@
     let museumAquariumZoom = false;
     let savedMuseumMinDistance = 3.2;
     let museumAquariumDonatedOnly = false;
+    let museumBugsDonatedOnly = false;
     const savedAquariumCamPos = new THREE.Vector3();
     const savedAquariumCamTarget = new THREE.Vector3();
     const _tmpFishWorldPos = new THREE.Vector3();
+    const _tmpBugWorldPos = new THREE.Vector3();
     const _tmpPrevTarget = new THREE.Vector3();
     const _tmpTargetGoal = new THREE.Vector3();
     const _tmpCamGoal = new THREE.Vector3();
@@ -22603,6 +23068,13 @@
       const f = FISH_SPECIES_CATALOG[museumFishInspectIdx];
       if (!f) return null;
       return museumSwimmingFish.find(item => item.fishId === f.id) || null;
+    }
+
+    function getFocusedLivingBugItem() {
+      if (activeMuseumRoom !== 'bugs') return null;
+      const b = BUG_SPECIES_CATALOG[museumBugInspectIdx];
+      if (!b) return null;
+      return museumLivingBugs.find(item => item.bugId === b.id) || null;
     }
 
     function focusMuseumCloseUpCamera(withTransition = true) {
@@ -22634,6 +23106,18 @@
           new THREE.Vector3(0, 1.20, -1.90),
           withTransition ? 0.5 : 0.05
         );
+      } else if (activeMuseumRoom === 'bugs') {
+        if (getFocusedLivingBugItem()) {
+          cameraTransition.active = false;
+          museumFishFocusTimer = withTransition ? 0.65 : 0.01;
+        } else {
+          museumFishFocusTimer = 0;
+          startCameraTransition(
+            new THREE.Vector3(0, 1.85, -2.05 + 2.85 * Math.min(1.55, portraitBoost)),
+            new THREE.Vector3(0, 1.35, -2.05),
+            withTransition ? 0.5 : 0.05
+          );
+        }
       }
     }
 
@@ -22662,6 +23146,22 @@
         const len = MUSEUM_FOSSIL_SETS.length;
         museumFossilSetIdx = (((museumFossilSetIdx + delta) % len) + len) % len;
         rebuildMuseumSpotlight3D();
+      } else if (activeMuseumRoom === 'bugs') {
+        if (museumBugsDonatedOnly && state.museum.donatedBugs.length > 0) {
+          const donatedIndices = BUG_SPECIES_CATALOG
+            .map((b, i) => (state.museum.donatedBugs.includes(b.id) ? i : -1))
+            .filter(i => i >= 0);
+          if (donatedIndices.length > 0) {
+            const curPos = donatedIndices.indexOf(museumBugInspectIdx);
+            const nextPos = curPos >= 0
+              ? (((curPos + delta) % donatedIndices.length) + donatedIndices.length) % donatedIndices.length
+              : 0;
+            museumBugInspectIdx = donatedIndices[nextPos];
+          }
+        } else {
+          const len = BUG_SPECIES_CATALOG.length;
+          museumBugInspectIdx = (((museumBugInspectIdx + delta) % len) + len) % len;
+        }
       }
       renderMuseumGalleryPanel();
       updateMuseumCloseUpLabel();
@@ -22696,6 +23196,19 @@
         const parts = MUSEUM_FOSSILS_CATALOG.filter(f => f.setId === set.id);
         const donN = parts.filter(p => state.museum.donatedFossils.includes(p.id)).length;
         elAquariumViewLabel.textContent = `🦕 ${set.name} (${donN}/${parts.length})`;
+      } else if (activeMuseumRoom === 'bugs') {
+        const len = BUG_SPECIES_CATALOG.length;
+        museumBugInspectIdx = ((museumBugInspectIdx % len) + len) % len;
+        const b = BUG_SPECIES_CATALOG[museumBugInspectIdx];
+        if (b && state.museum.donatedBugs.includes(b.id)) {
+          const donatedIndices = BUG_SPECIES_CATALOG
+            .map((bx, i) => (state.museum.donatedBugs.includes(bx.id) ? i : -1))
+            .filter(i => i >= 0);
+          const donIdx = donatedIndices.indexOf(museumBugInspectIdx);
+          elAquariumViewLabel.textContent = `🦋 ${b.name} (${donIdx + 1}/${donatedIndices.length})`;
+        } else {
+          elAquariumViewLabel.textContent = `🦋 Invernadero (${state.museum.donatedBugs.length}/${len})`;
+        }
       }
     }
 
@@ -22738,6 +23251,13 @@
             if (idx >= 0) museumFishInspectIdx = idx;
           }
         }
+        if (activeMuseumRoom === 'bugs' && state.museum.donatedBugs.length > 0) {
+          museumBugsDonatedOnly = true;
+          if (!state.museum.donatedBugs.includes(BUG_SPECIES_CATALOG[museumBugInspectIdx]?.id)) {
+            const idx = BUG_SPECIES_CATALOG.findIndex(b => state.museum.donatedBugs.includes(b.id));
+            if (idx >= 0) museumBugInspectIdx = idx;
+          }
+        }
 
         if (elAquariumViewOverlay) elAquariumViewOverlay.classList.remove('hidden');
         closeMuseumModal();
@@ -22747,6 +23267,7 @@
       } else {
         museumFishFocusTimer = 0;
         museumAquariumDonatedOnly = false;
+        museumBugsDonatedOnly = false;
         controls.minDistance = savedMuseumMinDistance;
         if (purinRoot.parent !== scene) scene.add(purinRoot);
         purinRoot.visible = true;
@@ -22773,6 +23294,7 @@
       if (museumAquariumRoomGroup) museumAquariumRoomGroup.visible = (activeMuseumRoom === 'aquarium');
       if (museumTreasuresRoomGroup) museumTreasuresRoomGroup.visible = (activeMuseumRoom === 'treasures');
       if (museumFossilsRoomGroup) museumFossilsRoomGroup.visible = (activeMuseumRoom === 'fossils');
+      if (museumBugsRoomGroup) museumBugsRoomGroup.visible = (activeMuseumRoom === 'bugs');
     }
 
     function rebuildMuseumSpotlight3D() {
@@ -22841,11 +23363,30 @@
           museumRelicsGroup.add(rm);
         });
       }
+      if (museumBugsInner) {
+        while (museumBugsInner.children.length) museumBugsInner.remove(museumBugsInner.children[0]);
+        museumLivingBugs.length = 0;
+        state.museum.donatedBugs.forEach((bid, idx) => {
+          const bDef = BUG_SPECIES_CATALOG.find(b => b.id === bid);
+          if (!bDef) return;
+          const m = createBugMesh(THREE, bDef);
+          const baseScale = bDef.rarity === 'legendary' ? 0.86 : 0.72;
+          m.scale.setScalar(baseScale);
+          m.userData.museumBugId = bid;
+          const ang = idx * 1.18;
+          const isFlier = bDef.category === 'flyer' || bDef.category === 'glow';
+          const radius = isFlier ? (0.85 + (idx % 4) * 0.34) : (0.55 + (idx % 5) * 0.32);
+          const baseY = isFlier ? (1.35 + (idx % 4) * 0.24) : (0.28 + (idx % 2) * 0.14);
+          m.position.set(Math.cos(ang) * radius, baseY, Math.sin(ang) * radius);
+          museumBugsInner.add(m);
+          museumLivingBugs.push({ bugId: bid, mesh: m, cat: bDef.category, baseScale, baseY, radius, speed: 0.45 + (idx % 5) * 0.12, phase: ang });
+        });
+      }
       rebuildMuseumSpotlight3D();
     }
 
     function switchMuseumRoom(room) {
-      if (!['lobby', 'aquarium', 'treasures', 'fossils'].includes(room)) room = 'lobby';
+      if (!['lobby', 'aquarium', 'treasures', 'fossils', 'bugs'].includes(room)) room = 'lobby';
       activeMuseumRoom = room;
       if (museumAquariumZoom && room === 'lobby') setMuseumAquariumView(false);
       // Al entrar a una sala, posicionar el inspector en el primer elemento donado si existe
@@ -22855,6 +23396,9 @@
       } else if (room === 'treasures' && state.museum.donatedRelics.length > 0 && !state.museum.donatedRelics.includes(MUSEUM_RELICS_CATALOG[museumTreasureInspectIdx]?.id)) {
         const idx = MUSEUM_RELICS_CATALOG.findIndex(r => state.museum.donatedRelics.includes(r.id));
         if (idx >= 0) museumTreasureInspectIdx = idx;
+      } else if (room === 'bugs' && state.museum.donatedBugs.length > 0 && !state.museum.donatedBugs.includes(BUG_SPECIES_CATALOG[museumBugInspectIdx]?.id)) {
+        const idx = BUG_SPECIES_CATALOG.findIndex(b => state.museum.donatedBugs.includes(b.id));
+        if (idx >= 0) museumBugInspectIdx = idx;
       }
       updateMuseumRoomVisibility();
       rebuildMuseumSpotlight3D();
@@ -22929,6 +23473,47 @@
       if (museumFossilsRoomGroup && museumFossilsRoomGroup.visible && museumFossilSkeletonPivot) {
         museumFossilSkeletonPivot.rotation.y = Math.sin(t * 0.45) * 0.45;
       }
+      if (museumBugsRoomGroup && museumBugsRoomGroup.visible) {
+        const focusedBug = museumAquariumZoom ? getFocusedLivingBugItem() : null;
+        const scaleLerp = Math.min(1, dt * 8);
+        museumLivingBugs.forEach(item => {
+          if (item.cat === 'flyer' || item.cat === 'glow') {
+            const ang = t * item.speed + item.phase;
+            item.mesh.position.x = Math.cos(ang) * item.radius;
+            item.mesh.position.z = Math.sin(ang) * item.radius * 0.85;
+            item.mesh.position.y = item.baseY + Math.sin(t * 2.4 + item.phase) * 0.14;
+            item.mesh.rotation.y = Math.atan2(-Math.sin(ang), Math.cos(ang));
+            if (item.mesh.userData.leftWingPivot) {
+              const fl = Math.sin(t * 20 + item.phase) * 0.62;
+              item.mesh.userData.leftWingPivot.rotation.z = fl;
+              item.mesh.userData.rightWingPivot.rotation.z = -fl;
+            }
+          } else {
+            item.mesh.rotation.y = Math.sin(t * 0.8 + item.phase) * 0.35;
+          }
+          const targetS = (focusedBug && item === focusedBug) ? item.baseScale * 1.35 : item.baseScale;
+          const curS = item.mesh.scale.x + (targetS - item.mesh.scale.x) * scaleLerp;
+          item.mesh.scale.setScalar(curS);
+        });
+        if (focusedBug) {
+          focusedBug.mesh.updateMatrixWorld();
+          focusedBug.mesh.getWorldPosition(_tmpBugWorldPos);
+          _tmpTargetGoal.set(_tmpBugWorldPos.x, _tmpBugWorldPos.y - 0.08, _tmpBugWorldPos.z);
+          if (museumFishFocusTimer > 0) {
+            museumFishFocusTimer = Math.max(0, museumFishFocusTimer - dt);
+            const focusAlpha = 1 - Math.exp(-dt * 8.5);
+            const camDist = 1.48 * Math.min(1.22, Math.max(1, 0.72 / Math.max(0.42, camera.aspect)));
+            _tmpCamGoal.set(_tmpBugWorldPos.x, _tmpBugWorldPos.y + 0.16, _tmpBugWorldPos.z + camDist);
+            controls.target.lerp(_tmpTargetGoal, focusAlpha);
+            camera.position.lerp(_tmpCamGoal, focusAlpha);
+          } else {
+            const trackAlpha = 1 - Math.exp(-dt * 7.5);
+            _tmpPrevTarget.copy(controls.target);
+            controls.target.lerp(_tmpTargetGoal, trackAlpha);
+            camera.position.add(controls.target).sub(_tmpPrevTarget);
+          }
+        }
+      }
     }
 
     function syncMuseumVisual() {
@@ -22949,6 +23534,7 @@
       if (museumAquariumZoom) return;
       if (act === 'relics') openMuseumModal('relics');
       else if (act === 'fossils') openMuseumModal('fossils');
+      else if (act === 'bugs') openMuseumModal('bugs');
       else if (act === 'aquarium') openMuseumModal('aquarium');
       else openMuseumModal('milestones');
     }
@@ -23159,6 +23745,86 @@
             showToast(nowDone ? '🦕🏆' : '🦕✨', nowDone ? `¡Esqueleto ${set.name} COMPLETADO!` : '¡Pieza fósil ensamblada!', nowDone ? '¡Has completado las 5 piezas del esqueleto! +2 🌟' : '+2 🌟 Estrellas Doradas.');
           });
         });
+      } else if (activeMuseumRoom === 'bugs') {
+        ensureForestDefaults();
+        const len = BUG_SPECIES_CATALOG.length;
+        museumBugInspectIdx = ((museumBugInspectIdx % len) + len) % len;
+        const b = BUG_SPECIES_CATALOG[museumBugInspectIdx];
+        const caughtRec = state.forest.caughtBugs[b.id];
+        const donated = state.museum.donatedBugs.includes(b.id);
+        const known = Boolean(caughtRec || donated);
+        const catMeta = BUG_CATEGORIES[b.category] || BUG_CATEGORIES.flyer;
+        const bThumb = getBugThumb(b.id);
+        const imgHtml = bThumb
+          ? `<img src="${bThumb}" alt="" class="w-11 h-11 object-contain pointer-events-none select-none ${known ? '' : 'brightness-0 opacity-25'}" />`
+          : `<span class="text-2xl">${known ? b.icon : '❓'}</span>`;
+        const donatedCount = state.museum.donatedBugs.length;
+        const filterBtnHtml = donatedCount > 0
+          ? `<button type="button" id="btn-gal-bug-filter" class="px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold border shrink-0 transition active:scale-95 ${museumBugsDonatedOnly ? 'bg-[#DB2777] border-[#DB2777] text-white' : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'}">${museumBugsDonatedOnly ? `🦋 En sala (${donatedCount})` : `📋 Todos (${len})`}</button>`
+          : '';
+        panel.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="btn-gal-prev" class="w-7 h-7 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#831843] font-extrabold text-xs flex items-center justify-center shrink-0">◀</button>
+            <div class="flex items-center gap-2 flex-1 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-[#FFF5F9] border border-[#FBCFE8] flex items-center justify-center shrink-0 overflow-hidden">${imgHtml}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display font-extrabold text-xs text-[#831843] truncate">${known ? b.name : 'Insecto desconocido ???'}</span>
+                  <span class="text-[10px] font-bold text-[#64748B] shrink-0">#${museumBugInspectIdx + 1}/${len}</span>
+                  ${filterBtnHtml}
+                </div>
+                <div class="flex flex-wrap items-center gap-1 mt-0.5 text-[10px] font-bold">
+                  <span class="px-1.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#9D174D]">${catMeta.icon} ${b.habitat}</span>
+                  <span class="px-1.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">🌤️ ${b.weather}</span>
+                  ${caughtRec && caughtRec.maxMm ? `<span class="px-1.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534]">📏 ${caughtRec.maxMm} mm</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <button type="button" id="btn-gal-next" class="w-7 h-7 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#831843] font-extrabold text-xs flex items-center justify-center shrink-0">▶</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5 border-t border-[#FCE7F3]">
+            <p class="text-[10px] font-bold text-[#475569] leading-snug flex-1">${known ? b.desc : 'Atrápalo en 🌸 Bosque Sakura para descubrir su ficha completa.'}</p>
+            ${donated
+              ? '<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">En sala ✓</span>'
+              : (caughtRec
+                  ? `<button type="button" id="btn-gal-donate-bug" class="tama-btn tama-btn-gold px-2 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +1 🌟</button>`
+                  : '<span class="text-[10px] font-bold text-[#94A3B8] shrink-0">🔒 Falta</span>')}
+          </div>
+        `;
+        document.getElementById('btn-gal-prev').addEventListener('click', () => { audio.playUiClick(); stepMuseumInspector(-1); });
+        document.getElementById('btn-gal-next').addEventListener('click', () => { audio.playUiClick(); stepMuseumInspector(1); });
+        const bBugFilter = document.getElementById('btn-gal-bug-filter');
+        if (bBugFilter) {
+          bBugFilter.addEventListener('click', () => {
+            audio.playUiClick();
+            museumBugsDonatedOnly = !museumBugsDonatedOnly;
+            if (museumBugsDonatedOnly && state.museum.donatedBugs.length > 0 && !state.museum.donatedBugs.includes(BUG_SPECIES_CATALOG[museumBugInspectIdx]?.id)) {
+              const idx = BUG_SPECIES_CATALOG.findIndex(bx => state.museum.donatedBugs.includes(bx.id));
+              if (idx >= 0) museumBugInspectIdx = idx;
+            }
+            renderMuseumGalleryPanel();
+            updateMuseumCloseUpLabel();
+            if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
+          });
+        }
+        const bDB = document.getElementById('btn-gal-donate-bug');
+        if (bDB) {
+          bDB.addEventListener('click', () => {
+            if (state.museum.donatedBugs.includes(b.id)) return;
+            state.museum.donatedBugs.push(b.id);
+            addGoldenCurrency(1);
+            audio.playGolden();
+            rebuildMuseumExhibits3D();
+            renderMuseumGalleryPanel();
+            renderMuseumStatusBar();
+            updateMuseumCloseUpLabel();
+            if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
+            checkRankUp();
+            updateHUD();
+            saveGame();
+            showToast('🦋✨', `¡${b.name} donado al Invernadero!`, '+1 🌟 Estrella Dorada.');
+          });
+        }
       }
     }
 
@@ -23167,6 +23833,7 @@
       if (!barEl) return;
       ensureMuseumDefaults();
       ensureBeachDefaults();
+      ensureForestDefaults();
       const inMuseum = activeTravelId === 'museum' && !arrangeMode && !museumAquariumZoom && !(typeof photoStudio !== 'undefined' && photoStudio.active);
       barEl.classList.toggle('hidden', !inMuseum);
       if (!inMuseum) return;
@@ -23174,19 +23841,21 @@
       const readyFish = FISH_SPECIES_CATALOG.filter(f => state.beach.caughtFish[f.id] && !state.museum.donatedFish.includes(f.id)).length;
       const readyRelics = state.museum.foundRelics.filter(id => !state.museum.donatedRelics.includes(id)).length;
       const readyFossils = state.museum.foundFossils.filter(id => !state.museum.donatedFossils.includes(id)).length;
-      const readyTotal = readyFish + readyRelics + readyFossils;
+      const readyBugs = BUG_SPECIES_CATALOG.filter(b => state.forest.caughtBugs[b.id] && !state.museum.donatedBugs.includes(b.id)).length;
+      const readyTotal = readyFish + readyRelics + readyFossils + readyBugs;
       const key = `${activeMuseumRoom}_${st.donatedCount}_${readyTotal}_${state.museum.claimedMilestones.length}`;
       if (barEl.dataset.lastKey === key) return;
       barEl.dataset.lastKey = key;
       const roomBtn = (id, label) => {
         const on = activeMuseumRoom === id;
-        return `<button type="button" data-museum-room="${id}" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] transition active:scale-95 ${on ? 'bg-gradient-to-b from-[#2563EB] to-[#1D4ED8] text-white shadow-sm' : 'bg-white hover:bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A8A]'}">${label}</button>`;
+        return `<button type="button" data-museum-room="${id}" class="px-2 py-1 rounded-full font-display font-bold text-[11px] transition active:scale-95 ${on ? 'bg-gradient-to-b from-[#2563EB] to-[#1D4ED8] text-white shadow-sm' : 'bg-white hover:bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A8A]'}">${label}</button>`;
       };
       barEl.innerHTML = `
         ${roomBtn('lobby', '🏛️ Hall')}
-        ${roomBtn('aquarium', `🐠 Acuario`)}
-        ${roomBtn('treasures', `👑 Tesoros`)}
-        ${roomBtn('fossils', `🦕 Fósiles`)}
+        ${roomBtn('aquarium', '🐠 Acuario')}
+        ${roomBtn('treasures', '👑 Tesoros')}
+        ${roomBtn('fossils', '🦕 Fósiles')}
+        ${roomBtn('bugs', '🦋 Bichos')}
         ${activeMuseumRoom !== 'lobby' ? `<button type="button" id="btn-bar-museum-watch" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#E0F2FE] hover:bg-[#BAE6FD] border border-[#38BDF8] text-[#0C4A6E] active:scale-95">👁️ Primer Plano</button>` : ''}
         <button type="button" id="btn-bar-museum-donate" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#FDE68A] to-[#F59E0B] text-[#4A2618] shadow-sm active:scale-95">📦 Donar ${st.pct}%${readyTotal > 0 ? ` • ✨${readyTotal}` : ''}</button>
       `;
@@ -23202,7 +23871,7 @@
       const bDon = document.getElementById('btn-bar-museum-donate');
       if (bDon) {
         bDon.addEventListener('click', () => {
-          const defaultTab = activeMuseumRoom === 'aquarium' ? 'aquarium' : (activeMuseumRoom === 'treasures' ? 'relics' : (activeMuseumRoom === 'fossils' ? 'fossils' : (readyFossils > 0 ? 'fossils' : (readyRelics > 0 ? 'relics' : 'aquarium'))));
+          const defaultTab = activeMuseumRoom === 'aquarium' ? 'aquarium' : (activeMuseumRoom === 'treasures' ? 'relics' : (activeMuseumRoom === 'fossils' ? 'fossils' : (activeMuseumRoom === 'bugs' ? 'bugs' : (readyBugs > 0 ? 'bugs' : (readyFossils > 0 ? 'fossils' : (readyRelics > 0 ? 'relics' : 'aquarium'))))));
           openMuseumModal(defaultTab);
         });
       }
@@ -23468,11 +24137,76 @@
             showToast(setDone ? '🦕🏆' : '🦕✨', setDone && setObj ? `¡Esqueleto ${setObj.name} COMPLETADO!` : '¡Fósil ensamblado en el Museo!', '+2 🌟 Estrellas Doradas.');
           });
         });
+      } else if (activeMuseumTab === 'bugs') {
+        ensureForestDefaults();
+        const donatableBugs = BUG_SPECIES_CATALOG.filter(b => state.forest.caughtBugs[b.id] && !state.museum.donatedBugs.includes(b.id));
+        elMuseumBody.innerHTML = `
+          <div class="rounded-2xl p-2.5 bg-[#FFF1F6] border border-[#F9A8D4] text-[11px] font-bold text-[#831843] flex items-center justify-between gap-2">
+            <span>🦋 Insectos del Invernadero (${state.museum.donatedBugs.length}/${BUG_SPECIES_CATALOG.length}). Dona especies cazadas en Bosque Sakura.</span>
+            ${donatableBugs.length ? `<button type="button" id="btn-museum-donate-all-bugs" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar todos (${donatableBugs.length})</button>` : ''}
+          </div>
+          ${BUG_SPECIES_CATALOG.map(b => {
+            const caught = Boolean(state.forest.caughtBugs[b.id]);
+            const donated = state.museum.donatedBugs.includes(b.id);
+            const catMeta = BUG_CATEGORIES[b.category] || BUG_CATEGORIES.flyer;
+            const bThumb = getBugThumb(b.id);
+            const imgHtml = bThumb
+              ? `<img src="${bThumb}" alt="" class="w-10 h-10 object-contain pointer-events-none select-none ${caught || donated ? 'drop-shadow-sm' : 'brightness-0 opacity-25'}" />`
+              : (caught ? b.icon : '❓');
+            return `
+              <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${donated ? 'bg-[#F0FDF4] border-[#86EFAC]' : 'bg-white border-[#FBCFE8]'}">
+                <div class="w-11 h-11 rounded-xl bg-[#FFF5F9] flex items-center justify-center shrink-0 overflow-hidden">${imgHtml}</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-display font-bold text-xs text-[#831843] truncate">${caught || donated ? b.name : 'Insecto sin capturar'}</div>
+                  <div class="text-[10px] font-bold text-[#64748B] truncate">${caught || donated ? `${catMeta.icon} ${b.habitat} • ${b.weather}` : `Atrápalo en Bosque Sakura 🌸 (${catMeta.minigameName})`}</div>
+                </div>
+                ${donated
+                  ? '<span class="px-2 py-1 rounded-xl bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">En sala ✓</span>'
+                  : (caught
+                      ? `<button type="button" data-donate-bug="${b.id}" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +1 🌟</button>`
+                      : '<span class="text-xs text-[#94A3B8] shrink-0">🔒</span>')}
+              </div>`;
+          }).join('')}
+        `;
+        document.getElementById('btn-museum-donate-all-bugs')?.addEventListener('click', () => {
+          let n = 0;
+          donatableBugs.forEach(b => {
+            if (!state.museum.donatedBugs.includes(b.id)) { state.museum.donatedBugs.push(b.id); n++; }
+          });
+          if (n > 0) {
+            addGoldenCurrency(n);
+            audio.playRankUp();
+            rebuildMuseumExhibits3D();
+            renderMuseumModal();
+            renderMuseumGalleryPanel();
+            renderMuseumStatusBar();
+            checkRankUp();
+            updateHUD();
+            saveGame();
+            showToast('🦋✨', `¡${n} insectos donados al Invernadero!`, `+${n} 🌟 Estrellas Doradas.`);
+          }
+        });
+        elMuseumBody.querySelectorAll('button[data-donate-bug]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const bid = btn.dataset.donateBug;
+            if (state.museum.donatedBugs.includes(bid)) return;
+            state.museum.donatedBugs.push(bid);
+            addGoldenCurrency(1);
+            audio.playGolden();
+            rebuildMuseumExhibits3D();
+            renderMuseumModal();
+            renderMuseumGalleryPanel();
+            renderMuseumStatusBar();
+            checkRankUp();
+            updateHUD();
+            saveGame();
+          });
+        });
       } else {
         elMuseumBody.innerHTML = `
           <div class="rounded-2xl p-2.5 bg-[#EFF6FF] border border-[#BFDBFE] text-[11px] font-bold text-[#1E3A8A]">
             Progreso global del Museo: <b>${st.donatedCount}/${st.totalItems} (${st.pct}%)</b>
-            <div class="text-[10px] text-[#475569] mt-0.5">🐠 ${state.museum.donatedFish.length}/50 Peces • 👑 ${state.museum.donatedRelics.length}/50 Tesoros • 🦕 ${state.museum.donatedFossils.length}/50 Fósiles (${st.completedSets}/10 esqueletos)</div>
+            <div class="text-[10px] text-[#475569] mt-0.5">🐠 ${state.museum.donatedFish.length}/50 Peces • 👑 ${state.museum.donatedRelics.length}/50 Tesoros • 🦕 ${state.museum.donatedFossils.length}/50 Fósiles (${st.completedSets}/10) • 🦋 ${state.museum.donatedBugs.length}/50 Bichos</div>
             <div class="w-full h-2.5 rounded-full bg-white mt-1.5 overflow-hidden border border-[#BFDBFE]">
               <div class="h-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB]" style="width:${st.pct}%"></div>
             </div>
@@ -23527,6 +24261,831 @@
           renderMuseumModal();
         });
       });
+    }
+
+    // =========================================================================
+    // 🌦️ CLIMA DINÁMICO EN TIEMPO REAL (OPEN-METEO) + 🏷️ NIVELES/TÍTULOS + 🌸 BOSQUE SAKURA
+    // =========================================================================
+    const elWeatherHudPill = document.getElementById('weather-hud-pill');
+    const elWeatherHudIcon = document.getElementById('weather-hud-icon');
+    const elWeatherHudText = document.getElementById('weather-hud-text');
+    const elWeatherModal = document.getElementById('weather-modal');
+    const elWeatherBody = document.getElementById('weather-modal-body');
+
+    let liveWeather = {
+      id: getFallbackDynamicWeather(isRealTimeNight()),
+      tempC: null,
+      windKmh: 0,
+      city: '',
+      source: 'fallback',
+      updatedAt: 0
+    };
+
+    function ensureWeatherDefaults() {
+      if (!state.weatherPrefs || typeof state.weatherPrefs !== 'object') {
+        state.weatherPrefs = { mode: 'real', manualType: 'sunny', city: '', lat: null, lon: null };
+      }
+      if (state.weatherPrefs.mode !== 'real' && state.weatherPrefs.mode !== 'manual') state.weatherPrefs.mode = 'real';
+      if (!WEATHER_TYPES[state.weatherPrefs.manualType]) state.weatherPrefs.manualType = 'sunny';
+      if (typeof state.weatherPrefs.city !== 'string') state.weatherPrefs.city = '';
+    }
+
+    function getActiveWeatherId() {
+      ensureWeatherDefaults();
+      if (state.weatherPrefs.mode === 'manual' && WEATHER_TYPES[state.weatherPrefs.manualType]) {
+        return state.weatherPrefs.manualType;
+      }
+      return WEATHER_TYPES[liveWeather.id] ? liveWeather.id : getFallbackDynamicWeather(isRealTimeNight());
+    }
+
+    function updateWeatherHUD() {
+      const wId = getActiveWeatherId();
+      const meta = WEATHER_TYPES[wId] || WEATHER_TYPES.sunny;
+      if (elWeatherHudIcon) elWeatherHudIcon.textContent = meta.icon;
+      if (elWeatherHudText) {
+        const tempTxt = (state.weatherPrefs?.mode === 'real' && typeof liveWeather.tempC === 'number') ? ` ${liveWeather.tempC}°C` : '';
+        elWeatherHudText.textContent = `${meta.name}${tempTxt}`;
+      }
+    }
+
+    function maybeRainWaterGarden() {
+      const wId = getActiveWeatherId();
+      if (wId !== 'rain' && wId !== 'storm') return;
+      ensureGardenDefaults();
+      let wateredAny = 0;
+      const now = Date.now();
+      state.garden.plots.forEach((pl) => {
+        if (!pl) return;
+        const { ready } = getGardenPlotProgress(pl);
+        if (ready) return;
+        if (getGardenWaterCooldownSec(pl) === 0) {
+          pl.lastWateredAt = now;
+          pl.plantedAt -= Math.round((pl.durationMs || 300000) * 0.10);
+          wateredAny++;
+        }
+      });
+      if (wateredAny > 0) {
+        syncGardenVisual();
+        renderRoomSwitcherBar();
+        showToast('🌧️🌱', '¡Lluvia refrescante!', `La lluvia real ha regado gratis ${wateredAny} maceta(s) del Huerto.`);
+        saveGame();
+      }
+    }
+
+    async function refreshRealWeather(forceGeo = false) {
+      ensureWeatherDefaults();
+      if (state.weatherPrefs.mode === 'manual') {
+        updateWeatherHUD();
+        return;
+      }
+      try {
+        let lat = state.weatherPrefs.lat;
+        let lon = state.weatherPrefs.lon;
+        let city = state.weatherPrefs.city;
+
+        if (forceGeo || lat == null || lon == null) {
+          const approx = await detectApproxLocation();
+          if (approx) {
+            lat = approx.lat;
+            lon = approx.lon;
+            city = approx.city || city;
+            state.weatherPrefs.lat = lat;
+            state.weatherPrefs.lon = lon;
+            state.weatherPrefs.city = city;
+          }
+        }
+        if (lat != null && lon != null && isFinite(lat) && isFinite(lon)) {
+          const res = await fetchRealWorldWeather(lat, lon);
+          liveWeather = {
+            id: res.weatherId,
+            tempC: res.tempC,
+            windKmh: res.windKmh,
+            city: city || 'Tu ubicación',
+            source: 'open-meteo',
+            updatedAt: Date.now()
+          };
+          checkAchievements();
+        } else {
+          liveWeather = {
+            id: getFallbackDynamicWeather(isRealTimeNight()),
+            tempC: null,
+            windKmh: 0,
+            city: city || 'Ciclo local',
+            source: 'fallback',
+            updatedAt: Date.now()
+          };
+        }
+      } catch (err) {
+        liveWeather = {
+          id: getFallbackDynamicWeather(isRealTimeNight()),
+          tempC: null,
+          windKmh: 0,
+          city: state.weatherPrefs?.city || 'Ciclo local',
+          source: 'fallback',
+          updatedAt: Date.now()
+        };
+      }
+      updateWeatherHUD();
+      maybeRainWaterGarden();
+      if (typeof refreshForestWildBugs === 'function' && activeTravelId === 'forest') refreshForestWildBugs();
+      if (elWeatherModal && !elWeatherModal.classList.contains('hidden')) renderWeatherModal();
+    }
+
+    function closeWeatherModal() {
+      if (elWeatherModal) elWeatherModal.classList.add('hidden');
+    }
+
+    function openWeatherModal() {
+      ensureWeatherDefaults();
+      audio.init();
+      audio.playUiClick();
+      renderWeatherModal();
+      if (elWeatherModal) elWeatherModal.classList.remove('hidden');
+    }
+
+    function renderWeatherModal() {
+      if (!elWeatherBody) return;
+      ensureWeatherDefaults();
+      const wId = getActiveWeatherId();
+      const meta = WEATHER_TYPES[wId] || WEATHER_TYPES.sunny;
+      const isReal = state.weatherPrefs.mode === 'real';
+      const cityLabel = state.weatherPrefs.city || liveWeather.city || 'Detección automática';
+      const srcBadge = isReal
+        ? (liveWeather.source === 'open-meteo' ? `🌍 Open-Meteo • ${cityLabel}` : `🕒 Ciclo automático (${cityLabel})`)
+        : '🎛️ Clima Simulado Manual';
+
+      elWeatherBody.innerHTML = `
+        <div class="rounded-2xl p-3 bg-gradient-to-r from-[#EFF6FF] to-[#DBEAFE] border-2 border-[#93C5FD] flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-3xl shadow-sm shrink-0">${meta.icon}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-display font-extrabold text-sm text-[#1E3A8A]">${meta.name}${isReal && typeof liveWeather.tempC === 'number' ? ` • ${liveWeather.tempC}°C` : ''}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white text-[10px] font-extrabold text-[#2563EB]">${srcBadge}</span>
+            </div>
+            <div class="text-[11px] font-bold text-[#334155] mt-0.5">${meta.desc}</div>
+            <div class="text-[10px] font-extrabold text-[#0369A1] mt-1">${meta.bonusHint}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" id="btn-w-mode-real" class="py-2 px-3 rounded-2xl font-display font-extrabold text-xs border-2 transition ${isReal ? 'bg-[#0284C7] border-[#0284C7] text-white shadow-sm' : 'bg-white border-[#BFDBFE] text-[#1E3A8A]'}">🌍 Clima Real</button>
+          <button type="button" id="btn-w-mode-manual" class="py-2 px-3 rounded-2xl font-display font-extrabold text-xs border-2 transition ${!isReal ? 'bg-[#7C3AED] border-[#7C3AED] text-white shadow-sm' : 'bg-white border-[#DDD6FE] text-[#5B21B6]'}">🎛️ Simular Clima</button>
+        </div>
+
+        ${isReal ? `
+          <div class="rounded-2xl p-3 bg-white border-2 border-[#BFDBFE] flex flex-col gap-2">
+            <div class="text-[11px] font-extrabold text-[#1E3A8A]">📍 Elige tu ciudad o usa ubicación real</div>
+            <div class="flex gap-1.5">
+              <input id="weather-city-input" type="text" placeholder="Ej: Madrid, Tokio, México..." value="${cityLabel === 'Detección automática' ? '' : cityLabel}" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border-2 border-[#BFDBFE] text-xs font-bold text-[#1E293B] focus:outline-none focus:border-[#3B82F6]" />
+              <button type="button" id="btn-w-city-search" class="px-3 py-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-display font-bold text-xs shrink-0">Buscar</button>
+            </div>
+            <div id="weather-city-results" class="flex flex-col gap-1"></div>
+            <div class="flex gap-1.5">
+              <button type="button" id="btn-w-use-gps" class="flex-1 py-1.5 px-2.5 rounded-xl bg-[#F0F9FF] hover:bg-[#E0F2FE] border border-[#7DD3FC] text-[#0369A1] font-display font-bold text-[11px]">📍 Usar mi GPS</button>
+              <button type="button" id="btn-w-refresh-now" class="flex-1 py-1.5 px-2.5 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#78350F] font-display font-bold text-[11px]">🔄 Actualizar ahora</button>
+            </div>
+          </div>
+        ` : `
+          <div class="rounded-2xl p-3 bg-white border-2 border-[#DDD6FE] flex flex-col gap-2">
+            <div class="text-[11px] font-extrabold text-[#5B21B6]">🎛️ Elige un clima de prueba para exteriores</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${Object.values(WEATHER_TYPES).map(wt => {
+                const on = state.weatherPrefs.manualType === wt.id;
+                return `<button type="button" data-pick-manual-weather="${wt.id}" class="p-2 rounded-xl border-2 text-left flex items-center gap-2 transition ${on ? 'bg-[#F5F3FF] border-[#7C3AED] shadow-sm' : 'bg-[#FAFAFA] border-[#E2E8F0] hover:bg-[#F8FAFC]'}">
+                  <span class="text-lg shrink-0">${wt.icon}</span>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-[11px] text-[#1E293B] truncate">${wt.name}</div>
+                  </div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+        `}
+      `;
+
+      document.getElementById('btn-w-mode-real')?.addEventListener('click', () => {
+        audio.playUiClick();
+        state.weatherPrefs.mode = 'real';
+        saveGame();
+        updateWeatherHUD();
+        renderWeatherModal();
+        refreshRealWeather(false);
+      });
+      document.getElementById('btn-w-mode-manual')?.addEventListener('click', () => {
+        audio.playUiClick();
+        state.weatherPrefs.mode = 'manual';
+        saveGame();
+        updateWeatherHUD();
+        renderWeatherModal();
+        maybeRainWaterGarden();
+        if (typeof refreshForestWildBugs === 'function' && activeTravelId === 'forest') refreshForestWildBugs();
+      });
+
+      const inp = document.getElementById('weather-city-input');
+      const bSearch = document.getElementById('btn-w-city-search');
+      const resBox = document.getElementById('weather-city-results');
+      if (bSearch && inp && resBox) {
+        bSearch.addEventListener('click', async () => {
+          const q = inp.value.trim();
+          if (!q) return;
+          resBox.innerHTML = '<div class="text-[10px] font-bold text-[#64748B]">Buscando ciudad...</div>';
+          const list = await searchCityOpenMeteo(q);
+          if (!list.length) {
+            resBox.innerHTML = '<div class="text-[10px] font-bold text-[#DC2626]">No se encontraron ciudades con ese nombre.</div>';
+            return;
+          }
+          resBox.innerHTML = list.map((c, idx) => `
+            <button type="button" data-pick-city="${idx}" class="w-full text-left px-2.5 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[11px] font-bold text-[#1E3A8A]">
+              📍 ${c.name}${c.admin1 ? `, ${c.admin1}` : ''} (${c.country})
+            </button>
+          `).join('');
+          resBox.querySelectorAll('button[data-pick-city]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const c = list[Number(btn.dataset.pickCity)];
+              if (!c) return;
+              state.weatherPrefs.lat = c.lat;
+              state.weatherPrefs.lon = c.lon;
+              state.weatherPrefs.city = c.name;
+              saveGame();
+              await refreshRealWeather(false);
+              showToast('🌍', `Ciudad fijada: ${c.name}`, 'Clima sincronizado con Open-Meteo.');
+            });
+          });
+        });
+      }
+
+      document.getElementById('btn-w-use-gps')?.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          refreshRealWeather(true);
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            state.weatherPrefs.lat = pos.coords.latitude;
+            state.weatherPrefs.lon = pos.coords.longitude;
+            state.weatherPrefs.city = 'Tu GPS';
+            saveGame();
+            await refreshRealWeather(false);
+            showToast('📍', '¡Ubicación GPS actualizada!', 'El clima real ya coincide con tu zona.');
+          },
+          () => {
+            refreshRealWeather(true);
+          },
+          { timeout: 6000 }
+        );
+      });
+
+      document.getElementById('btn-w-refresh-now')?.addEventListener('click', () => {
+        audio.playUiClick();
+        refreshRealWeather(false);
+      });
+
+      elWeatherBody.querySelectorAll('button[data-pick-manual-weather]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wIdPick = btn.dataset.pickManualWeather;
+          state.weatherPrefs.manualType = wIdPick;
+          audio.playUiClick();
+          saveGame();
+          updateWeatherHUD();
+          renderWeatherModal();
+          maybeRainWaterGarden();
+          if (typeof refreshForestWildBugs === 'function' && activeTravelId === 'forest') refreshForestWildBugs();
+        });
+      });
+    }
+
+    if (elWeatherHudPill) elWeatherHudPill.addEventListener('click', openWeatherModal);
+    document.getElementById('btn-close-weather')?.addEventListener('click', closeWeatherModal);
+    elWeatherModal?.addEventListener('click', (e) => { if (e.target === elWeatherModal) closeWeatherModal(); });
+
+    // =========================================================================
+    // 🏆 REWORK DE NIVELES (1-30) Y TÍTULOS EQUIPABLES
+    // =========================================================================
+    const elLevelTitlesModal = document.getElementById('level-titles-modal');
+    const elLevelTitlesSub = document.getElementById('level-titles-sub');
+    const elLevelTitlesBody = document.getElementById('level-titles-body');
+    let activeLevelTitlesTab = 'level';
+
+    function closeLevelTitlesModal() {
+      if (elLevelTitlesModal) elLevelTitlesModal.classList.add('hidden');
+    }
+
+    function openLevelTitlesModal(tab = 'level') {
+      ensureProfileDefaults();
+      activeLevelTitlesTab = tab;
+      audio.init();
+      audio.playUiClick();
+      renderLevelTitlesModal();
+      if (elLevelTitlesModal) elLevelTitlesModal.classList.remove('hidden');
+    }
+
+    function renderLevelTitlesModal() {
+      if (!elLevelTitlesBody) return;
+      ensureProfileDefaults();
+      const rank = getCafeRank(state);
+      if (elLevelTitlesSub) {
+        elLevelTitlesSub.textContent = `Nivel ${rank.level}/30 • ${rank.activeTitle.icon} ${rank.activeTitle.name}`;
+      }
+      if (elLevelTitlesModal) {
+        elLevelTitlesModal.querySelectorAll('.lt-tab-btn').forEach(btn => {
+          const active = btn.dataset.ltTab === activeLevelTitlesTab;
+          btn.className = 'lt-tab-btn px-3 py-1.5 rounded-2xl font-display font-bold text-xs border-2 transition ' + (
+            active ? 'bg-[#D97706] border-[#D97706] text-white shadow-sm' : 'bg-white border-[#FDE68A] text-[#78350F]'
+          );
+        });
+      }
+
+      if (activeLevelTitlesTab === 'level') {
+        const bd = rank.breakdown || {};
+        elLevelTitlesBody.innerHTML = `
+          <div class="rounded-2xl p-3 bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] border-2 border-[#F59E0B] flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-white border border-[#F59E0B] flex items-center justify-center text-2xl shrink-0">${rank.icon}</div>
+                <div class="min-w-0">
+                  <div class="font-display font-extrabold text-sm text-[#78350F] truncate">Nv.${rank.level} — ${rank.name}</div>
+                  <div class="text-[11px] font-bold text-[#92400E]">Bonus pasivo actual: <b>+${Math.round((rank.ppsMult - 1) * 100)}% 🍮/s</b></div>
+                </div>
+              </div>
+              <span class="px-2 py-1 rounded-full bg-white text-[#78350F] font-display font-extrabold text-[10px] shrink-0">${rank.xp.toLocaleString('es-ES')} XP</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white overflow-hidden border border-[#F59E0B]/40">
+              <div class="h-full bg-gradient-to-r from-[#FBBF24] to-[#D97706]" style="width:${rank.pct}%"></div>
+            </div>
+            <div class="text-[10px] font-bold text-[#78350F]">
+              ${rank.next ? `Siguiente nivel (Nv.${rank.next.level} ${rank.next.name}): ${rank.next.xpReq.toLocaleString('es-ES')} XP (${rank.pct}%)` : '¡Has alcanzado el Nivel Máximo 30! 🏆'}
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-3 bg-white border-2 border-[#FDE68A] flex flex-col gap-1.5">
+            <div class="font-display font-extrabold text-xs text-[#78350F]">📊 Desglose de Experiencia Global</div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px] font-bold text-[#57534E]">
+              <div class="px-2 py-1 rounded-xl bg-[#FFFDF7] border border-[#FDE68A]">🍮 Cafetería y Mejoras: <b>${(bd.cafe || 0).toLocaleString('es-ES')}</b></div>
+              <div class="px-2 py-1 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD]">🏛️ Museo (200p): <b>${(bd.museum || 0).toLocaleString('es-ES')}</b></div>
+              <div class="px-2 py-1 rounded-xl bg-[#FFF1F6] border border-[#FBCFE8]">🍳 Cocina, Pesca y Bichos: <b>${(bd.activities || 0).toLocaleString('es-ES')}</b></div>
+              <div class="px-2 py-1 rounded-xl bg-[#FAF5FF] border border-[#DDD6FE]">🏆 Logros, Colección y VIP: <b>${((bd.achievements || 0) + (bd.collection || 0) + (bd.vip || 0)).toLocaleString('es-ES')}</b></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            ${CAFE_LEVELS.map(lv => {
+              const reached = rank.level >= lv.level;
+              const isCur = rank.level === lv.level;
+              return `
+                <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${isCur ? 'bg-[#FEF3C7] border-[#D97706]' : (reached ? 'bg-[#F0FDF4] border-[#86EFAC]' : 'bg-white border-[#E2E8F0]')}">
+                  <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-xl shrink-0">${lv.icon}</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-display font-bold text-xs text-[#4A2618] truncate">Nv.${lv.level} • ${lv.name}</div>
+                    <div class="text-[10px] font-bold text-[#64748B]">${lv.xpReq.toLocaleString('es-ES')} XP • +${(lv.level - 1) * 4}% 🍮/s${lv.goldReward ? ` • +${lv.goldReward} 🌟` : ''}${lv.diamondReward ? ` • +${lv.diamondReward} 💎` : ''}</div>
+                  </div>
+                  <span class="text-xs font-extrabold shrink-0 ${reached ? 'text-[#166534]' : 'text-[#94A3B8]'}">${reached ? '✓' : '🔒'}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const curEquipped = state.profile.equippedTitleId || '';
+        const unlockedCount = PLAYER_TITLES_CATALOG.filter(t => t.isUnlocked(state)).length;
+        elLevelTitlesBody.innerHTML = `
+          <div class="rounded-2xl p-2.5 bg-[#FFFBEB] border border-[#FDE68A] text-[11px] font-bold text-[#78350F] flex items-center justify-between gap-2">
+            <span>🏷️ Títulos desbloqueados: <b>${unlockedCount}/${PLAYER_TITLES_CATALOG.length}</b></span>
+            ${curEquipped ? `<button type="button" id="btn-lt-clear-title" class="px-2 py-1 rounded-xl bg-white border border-[#F59E0B] text-[10px] font-extrabold text-[#78350F]">Usar título del nivel</button>` : ''}
+          </div>
+          ${PLAYER_TITLES_CATALOG.map(t => {
+            const unlocked = Boolean(t.isUnlocked(state));
+            const equipped = curEquipped === t.id && unlocked;
+            return `
+              <div class="rounded-2xl p-2.5 border-2 flex items-center gap-2.5 ${equipped ? 'bg-[#FEF3C7] border-[#D97706]' : (unlocked ? 'bg-white border-[#86EFAC]' : 'bg-[#F8FAFC] border-[#E2E8F0] opacity-75')}">
+                <div class="w-10 h-10 rounded-xl bg-[#FFFDF7] border border-[#FDE68A] flex items-center justify-center text-xl shrink-0">${t.icon}</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-display font-bold text-xs text-[#4A2618] truncate">${t.name}</div>
+                  <div class="text-[10px] font-bold text-[#64748B] leading-snug">${t.desc}</div>
+                </div>
+                ${equipped
+                  ? '<span class="px-2 py-1 rounded-xl bg-[#D97706] text-white font-display font-bold text-[10px] shrink-0">Equipado ✓</span>'
+                  : (unlocked
+                      ? `<button type="button" data-equip-title="${t.id}" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Equipar</button>`
+                      : '<span class="text-xs text-[#94A3B8] shrink-0">🔒</span>')}
+              </div>
+            `;
+          }).join('')}
+        `;
+        document.getElementById('btn-lt-clear-title')?.addEventListener('click', () => {
+          state.profile.equippedTitleId = '';
+          audio.playUiClick();
+          renderLevelTitlesModal();
+          updateHUD();
+          saveGame();
+        });
+        elLevelTitlesBody.querySelectorAll('button[data-equip-title]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tid = btn.dataset.equipTitle;
+            const tObj = PLAYER_TITLES_CATALOG.find(x => x.id === tid);
+            if (!tObj || !tObj.isUnlocked(state)) return;
+            state.profile.equippedTitleId = tid;
+            audio.playGolden();
+            renderLevelTitlesModal();
+            updateHUD();
+            saveGame();
+            showToast(tObj.icon, `¡Título equipado: ${tObj.name}!`, 'Ya luce en tu barra superior.');
+          });
+        });
+      }
+    }
+
+    document.getElementById('rank-pill')?.addEventListener('click', () => openLevelTitlesModal('level'));
+    document.getElementById('btn-close-level-titles')?.addEventListener('click', closeLevelTitlesModal);
+    elLevelTitlesModal?.addEventListener('click', (e) => { if (e.target === elLevelTitlesModal) closeLevelTitlesModal(); });
+    elLevelTitlesModal?.querySelectorAll('.lt-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeLevelTitlesTab = btn.dataset.ltTab;
+        audio.playUiClick();
+        renderLevelTitlesModal();
+      });
+    });
+
+    // =========================================================================
+    // 🌸 BOSQUE SAKURA (50 INSECTOS + 4 MINIJUEGOS DE CAPTURA)
+    // =========================================================================
+    const elBugMgModal = document.getElementById('bug-minigame-modal');
+    const elBugMgTitle = document.getElementById('bug-mg-title');
+    const elBugMgHint = document.getElementById('bug-mg-hint');
+    const elBugMgStatus = document.getElementById('bug-mg-status');
+    const elBugMgCanvas = document.getElementById('bug-mg-canvas');
+    const elBtnBugMgAction = document.getElementById('btn-bug-mg-action');
+    const elBtnCloseBugMg = document.getElementById('btn-close-bug-mg');
+    const elForestDexModal = document.getElementById('forest-dex-modal');
+    const elForestDexSub = document.getElementById('forest-dex-sub');
+    const elForestDexBody = document.getElementById('forest-dex-body');
+
+    let forestWildBugsGroup = null;
+    const forestAnimatedBugs = [];
+
+    function ensureForestDefaults() {
+      if (!state.forest || typeof state.forest !== 'object') {
+        state.forest = { caughtBugs: {}, bugBag: {}, totalCatches: 0 };
+      }
+      if (!state.forest.caughtBugs || typeof state.forest.caughtBugs !== 'object') state.forest.caughtBugs = {};
+      if (!state.forest.bugBag || typeof state.forest.bugBag !== 'object') state.forest.bugBag = {};
+      state.forest.totalCatches = Math.max(0, Math.floor(Number(state.forest.totalCatches) || 0));
+    }
+
+    function pickWildBugForCategory(catId = null) {
+      const wId = getActiveWeatherId();
+      const night = isRealTimeNight();
+      const timeTag = night ? 'night' : 'day';
+      const candidates = BUG_SPECIES_CATALOG.filter(b => (!catId || b.category === catId));
+      const pool = candidates.length ? candidates : BUG_SPECIES_CATALOG;
+
+      const weights = pool.map(b => {
+        let w = b.rarity === 'legendary' ? 2 : (b.rarity === 'epic' ? 5 : (b.rarity === 'rare' ? 12 : 28));
+        if (b.timeOfDay === 'any' || b.timeOfDay === timeTag) w *= 1.8;
+        else w *= 0.25;
+        if (Array.isArray(b.weatherTags) && (b.weatherTags.includes(wId) || b.weatherTags.includes('any'))) {
+          w *= 2.5;
+        }
+        return w;
+      });
+      const total = weights.reduce((a, b) => a + b, 0);
+      let r = Math.random() * total;
+      for (let i = 0; i < pool.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return pool[i];
+      }
+      return pool[0];
+    }
+
+    function refreshForestWildBugs() {
+      if (!forestWildBugsGroup) return;
+      while (forestWildBugsGroup.children.length) forestWildBugsGroup.remove(forestWildBugsGroup.children[0]);
+      forestAnimatedBugs.length = 0;
+
+      const spots = [
+        { cat: 'flyer', x: -1.85, y: 1.35, z: -1.45 },
+        { cat: 'flyer', x: 1.75, y: 1.45, z: -1.65 },
+        { cat: 'beetle', x: -0.05, y: 0.72, z: -2.25 },
+        { cat: 'hopper', x: 2.35, y: 0.28, z: 0.65 },
+        { cat: 'glow', x: -2.35, y: 0.55, z: 0.85 }
+      ];
+      spots.forEach((sp, idx) => {
+        const bDef = pickWildBugForCategory(sp.cat);
+        const mesh = createBugMesh(THREE, bDef);
+        mesh.scale.setScalar(0.95);
+        mesh.position.set(sp.x, sp.y, sp.z);
+        mesh.userData.wildBugId = bDef.id;
+        forestWildBugsGroup.add(mesh);
+        forestAnimatedBugs.push({ mesh, bugDef: bDef, cat: sp.cat, baseX: sp.x, baseY: sp.y, baseZ: sp.z, phase: idx * 1.4 });
+      });
+    }
+
+    function buildTravelForest3D() {
+      const grp = new THREE.Group();
+      const grassMat = new THREE.MeshToonMaterial({ color: 0x4ade80 });
+      const darkGrassMat = new THREE.MeshToonMaterial({ color: 0x22c55e });
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b3e26, roughness: 0.85 });
+      const sakuraMat1 = new THREE.MeshToonMaterial({ color: 0xf9a8d4 });
+      const sakuraMat2 = new THREE.MeshToonMaterial({ color: 0xf472b6 });
+      const pondMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.12 });
+
+      // Prado circular verde
+      const meadow = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.8, 0.14, 36), grassMat);
+      meadow.position.y = -0.06;
+      meadow.receiveShadow = true;
+      grp.add(meadow);
+
+      // Sendero de madera hacia el claro
+      for (let i = 0; i < 6; i++) {
+        const plank = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.04, 0.42), trunkMat);
+        plank.position.set(0, 0.025, 2.35 - i * 0.56);
+        grp.add(plank);
+      }
+
+      // 4 Cerezos en flor alrededor del claro
+      [[-3.6, -2.6, 1.15], [3.6, -2.5, 1.1], [-3.9, 1.3, 0.92], [3.85, 1.4, 0.96]].forEach(([tx, tz, sc]) => {
+        const tree = new THREE.Group();
+        tree.position.set(tx, 0, tz);
+        tree.scale.setScalar(sc);
+        tree.userData.forestAction = 'flyer';
+        const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 1.9, 10), trunkMat);
+        tr.position.y = 0.95;
+        tr.castShadow = true;
+        const c1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 1), sakuraMat1);
+        c1.position.set(0, 2.25, 0);
+        const c2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.72, 1), sakuraMat2);
+        c2.position.set(0.55, 2.0, 0.25);
+        const c3 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.68, 1), sakuraMat1);
+        c3.position.set(-0.52, 2.05, -0.2);
+        tree.add(tr, c1, c2, c3);
+        grp.add(tree);
+      });
+
+      // Tronco musgoso central para Escarabajos
+      const logGroup = new THREE.Group();
+      logGroup.position.set(0, 0, -2.25);
+      logGroup.userData.forestAction = 'beetle';
+      const log = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.40, 2.25, 14), trunkMat);
+      log.rotation.z = Math.PI / 2;
+      log.position.y = 0.36;
+      log.castShadow = true;
+      const moss = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.14, 0.44), darkGrassMat);
+      moss.position.set(0, 0.68, 0);
+      logGroup.add(log, moss);
+      grp.add(logGroup);
+
+      // Macizos de flores para Voladores
+      [[-1.85, -1.45], [1.75, -1.65]].forEach(([fx, fz]) => {
+        const fl = new THREE.Group();
+        fl.position.set(fx, 0, fz);
+        fl.userData.forestAction = 'flyer';
+        const patch = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.68, 0.08, 14), darkGrassMat);
+        patch.position.y = 0.04;
+        fl.add(patch);
+        [[-0.25, 0.12], [0.22, -0.15], [0, 0.25], [-0.18, -0.22]].forEach(([dx, dz], bi) => {
+          const bud = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), bi % 2 === 0 ? sakuraMat2 : new THREE.MeshToonMaterial({ color: 0xfde047 }));
+          bud.position.set(dx, 0.16, dz);
+          fl.add(bud);
+        });
+        grp.add(fl);
+      });
+
+      // Arbustos para Hierba y Salto
+      const grassPatch = new THREE.Group();
+      grassPatch.position.set(2.35, 0, 0.65);
+      grassPatch.userData.forestAction = 'hopper';
+      for (let i = 0; i < 4; i++) {
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.56, 7), darkGrassMat);
+        tuft.position.set((i - 1.5) * 0.22, 0.28, (i % 2) * 0.2);
+        grassPatch.add(tuft);
+      }
+      grp.add(grassPatch);
+
+      // Estanque luminoso con nenúfar y farolillo para Luz y Lluvia
+      const pond = new THREE.Group();
+      pond.position.set(-2.35, 0, 0.85);
+      pond.userData.forestAction = 'glow';
+      const water = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.06, 20), pondMat);
+      water.position.y = 0.03;
+      const lily = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.04, 12), darkGrassMat);
+      lily.position.set(0.18, 0.07, -0.1);
+      const lanternStand = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.14, 0.52, 8), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
+      lanternStand.position.set(-0.78, 0.26, -0.45);
+      const lanternOrb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.7 }));
+      lanternOrb.position.set(-0.78, 0.58, -0.45);
+      pond.add(water, lily, lanternStand, lanternOrb);
+      grp.add(pond);
+
+      forestWildBugsGroup = new THREE.Group();
+      grp.add(forestWildBugsGroup);
+
+      grp.visible = false;
+      scene.add(grp);
+      return grp;
+    }
+
+    travelForestGroup = buildTravelForest3D();
+    refreshForestWildBugs();
+
+    function syncForestVisual() {
+      if (!travelForestGroup) return;
+      ensureForestDefaults();
+      const inForest = activeTravelId === 'forest';
+      travelForestGroup.visible = inForest;
+      if (inForest) {
+        if (forestAnimatedBugs.length === 0) refreshForestWildBugs();
+        travelForestGroup.updateMatrixWorld(true);
+      }
+    }
+
+    function animateForest3D(t, dt = 0.016) {
+      if (!travelForestGroup || !travelForestGroup.visible) return;
+      forestAnimatedBugs.forEach(item => {
+        const ang = t * 1.4 + item.phase;
+        if (item.cat === 'flyer' || item.cat === 'glow') {
+          item.mesh.position.x = item.baseX + Math.sin(ang) * 0.35;
+          item.mesh.position.y = item.baseY + Math.sin(ang * 2.2) * 0.16;
+          item.mesh.position.z = item.baseZ + Math.cos(ang * 0.8) * 0.25;
+          item.mesh.rotation.y = Math.atan2(Math.cos(ang), -Math.sin(ang));
+          if (item.mesh.userData.leftWingPivot) {
+            const fl = Math.sin(t * 22 + item.phase) * 0.65;
+            item.mesh.userData.leftWingPivot.rotation.z = fl;
+            item.mesh.userData.rightWingPivot.rotation.z = -fl;
+          }
+        } else if (item.cat === 'hopper') {
+          item.mesh.position.y = item.baseY + Math.abs(Math.sin(t * 2.5 + item.phase)) * 0.22;
+          item.mesh.rotation.y = Math.sin(t * 0.9 + item.phase) * 0.6;
+        } else {
+          item.mesh.rotation.y = Math.sin(t * 0.8 + item.phase) * 0.28;
+        }
+      });
+    }
+
+    const bugMg = createBugCaptureMinigame({
+      canvas: elBugMgCanvas,
+      titleEl: elBugMgTitle,
+      hintEl: elBugMgHint,
+      statusEl: elBugMgStatus,
+      actionBtn: elBtnBugMgAction,
+      audio,
+      onComplete: ({ won, bug, mm }) => {
+        if (elBugMgModal) elBugMgModal.classList.add('hidden');
+        if (!won || !bug) {
+          showToast('💨', `${bug ? bug.name : 'El insecto'} escapó`, 'Prueba otro minijuego en el Bosque Sakura.');
+          return;
+        }
+        ensureForestDefaults();
+        const prev = state.forest.caughtBugs[bug.id];
+        const isFirst = !prev;
+        const isNewRec = prev && mm > (prev.maxMm || 0);
+        state.forest.caughtBugs[bug.id] = {
+          count: (prev?.count || 0) + 1,
+          maxMm: Math.max(mm, prev?.maxMm || 0)
+        };
+        state.forest.bugBag[bug.id] = (state.forest.bugBag[bug.id] || 0) + 1;
+        state.forest.totalCatches += 1;
+
+        if (isFirst) {
+          addGoldenCurrency(2);
+          showToast(bug.icon, `¡Nuevo insecto: ${bug.name}!`, `${mm} mm • +2 🌟 • Llévalo a la 🦋 Sala de Bichos del Museo.`);
+        } else if (isNewRec) {
+          addGoldenCurrency(1);
+          showToast('🏆', `¡Nuevo récord: ${bug.name}!`, `${mm} mm • +1 🌟 Estrella Dorada.`);
+        } else {
+          showToast(bug.icon, `¡${bug.name} atrapado!`, `${mm} mm • Guardado en tu bolsa.`);
+        }
+        audio.playRankUp();
+        triggerPurinJoyHop(1.25);
+        refreshForestWildBugs();
+        renderForestStatusBar();
+        checkRankUp();
+        updateHUD();
+        saveGame();
+      }
+    });
+
+    function closeBugMinigame() {
+      bugMg.stop();
+      if (elBugMgModal) elBugMgModal.classList.add('hidden');
+    }
+
+    function openBugMinigame(bugDef) {
+      ensureForestDefaults();
+      const target = bugDef || pickWildBugForCategory('flyer');
+      audio.init();
+      audio.playUiClick();
+      if (elBugMgModal) elBugMgModal.classList.remove('hidden');
+      bugMg.start(target, getActiveWeatherId());
+    }
+
+    if (elBtnCloseBugMg) elBtnCloseBugMg.addEventListener('click', closeBugMinigame);
+
+    function handleForest3DAction(act) {
+      if (act && BUG_CATEGORIES[act]) {
+        openBugMinigame(pickWildBugForCategory(act));
+      } else {
+        openBugMinigame(pickWildBugForCategory(null));
+      }
+    }
+
+    function closeForestDexModal() {
+      if (elForestDexModal) elForestDexModal.classList.add('hidden');
+    }
+
+    function openForestDexModal() {
+      ensureForestDefaults();
+      audio.init();
+      audio.playUiClick();
+      renderForestDexModal();
+      if (elForestDexModal) elForestDexModal.classList.remove('hidden');
+    }
+
+    function renderForestDexModal() {
+      if (!elForestDexBody) return;
+      ensureForestDefaults();
+      const caughtCount = Object.keys(state.forest.caughtBugs).length;
+      if (elForestDexSub) elForestDexSub.textContent = `${caughtCount} / ${BUG_SPECIES_CATALOG.length} especies • Total capturas: ${state.forest.totalCatches}`;
+
+      const bagIds = Object.keys(state.forest.bugBag).filter(id => (state.forest.bugBag[id] || 0) > 0);
+      let bagTotalQty = 0;
+      let bagTotalGold = 0;
+      bagIds.forEach(id => {
+        const qty = state.forest.bugBag[id] || 0;
+        const b = BUG_SPECIES_CATALOG.find(x => x.id === id);
+        if (b && qty > 0) {
+          bagTotalQty += qty;
+          bagTotalGold += qty * (b.sellGold || 1);
+        }
+      });
+
+      elForestDexBody.innerHTML = `
+        <div class="rounded-2xl p-2.5 bg-gradient-to-r from-[#FFF1F6] to-[#FEF3C7] border border-[#F9A8D4] flex items-center justify-between gap-2">
+          <div class="text-[11px] font-bold text-[#831843]">🎒 En bolsa: <b>${bagTotalQty}</b> bichos (${bagTotalGold} 🌟)</div>
+          ${bagTotalQty > 0 ? `<button type="button" id="btn-forest-sell-all" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Vender bolsa +${bagTotalGold} 🌟</button>` : ''}
+        </div>
+        ${BUG_SPECIES_CATALOG.map(b => {
+          const rec = state.forest.caughtBugs[b.id];
+          const qty = state.forest.bugBag[b.id] || 0;
+          const catMeta = BUG_CATEGORIES[b.category] || BUG_CATEGORIES.flyer;
+          const bThumb = getBugThumb(b.id);
+          const imgHtml = bThumb
+            ? `<img src="${bThumb}" alt="" class="w-10 h-10 object-contain pointer-events-none select-none ${rec ? 'drop-shadow-sm' : 'brightness-0 opacity-25'}" />`
+            : `<span class="text-xl">${rec ? b.icon : '❓'}</span>`;
+          return `
+            <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${rec ? 'bg-white border-[#F9A8D4]' : 'bg-[#F8FAFC] border-[#E2E8F0] opacity-75'}">
+              <div class="w-11 h-11 rounded-xl bg-[#FFF5F9] flex items-center justify-center shrink-0 overflow-hidden">${imgHtml}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display font-bold text-xs text-[#831843] truncate">${rec ? b.name : 'Especie sin descubrir'}</span>
+                  <span class="px-1.5 py-0.2 rounded-full bg-[#FDF2F8] text-[#9D174D] text-[9px] font-extrabold shrink-0">${catMeta.icon} ${catMeta.minigameName}</span>
+                </div>
+                <div class="text-[10px] font-bold text-[#64748B] truncate">${rec ? `${b.habitat} • ${b.weather}${rec.maxMm ? ` • 📏 ${rec.maxMm} mm` : ''}` : `Pista: ${catMeta.name} (${b.weather})`}</div>
+              </div>
+              ${qty > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#78350F] font-extrabold text-[10px] shrink-0">x${qty}</span>` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+
+      document.getElementById('btn-forest-sell-all')?.addEventListener('click', () => {
+        if (bagTotalQty <= 0) return;
+        state.forest.bugBag = {};
+        addGoldenCurrency(bagTotalGold);
+        audio.playRankUp();
+        renderForestDexModal();
+        renderForestStatusBar();
+        updateHUD();
+        saveGame();
+        showToast('🌸💰', `¡${bagTotalQty} insectos vendidos!`, `Has ganado +${bagTotalGold} 🌟 Estrellas Doradas.`);
+      });
+    }
+
+    document.getElementById('btn-close-forest-dex')?.addEventListener('click', closeForestDexModal);
+    elForestDexModal?.addEventListener('click', (e) => { if (e.target === elForestDexModal) closeForestDexModal(); });
+
+    function renderForestStatusBar() {
+      const barEl = document.getElementById('forest-status-bar');
+      if (!barEl) return;
+      ensureForestDefaults();
+      const inForest = activeTravelId === 'forest' && !arrangeMode && !(typeof photoStudio !== 'undefined' && photoStudio.active);
+      barEl.classList.toggle('hidden', !inForest);
+      if (!inForest) return;
+      const caughtCnt = Object.keys(state.forest.caughtBugs).length;
+      const bagCnt = Object.values(state.forest.bugBag).reduce((a, b) => a + (Number(b) || 0), 0);
+      const wId = getActiveWeatherId();
+      const key = `${caughtCnt}_${bagCnt}_${wId}`;
+      if (barEl.dataset.lastKey === key) return;
+      barEl.dataset.lastKey = key;
+      barEl.innerHTML = `
+        <button type="button" data-forest-cat="flyer" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#F472B6] to-[#DB2777] text-white shadow-sm active:scale-95">🦋 Voladores</button>
+        <button type="button" data-forest-cat="beetle" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#78350F] active:scale-95">🪲 Troncos</button>
+        <button type="button" data-forest-cat="hopper" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-[#DCFCE7] hover:bg-[#BBF7D0] border border-[#22C55E] text-[#14532D] active:scale-95">🦗 Hierba</button>
+        <button type="button" data-forest-cat="glow" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-[#E0F2FE] hover:bg-[#BAE6FD] border border-[#38BDF8] text-[#0C4A6E] active:scale-95">✨ Luz/Agua</button>
+        <button type="button" id="btn-bar-forest-dex" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-white hover:bg-[#FFF1F6] border border-[#F472B6] text-[#831843] active:scale-95">📖 ${caughtCnt}/${BUG_SPECIES_CATALOG.length}${bagCnt > 0 ? ` • 🎒${bagCnt}` : ''}</button>
+      `;
+      barEl.querySelectorAll('button[data-forest-cat]').forEach(btn => {
+        btn.addEventListener('click', () => handleForest3DAction(btn.dataset.forestCat));
+      });
+      document.getElementById('btn-bar-forest-dex')?.addEventListener('click', openForestDexModal);
     }
 
     // === CONFIGURADOR DE VOLUMEN (MÚSICA Y EFECTOS SFX) ===
@@ -26107,7 +27666,7 @@
       const rank = getCafeRank();
       const elStatRank = document.getElementById('stat-cafe-rank');
       const elStatGolden = document.getElementById('stat-total-golden-curr');
-      if (elStatRank) elStatRank.textContent = `${rank.icon} Nv.${rank.level} ${rank.name}`;
+      if (elStatRank) elStatRank.textContent = `${rank.activeTitle.icon} Nv.${rank.level} • ${rank.activeTitle.name}`;
       if (elStatGolden) elStatGolden.textContent = `${formatNum(state.totalGoldenCurrencyEarned || 0)} 🌟`;
       document.getElementById('stat-total-earned').textContent = `${formatNum(state.totalEarned)} 🍮`;
       document.getElementById('stat-total-pets').textContent = `${state.totalPets.toLocaleString('es-ES')} 💛`;
@@ -26322,6 +27881,33 @@
     const nightHemiSky = new THREE.Color('#7C72A8');
     const daySunCol = new THREE.Color('#FFF7E2');
     const nightSunCol = new THREE.Color('#9AA7FF');
+    const weatherDayColor = new THREE.Color('#FFF4DA');
+    const weatherNightColor = new THREE.Color('#27203B');
+    const weatherSkyCol = new THREE.Color('#FFF4DA');
+
+    const weather3D = createWeather3DController(THREE, scene);
+    let shootingStarBannerTimer = 0;
+    let rainAutoWaterAcc = 15;
+
+    function triggerShootingStarBanner() {
+      shootingStarBannerTimer = 8.5;
+      const pill = document.getElementById('shooting-star-pill');
+      if (pill) pill.classList.remove('hidden');
+    }
+    const elShootingStarPill = document.getElementById('shooting-star-pill');
+    if (elShootingStarPill) {
+      elShootingStarPill.addEventListener('click', () => {
+        if (shootingStarBannerTimer <= 0) return;
+        shootingStarBannerTimer = 0;
+        elShootingStarPill.classList.add('hidden');
+        addGoldenCurrency(2);
+        audio.playGolden();
+        triggerPurinJoyHop(1.2);
+        updateHUD();
+        saveGame();
+        showToast('🌠✨', '¡Deseo de Estrella Fugaz!', '+2 🌟 Estrellas Doradas.');
+      });
+    }
 
     const tmpCamVec = new THREE.Vector3();
     const tmpBackVec = new THREE.Vector3();
@@ -26406,6 +27992,35 @@
       // 2. Ocultar pared trasera al girar 360° detrás de Purin + Detectar Logro Secreto (*)
       backBackdropGroup.visible = !isOutdoorLocation() && camera.position.z > -2.0;
       if (typeof animateMuseumAquarium3D === 'function') animateMuseumAquarium3D(performance.now() * 0.001, dt);
+      if (typeof animateForest3D === 'function') animateForest3D(elapsed, dt);
+
+      const curWId = typeof getActiveWeatherId === 'function' ? getActiveWeatherId() : 'sunny';
+      const curOutdoor = isOutdoorLocation();
+      if (weather3D) {
+        weather3D.update(dt, elapsed, {
+          weatherId: curWId,
+          isOutdoor: curOutdoor,
+          isNight: nightFactor > 0.5,
+          inForest: activeTravelId === 'forest',
+          onShootingStar: () => { if (typeof triggerShootingStarBanner === 'function') triggerShootingStarBanner(); }
+        });
+      }
+      if (shootingStarBannerTimer > 0) {
+        shootingStarBannerTimer -= dt;
+        if (shootingStarBannerTimer <= 0) {
+          const elSt = document.getElementById('shooting-star-pill');
+          if (elSt) elSt.classList.add('hidden');
+        }
+      }
+      if (curWId === 'rain' || curWId === 'storm') {
+        rainAutoWaterAcc += dt;
+        if (rainAutoWaterAcc >= 20) {
+          rainAutoWaterAcc = 0;
+          if (typeof maybeRainWaterGarden === 'function') maybeRainWaterGarden();
+        }
+      } else {
+        rainAutoWaterAcc = 15;
+      }
 
       if (!state.sawBackSecret && purinRoot.visible) {
         tmpCamVec.set(camera.position.x - purinRoot.position.x, 0, camera.position.z - purinRoot.position.z).normalize();
@@ -26423,9 +28038,20 @@
         }
       }
 
-      // 3. Iluminación dinámica Día / Noche acogedora
+      // 3. Iluminación dinámica Día / Noche acogedora + Clima exterior
       const wantNight = (state.isNapping || state.manualNight) ? 1 : 0;
       nightFactor += (wantNight - nightFactor) * Math.min(1, dt * 2.5);
+
+      const wMeta = (typeof WEATHER_TYPES !== 'undefined' && WEATHER_TYPES[curWId]) ? WEATHER_TYPES[curWId] : null;
+      if (curOutdoor && wMeta) {
+        weatherDayColor.set(wMeta.skyDay || '#FFF4DA');
+        weatherNightColor.set(wMeta.skyNight || '#27203B');
+        weatherSkyCol.lerpColors(weatherDayColor, weatherNightColor, nightFactor);
+      } else {
+        weatherSkyCol.lerpColors(DAY_BG, NIGHT_BG, nightFactor);
+      }
+      const flashBoost = (curOutdoor && weather3D) ? weather3D.getLightningFlash() : 0;
+      if (flashBoost > 0.02) weatherSkyCol.lerp(daySkyWin, Math.min(0.65, flashBoost * 0.65));
 
       if (photoStudio.active) {
         const bgObj = PHOTO_BGS_CATALOG.find(b => b.id === photoStudio.bgId) || PHOTO_BGS_CATALOG[0];
@@ -26434,12 +28060,12 @@
           scene.background.set(bgObj.color);
           scene.fog.color.copy(scene.background);
         } else {
-          scene.background.lerpColors(DAY_BG, NIGHT_BG, nightFactor);
+          scene.background.copy(weatherSkyCol);
           scene.fog.color.copy(scene.background);
         }
       } else {
         if (!roomGroup.visible) roomGroup.visible = true;
-        scene.background.lerpColors(DAY_BG, NIGHT_BG, nightFactor);
+        scene.background.copy(weatherSkyCol);
         scene.fog.color.copy(scene.background);
       }
 
@@ -26471,12 +28097,13 @@
         }
       });
       const furnitureGlowBonus = Math.min(0.45, roomLampSources.length * 0.15) * nightFactor;
+      const wLightMult = (curOutdoor && wMeta) ? (wMeta.lightMult || 1.0) : 1.0;
 
       hemiLight.color.lerpColors(dayHemiSky, nightHemiSky, effNight);
-      hemiLight.intensity = THREE.MathUtils.lerp(1.32, 0.88, effNight) + furnitureGlowBonus;
+      hemiLight.intensity = THREE.MathUtils.lerp(1.32, 0.88, effNight) * wLightMult + furnitureGlowBonus + flashBoost * 1.1;
 
       sunLight.color.lerpColors(daySunCol, nightSunCol, effNight);
-      sunLight.intensity = THREE.MathUtils.lerp(1.38, 0.68, effNight);
+      sunLight.intensity = THREE.MathUtils.lerp(1.38, 0.68, effNight) * wLightMult + flashBoost * 1.6;
 
       warmFillLight.intensity = THREE.MathUtils.lerp(0.42, 0.44, effNight) + furnitureGlowBonus * 0.6;
       const lampMult = state.lampOn === false ? 0 : 1;
@@ -27090,6 +28717,10 @@
       }
       const startupLocalPuddings = state.puddings;
 
+      ensureProfileDefaults();
+      ensureWeatherDefaults();
+      ensureForestDefaults();
+
       syncUnlockablesVisual();
       applySkinVisual();
       applyRoomTheme();
@@ -27101,8 +28732,11 @@
       updateTopIconsUI();
       updateAchievementBadgeUI();
       updateCloudStatusUI();
+      updateWeatherHUD();
       updateHUD();
       animate();
+      refreshRealWeather(false);
+      setInterval(() => refreshRealWeather(false), 25 * 60 * 1000);
 
       // 3. Conectar con Firebase Firestore, comparar lastSavedAt y calcular pudines offline
       initCloudSave(startupLocalData, startupLocalPuddings, true).finally(() => {

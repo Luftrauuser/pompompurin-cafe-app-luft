@@ -207,7 +207,7 @@ export const MUSEUM_MILESTONES = [
   { id: 'ms_25', pct: 25, label: '25% Colección', icon: '🥉', gold: 12, diamonds: 1, tickets: 3, desc: '¡Primera gran galería! +12 🌟, +1 💎 y +3 🎟️ Fichas Gacha.' },
   { id: 'ms_50', pct: 50, label: '50% Colección', icon: '🥈', gold: 25, diamonds: 3, tickets: 5, desc: '¡Museo de prestigio! +25 🌟, +3 💎 y +5 🎟️ Fichas Gacha.' },
   { id: 'ms_75', pct: 75, label: '75% Colección', icon: '🥇', gold: 40, diamonds: 6, tickets: 8, desc: '¡Curador Maestro! +40 🌟, +6 💎 y +8 🎟️ Fichas Gacha.' },
-  { id: 'ms_100', pct: 100, label: '100% Colección', icon: '🏆', gold: 80, diamonds: 15, tickets: 15, desc: '¡Museo 150/150 Completo! +80 🌟, +15 💎 y +15 🎟️ Fichas Gacha.' }
+  { id: 'ms_100', pct: 100, label: '100% Colección', icon: '🏆', gold: 80, diamonds: 15, tickets: 15, desc: '¡Museo 200/200 Completo! +80 🌟, +15 💎 y +15 🎟️ Fichas Gacha.' }
 ];
 
 // === CONSTRUCTOR 3D DE TESOROS ===
