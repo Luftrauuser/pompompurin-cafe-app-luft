@@ -67,8 +67,8 @@ export const WEATHER_TYPES = {
     id: 'starry',
     name: 'Noche Estrellada',
     icon: '🌠',
-    desc: 'Cielo nocturno cristalino con estrellas fugaces que dan 🌟 Estrellas Doradas.',
-    bonusHint: '🌠 Estrellas fugaces (+2 🌟) & Luciérnagas',
+    desc: 'Cielo nocturno cristalino con estrellas fugaces: ¡tócalas en el cielo para pedir deseos (máx. 3/día)!',
+    bonusHint: '🌠 Toca estrellas fugaces en el cielo (+1 🌟, máx. 3/día) & Luciérnagas',
     skyDay: '#FFF4DA',
     skyNight: '#1D1836',
     lightMult: 1.0
@@ -230,29 +230,100 @@ export function createWeather3DController(THREE, scene) {
   rainbowGroup.visible = false;
   weatherGroup.add(rainbowGroup);
 
-  // 5. Estrella fugaz nocturna
+  // 5. Estrella fugaz nocturna visible y tocable en el cielo superior
   const shootingStarGroup = new THREE.Group();
-  const starCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), new THREE.MeshBasicMaterial({ color: 0xFEF08A }));
-  const starTail = new THREE.Mesh(new THREE.ConeGeometry(0.08, 1.25, 8), new THREE.MeshBasicMaterial({ color: 0xFDE047, transparent: true, opacity: 0.68 }));
-  starTail.rotation.z = Math.PI * 0.68;
-  starTail.position.set(0.55, 0.35, 0);
-  shootingStarGroup.add(starCore, starTail);
+  const starCoreMat = new THREE.MeshBasicMaterial({ color: 0xFEF08A });
+  const starCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), starCoreMat);
+  const starHalo = new THREE.Mesh(
+    new THREE.SphereGeometry(0.38, 10, 10),
+    new THREE.MeshBasicMaterial({ color: 0xFDE047, transparent: true, opacity: 0.34, depthWrite: false })
+  );
+  const starTail = new THREE.Mesh(
+    new THREE.ConeGeometry(0.11, 1.85, 8),
+    new THREE.MeshBasicMaterial({ color: 0xFDE047, transparent: true, opacity: 0.72, depthWrite: false })
+  );
+  starTail.rotation.x = -Math.PI / 2;
+  starTail.position.set(0, 0, -0.95);
+  const starHitbox = new THREE.Mesh(
+    new THREE.SphereGeometry(0.95, 10, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0, depthWrite: false })
+  );
+  starHitbox.userData.isShootingStarHit = true;
+  shootingStarGroup.add(starCore, starHalo, starTail, starHitbox);
   shootingStarGroup.visible = false;
   weatherGroup.add(shootingStarGroup);
+
+  const shootingStartPos = new THREE.Vector3();
+  const shootingEndPos = new THREE.Vector3();
+  const _fwd = new THREE.Vector3();
+  const _upRef = new THREE.Vector3(0, 1, 0);
+  const _right = new THREE.Vector3();
+  const _camUp = new THREE.Vector3();
+  const SHOOTING_DURATION = 4.4;
 
   let lightningFlash = 0;
   let nextLightningCooldown = 6 + Math.random() * 8;
   let shootingActive = false;
+  let shootingClaimed = false;
   let shootingTimer = 0;
-  let nextShootingCooldown = 14 + Math.random() * 14;
+  let nextShootingCooldown = 2.5 + Math.random() * 2.5;
   let wasRainRecently = false;
   let rainbowTimer = 0;
+
+  function spawnShootingStar(camera) {
+    shootingActive = true;
+    shootingClaimed = false;
+    shootingTimer = 0;
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    if (camera && typeof camera.getWorldDirection === 'function') {
+      camera.getWorldDirection(_fwd);
+      _right.crossVectors(_fwd, _upRef);
+      if (_right.lengthSq() < 0.0001) _right.set(1, 0, 0);
+      else _right.normalize();
+      _camUp.crossVectors(_right, _fwd).normalize();
+
+      const dist = 9.5;
+      const halfH = dist * Math.tan(THREE.MathUtils.degToRad((camera.fov || 39) * 0.5));
+      const halfW = halfH * Math.min(camera.aspect || 1, 1.35);
+
+      const isPortrait = (camera.aspect || 1) < 0.85;
+      const startUp = isPortrait ? (0.28 + Math.random() * 0.08) : (0.34 + Math.random() * 0.10);
+      const endUp = isPortrait ? (0.12 + Math.random() * 0.08) : (0.16 + Math.random() * 0.08);
+
+      shootingStartPos
+        .copy(camera.position)
+        .addScaledVector(_fwd, dist)
+        .addScaledVector(_right, dir * halfW * 0.88)
+        .addScaledVector(_camUp, halfH * startUp);
+
+      shootingEndPos
+        .copy(camera.position)
+        .addScaledVector(_fwd, dist)
+        .addScaledVector(_right, -dir * halfW * 0.88)
+        .addScaledVector(_camUp, halfH * endUp);
+    } else {
+      shootingStartPos.set(dir * 4.8, 5.1, -4.6);
+      shootingEndPos.set(-dir * 4.8, 3.2, -4.6);
+    }
+    shootingStarGroup.position.copy(shootingStartPos);
+    shootingStarGroup.lookAt(shootingEndPos);
+    shootingStarGroup.visible = true;
+  }
 
   return {
     getLightningFlash() {
       return lightningFlash;
     },
-    update(dt, elapsed, { weatherId = 'sunny', isOutdoor = false, isNight = false, inForest = false, onShootingStar = null } = {}) {
+    getShootingStarTarget() {
+      return (shootingActive && !shootingClaimed && shootingStarGroup.visible) ? shootingStarGroup : null;
+    },
+    consumeShootingStar() {
+      if (!shootingActive || shootingClaimed) return false;
+      shootingClaimed = true;
+      shootingStarGroup.visible = false;
+      return true;
+    },
+    update(dt, elapsed, { weatherId = 'sunny', isOutdoor = false, isNight = false, inForest = false, camera = null, onShootingStar = null } = {}) {
       const showRain = isOutdoor && (weatherId === 'rain' || weatherId === 'storm');
       const showSnow = isOutdoor && weatherId === 'snow';
       const showPetals = isOutdoor && (weatherId === 'petals' || inForest);
@@ -316,13 +387,15 @@ export function createWeather3DController(THREE, scene) {
         lightningFlash = 0;
       }
 
-      // Estrellas fugaces en noches estrelladas / claras exteriores
-      if (isOutdoor && isNight && (weatherId === 'starry' || weatherId === 'sunny')) {
+      // Estrellas fugaces en cielo estrellado / noches claras exteriores
+      if (isOutdoor && (weatherId === 'starry' || (isNight && weatherId === 'sunny'))) {
         if (shootingActive) {
           shootingTimer += dt;
-          const t = shootingTimer / 2.4;
-          shootingStarGroup.position.set(5.5 - t * 11, 5.2 - t * 2.6, -5.8);
-          shootingStarGroup.visible = true;
+          const t = shootingTimer / SHOOTING_DURATION;
+          shootingStarGroup.position.lerpVectors(shootingStartPos, shootingEndPos, Math.min(1, t));
+          shootingStarGroup.position.y += Math.sin(Math.min(1, t) * Math.PI) * 0.25;
+          starCore.rotation.z += dt * 5;
+          shootingStarGroup.visible = !shootingClaimed && t < 1;
           if (t >= 1) {
             shootingActive = false;
             shootingStarGroup.visible = false;
@@ -330,14 +403,14 @@ export function createWeather3DController(THREE, scene) {
         } else {
           nextShootingCooldown -= dt;
           if (nextShootingCooldown <= 0) {
-            shootingActive = true;
-            shootingTimer = 0;
-            nextShootingCooldown = 18 + Math.random() * 16;
+            spawnShootingStar(camera);
+            nextShootingCooldown = 18 + Math.random() * 14;
             if (onShootingStar) onShootingStar();
           }
         }
       } else {
         shootingActive = false;
+        shootingClaimed = false;
         shootingStarGroup.visible = false;
       }
     }

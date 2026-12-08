@@ -27,6 +27,13 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
     }
   }
 
+  const RARITY_META = {
+    common: { label: 'Común', color: '#15803D', bg: '#DCFCE7' },
+    rare: { label: 'Raro', color: '#1D4ED8', bg: '#DBEAFE' },
+    epic: { label: 'Épico', color: '#7E22CE', bg: '#F3E8FF' },
+    legendary: { label: 'Legendario', color: '#B45309', bg: '#FEF3C7' }
+  };
+
   function getDifficulty() {
     const r = bugDef?.rarity || 'common';
     if (r === 'legendary') return 3;
@@ -71,13 +78,20 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
 
   function initModeState() {
     const diff = getDifficulty();
+    const rarityKey = bugDef?.rarity || 'common';
+    const rMeta = RARITY_META[rarityKey] || RARITY_META.common;
     const cat = bugDef.category || 'flyer';
     elapsed = 0;
 
     if (cat === 'flyer') {
+      const maxSwings = [3, 3, 2, 2][diff];
+      const timeLimit = [0, 0, 14, 11][diff];
       gameState = {
         mode: 'flyer',
-        swingsLeft: 3,
+        diff,
+        rarityKey,
+        swingsLeft: maxSwings,
+        maxSwings,
         netX: LOGICAL_W * 0.5,
         netY: LOGICAL_H * 0.58,
         targetX: LOGICAL_W * 0.5,
@@ -85,27 +99,46 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
         swingAnim: 0,
         bugX: LOGICAL_W * 0.5,
         bugY: LOGICAL_H * 0.38,
-        speedMult: 1 + diff * 0.28,
-        catchRadius: Math.max(34, 46 - diff * 4),
+        speedMult: [0.95, 1.32, 1.72, 2.15][diff],
+        catchRadius: [44, 36, 29, 24][diff],
         phaseOffset: Math.random() * 6.28,
+        dashTimer: diff === 3 ? 1.5 : 2.2,
+        dashShift: 0,
+        dashRemain: 0,
+        evasionPhase: 0,
+        timeLimit,
+        timeLeft: timeLimit,
         msgTimer: 0,
         msgText: ''
       };
-      if (titleEl) titleEl.textContent = `🦋 Vuelo y Red • ${bugDef.name}`;
-      if (hintEl) hintEl.textContent = 'Mueve la red hacia el bicho y pulsa para cazarlo (3 intentos).';
+      if (titleEl) titleEl.textContent = `🦋 Vuelo y Red • ${bugDef.name} [${rMeta.label}]`;
+      if (hintEl) hintEl.textContent = `Mueve la red hacia el bicho y pulsa para cazarlo (${maxSwings} intentos).`;
       if (actionBtn) actionBtn.textContent = '🕸️ ¡Lanzar Red!';
-      setStatus('Intentos: 3 / 3');
+      setStatus(`Intentos: ${maxSwings} / ${maxSwings}`);
     } else if (cat === 'beetle') {
+      const timeLimit = [0, 0, 22, 18][diff];
       gameState = {
         mode: 'beetle',
+        diff,
+        rarityKey,
         progress: 0,
         alert: 0,
         holding: false,
         lookPhase: 'calm', // 'calm' | 'warn' | 'look'
-        lookTimer: 1.5 + Math.random() * 1.1,
-        diff
+        lookTimer: [1.6, 1.2, 0.85, 0.55][diff] + Math.random() * [0.9, 0.8, 0.65, 0.6][diff],
+        captureThreshold: [0.80, 0.85, 0.90, 0.94][diff],
+        creepRate: [0.35, 0.28, 0.22, 0.175][diff],
+        warnDuration: [0.55, 0.42, 0.30, 0.22][diff],
+        calmMin: [1.6, 1.2, 0.85, 0.55][diff],
+        calmSpan: [0.9, 0.8, 0.65, 0.6][diff],
+        lookMin: [0.85, 0.95, 1.1, 1.25][diff],
+        lookSpan: [0.45, 0.55, 0.65, 0.75][diff],
+        alertRiseRate: [1.15, 1.55, 2.15, 2.95][diff],
+        alertDecayRate: [0.42, 0.30, 0.20, 0.12][diff],
+        timeLimit,
+        timeLeft: timeLimit
       };
-      if (titleEl) titleEl.textContent = `🪲 Sigilo en Tronco • ${bugDef.name}`;
+      if (titleEl) titleEl.textContent = `🪲 Sigilo en Tronco • ${bugDef.name} [${rMeta.label}]`;
       if (hintEl) hintEl.textContent = 'Mantén pulsado para acercarte; suelta rápido cuando te mire 👀.';
       if (actionBtn) actionBtn.textContent = '🐾 Mantén para acercarte';
       setStatus('Distancia: 0% • Alerta: 0%');
@@ -116,7 +149,7 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
         y: bushY - (i % 2 === 1 ? 14 : 0),
         shake: 0
       }));
-      const seqLen = 2 + Math.min(2, diff);
+      const seqLen = [2, 3, 5, 7][diff];
       const seq = [];
       let prev = Math.floor(Math.random() * 5);
       seq.push(prev);
@@ -126,50 +159,68 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
         seq.push(nxt);
         prev = nxt;
       }
+      const roundsNeeded = [2, 2, 3, 3][diff];
+      const wrongLeft = [2, 2, 1, 1][diff];
       gameState = {
         mode: 'hopper',
+        diff,
+        rarityKey,
         phase: 'hopping', // 'hopping' | 'pick' | 'leap'
         bushes,
         seq,
         seqStep: 0,
         hopTimer: 0,
-        roundsNeeded: diff >= 2 ? 3 : 2,
+        hopSpeed: [1.55, 2.15, 2.85, 3.65][diff],
+        roundsNeeded,
         roundsWon: 0,
-        wrongLeft: 2,
+        wrongLeft,
         hiddenIdx: seq[seq.length - 1],
         leapProg: 0,
-        ringX: 195 + (Math.random() - 0.5) * 50,
+        leapSpeed: [0.45, 0.62, 0.80, 1.02][diff],
+        leapRingR: [36, 30, 25, 21][diff],
+        leapHitRadius: [40, 33, 27, 22][diff],
+        ringX: 195 + (Math.random() - 0.5) * 56,
         ringY: 112,
+        timeLimit: 0,
+        timeLeft: 0,
         leapMsg: ''
       };
-      if (titleEl) titleEl.textContent = `🦗 Rastreo y Salto • ${bugDef.name}`;
-      if (hintEl) hintEl.textContent = 'Observa a qué arbusto salta y tócalo para hacerlo salir.';
+      if (titleEl) titleEl.textContent = `🦗 Rastreo y Salto • ${bugDef.name} [${rMeta.label}]`;
+      if (hintEl) hintEl.textContent = 'Observa con atención a qué arbusto salta y tócalo para hacerlo salir.';
       if (actionBtn) actionBtn.textContent = '👀 Observa el salto...';
-      setStatus(`Ronda 1 / ${gameState.roundsNeeded} • Fallos: 2`);
+      setStatus(`Ronda 1 / ${roundsNeeded} • Fallos: ${wrongLeft}`);
     } else {
-      const req = diff === 0 ? 3 : (diff <= 2 ? 4 : 5);
+      const req = [3, 4, 5, 6][diff];
+      const missesLeft = [2, 2, 1, 1][diff];
+      const baseSpeed = [58, 82, 108, 134][diff];
       gameState = {
         mode: 'glow',
+        diff,
+        rarityKey,
         hits: 0,
         reqHits: req,
-        missesLeft: 2,
+        missesLeft,
         ringR: 108,
         targetR: 42,
-        shrinkSpeed: 64 + diff * 18,
+        tolerance: [18, 14, 10.5, 8][diff],
+        baseShrinkSpeed: baseSpeed,
+        shrinkSpeed: baseSpeed,
+        timeLimit: 0,
+        timeLeft: 0,
         feedback: '',
         feedbackTimer: 0
       };
-      if (titleEl) titleEl.textContent = `✨ Eco de Luz • ${bugDef.name}`;
+      if (titleEl) titleEl.textContent = `✨ Eco de Luz • ${bugDef.name} [${rMeta.label}]`;
       if (hintEl) hintEl.textContent = 'Pulsa cuando el aro luminoso coincida con el aro dorado.';
       if (actionBtn) actionBtn.textContent = '✨ ¡Sintonizar!';
-      setStatus(`Destellos: 0 / ${req} • Fallos: 2`);
+      setStatus(`Destellos: 0 / ${req} • Fallos: ${missesLeft}`);
     }
   }
 
   function nextHopperRound() {
     const st = gameState;
     const diff = getDifficulty();
-    const seqLen = 2 + Math.min(2, diff);
+    const seqLen = [2, 3, 5, 7][diff];
     const seq = [];
     let prev = Math.floor(Math.random() * 5);
     seq.push(prev);
@@ -184,6 +235,7 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
     st.seqStep = 0;
     st.hopTimer = 0;
     st.hiddenIdx = seq[seq.length - 1];
+    st.bushes.forEach(b => { b.shake = 0; });
     if (actionBtn) actionBtn.textContent = '👀 Observa el salto...';
     setStatus(`Ronda ${st.roundsWon + 1} / ${st.roundsNeeded} • Fallos: ${st.wrongLeft}`);
   }
@@ -212,11 +264,11 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
         audio?.playPop?.(260, 180, 0.06, 0.06);
         st.msgText = st.swingsLeft > 0 ? '¡Casi!' : '¡Se escapó!';
         st.msgTimer = 0.5;
-        setStatus(`Intentos: ${st.swingsLeft} / 3`);
+        setStatus(`Intentos: ${st.swingsLeft} / ${st.maxSwings}`);
         if (st.swingsLeft <= 0) finish(false);
       }
     } else if (st.mode === 'beetle') {
-      if (st.progress >= 0.80) {
+      if (st.progress >= st.captureThreshold) {
         setStatus('🪲 ¡En la red!');
         finish(true);
       }
@@ -254,7 +306,7 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
         const bx = 40 + st.leapProg * 280;
         const by = 185 - Math.sin(st.leapProg * Math.PI) * 115;
         const d = Math.hypot(bx - st.ringX, by - st.ringY);
-        if (d <= 40) {
+        if (d <= st.leapHitRadius) {
           setStatus('🦗✨ ¡Atrapado en pleno salto!');
           finish(true);
         } else {
@@ -264,11 +316,15 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
       }
     } else if (st.mode === 'glow') {
       const diffR = Math.abs(st.ringR - st.targetR);
-      if (diffR <= 16) {
+      if (diffR <= st.tolerance) {
         st.hits++;
-        st.feedback = diffR <= 7 ? '¡PERFECTO!' : '¡Bien!';
+        st.feedback = diffR <= st.tolerance * 0.45 ? '¡PERFECTO!' : '¡Bien!';
         st.feedbackTimer = 0.45;
         st.ringR = 110;
+        if (st.diff >= 2) {
+          st.targetR = 32 + Math.round(Math.random() * 22);
+          st.shrinkSpeed = st.baseShrinkSpeed * (0.9 + Math.random() * 0.25);
+        }
         audio?.playMinigameHit?.();
         setStatus(`Destellos: ${st.hits} / ${st.reqHits} • Fallos: ${st.missesLeft}`);
         if (st.hits >= st.reqHits) {
@@ -279,6 +335,10 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
         st.feedback = '¡A destiempo!';
         st.feedbackTimer = 0.45;
         st.ringR = 110;
+        if (st.diff >= 2) {
+          st.targetR = 32 + Math.round(Math.random() * 22);
+          st.shrinkSpeed = st.baseShrinkSpeed * (0.9 + Math.random() * 0.25);
+        }
         audio?.playMinigameMiss?.();
         setStatus(`Destellos: ${st.hits} / ${st.reqHits} • Fallos: ${st.missesLeft}`);
         if (st.missesLeft <= 0) {
@@ -293,34 +353,74 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
     const st = gameState;
 
     if (st.mode === 'flyer') {
+      if (st.timeLimit > 0) {
+        st.timeLeft = Math.max(0, st.timeLeft - dt);
+        if (st.timeLeft <= 0) {
+          setStatus('🦋💨 ¡Se cansó y escapó!');
+          finish(false);
+          return;
+        }
+      }
+      if (st.diff >= 2) {
+        st.dashTimer -= dt;
+        if (st.dashTimer <= 0) {
+          st.dashTimer = st.diff === 3 ? 1.5 : 2.2;
+          st.dashShift = (Math.random() < 0.5 ? -1 : 1) * (0.7 + Math.random() * 0.5);
+          st.dashRemain = 0.2;
+        }
+        if (st.dashRemain > 0) {
+          const step = Math.min(dt, st.dashRemain);
+          st.phaseOffset += (st.dashShift / 0.2) * step;
+          st.dashRemain = Math.max(0, st.dashRemain - step);
+        }
+      }
       const t = elapsed * st.speedMult + st.phaseOffset;
-      st.bugX = LOGICAL_W * 0.5 + Math.sin(t * 2.15) * 124 + Math.cos(t * 4.3) * 18;
-      st.bugY = LOGICAL_H * 0.44 + Math.sin(t * 3.1) * 62 + Math.cos(t * 1.4) * 12;
+      let bx = LOGICAL_W * 0.5 + Math.sin(t * 2.15) * 124 + Math.cos(t * 4.3) * 18;
+      let by = LOGICAL_H * 0.44 + Math.sin(t * 3.1) * 62 + Math.cos(t * 1.4) * 12;
+      if (st.diff === 3) {
+        const dx = bx - st.netX;
+        const dy = by - st.netY;
+        const distNet = Math.hypot(dx, dy);
+        if (distNet < 48 && distNet > 0.1) {
+          const push = ((48 - distNet) / 48) * 16;
+          bx = Math.max(24, Math.min(LOGICAL_W - 24, bx + (dx / distNet) * push));
+          by = Math.max(24, Math.min(LOGICAL_H - 24, by + (dy / distNet) * push));
+        }
+      }
+      st.bugX = bx;
+      st.bugY = by;
       st.netX += (st.targetX - st.netX) * Math.min(1, dt * 14);
       st.netY += (st.targetY - st.netY) * Math.min(1, dt * 14);
       if (st.swingAnim > 0) st.swingAnim = Math.max(0, st.swingAnim - dt);
       if (st.msgTimer > 0) st.msgTimer = Math.max(0, st.msgTimer - dt);
     } else if (st.mode === 'beetle') {
+      if (st.timeLimit > 0) {
+        st.timeLeft = Math.max(0, st.timeLeft - dt);
+        if (st.timeLeft <= 0) {
+          setStatus('🪲💨 ¡Se cansó y voló!');
+          finish(false);
+          return;
+        }
+      }
       st.lookTimer -= dt;
       if (st.lookTimer <= 0) {
         if (st.lookPhase === 'calm') {
           st.lookPhase = 'warn';
-          st.lookTimer = 0.45;
+          st.lookTimer = st.warnDuration;
         } else if (st.lookPhase === 'warn') {
           st.lookPhase = 'look';
-          st.lookTimer = 0.95 + Math.random() * 0.75;
+          st.lookTimer = st.lookMin + Math.random() * st.lookSpan;
           audio?.playUiClick?.();
         } else {
           st.lookPhase = 'calm';
-          st.lookTimer = Math.max(0.95, 1.8 - st.diff * 0.22) + Math.random() * 0.8;
+          st.lookTimer = st.calmMin + Math.random() * st.calmSpan;
         }
       }
 
       if (st.holding) {
-        const creepRate = 0.34 - st.diff * 0.025;
-        st.progress = Math.min(1, st.progress + creepRate * dt);
+        st.progress = Math.min(1, st.progress + st.creepRate * dt);
         if (st.lookPhase === 'look') {
-          st.alert = Math.min(1, st.alert + (1.35 + st.diff * 0.2) * dt);
+          st.alert = Math.min(1, st.alert + st.alertRiseRate * dt);
           if (st.alert >= 1) {
             setStatus('🪲💨 ¡Te vio moverte!');
             finish(false);
@@ -333,43 +433,48 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
           return;
         }
       } else {
-        st.alert = Math.max(0, st.alert - 0.38 * dt);
+        st.alert = Math.max(0, st.alert - st.alertDecayRate * dt);
       }
 
       if (actionBtn) {
-        actionBtn.textContent = st.progress >= 0.80
+        actionBtn.textContent = st.progress >= st.captureThreshold
           ? '🕸️ ¡ZAS! ¡Atrapar ahora!'
           : (st.lookPhase === 'look' ? '🛑 ¡Quieto! Suelta' : '🐾 Mantén para acercarte');
       }
-      setStatus(`Distancia: ${Math.round(st.progress * 100)}%${st.progress >= 0.80 ? ' (¡EN RANGO!)' : ''} • Alerta: ${Math.round(st.alert * 100)}%`);
+      setStatus(`Distancia: ${Math.round(st.progress * 100)}%${st.progress >= st.captureThreshold ? ' (¡EN RANGO!)' : ''} • Alerta: ${Math.round(st.alert * 100)}%`);
     } else if (st.mode === 'hopper') {
       st.bushes.forEach(b => { if (b.shake > 0) b.shake = Math.max(0, b.shake - dt); });
       if (st.phase === 'hopping') {
-        st.hopTimer += dt * 1.95;
+        st.hopTimer += dt * st.hopSpeed;
         if (st.hopTimer >= 1) {
           st.hopTimer = 0;
           st.seqStep++;
           audio?.playPop?.(620, 820, 0.04, 0.04);
           if (st.seqStep >= st.seq.length - 1) {
             st.phase = 'pick';
-            st.bushes[st.hiddenIdx].shake = 0.45;
+            st.bushes.forEach(b => { b.shake = 0; });
             if (actionBtn) actionBtn.textContent = '🌿 Toca el arbusto correcto';
           }
         }
       } else if (st.phase === 'leap') {
-        st.leapProg += dt * (0.48 + getDifficulty() * 0.09);
+        st.leapProg += dt * st.leapSpeed;
         if (st.leapProg >= 1) {
           finish(false);
         }
       }
     } else if (st.mode === 'glow') {
-      st.ringR -= st.shrinkSpeed * dt;
+      const accel = st.diff === 3 ? (1 + Math.max(0, 1 - st.ringR / 110) * 0.28) : 1;
+      st.ringR -= st.shrinkSpeed * accel * dt;
       if (st.feedbackTimer > 0) st.feedbackTimer = Math.max(0, st.feedbackTimer - dt);
       if (st.ringR < 16) {
         st.missesLeft--;
         st.feedback = '¡Se apagó!';
         st.feedbackTimer = 0.45;
         st.ringR = 110;
+        if (st.diff >= 2) {
+          st.targetR = 32 + Math.round(Math.random() * 22);
+          st.shrinkSpeed = st.baseShrinkSpeed * (0.9 + Math.random() * 0.25);
+        }
         audio?.playMinigameMiss?.();
         setStatus(`Destellos: ${st.hits} / ${st.reqHits} • Fallos: ${st.missesLeft}`);
         if (st.missesLeft <= 0) {
@@ -464,9 +569,11 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
       ctx.fillRect(118, 0, 124, LOGICAL_H);
       ctx.fillStyle = '#92400E';
       ctx.fillRect(132, 0, 96, LOGICAL_H);
-      // Zona verde de captura
-      ctx.fillStyle = 'rgba(34, 197, 94, 0.25)';
-      ctx.fillRect(118, 52, 124, 52);
+      // Zona verde de captura alineada con st.captureThreshold
+      const zoneTopY = 228 - 145;
+      const zoneBotY = 228 - st.captureThreshold * 145;
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.28)';
+      ctx.fillRect(118, zoneTopY - 14, 124, Math.max(18, (zoneBotY - zoneTopY) + 18));
 
       // Estado del escarabajo arriba del tronco
       const badgeCol = st.lookPhase === 'look' ? '#DC2626' : (st.lookPhase === 'warn' ? '#F59E0B' : '#16A34A');
@@ -487,7 +594,7 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
 
       // Red acercándose desde abajo
       const netY = 228 - st.progress * 145;
-      ctx.strokeStyle = st.progress >= 0.80 ? '#22C55E' : '#FDE047';
+      ctx.strokeStyle = st.progress >= st.captureThreshold ? '#22C55E' : '#FDE047';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(180, netY, 24, 0, Math.PI * 2);
@@ -512,8 +619,8 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
-      // Dibujar 5 arbustos
-      st.bushes.forEach((b, i) => {
+      // Dibujar 5 arbustos idénticos (sin estrellas ni pistas tramposas)
+      st.bushes.forEach((b) => {
         const wob = b.shake > 0 ? Math.sin(elapsed * 42) * 5 : 0;
         ctx.fillStyle = '#16A34A';
         ctx.beginPath();
@@ -524,30 +631,25 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
         ctx.arc(b.x - 8 + wob, b.y - 6, 16, 0, Math.PI * 2);
         ctx.arc(b.x + 10 + wob, b.y - 4, 15, 0, Math.PI * 2);
         ctx.fill();
-        if (st.phase === 'pick' && i === st.hiddenIdx && Math.sin(elapsed * 12) > 0.65) {
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = 'bold 12px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('✨', b.x + wob, b.y - 28);
-        }
       });
 
       if (st.phase === 'hopping') {
         const fromB = st.bushes[st.seq[st.seqStep]];
         const toB = st.bushes[st.seq[st.seqStep + 1]];
+        const arcH = st.diff === 3 ? (55 + (st.seqStep % 2) * 24) : 65;
         const hx = fromB.x + (toB.x - fromB.x) * st.hopTimer;
-        const hy = fromB.y + (toB.y - fromB.y) * st.hopTimer - Math.sin(st.hopTimer * Math.PI) * 65 - 12;
+        const hy = fromB.y + (toB.y - fromB.y) * st.hopTimer - Math.sin(st.hopTimer * Math.PI) * arcH - 12;
         ctx.font = '28px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(bugDef.icon || '🦗', hx, hy);
       } else if (st.phase === 'leap') {
-        // Aro objetivo dorado
+        // Aro objetivo dorado escalado por rareza
         ctx.strokeStyle = '#F59E0B';
         ctx.lineWidth = 4;
         ctx.fillStyle = 'rgba(253, 224, 71, 0.22)';
         ctx.beginPath();
-        ctx.arc(st.ringX, st.ringY, 34, 0, Math.PI * 2);
+        ctx.arc(st.ringX, st.ringY, st.leapRingR, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
@@ -581,7 +683,7 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
       ctx.stroke();
 
       // Aro pulsante que se contrae
-      const inZone = Math.abs(st.ringR - st.targetR) <= 15;
+      const inZone = Math.abs(st.ringR - st.targetR) <= st.tolerance;
       ctx.strokeStyle = inZone ? '#4ADE80' : '#7DD3FC';
       ctx.lineWidth = inZone ? 5 : 3;
       ctx.beginPath();
@@ -598,6 +700,36 @@ export function createBugCaptureMinigame({ canvas, titleEl, hintEl, statusEl, ac
         ctx.fillStyle = st.feedback.includes('destiempo') || st.feedback.includes('apagó') ? '#FCA5A5' : '#86EFAC';
         ctx.fillText(st.feedback, 180, 34);
       }
+    }
+
+    // Insignia de rareza (arriba a la derecha) y temporizador opcional (arriba a la izquierda)
+    const rMeta = RARITY_META[st.rarityKey || 'common'] || RARITY_META.common;
+    ctx.fillStyle = rMeta.bg;
+    ctx.strokeStyle = rMeta.color;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(LOGICAL_W - 88, 8, 80, 20, 10);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = rMeta.color;
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(rMeta.label.toUpperCase(), LOGICAL_W - 48, 18.5);
+
+    if (st.timeLimit > 0) {
+      const frac = Math.max(0, Math.min(1, st.timeLeft / st.timeLimit));
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+      ctx.beginPath();
+      ctx.roundRect(10, 10, 82, 16, 8);
+      ctx.fill();
+      ctx.fillStyle = frac < 0.3 ? '#EF4444' : '#F59E0B';
+      ctx.beginPath();
+      ctx.roundRect(12, 12, Math.max(4, Math.round(78 * frac)), 12, 6);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 9.5px sans-serif';
+      ctx.fillText(`⏱️ ${Math.ceil(st.timeLeft)}s`, 51, 18.5);
     }
 
     ctx.restore();

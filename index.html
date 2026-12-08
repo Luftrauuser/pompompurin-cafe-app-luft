@@ -610,13 +610,10 @@
           </div>
         </div>
 
-        <!-- Clima Dinámico Real y Estrella Fugaz -->
+        <!-- Clima Dinámico Real -->
         <button id="weather-hud-pill" type="button" class="cozy-panel rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#1E3A8A] flex items-center gap-1 transition-all duration-300 hover:scale-105 cursor-pointer" title="Clima dinámico real (toca para cambiar ciudad o simular)">
           <span id="weather-hud-icon">☀️</span>
           <span id="weather-hud-text">Soleado</span>
-        </button>
-        <button id="shooting-star-pill" type="button" class="hidden cozy-panel rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#78350F] bg-gradient-to-r from-[#FEF08A] to-[#FDE047] border-2 border-[#F59E0B] flex items-center gap-1 animate-bounce shadow-md cursor-pointer">
-          🌠 ¡Estrella fugaz! +2 🌟
         </button>
 
         <!-- Indicador de estado de sincronización -->
@@ -5126,14 +5123,18 @@
         forest: {
           caughtBugs: {},
           bugBag: {},
-          totalCatches: 0
+          totalCatches: 0,
+          activeBugs: null,
+          nextBugSpawnAt: 0
         },
         weatherPrefs: {
           mode: 'real',
           manualType: 'sunny',
           city: '',
           lat: null,
-          lon: null
+          lon: null,
+          shootingStarDay: '',
+          shootingStarsToday: 0
         },
         profile: {
           equippedTitleId: ''
@@ -13409,6 +13410,18 @@
       getPointerNDC(e.clientX, e.clientY);
       raycaster.setFromCamera(pointer, camera);
 
+      const starTarget = (typeof weather3D !== 'undefined' && weather3D && typeof weather3D.getShootingStarTarget === 'function')
+        ? weather3D.getShootingStarTarget()
+        : null;
+      if (starTarget && !(typeof photoStudio !== 'undefined' && photoStudio.active)) {
+        const sHits = raycaster.intersectObject(starTarget, true);
+        if (sHits.length > 0 && typeof handleShootingStar3DTap === 'function') {
+          e.preventDefault();
+          handleShootingStar3DTap(e.clientX, e.clientY);
+          return;
+        }
+      }
+
       const purinCanInteract = purinRoot.visible && purinRoot.parent === scene && !(typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom);
 
       if (goldenPudding && purinCanInteract) {
@@ -13704,7 +13717,7 @@
                 const bObj = BUG_SPECIES_CATALOG.find(b => b.id === cur.userData.wildBugId);
                 if (bObj && typeof openBugMinigame === 'function') {
                   e.preventDefault();
-                  openBugMinigame(bObj);
+                  openBugMinigame(bObj, cur.userData.wildSpotId || null);
                   return;
                 }
               }
@@ -13757,9 +13770,14 @@
       raycaster.setFromCamera(pointer, camera);
 
       let interactive = false;
+      const starHover = (typeof weather3D !== 'undefined' && weather3D && typeof weather3D.getShootingStarTarget === 'function') ? weather3D.getShootingStarTarget() : null;
+      const isStarHover = Boolean(starHover && !(typeof photoStudio !== 'undefined' && photoStudio.active) && raycaster.intersectObject(starHover, true).length > 0);
+      renderer.domElement.dataset.starHover = isStarHover ? '1' : '0';
       const purinClickable = purinRoot.visible && purinRoot.parent === scene && !(typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom);
       if (arrangeMode) {
         interactive = getAllEditableFurnitures().some(f => f.obj && f.obj.visible && raycaster.intersectObject(f.obj, true).length > 0);
+      } else if (isStarHover) {
+        interactive = true;
       } else if (goldenPudding && purinClickable && raycaster.intersectObject(goldenPudding, true).length > 0) {
         interactive = true;
       } else if (purinClickable && raycaster.intersectObject(purinPivot, true).length > 0) {
@@ -13774,14 +13792,30 @@
         interactive = true;
       } else if (travelArcadeGroup && travelArcadeGroup.visible && raycaster.intersectObjects(travelArcadeGroup.children, true).length > 0) {
         interactive = true;
-      } else if (travelBeachGroup && travelBeachGroup.visible && raycaster.intersectObjects(travelBeachGroup.children, true).length > 0) {
-        interactive = true;
+      } else if (travelBeachGroup && travelBeachGroup.visible) {
+        const bHits = raycaster.intersectObjects(travelBeachGroup.children, true);
+        interactive = bHits.some(h => {
+          let c = h.object;
+          while (c) {
+            if (c.userData && (c.userData.beachAction || typeof c.userData.beachShellIdx === 'number' || c.userData.digSpotKey)) return true;
+            c = c.parent;
+          }
+          return false;
+        });
       } else if (travelParkGroup && travelParkGroup.visible && raycaster.intersectObjects(travelParkGroup.children, true).length > 0) {
         interactive = true;
       } else if (travelMuseumGroup && travelMuseumGroup.visible && raycaster.intersectObjects(travelMuseumGroup.children, true).length > 0) {
         interactive = true;
-      } else if (travelForestGroup && travelForestGroup.visible && raycaster.intersectObjects(travelForestGroup.children, true).length > 0) {
-        interactive = true;
+      } else if (travelForestGroup && travelForestGroup.visible) {
+        const fHits = raycaster.intersectObjects(travelForestGroup.children, true);
+        interactive = fHits.some(h => {
+          let c = h.object;
+          while (c) {
+            if (c.userData && (c.userData.wildBugId || c.userData.forestAction)) return true;
+            c = c.parent;
+          }
+          return false;
+        });
       }
       renderer.domElement.style.cursor = interactive ? 'pointer' : 'grab';
     });
@@ -14178,14 +14212,18 @@
           forest: {
             caughtBugs: (state.forest?.caughtBugs && typeof state.forest.caughtBugs === 'object') ? state.forest.caughtBugs : {},
             bugBag: (state.forest?.bugBag && typeof state.forest.bugBag === 'object') ? state.forest.bugBag : {},
-            totalCatches: Math.max(0, Math.floor(Number(state.forest?.totalCatches) || 0))
+            totalCatches: Math.max(0, Math.floor(Number(state.forest?.totalCatches) || 0)),
+            activeBugs: Array.isArray(state.forest?.activeBugs) ? state.forest.activeBugs.slice(0, 3) : null,
+            nextBugSpawnAt: Math.max(0, Math.floor(Number(state.forest?.nextBugSpawnAt) || 0))
           },
           weatherPrefs: {
             mode: state.weatherPrefs?.mode === 'manual' ? 'manual' : 'real',
             manualType: typeof state.weatherPrefs?.manualType === 'string' ? state.weatherPrefs.manualType : 'sunny',
             city: typeof state.weatherPrefs?.city === 'string' ? state.weatherPrefs.city : '',
             lat: (typeof state.weatherPrefs?.lat === 'number' && isFinite(state.weatherPrefs.lat)) ? state.weatherPrefs.lat : null,
-            lon: (typeof state.weatherPrefs?.lon === 'number' && isFinite(state.weatherPrefs.lon)) ? state.weatherPrefs.lon : null
+            lon: (typeof state.weatherPrefs?.lon === 'number' && isFinite(state.weatherPrefs.lon)) ? state.weatherPrefs.lon : null,
+            shootingStarDay: typeof state.weatherPrefs?.shootingStarDay === 'string' ? state.weatherPrefs.shootingStarDay : '',
+            shootingStarsToday: Math.max(0, Math.min(3, Math.floor(Number(state.weatherPrefs?.shootingStarsToday) || 0)))
           },
           profile: {
             equippedTitleId: typeof state.profile?.equippedTitleId === 'string' ? state.profile.equippedTitleId : ''
@@ -14717,7 +14755,18 @@
           return {
             caughtBugs: (rf.caughtBugs && typeof rf.caughtBugs === 'object') ? { ...rf.caughtBugs } : {},
             bugBag: (rf.bugBag && typeof rf.bugBag === 'object') ? { ...rf.bugBag } : {},
-            totalCatches: Math.max(0, Math.floor(Number(rf.totalCatches) || 0))
+            totalCatches: Math.max(0, Math.floor(Number(rf.totalCatches) || 0)),
+            activeBugs: Array.isArray(rf.activeBugs)
+              ? rf.activeBugs
+                  .filter(it => it && typeof it === 'object' && typeof it.spotId === 'string' && typeof it.bugId === 'string')
+                  .slice(0, 3)
+                  .map(it => ({
+                    spotId: it.spotId,
+                    bugId: it.bugId,
+                    spawnedAt: Math.max(0, Math.floor(Number(it.spawnedAt) || 0))
+                  }))
+              : null,
+            nextBugSpawnAt: Math.max(0, Math.floor(Number(rf.nextBugSpawnAt) || 0))
           };
         })(),
         weatherPrefs: (() => {
@@ -14727,7 +14776,9 @@
             manualType: (typeof rw.manualType === 'string' && WEATHER_TYPES[rw.manualType]) ? rw.manualType : 'sunny',
             city: typeof rw.city === 'string' ? rw.city : '',
             lat: (typeof rw.lat === 'number' && isFinite(rw.lat)) ? rw.lat : null,
-            lon: (typeof rw.lon === 'number' && isFinite(rw.lon)) ? rw.lon : null
+            lon: (typeof rw.lon === 'number' && isFinite(rw.lon)) ? rw.lon : null,
+            shootingStarDay: typeof rw.shootingStarDay === 'string' ? rw.shootingStarDay : '',
+            shootingStarsToday: Math.max(0, Math.min(3, Math.floor(Number(rw.shootingStarsToday) || 0)))
           };
         })(),
         profile: {
@@ -19631,7 +19682,8 @@
         applyRoomTheme();
         applyRoomLayout();
         renderRoomSwitcherBar();
-        if (typeof refreshForestWildBugs === 'function') refreshForestWildBugs();
+        if (typeof tickForestBugSpawns === 'function') tickForestBugSpawns(true);
+        if (typeof rebuildForestWildBugs3D === 'function') rebuildForestWildBugs3D();
         audio.playGolden();
         triggerPurinJoyHop(1.2);
         showToast('🌸', '¡Bienvenido al Bosque Sakura!', 'Explora el prado, toca insectos salvajes para jugar sus 4 minijuegos 🦋 y completa la Bichopedia.');
@@ -24283,11 +24335,13 @@
 
     function ensureWeatherDefaults() {
       if (!state.weatherPrefs || typeof state.weatherPrefs !== 'object') {
-        state.weatherPrefs = { mode: 'real', manualType: 'sunny', city: '', lat: null, lon: null };
+        state.weatherPrefs = { mode: 'real', manualType: 'sunny', city: '', lat: null, lon: null, shootingStarDay: '', shootingStarsToday: 0 };
       }
       if (state.weatherPrefs.mode !== 'real' && state.weatherPrefs.mode !== 'manual') state.weatherPrefs.mode = 'real';
       if (!WEATHER_TYPES[state.weatherPrefs.manualType]) state.weatherPrefs.manualType = 'sunny';
       if (typeof state.weatherPrefs.city !== 'string') state.weatherPrefs.city = '';
+      if (typeof state.weatherPrefs.shootingStarDay !== 'string') state.weatherPrefs.shootingStarDay = '';
+      state.weatherPrefs.shootingStarsToday = Math.max(0, Math.min(3, Math.floor(Number(state.weatherPrefs.shootingStarsToday) || 0)));
     }
 
     function getActiveWeatherId() {
@@ -24387,7 +24441,6 @@
       }
       updateWeatherHUD();
       maybeRainWaterGarden();
-      if (typeof refreshForestWildBugs === 'function' && activeTravelId === 'forest') refreshForestWildBugs();
       if (elWeatherModal && !elWeatherModal.classList.contains('hidden')) renderWeatherModal();
     }
 
@@ -24424,6 +24477,7 @@
             </div>
             <div class="text-[11px] font-bold text-[#334155] mt-0.5">${meta.desc}</div>
             <div class="text-[10px] font-extrabold text-[#0369A1] mt-1">${meta.bonusHint}</div>
+            <div class="text-[10px] font-extrabold text-[#B45309] mt-0.5">🌠 Deseos en estrellas fugaces hoy: ${getShootingStarsClaimedToday()}/${MAX_SHOOTING_STARS_PER_DAY}</div>
           </div>
         </div>
 
@@ -24478,7 +24532,6 @@
         updateWeatherHUD();
         renderWeatherModal();
         maybeRainWaterGarden();
-        if (typeof refreshForestWildBugs === 'function' && activeTravelId === 'forest') refreshForestWildBugs();
       });
 
       const inp = document.getElementById('weather-city-input');
@@ -24549,7 +24602,6 @@
           updateWeatherHUD();
           renderWeatherModal();
           maybeRainWaterGarden();
-          if (typeof refreshForestWildBugs === 'function' && activeTravelId === 'forest') refreshForestWildBugs();
         });
       });
     }
@@ -24721,14 +24773,22 @@
 
     let forestWildBugsGroup = null;
     const forestAnimatedBugs = [];
+    let activeBugEncounterSpotId = null;
+    let forestSpawnCheckAcc = 0;
 
-    function ensureForestDefaults() {
-      if (!state.forest || typeof state.forest !== 'object') {
-        state.forest = { caughtBugs: {}, bugBag: {}, totalCatches: 0 };
-      }
-      if (!state.forest.caughtBugs || typeof state.forest.caughtBugs !== 'object') state.forest.caughtBugs = {};
-      if (!state.forest.bugBag || typeof state.forest.bugBag !== 'object') state.forest.bugBag = {};
-      state.forest.totalCatches = Math.max(0, Math.floor(Number(state.forest.totalCatches) || 0));
+    const FOREST_BUG_SPOTS = [
+      { spotId: 'flower_l', cat: 'flyer', x: -1.85, y: 1.35, z: -1.45 },
+      { spotId: 'flower_r', cat: 'flyer', x: 1.75, y: 1.45, z: -1.65 },
+      { spotId: 'log', cat: 'beetle', x: -0.05, y: 0.72, z: -2.25 },
+      { spotId: 'grass', cat: 'hopper', x: 2.35, y: 0.28, z: 0.65 },
+      { spotId: 'pond', cat: 'glow', x: -2.35, y: 0.55, z: 0.85 }
+    ];
+    const FOREST_MAX_ACTIVE_BUGS = 3;
+    const FOREST_SPAWN_MIN_MS = 75000;
+    const FOREST_SPAWN_MAX_MS = 120000;
+
+    function nextForestSpawnDelayMs() {
+      return FOREST_SPAWN_MIN_MS + Math.floor(Math.random() * (FOREST_SPAWN_MAX_MS - FOREST_SPAWN_MIN_MS));
     }
 
     function pickWildBugForCategory(catId = null) {
@@ -24756,27 +24816,117 @@
       return pool[0];
     }
 
-    function refreshForestWildBugs() {
+    function ensureForestDefaults() {
+      if (!state.forest || typeof state.forest !== 'object') {
+        state.forest = { caughtBugs: {}, bugBag: {}, totalCatches: 0, activeBugs: null, nextBugSpawnAt: 0 };
+      }
+      if (!state.forest.caughtBugs || typeof state.forest.caughtBugs !== 'object') state.forest.caughtBugs = {};
+      if (!state.forest.bugBag || typeof state.forest.bugBag !== 'object') state.forest.bugBag = {};
+      state.forest.totalCatches = Math.max(0, Math.floor(Number(state.forest.totalCatches) || 0));
+
+      if (!Array.isArray(state.forest.activeBugs)) {
+        const shuffled = [...FOREST_BUG_SPOTS].sort(() => Math.random() - 0.5).slice(0, 2);
+        const now = Date.now();
+        state.forest.activeBugs = shuffled.map(sp => ({
+          spotId: sp.spotId,
+          bugId: pickWildBugForCategory(sp.cat).id,
+          spawnedAt: now
+        }));
+        state.forest.nextBugSpawnAt = now + nextForestSpawnDelayMs();
+      } else {
+        const seenSpots = new Set();
+        const valid = [];
+        for (const item of state.forest.activeBugs) {
+          if (!item || typeof item !== 'object') continue;
+          const sp = FOREST_BUG_SPOTS.find(s => s.spotId === item.spotId);
+          const bDef = BUG_SPECIES_CATALOG.find(b => b.id === item.bugId);
+          if (!sp || !bDef || seenSpots.has(sp.spotId)) continue;
+          seenSpots.add(sp.spotId);
+          valid.push({
+            spotId: sp.spotId,
+            bugId: bDef.id,
+            spawnedAt: Math.max(0, Math.floor(Number(item.spawnedAt) || Date.now()))
+          });
+          if (valid.length >= FOREST_MAX_ACTIVE_BUGS) break;
+        }
+        state.forest.activeBugs = valid;
+      }
+
+      const rawNext = Number(state.forest.nextBugSpawnAt);
+      state.forest.nextBugSpawnAt = (isFinite(rawNext) && rawNext > 0) ? Math.floor(rawNext) : 0;
+      if (state.forest.activeBugs.length < FOREST_MAX_ACTIVE_BUGS && state.forest.nextBugSpawnAt === 0) {
+        state.forest.nextBugSpawnAt = Date.now() + nextForestSpawnDelayMs();
+      } else if (state.forest.activeBugs.length >= FOREST_MAX_ACTIVE_BUGS) {
+        state.forest.nextBugSpawnAt = 0;
+      }
+    }
+
+    function rebuildForestWildBugs3D() {
       if (!forestWildBugsGroup) return;
+      ensureForestDefaults();
       while (forestWildBugsGroup.children.length) forestWildBugsGroup.remove(forestWildBugsGroup.children[0]);
       forestAnimatedBugs.length = 0;
 
-      const spots = [
-        { cat: 'flyer', x: -1.85, y: 1.35, z: -1.45 },
-        { cat: 'flyer', x: 1.75, y: 1.45, z: -1.65 },
-        { cat: 'beetle', x: -0.05, y: 0.72, z: -2.25 },
-        { cat: 'hopper', x: 2.35, y: 0.28, z: 0.65 },
-        { cat: 'glow', x: -2.35, y: 0.55, z: 0.85 }
-      ];
-      spots.forEach((sp, idx) => {
-        const bDef = pickWildBugForCategory(sp.cat);
+      state.forest.activeBugs.forEach((entry, idx) => {
+        const sp = FOREST_BUG_SPOTS.find(s => s.spotId === entry.spotId);
+        const bDef = BUG_SPECIES_CATALOG.find(b => b.id === entry.bugId);
+        if (!sp || !bDef) return;
         const mesh = createBugMesh(THREE, bDef);
         mesh.scale.setScalar(0.95);
         mesh.position.set(sp.x, sp.y, sp.z);
         mesh.userData.wildBugId = bDef.id;
+        mesh.userData.wildSpotId = sp.spotId;
         forestWildBugsGroup.add(mesh);
-        forestAnimatedBugs.push({ mesh, bugDef: bDef, cat: sp.cat, baseX: sp.x, baseY: sp.y, baseZ: sp.z, phase: idx * 1.4 });
+        forestAnimatedBugs.push({ mesh, bugDef: bDef, cat: sp.cat, spotId: sp.spotId, baseX: sp.x, baseY: sp.y, baseZ: sp.z, phase: idx * 1.4 });
       });
+    }
+
+    function tickForestBugSpawns(silent = true) {
+      ensureForestDefaults();
+      const now = Date.now();
+      let spawned = 0;
+      while (
+        state.forest.activeBugs.length < FOREST_MAX_ACTIVE_BUGS &&
+        state.forest.nextBugSpawnAt > 0 &&
+        now >= state.forest.nextBugSpawnAt
+      ) {
+        const occupied = new Set(state.forest.activeBugs.map(e => e.spotId));
+        const freeSpots = FOREST_BUG_SPOTS.filter(sp => !occupied.has(sp.spotId));
+        if (!freeSpots.length) break;
+        const sp = freeSpots[Math.floor(Math.random() * freeSpots.length)];
+        const bDef = pickWildBugForCategory(sp.cat);
+        state.forest.activeBugs.push({ spotId: sp.spotId, bugId: bDef.id, spawnedAt: now });
+        spawned++;
+        if (state.forest.activeBugs.length >= FOREST_MAX_ACTIVE_BUGS) {
+          state.forest.nextBugSpawnAt = 0;
+        } else {
+          state.forest.nextBugSpawnAt += nextForestSpawnDelayMs();
+        }
+      }
+      if (spawned > 0) {
+        rebuildForestWildBugs3D();
+        renderForestStatusBar();
+        saveGame();
+        if (!silent && activeTravelId === 'forest') {
+          showToast('🌸', '¡Apareció un insecto nuevo!', 'Mira por el Bosque Sakura para capturarlo.');
+        }
+      }
+      return spawned;
+    }
+
+    function consumeForestWildBug(spotId) {
+      ensureForestDefaults();
+      if (!spotId) return;
+      const before = state.forest.activeBugs.length;
+      state.forest.activeBugs = state.forest.activeBugs.filter(e => e.spotId !== spotId);
+      if (state.forest.activeBugs.length < FOREST_MAX_ACTIVE_BUGS && (!state.forest.nextBugSpawnAt || state.forest.nextBugSpawnAt <= Date.now())) {
+        state.forest.nextBugSpawnAt = Date.now() + nextForestSpawnDelayMs();
+      }
+      if (state.forest.activeBugs.length !== before) {
+        rebuildForestWildBugs3D();
+        renderForestStatusBar();
+        saveGame();
+      }
     }
 
     function buildTravelForest3D() {
@@ -24884,7 +25034,8 @@
     }
 
     travelForestGroup = buildTravelForest3D();
-    refreshForestWildBugs();
+    ensureForestDefaults();
+    rebuildForestWildBugs3D();
 
     function syncForestVisual() {
       if (!travelForestGroup) return;
@@ -24892,13 +25043,20 @@
       const inForest = activeTravelId === 'forest';
       travelForestGroup.visible = inForest;
       if (inForest) {
-        if (forestAnimatedBugs.length === 0) refreshForestWildBugs();
+        tickForestBugSpawns(true);
+        rebuildForestWildBugs3D();
         travelForestGroup.updateMatrixWorld(true);
       }
     }
 
     function animateForest3D(t, dt = 0.016) {
       if (!travelForestGroup || !travelForestGroup.visible) return;
+      forestSpawnCheckAcc += dt;
+      if (forestSpawnCheckAcc >= 1.0) {
+        forestSpawnCheckAcc = 0;
+        tickForestBugSpawns(false);
+        renderForestStatusBar();
+      }
       forestAnimatedBugs.forEach(item => {
         const ang = t * 1.4 + item.phase;
         if (item.cat === 'flyer' || item.cat === 'glow') {
@@ -24929,8 +25087,14 @@
       audio,
       onComplete: ({ won, bug, mm }) => {
         if (elBugMgModal) elBugMgModal.classList.add('hidden');
+        const spotToRemove = activeBugEncounterSpotId;
+        activeBugEncounterSpotId = null;
+
         if (!won || !bug) {
-          showToast('💨', `${bug ? bug.name : 'El insecto'} escapó`, 'Prueba otro minijuego en el Bosque Sakura.');
+          if (spotToRemove) consumeForestWildBug(spotToRemove);
+          showToast('💨', `${bug ? bug.name : 'El insecto'} escapó`, 'Los insectos vuelven a aparecer por el bosque de vez en cuando.');
+          renderForestStatusBar();
+          saveGame();
           return;
         }
         ensureForestDefaults();
@@ -24944,6 +25108,8 @@
         state.forest.bugBag[bug.id] = (state.forest.bugBag[bug.id] || 0) + 1;
         state.forest.totalCatches += 1;
 
+        if (spotToRemove) consumeForestWildBug(spotToRemove);
+
         if (isFirst) {
           addGoldenCurrency(2);
           showToast(bug.icon, `¡Nuevo insecto: ${bug.name}!`, `${mm} mm • +2 🌟 • Llévalo a la 🦋 Sala de Bichos del Museo.`);
@@ -24955,7 +25121,6 @@
         }
         audio.playRankUp();
         triggerPurinJoyHop(1.25);
-        refreshForestWildBugs();
         renderForestStatusBar();
         checkRankUp();
         updateHUD();
@@ -24964,12 +25129,14 @@
     });
 
     function closeBugMinigame() {
+      activeBugEncounterSpotId = null;
       bugMg.stop();
       if (elBugMgModal) elBugMgModal.classList.add('hidden');
     }
 
-    function openBugMinigame(bugDef) {
+    function openBugMinigame(bugDef, spotId = null) {
       ensureForestDefaults();
+      activeBugEncounterSpotId = spotId || null;
       const target = bugDef || pickWildBugForCategory('flyer');
       audio.init();
       audio.playUiClick();
@@ -24980,11 +25147,30 @@
     if (elBtnCloseBugMg) elBtnCloseBugMg.addEventListener('click', closeBugMinigame);
 
     function handleForest3DAction(act) {
-      if (act && BUG_CATEGORIES[act]) {
-        openBugMinigame(pickWildBugForCategory(act));
-      } else {
-        openBugMinigame(pickWildBugForCategory(null));
+      ensureForestDefaults();
+      tickForestBugSpawns(true);
+      const entry = state.forest.activeBugs.find(e => {
+        const sp = FOREST_BUG_SPOTS.find(s => s.spotId === e.spotId);
+        const b = BUG_SPECIES_CATALOG.find(x => x.id === e.bugId);
+        if (!act) return Boolean(b);
+        return (sp && sp.cat === act) || (b && b.category === act);
+      });
+      if (!entry) {
+        const secLeft = state.forest.nextBugSpawnAt > 0
+          ? Math.max(1, Math.ceil((state.forest.nextBugSpawnAt - Date.now()) / 1000))
+          : Math.round(FOREST_SPAWN_MIN_MS / 1000);
+        const catMeta = act && BUG_CATEGORIES[act] ? BUG_CATEGORIES[act] : null;
+        audio.playUiClick();
+        showToast(
+          catMeta ? catMeta.icon : '🌿',
+          'No hay ningún insecto aquí ahora',
+          `Aparecen de vez en cuando (próximo en ~${secLeft}s).`
+        );
+        renderForestStatusBar();
+        return;
       }
+      const bDef = BUG_SPECIES_CATALOG.find(b => b.id === entry.bugId);
+      if (bDef) openBugMinigame(bDef, entry.spotId);
     }
 
     function closeForestDexModal() {
@@ -25072,20 +25258,42 @@
       const caughtCnt = Object.keys(state.forest.caughtBugs).length;
       const bagCnt = Object.values(state.forest.bugBag).reduce((a, b) => a + (Number(b) || 0), 0);
       const wId = getActiveWeatherId();
-      const key = `${caughtCnt}_${bagCnt}_${wId}`;
-      if (barEl.dataset.lastKey === key) return;
-      barEl.dataset.lastKey = key;
-      barEl.innerHTML = `
-        <button type="button" data-forest-cat="flyer" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#F472B6] to-[#DB2777] text-white shadow-sm active:scale-95">🦋 Voladores</button>
-        <button type="button" data-forest-cat="beetle" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#78350F] active:scale-95">🪲 Troncos</button>
-        <button type="button" data-forest-cat="hopper" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-[#DCFCE7] hover:bg-[#BBF7D0] border border-[#22C55E] text-[#14532D] active:scale-95">🦗 Hierba</button>
-        <button type="button" data-forest-cat="glow" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-[#E0F2FE] hover:bg-[#BAE6FD] border border-[#38BDF8] text-[#0C4A6E] active:scale-95">✨ Luz/Agua</button>
-        <button type="button" id="btn-bar-forest-dex" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-white hover:bg-[#FFF1F6] border border-[#F472B6] text-[#831843] active:scale-95">📖 ${caughtCnt}/${BUG_SPECIES_CATALOG.length}${bagCnt > 0 ? ` • 🎒${bagCnt}` : ''}</button>
-      `;
-      barEl.querySelectorAll('button[data-forest-cat]').forEach(btn => {
-        btn.addEventListener('click', () => handleForest3DAction(btn.dataset.forestCat));
+      const counts = { flyer: 0, beetle: 0, hopper: 0, glow: 0 };
+      state.forest.activeBugs.forEach(entry => {
+        const sp = FOREST_BUG_SPOTS.find(s => s.spotId === entry.spotId);
+        const b = BUG_SPECIES_CATALOG.find(x => x.id === entry.bugId);
+        const cat = (sp && sp.cat) || (b && b.category) || '';
+        if (counts[cat] !== undefined) counts[cat]++;
       });
-      document.getElementById('btn-bar-forest-dex')?.addEventListener('click', openForestDexModal);
+      const totalActive = state.forest.activeBugs.length;
+      const key = `${caughtCnt}_${bagCnt}_${wId}_${counts.flyer}_${counts.beetle}_${counts.hopper}_${counts.glow}_${totalActive}`;
+      if (barEl.dataset.lastKey !== key) {
+        barEl.dataset.lastKey = key;
+        const btnCls = (n, onCls) => n > 0 ? `${onCls} active:scale-95` : 'bg-white/70 border-[#CBD5E1] text-[#64748B] opacity-55';
+        barEl.innerHTML = `
+          <span class="px-2 py-1 rounded-full font-display font-bold text-[10.5px] bg-white border border-[#F9A8D4] text-[#831843]">🌿 ${totalActive}/${FOREST_MAX_ACTIVE_BUGS} <span id="forest-next-timer" class="text-[#9D174D]"></span></span>
+          <button type="button" data-forest-cat="flyer" class="px-2 py-1 rounded-full font-display font-bold text-[11px] border ${btnCls(counts.flyer, 'bg-gradient-to-b from-[#F472B6] to-[#DB2777] border-[#DB2777] text-white shadow-sm')}">🦋 ${counts.flyer}</button>
+          <button type="button" data-forest-cat="beetle" class="px-2 py-1 rounded-full font-display font-bold text-[11px] border ${btnCls(counts.beetle, 'bg-[#FEF3C7] hover:bg-[#FDE68A] border-[#F59E0B] text-[#78350F]')}">🪲 ${counts.beetle}</button>
+          <button type="button" data-forest-cat="hopper" class="px-2 py-1 rounded-full font-display font-bold text-[11px] border ${btnCls(counts.hopper, 'bg-[#DCFCE7] hover:bg-[#BBF7D0] border-[#22C55E] text-[#14532D]')}">🦗 ${counts.hopper}</button>
+          <button type="button" data-forest-cat="glow" class="px-2 py-1 rounded-full font-display font-bold text-[11px] border ${btnCls(counts.glow, 'bg-[#E0F2FE] hover:bg-[#BAE6FD] border-[#38BDF8] text-[#0C4A6E]')}">✨ ${counts.glow}</button>
+          <button type="button" id="btn-bar-forest-dex" class="px-2 py-1 rounded-full font-display font-bold text-[11px] bg-white hover:bg-[#FFF1F6] border border-[#F472B6] text-[#831843] active:scale-95">📖 ${caughtCnt}/${BUG_SPECIES_CATALOG.length}${bagCnt > 0 ? ` • 🎒${bagCnt}` : ''}</button>
+        `;
+        barEl.querySelectorAll('button[data-forest-cat]').forEach(btn => {
+          btn.addEventListener('click', () => handleForest3DAction(btn.dataset.forestCat));
+        });
+        document.getElementById('btn-bar-forest-dex')?.addEventListener('click', openForestDexModal);
+      }
+      const timerEl = document.getElementById('forest-next-timer');
+      if (timerEl) {
+        if (totalActive >= FOREST_MAX_ACTIVE_BUGS) {
+          timerEl.textContent = '';
+        } else {
+          const secLeft = state.forest.nextBugSpawnAt > 0
+            ? Math.max(0, Math.ceil((state.forest.nextBugSpawnAt - Date.now()) / 1000))
+            : Math.round(FOREST_SPAWN_MIN_MS / 1000);
+          timerEl.textContent = secLeft > 0 ? `• ⏱️${secLeft}s` : '';
+        }
+      }
     }
 
     // === CONFIGURADOR DE VOLUMEN (MÚSICA Y EFECTOS SFX) ===
@@ -27886,27 +28094,37 @@
     const weatherSkyCol = new THREE.Color('#FFF4DA');
 
     const weather3D = createWeather3DController(THREE, scene);
-    let shootingStarBannerTimer = 0;
     let rainAutoWaterAcc = 15;
+    const MAX_SHOOTING_STARS_PER_DAY = 3;
 
-    function triggerShootingStarBanner() {
-      shootingStarBannerTimer = 8.5;
-      const pill = document.getElementById('shooting-star-pill');
-      if (pill) pill.classList.remove('hidden');
+    function getShootingStarsClaimedToday() {
+      ensureWeatherDefaults();
+      const today = getTodayDateKey();
+      if (state.weatherPrefs.shootingStarDay !== today) {
+        state.weatherPrefs.shootingStarDay = today;
+        state.weatherPrefs.shootingStarsToday = 0;
+      }
+      return state.weatherPrefs.shootingStarsToday;
     }
-    const elShootingStarPill = document.getElementById('shooting-star-pill');
-    if (elShootingStarPill) {
-      elShootingStarPill.addEventListener('click', () => {
-        if (shootingStarBannerTimer <= 0) return;
-        shootingStarBannerTimer = 0;
-        elShootingStarPill.classList.add('hidden');
-        addGoldenCurrency(2);
+
+    function handleShootingStar3DTap(clientX, clientY) {
+      if (!weather3D || typeof weather3D.consumeShootingStar !== 'function' || !weather3D.consumeShootingStar()) return;
+      const used = getShootingStarsClaimedToday();
+      if (used < MAX_SHOOTING_STARS_PER_DAY) {
+        state.weatherPrefs.shootingStarsToday = used + 1;
+        addGoldenCurrency(1);
         audio.playGolden();
         triggerPurinJoyHop(1.2);
+        spawnFloatingPopup('🌠 +1 🌟', clientX, clientY - 14, '#F59E0B', 'text-2xl');
         updateHUD();
         saveGame();
-        showToast('🌠✨', '¡Deseo de Estrella Fugaz!', '+2 🌟 Estrellas Doradas.');
-      });
+        if (elWeatherModal && !elWeatherModal.classList.contains('hidden')) renderWeatherModal();
+        showToast('🌠✨', '¡Deseo de Estrella Fugaz!', `+1 🌟 Estrella Dorada (${state.weatherPrefs.shootingStarsToday}/${MAX_SHOOTING_STARS_PER_DAY} hoy).`);
+      } else {
+        audio.playUiClick();
+        spawnFloatingPopup('🌠 Deseo (3/3 hoy)', clientX, clientY - 14, '#93C5FD', 'text-base');
+        showToast('🌠', '¡Estrella fugaz atrapada!', `Ya conseguiste el límite de ${MAX_SHOOTING_STARS_PER_DAY} recompensas hoy (3/3). ¡Mañana podrás pedir más!`);
+      }
     }
 
     const tmpCamVec = new THREE.Vector3();
@@ -28000,17 +28218,13 @@
         weather3D.update(dt, elapsed, {
           weatherId: curWId,
           isOutdoor: curOutdoor,
-          isNight: nightFactor > 0.5,
+          isNight: nightFactor > 0.5 || curWId === 'starry',
           inForest: activeTravelId === 'forest',
-          onShootingStar: () => { if (typeof triggerShootingStarBanner === 'function') triggerShootingStarBanner(); }
+          camera,
+          onShootingStar: () => {
+            if (audio && !audio.muted && !audio.isBackgrounded) audio.playPop?.(1240, 1760, 0.08, 0.045);
+          }
         });
-      }
-      if (shootingStarBannerTimer > 0) {
-        shootingStarBannerTimer -= dt;
-        if (shootingStarBannerTimer <= 0) {
-          const elSt = document.getElementById('shooting-star-pill');
-          if (elSt) elSt.classList.add('hidden');
-        }
       }
       if (curWId === 'rain' || curWId === 'storm') {
         rainAutoWaterAcc += dt;
@@ -28046,7 +28260,8 @@
       if (curOutdoor && wMeta) {
         weatherDayColor.set(wMeta.skyDay || '#FFF4DA');
         weatherNightColor.set(wMeta.skyNight || '#27203B');
-        weatherSkyCol.lerpColors(weatherDayColor, weatherNightColor, nightFactor);
+        const effectiveNight = curWId === 'starry' ? 1 : nightFactor;
+        weatherSkyCol.lerpColors(weatherDayColor, weatherNightColor, effectiveNight);
       } else {
         weatherSkyCol.lerpColors(DAY_BG, NIGHT_BG, nightFactor);
       }
