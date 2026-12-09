@@ -707,9 +707,9 @@
       </button>
     </div>
 
-    <!-- Sub-filtros de Sala 3D (Estancias, Camas, Cocina, Baño, Dormitorio, Salón, Clásicos, Pared, Suelo, Ventana) -->
+    <!-- Sub-filtros de Sala 3D (Estancias, Camas, Cocina, Baño, Dormitorio, Salón, Jardín, VIP, Clásicos, Pared, Suelo, Ventana) -->
     <div id="room-toolbar" class="hidden px-3 pt-2.5 pb-2 bg-[#FFF9EB]/90 border-b border-[#EFE0C5] flex flex-col gap-1">
-      <div class="grid grid-cols-5 gap-1">
+      <div class="grid grid-cols-4 gap-1">
         <button data-rfilter="rooms" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
           🏠 Salas
         </button>
@@ -722,14 +722,22 @@
         <button data-rfilter="bathroom" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
           🛁 Baño
         </button>
+      </div>
+      <div class="grid grid-cols-4 gap-1">
         <button data-rfilter="bedroom" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
           🛌 Dorm.
         </button>
-      </div>
-      <div class="grid grid-cols-5 gap-1">
         <button data-rfilter="living" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
           🛋️ Salón
         </button>
+        <button data-rfilter="garden" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
+          🌸 Jardín
+        </button>
+        <button data-rfilter="vip_stars" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#F7EBD5] text-[#6E3B23] hover:bg-[#EFE0C3]">
+          🌟 VIP
+        </button>
+      </div>
+      <div class="grid grid-cols-4 gap-1">
         <button data-rfilter="props" class="rfilter-btn py-1.5 px-1 rounded-xl font-display text-[10px] font-semibold transition bg-[#4A2618] text-[#FFFDF5]">
           ✨ Clás.
         </button>
@@ -2763,7 +2771,7 @@
         id: 'golden_magnet',
         name: 'Amuletos de Suerte',
         icon: '🧲',
-        desc: 'Aumenta ligeramente la frecuencia de los raros Pudines Dorados voladores (+1 🌟 extra cada 3 niveles).',
+        desc: 'Aumenta ligeramente la frecuencia de los raros Pudines Dorados voladores (+1 🌟 extra al Nv.6).',
         baseCost: 9500,
         costMult: 2.60,
         effectType: 'golden',
@@ -3073,7 +3081,9 @@
       { id: 'wall_matcha', name: 'Té Matcha & Cuadros', icon: '🍵', desc: 'Cuadros vichy verde matcha con molduras de madera cálida.', cost: 18000, currency: 'puddings', bg: '#E7F3D8', stripe: '#D3E8BC', accent: '#A8CC86', pattern: 'gingham', curtain: '#F6E7C8', trim: '#5B6E43' },
       { id: 'wall_sky', name: 'Nubes de Algodón', icon: '☁️', desc: 'Cielo azul pastel lleno de nubecitas esponjosas.', cost: 140000, currency: 'puddings', bg: '#DFF2FF', stripe: '#C6E6FF', accent: '#FFFFFF', pattern: 'clouds', curtain: '#FFF4C7', trim: '#4F779E' },
       { id: 'wall_kpop', name: 'Estudio Neón Seúl', icon: '🎤', desc: 'Papel lila estrellado con destellos pop para conciertos.', cost: 1600000, currency: 'puddings', bg: '#EAE0FF', stripe: '#D8C5FF', accent: '#FF70C6', pattern: 'stars', curtain: '#C59BFF', trim: '#5C3A8C' },
-      { id: 'wall_royal', name: 'Salón Real Dorado VIP', icon: '👑', desc: 'Exclusivo 🌟: papel marfil con rombos y destellos de oro.', cost: 18, currency: 'golden', bg: '#FFF7E0', stripe: '#F8E3A3', accent: '#E6AF2E', pattern: 'diamonds', curtain: '#D94B6A', trim: '#9B6514' }
+      { id: 'wall_royal', name: 'Salón Real Dorado VIP', icon: '👑', desc: 'Exclusivo 🌟: papel marfil con rombos y destellos de oro.', cost: 18, currency: 'golden', bg: '#FFF7E0', stripe: '#F8E3A3', accent: '#E6AF2E', pattern: 'diamonds', curtain: '#D94B6A', trim: '#9B6514' },
+      { id: 'wall_sakura_gold', name: 'Jardín Sakura y Oro VIP', icon: '🌸', desc: 'Exclusivo 🌟: papel rosa seda con pétalos de cerezo y detalles dorados.', cost: 14, currency: 'golden', bg: '#FFF0F6', stripe: '#FFD9E8', accent: '#E6AF2E', pattern: 'sakura', curtain: '#F9A8D4', trim: '#A84E68' },
+      { id: 'wall_celestial', name: 'Palacio Estelar VIP', icon: '🌙', desc: 'Exclusivo 🌟: terciopelo azul noche con lunas crecientes y constelaciones de oro.', cost: 22, currency: 'golden', bg: '#1E2554', stripe: '#2A3370', accent: '#FDE047', pattern: 'celestial', curtain: '#6366F1', trim: '#D97706' }
     ];
 
     const FLOOR_CATALOG = [
@@ -3081,7 +3091,9 @@
       { id: 'floor_checker', name: 'Damero Cafetería Retro', icon: '🏁', desc: 'Baldosas crema y caramelo estilo pastelería clásica.', cost: 2800, currency: 'puddings', c1: '#FFF3DC', c2: '#D9A77A', line: '#C49062', pattern: 'checker' },
       { id: 'floor_pinkwood', name: 'Madera Cerezo Pastel', icon: '🌸', desc: 'Tablones suaves rosados con veta satinada.', cost: 35000, currency: 'puddings', c1: '#F4C6D2', c2: '#E7B1C0', line: '#D193A5', pattern: 'planks' },
       { id: 'floor_tatami', name: 'Tatami Japonés Zen', icon: '🎋', desc: 'Esteras de tatami tradicional con ribete verde bosque.', cost: 320000, currency: 'puddings', c1: '#DCE3B3', c2: '#CED7A0', line: '#566E45', pattern: 'tatami' },
-      { id: 'floor_marble', name: 'Mármol Blanco y Oro VIP', icon: '✨', desc: 'Exclusivo 🌟: baldosas de mármol brillante con vetas doradas.', cost: 16, currency: 'golden', c1: '#FFFDF8', c2: '#F6EFE0', line: '#E2BA58', pattern: 'marble' }
+      { id: 'floor_terrazzo', name: 'Terrazo Pastel Kawaii', icon: '🎨', desc: 'Piedra crema pulida con destellos pastel rosa, menta y caramelo.', cost: 85000, currency: 'puddings', c1: '#FDF6EA', c2: '#F6E8D5', line: '#D9B99B', pattern: 'terrazzo' },
+      { id: 'floor_marble', name: 'Mármol Blanco y Oro VIP', icon: '✨', desc: 'Exclusivo 🌟: baldosas de mármol brillante con vetas doradas.', cost: 16, currency: 'golden', c1: '#FFFDF8', c2: '#F6EFE0', line: '#E2BA58', pattern: 'marble' },
+      { id: 'floor_starry_carpet', name: 'Alfombra Galaxia Real VIP', icon: '🌌', desc: 'Exclusivo 🌟: moqueta azul zafiro bordada con estrellas y ribete dorado.', cost: 18, currency: 'golden', c1: '#1E295E', c2: '#2C3A7A', line: '#FACC15', pattern: 'starry_carpet' }
     ];
 
     const WINDOW_CATALOG = [
@@ -3089,7 +3101,9 @@
       { id: 'win_sunset', name: 'Atardecer Caramelo', icon: '🌇', desc: 'Cielo melocotón y rosado con sol poniente dorado.', cost: 3500, currency: 'puddings', theme: 'sunset' },
       { id: 'win_sakura', name: 'Parque de Cerezos', icon: '🌸', desc: 'Vista a un jardín de cerezos en flor con pétalos al viento.', cost: 48000, currency: 'puddings', theme: 'sakura' },
       { id: 'win_starry', name: 'Noche Estrellada y Luna', icon: '🌙', desc: 'Cielo nocturno añil lleno de estrellas y media luna brillante.', cost: 450000, currency: 'puddings', theme: 'starry' },
-      { id: 'win_aurora', name: 'Aurora Boreal Mágica VIP', icon: '🌌', desc: 'Exclusivo 🌟: cortinas luminosas turquesa y violeta en el cielo.', cost: 18, currency: 'golden', theme: 'aurora' }
+      { id: 'win_aurora', name: 'Aurora Boreal Mágica VIP', icon: '🌌', desc: 'Exclusivo 🌟: cortinas luminosas turquesa y violeta en el cielo.', cost: 18, currency: 'golden', theme: 'aurora' },
+      { id: 'win_rainbow_clouds', name: 'Arcoíris entre Nubes VIP', icon: '🌈', desc: 'Exclusivo 🌟: cielo pastel despejado con gran arcoíris brillante y nubecitas.', cost: 14, currency: 'golden', theme: 'rainbow' },
+      { id: 'win_lantern_festival', name: 'Festival de Farolillos VIP', icon: '🏮', desc: 'Exclusivo 🌟: cielo nocturno violeta iluminado por decenas de farolillos dorados flotantes.', cost: 20, currency: 'golden', theme: 'lanterns' }
     ];
 
     // 4 Minijuegos Jugables (Vencer 3 veces cada uno desbloquea un Traje Completo en el Armario)
@@ -4772,33 +4786,33 @@
       { level: 1, icon: '🥄', name: 'Bolita de Flan', xpReq: 0, scoreReq: 0, puddingReward: 0, goldReward: 0, diamondReward: 0, ticketReward: 0 },
       { level: 2, icon: '🍮', name: 'Cucharita Dulce', xpReq: 180, scoreReq: 180, puddingReward: 120, goldReward: 1, diamondReward: 0, ticketReward: 0 },
       { level: 3, icon: '🍓', name: 'Fresita Glaseada', xpReq: 420, scoreReq: 420, puddingReward: 320, goldReward: 1, diamondReward: 0, ticketReward: 0 },
-      { level: 4, icon: '🧁', name: 'Pastelito de Nata', xpReq: 780, scoreReq: 780, puddingReward: 850, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 4, icon: '🧁', name: 'Pastelito de Nata', xpReq: 780, scoreReq: 780, puddingReward: 850, goldReward: 1, diamondReward: 0, ticketReward: 0 },
       { level: 5, icon: '🍯', name: 'Corazón de Caramelo', xpReq: 1300, scoreReq: 1300, puddingReward: 2400, goldReward: 2, diamondReward: 0, ticketReward: 1 },
-      { level: 6, icon: '🎀', name: 'Lacito Coquette', xpReq: 2000, scoreReq: 2000, puddingReward: 6500, goldReward: 2, diamondReward: 0, ticketReward: 0 },
-      { level: 7, icon: '🧋', name: 'Burbujita de Boba', xpReq: 2900, scoreReq: 2900, puddingReward: 16000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 8, icon: '☁️', name: 'Nubecita de Vainilla', xpReq: 4050, scoreReq: 4050, puddingReward: 42000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 9, icon: '🎤', name: 'Estrellita Pop', xpReq: 5500, scoreReq: 5500, puddingReward: 110000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 10, icon: '🧸', name: 'Peluchito Dorado', xpReq: 7300, scoreReq: 7300, puddingReward: 280000, goldReward: 4, diamondReward: 1, ticketReward: 0 },
-      { level: 11, icon: '🌙', name: 'Lunaluz de Miel', xpReq: 9500, scoreReq: 9500, puddingReward: 700000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 12, icon: '🍒', name: 'Cerecita Brillante', xpReq: 12200, scoreReq: 12200, puddingReward: 1800000, goldReward: 4, diamondReward: 0, ticketReward: 1 },
-      { level: 13, icon: '🌸', name: 'Pétalo de Sakura', xpReq: 15500, scoreReq: 15500, puddingReward: 4500000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 14, icon: '🪐', name: 'Astropudin Cósmico', xpReq: 19500, scoreReq: 19500, puddingReward: 11000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 15, icon: '👑', name: 'Principito del Flan', xpReq: 24500, scoreReq: 24500, puddingReward: 28000000, goldReward: 6, diamondReward: 2, ticketReward: 0 },
-      { level: 16, icon: '🍪', name: 'Galletita de Mantequilla', xpReq: 30500, scoreReq: 30500, puddingReward: 65000000, goldReward: 6, diamondReward: 0, ticketReward: 0 },
-      { level: 17, icon: '🦋', name: 'Guardián del Jardín', xpReq: 38000, scoreReq: 38000, puddingReward: 150000000, goldReward: 6, diamondReward: 0, ticketReward: 0 },
-      { level: 18, icon: '🌊', name: 'Marinero Caramelo', xpReq: 47000, scoreReq: 47000, puddingReward: 340000000, goldReward: 7, diamondReward: 0, ticketReward: 0 },
-      { level: 19, icon: '🥐', name: 'Bollito Dorado', xpReq: 58000, scoreReq: 58000, puddingReward: 750000000, goldReward: 7, diamondReward: 0, ticketReward: 0 },
-      { level: 20, icon: '🌠', name: 'Embajador Sanrio', xpReq: 71000, scoreReq: 71000, puddingReward: 1600000000, goldReward: 8, diamondReward: 3, ticketReward: 2 },
-      { level: 21, icon: '🎡', name: 'Anfitrión de la Feria', xpReq: 86000, scoreReq: 86000, puddingReward: 3200000000, goldReward: 8, diamondReward: 0, ticketReward: 0 },
-      { level: 22, icon: '🍵', name: 'Maestro Matcha Flan', xpReq: 104000, scoreReq: 104000, puddingReward: 6400000000, goldReward: 8, diamondReward: 0, ticketReward: 0 },
-      { level: 23, icon: '🌈', name: 'Prisma de Azúcar', xpReq: 125000, scoreReq: 125000, puddingReward: 12000000000, goldReward: 9, diamondReward: 0, ticketReward: 0 },
-      { level: 24, icon: '🐚', name: 'Oráculo de Caramelo', xpReq: 150000, scoreReq: 150000, puddingReward: 22000000000, goldReward: 9, diamondReward: 0, ticketReward: 0 },
-      { level: 25, icon: '💎', name: 'Soberano Caramelo', xpReq: 180000, scoreReq: 180000, puddingReward: 38000000000, goldReward: 10, diamondReward: 4, ticketReward: 0 },
-      { level: 26, icon: '🏛️', name: 'Mecenas del Gran Salón', xpReq: 215000, scoreReq: 215000, puddingReward: 62000000000, goldReward: 10, diamondReward: 0, ticketReward: 0 },
-      { level: 27, icon: '☄️', name: 'Cometa de Canela', xpReq: 255000, scoreReq: 255000, puddingReward: 98000000000, goldReward: 10, diamondReward: 0, ticketReward: 0 },
-      { level: 28, icon: '🦢', name: 'Duque del Suspiro', xpReq: 305000, scoreReq: 305000, puddingReward: 150000000000, goldReward: 11, diamondReward: 0, ticketReward: 0 },
-      { level: 29, icon: '☀️', name: 'Solecito Eterno', xpReq: 365000, scoreReq: 365000, puddingReward: 230000000000, goldReward: 11, diamondReward: 0, ticketReward: 0 },
-      { level: 30, icon: '✨', name: 'Hada Suprema SMORS', xpReq: 440000, scoreReq: 440000, puddingReward: 360000000000, goldReward: 12, diamondReward: 5, ticketReward: 3 }
+      { level: 6, icon: '🎀', name: 'Lacito Coquette', xpReq: 2000, scoreReq: 2000, puddingReward: 6500, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 7, icon: '🧋', name: 'Burbujita de Boba', xpReq: 2900, scoreReq: 2900, puddingReward: 16000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 8, icon: '☁️', name: 'Nubecita de Vainilla', xpReq: 4050, scoreReq: 4050, puddingReward: 42000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 9, icon: '🎤', name: 'Estrellita Pop', xpReq: 5500, scoreReq: 5500, puddingReward: 110000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 10, icon: '🧸', name: 'Peluchito Dorado', xpReq: 7300, scoreReq: 7300, puddingReward: 280000, goldReward: 3, diamondReward: 1, ticketReward: 0 },
+      { level: 11, icon: '🌙', name: 'Lunaluz de Miel', xpReq: 9500, scoreReq: 9500, puddingReward: 700000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 12, icon: '🍒', name: 'Cerecita Brillante', xpReq: 12200, scoreReq: 12200, puddingReward: 1800000, goldReward: 2, diamondReward: 0, ticketReward: 1 },
+      { level: 13, icon: '🌸', name: 'Pétalo de Sakura', xpReq: 15500, scoreReq: 15500, puddingReward: 4500000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 14, icon: '🪐', name: 'Astropudin Cósmico', xpReq: 19500, scoreReq: 19500, puddingReward: 11000000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 15, icon: '👑', name: 'Principito del Flan', xpReq: 24500, scoreReq: 24500, puddingReward: 28000000, goldReward: 4, diamondReward: 2, ticketReward: 0 },
+      { level: 16, icon: '🍪', name: 'Galletita de Mantequilla', xpReq: 30500, scoreReq: 30500, puddingReward: 65000000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 17, icon: '🦋', name: 'Guardián del Jardín', xpReq: 38000, scoreReq: 38000, puddingReward: 150000000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 18, icon: '🌊', name: 'Marinero Caramelo', xpReq: 47000, scoreReq: 47000, puddingReward: 340000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 19, icon: '🥐', name: 'Bollito Dorado', xpReq: 58000, scoreReq: 58000, puddingReward: 750000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 20, icon: '🌠', name: 'Embajador Sanrio', xpReq: 71000, scoreReq: 71000, puddingReward: 1600000000, goldReward: 5, diamondReward: 3, ticketReward: 2 },
+      { level: 21, icon: '🎡', name: 'Anfitrión de la Feria', xpReq: 86000, scoreReq: 86000, puddingReward: 3200000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 22, icon: '🍵', name: 'Maestro Matcha Flan', xpReq: 104000, scoreReq: 104000, puddingReward: 6400000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 23, icon: '🌈', name: 'Prisma de Azúcar', xpReq: 125000, scoreReq: 125000, puddingReward: 12000000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 24, icon: '🐚', name: 'Oráculo de Caramelo', xpReq: 150000, scoreReq: 150000, puddingReward: 22000000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 25, icon: '💎', name: 'Soberano Caramelo', xpReq: 180000, scoreReq: 180000, puddingReward: 38000000000, goldReward: 6, diamondReward: 4, ticketReward: 0 },
+      { level: 26, icon: '🏛️', name: 'Mecenas del Gran Salón', xpReq: 215000, scoreReq: 215000, puddingReward: 62000000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 27, icon: '☄️', name: 'Cometa de Canela', xpReq: 255000, scoreReq: 255000, puddingReward: 98000000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 28, icon: '🦢', name: 'Duque del Suspiro', xpReq: 305000, scoreReq: 305000, puddingReward: 150000000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 29, icon: '☀️', name: 'Solecito Eterno', xpReq: 365000, scoreReq: 365000, puddingReward: 230000000000, goldReward: 6, diamondReward: 0, ticketReward: 0 },
+      { level: 30, icon: '✨', name: 'Hada Suprema SMORS', xpReq: 440000, scoreReq: 440000, puddingReward: 360000000000, goldReward: 8, diamondReward: 5, ticketReward: 3 }
     ];
     const CAFE_RANKS = CAFE_LEVELS;
 
@@ -5102,7 +5116,8 @@
           activeDecor: [],
           fireworksDay: '',
           fireworksToday: 0,
-          gachaPackDay: ''
+          gachaPackDay: '',
+          popcornDay: ''
         },
         photo: {
           ownedPoses: ['pose_normal', 'pose_wave'],
@@ -5701,6 +5716,39 @@
           ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
         }
         ctx.globalAlpha = 1;
+      } else if (f.pattern === 'terrazzo') {
+        ctx.fillStyle = f.c1;
+        ctx.fillRect(0, 0, 512, 512);
+        const chips = ['#FFB6CC', '#AEEAD0', '#FDE047', '#D9B99B', '#93C5FD'];
+        for (let i = 0; i < 65; i++) {
+          const cx = (i * 73) % 492 + 10;
+          const cy = (i * 119) % 492 + 10;
+          const sz = 6 + (i % 4) * 3;
+          ctx.fillStyle = chips[i % chips.length];
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - sz);
+          ctx.lineTo(cx + sz, cy - 2);
+          ctx.lineTo(cx + sz * 0.5, cy + sz);
+          ctx.lineTo(cx - sz * 0.8, cy + sz * 0.4);
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else if (f.pattern === 'starry_carpet') {
+        ctx.fillStyle = f.c1;
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = f.c2;
+        ctx.fillRect(28, 28, 456, 456);
+        ctx.strokeStyle = f.line;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(18, 18, 476, 476);
+        ctx.fillStyle = f.line;
+        for (let i = 0; i < 32; i++) {
+          const sx = (i * 89) % 440 + 36;
+          const sy = (i * 67) % 440 + 36;
+          ctx.beginPath();
+          ctx.arc(sx, sy, i % 3 === 0 ? 4.5 : 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
       } else {
         // Tablones de madera cálida (roble o cerezo pastel)
         const planks = 8;
@@ -5838,6 +5886,42 @@
           }
         }
         ctx.globalAlpha = 1;
+      } else if (w.pattern === 'sakura') {
+        ctx.fillStyle = w.stripe;
+        ctx.globalAlpha = 0.55;
+        for (let x = 0; x < 512; x += 64) ctx.fillRect(x, 0, 22, 355);
+        ctx.globalAlpha = 0.82;
+        for (let i = 0; i < 22; i++) {
+          const px = (i * 83) % 480 + 16;
+          const py = (i * 59) % 320 + 20;
+          ctx.fillStyle = i % 3 === 0 ? w.accent : '#FFA6C9';
+          ctx.beginPath();
+          ctx.ellipse(px, py, 9, 5, (i * 0.7), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      } else if (w.pattern === 'celestial') {
+        ctx.fillStyle = w.stripe;
+        for (let x = 0; x < 512; x += 56) ctx.fillRect(x, 0, 18, 355);
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.25)';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          const x1 = 42 + i * 82;
+          const y1 = 60 + (i % 2) * 90;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1); ctx.lineTo(x1 + 38, y1 + 34); ctx.lineTo(x1 + 12, y1 + 78);
+          ctx.stroke();
+        }
+        ctx.fillStyle = w.accent;
+        for (let i = 0; i < 24; i++) {
+          const sx = (i * 91) % 486 + 14;
+          const sy = (i * 53) % 315 + 16;
+          ctx.beginPath(); ctx.arc(sx, sy, i % 4 === 0 ? 4 : 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+        // Media luna dorada
+        ctx.beginPath(); ctx.arc(256, 130, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = w.bg;
+        ctx.beginPath(); ctx.arc(268, 122, 22, 0, Math.PI * 2); ctx.fill();
       } else {
         // Rayas verticales clásicas
         ctx.fillStyle = w.stripe;
@@ -5939,6 +6023,46 @@
         for (let i = 0; i < 30; i++) {
           ctx.beginPath(); ctx.arc((i * 89) % 490 + 10, (i * 53) % 380 + 14, 2.2, 0, Math.PI * 2); ctx.fill();
         }
+      } else if (w.theme === 'rainbow') {
+        const grad = ctx.createLinearGradient(0, 0, 0, 440);
+        grad.addColorStop(0, '#9AD9FF');
+        grad.addColorStop(1, '#FFF3F8');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 440);
+        const rCols = ['#FF85A1', '#FFB56B', '#FFE066', '#8CE99A', '#74C0FC', '#B197FC'];
+        rCols.forEach((col, i) => {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          ctx.arc(256, 330, 220 - i * 14, Math.PI, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        [[78, 320, 42], [118, 312, 52], [160, 322, 38], [352, 322, 38], [392, 312, 50], [434, 320, 40]].forEach(([x, y, r]) => {
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (w.theme === 'lanterns') {
+        const grad = ctx.createLinearGradient(0, 0, 0, 440);
+        grad.addColorStop(0, '#1D1847');
+        grad.addColorStop(0.6, '#432874');
+        grad.addColorStop(1, '#7A3E82');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 440);
+        ctx.fillStyle = 'rgba(255, 240, 179, 0.7)';
+        for (let i = 0; i < 24; i++) {
+          ctx.beginPath(); ctx.arc((i * 79) % 492 + 10, (i * 41) % 360 + 12, 1.8, 0, Math.PI * 2); ctx.fill();
+        }
+        [[92, 260, 22], [176, 175, 28], [268, 120, 32], [356, 200, 26], [428, 145, 20], [140, 95, 16], [312, 310, 18]].forEach(([lx, ly, lr]) => {
+          const glow = ctx.createRadialGradient(lx, ly, 4, lx, ly, lr * 1.9);
+          glow.addColorStop(0, 'rgba(255, 232, 130, 0.55)');
+          glow.addColorStop(1, 'rgba(255, 180, 60, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(lx, ly, lr * 1.9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFBE42';
+          ctx.beginPath(); ctx.ellipse(lx, ly, lr * 0.72, lr, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFF5B8';
+          ctx.beginPath(); ctx.ellipse(lx, ly + lr * 0.25, lr * 0.42, lr * 0.52, 0, 0, Math.PI * 2); ctx.fill();
+        });
       } else {
         // Cielo soleado clásico
         const grad = ctx.createLinearGradient(0, 0, 0, 440);
@@ -11156,7 +11280,7 @@
       goldenPudding = null;
       goldenBanner.classList.add('hidden');
       const magnetLvl = state.upgrades.golden_magnet || 0;
-      const baseCooldown = Math.max(85, 145 - magnetLvl * 8);
+      const baseCooldown = Math.max(120, 195 - magnetLvl * 6);
       nextGoldenCooldown = baseCooldown + Math.random() * 65;
     }
 
@@ -13428,7 +13552,7 @@
         const gHits = raycaster.intersectObject(goldenPudding, true);
         if (gHits.length > 0) {
           const burst = Math.max(35, Math.floor(getEffectivePPS() * 14 + getPetPower() * 8));
-          const goldenGain = 1 + Math.floor((state.upgrades.golden_magnet || 0) / 3);
+          const goldenGain = Math.min(2, 1 + Math.floor((state.upgrades.golden_magnet || 0) / 6));
           addPuddings(burst);
           addGoldenCurrency(goldenGain);
           state.totalGolden++;
@@ -14043,7 +14167,7 @@
             });
             const cleanPlaced = (Array.isArray(h.placedBuilderItems) ? h.placedBuilderItems : [])
               .filter(p => p && typeof p.uid === 'string' && typeof p.itemId === 'string')
-              .slice(0, 140)
+              .slice(0, 220)
               .map(p => ({
                 uid: String(p.uid).slice(0, 32),
                 itemId: String(p.itemId),
@@ -14179,6 +14303,7 @@
               fireworksDay: typeof pk.fireworksDay === 'string' ? pk.fireworksDay : '',
               fireworksToday: Math.max(0, Math.floor(Number(pk.fireworksToday) || 0)),
               gachaPackDay: typeof pk.gachaPackDay === 'string' ? pk.gachaPackDay : '',
+              popcornDay: typeof pk.popcornDay === 'string' ? pk.popcornDay : '',
               vipWish: (pk.vipWish && typeof pk.vipWish.vipId === 'string' && typeof pk.vipWish.forDate === 'string')
                 ? { vipId: pk.vipWish.vipId, forDate: pk.vipWish.forDate }
                 : null
@@ -14720,6 +14845,7 @@
             fireworksDay: typeof rp.fireworksDay === 'string' ? rp.fireworksDay : '',
             fireworksToday: Math.max(0, Math.floor(Number(rp.fireworksToday) || 0)),
             gachaPackDay: typeof rp.gachaPackDay === 'string' ? rp.gachaPackDay : '',
+            popcornDay: typeof rp.popcornDay === 'string' ? rp.popcornDay : '',
             vipWish: (rp.vipWish && typeof rp.vipWish.vipId === 'string' && typeof rp.vipWish.forDate === 'string')
               ? { vipId: rp.vipWish.vipId, forDate: rp.vipWish.forDate }
               : null
@@ -15381,7 +15507,8 @@
       const roomToolbar = document.getElementById('room-toolbar');
       const subtitle = document.getElementById('shop-subtitle');
       if (subtitle) {
-        subtitle.textContent = `${UPGRADES_CATALOG.length} mejoras, ${ROOM_ITEMS_CATALOG.length} objetos + fondos 3D, ${CLOTHES_CATALOG.length} prendas y ${OUTFIT_SETS.length} trajes`;
+        const furnCount = BUILDER_FURNITURE_CATALOG.filter(f => !f.vipRewardOnly && !f.gachaRewardOnly).length;
+        subtitle.textContent = `${UPGRADES_CATALOG.length} mejoras, ${furnCount} muebles 3D + ${ROOM_ITEMS_CATALOG.length} clásicos, ${CLOTHES_CATALOG.length} prendas y ${OUTFIT_SETS.length} trajes`;
       }
       if (toolbar) toolbar.classList.toggle('hidden', currentShopTab !== 'wardrobe');
       if (roomToolbar) roomToolbar.classList.toggle('hidden', currentShopTab !== 'room');
@@ -15532,14 +15659,27 @@
           return;
         }
 
-        if (['beds', 'kitchen', 'bathroom', 'bedroom', 'living'].includes(currentRoomFilter)) {
-          const catItems = BUILDER_FURNITURE_CATALOG.filter(f => f.cat === currentRoomFilter && !f.vipRewardOnly && !f.gachaRewardOnly);
+        if (['beds', 'kitchen', 'bathroom', 'bedroom', 'living', 'garden', 'vip_stars'].includes(currentRoomFilter)) {
+          const catItems = currentRoomFilter === 'vip_stars'
+            ? BUILDER_FURNITURE_CATALOG.filter(f => f.currency === 'golden' && !f.vipRewardOnly && !f.gachaRewardOnly)
+            : BUILDER_FURNITURE_CATALOG.filter(f => f.cat === currentRoomFilter && !f.vipRewardOnly && !f.gachaRewardOnly);
           const activeBed = getActiveBedInstance();
+          const catLabels = { beds: '🛏️ Camas', kitchen: '🍳 Cocina', bathroom: '🛁 Baño', bedroom: '🛌 Dorm.', living: '🛋️ Salón', garden: '🌸 Jardín' };
 
           if (currentRoomFilter === 'beds') {
             const info = document.createElement('div');
             info.className = 'rounded-2xl border-2 border-[#EBD3AE] bg-[#FFF8E6] p-2.5 text-[11px] font-bold text-[#6E3B23]';
             info.innerHTML = `🛏️ <b>Cama Única de ${getPetName()}:</b> solo puede haber <b>1 cama colocada</b> en toda la casa (donde irá a dormir). Elige el modelo que quieras y muévelo a cualquier estancia con el editor 🛋️.`;
+            elShopList.appendChild(info);
+          } else if (currentRoomFilter === 'garden') {
+            const info = document.createElement('div');
+            info.className = 'rounded-2xl border-2 border-[#F9A8D4] bg-[#FFF5FA] p-2.5 text-[11px] font-bold text-[#831843]';
+            info.innerHTML = '🌸 <b>Muebles de Jardín y Exterior:</b> lucen preciosos en tu estancia <b>🌸 Jardín</b> (¡aunque también puedes colocarlos en cualquier otra sala!).';
+            elShopList.appendChild(info);
+          } else if (currentRoomFilter === 'vip_stars') {
+            const info = document.createElement('div');
+            info.className = 'rounded-2xl border-2 border-[#E5B43B] bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] p-2.5 text-[11px] font-bold text-[#78350F]';
+            info.innerHTML = `🌟 <b>Catálogo VIP Exclusivo (${catItems.length} muebles):</b> todas las piezas especiales comprables con <b>🌟 Estrellas Doradas</b> para decorar cualquier estancia.`;
             elShopList.appendChild(info);
           }
 
@@ -15585,6 +15725,7 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center flex-wrap gap-1">
                   <span class="font-display font-bold text-sm text-[#4A2618] leading-tight">${item.name}</span>
+                  ${currentRoomFilter === 'vip_stars' && catLabels[item.cat] ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FEF3C7] text-[#92400E] text-[9px] font-extrabold">${catLabels[item.cat]}</span>` : ''}
                   ${item.repeatable ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EFE7FF] text-[#4C3285] text-[9px] font-extrabold">${ownedQty}/${maxOwned}</span>` : `<span class="px-1.5 py-0.5 rounded-md bg-[#FFF0D4] text-[#7A4400] text-[9px] font-extrabold">Único</span>`}
                   ${item.ppsBonus ? `<span class="px-1.5 py-0.5 rounded-md bg-[#E3F7E5] text-[#226B2C] text-[9px] font-extrabold">+${formatPPS(item.ppsBonus)}/s</span>` : ''}
                 </div>
@@ -17614,22 +17755,22 @@
 
     const DAILY_STREAK_REWARDS = [
       { day: 1, icon: '🍮', label: '+1 🌟', puddings: 350, golden: 1, diamond: 0 },
-      { day: 2, icon: '🌟', label: '+1 🌟', puddings: 600, golden: 1, diamond: 0 },
-      { day: 3, icon: '🌟', label: '+2 🌟', puddings: 1200, golden: 2, diamond: 0 },
+      { day: 2, icon: '🍮', label: '+1.2k 🍮', puddings: 1200, golden: 0, diamond: 0 },
+      { day: 3, icon: '🌟', label: '+1 🌟', puddings: 1200, golden: 1, diamond: 0 },
       { day: 4, icon: '💎', label: '+1 💎', puddings: 2000, golden: 1, diamond: 1 },
-      { day: 5, icon: '✨', label: '+2 🌟', puddings: 3500, golden: 2, diamond: 0 },
-      { day: 6, icon: '🌟', label: '+3 🌟', puddings: 5500, golden: 3, diamond: 0 },
-      { day: 7, icon: '🎁', label: 'Cofre 3💎', puddings: 12000, golden: 4, diamond: 3 }
+      { day: 5, icon: '✨', label: '+1 🌟', puddings: 3500, golden: 1, diamond: 0 },
+      { day: 6, icon: '🌟', label: '+2 🌟', puddings: 5500, golden: 2, diamond: 0 },
+      { day: 7, icon: '🎁', label: 'Cofre 3💎', puddings: 12000, golden: 3, diamond: 3 }
     ];
 
     const DAILY_MISSIONS_POOL = [
       { id: 'pet_35', type: 'pet', icon: '🤚', title: 'Mimos del Día', desc: 'Acaricia a {name} 35 veces.', target: 35, puddings: 450, golden: 1, diamond: 0 },
       { id: 'feed_3', type: 'feed', icon: '🍮', title: 'Merienda Dulce', desc: 'Alimenta a {name} 3 veces.', target: 3, puddings: 400, golden: 1, diamond: 0 },
       { id: 'play_3', type: 'play', icon: '👟', title: 'Hora de Jugar', desc: 'Juega 3 veces con el zapatito.', target: 3, puddings: 400, golden: 1, diamond: 0 },
-      { id: 'minigame_1', type: 'minigameWin', icon: '🎮', title: 'Campeón Diario', desc: 'Gana 1 partida en cualquier minijuego.', target: 1, puddings: 750, golden: 2, diamond: 0 },
+      { id: 'minigame_1', type: 'minigameWin', icon: '🎮', title: 'Campeón Diario', desc: 'Gana 1 partida en cualquier minijuego.', target: 1, puddings: 750, golden: 1, diamond: 0 },
       { id: 'nap_1', type: 'nap', icon: '🌙', title: 'Siesta Reparadora', desc: 'Pon a {name} a dormir la siesta 1 vez.', target: 1, puddings: 350, golden: 1, diamond: 0 },
       { id: 'room_3', type: 'roomInteract', icon: '💡', title: 'Cafetería Viva', desc: 'Toca 3 veces a tus amigos, lámpara o neón en 3D.', target: 3, puddings: 500, golden: 1, diamond: 0 },
-      { id: 'golden_1', type: 'golden', icon: '🌟', title: 'Cazador Dorado', desc: 'Atrapa 1 Pudin Dorado volador.', target: 1, puddings: 900, golden: 2, diamond: 0 }
+      { id: 'golden_1', type: 'golden', icon: '🌟', title: 'Cazador Dorado', desc: 'Atrapa 1 Pudin Dorado volador.', target: 1, puddings: 900, golden: 1, diamond: 0 }
     ];
 
     function getLocalDateKey(offsetDays = 0) {
@@ -20777,7 +20918,7 @@
       if (typeof grantDiscoveredRelic === 'function' && Math.random() < seaRelicChance) {
         fishedRelic = grantDiscoveredRelic('sea', false);
         if (fishedRelic) {
-          bonuses.push(fishedRelic.isNew ? `🏺 ¡Fósil: ${fishedRelic.relic.name}!` : `🏺 Repetido (+2 🌟)`);
+          bonuses.push(fishedRelic.isNew ? `🏺 ¡Fósil: ${fishedRelic.relic.name}!` : `🏺 Repetido (+1 🌟)`);
         }
       }
 
@@ -21275,7 +21416,7 @@
 
     function ensureParkDefaults() {
       if (!state.park || typeof state.park !== 'object') {
-        state.park = { tickets: 0, lastDateDay: '', totalDates: 0, ownedDecor: [], activeDecor: [], fireworksDay: '', fireworksToday: 0, gachaPackDay: '' };
+        state.park = { tickets: 0, lastDateDay: '', totalDates: 0, ownedDecor: [], activeDecor: [], fireworksDay: '', fireworksToday: 0, gachaPackDay: '', popcornDay: '' };
       }
       state.park.tickets = Math.max(0, Math.floor(Number(state.park.tickets) || 0));
       if (typeof state.park.lastDateDay !== 'string') state.park.lastDateDay = '';
@@ -21285,6 +21426,7 @@
       if (typeof state.park.fireworksDay !== 'string') state.park.fireworksDay = '';
       state.park.fireworksToday = Math.max(0, Math.floor(Number(state.park.fireworksToday) || 0));
       if (typeof state.park.gachaPackDay !== 'string') state.park.gachaPackDay = '';
+      if (typeof state.park.popcornDay !== 'string') state.park.popcornDay = '';
       if (state.park.fireworksDay !== getTodayDateKey()) {
         state.park.fireworksDay = getTodayDateKey();
         state.park.fireworksToday = 0;
@@ -21463,13 +21605,12 @@
       }
       if (grantAutoReward) {
         ensureParkDefaults();
-        if (state.park.fireworksToday < 5) {
+        if (state.park.fireworksToday < 3) {
           state.park.fireworksToday += 1;
-          state.goldenCurrency = (state.goldenCurrency || 0) + 1;
-          state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 1;
+          addGoldenCurrency(1);
           state.park.tickets += 1;
           audio.playGolden();
-          showToast('🎆✨', `¡Fuegos Nocturnos (${state.park.fireworksToday}/5 hoy)!`, '+1 🌟 Estrella Dorada • +1 🎟️ Ticket de Feria');
+          showToast('🎆✨', `¡Fuegos Nocturnos (${state.park.fireworksToday}/3 hoy)!`, '+1 🌟 Estrella Dorada • +1 🎟️ Ticket de Feria');
           updateHUD();
           renderParkStatusBar();
           saveGame();
@@ -21505,15 +21646,15 @@
       ensureParkDefaults();
       if (!isRealTimeNight() && !state.debugInfinite) {
         audio.playUiClick();
-        showToast('🎆', 'Espectáculo Nocturno (20:00–06:59)', 'Por la noche salen fuegos automáticamente en el cielo del fondo (hasta 5 recompensas/noche).');
+        showToast('🎆', 'Espectáculo Nocturno (20:00–06:59)', 'Por la noche salen fuegos automáticamente en el cielo del fondo (hasta 3 recompensas/noche).');
         return;
       }
       audio.init();
-      spawnParkFireworkBurst3D(state.park.fireworksToday < 5);
+      spawnParkFireworkBurst3D(state.park.fireworksToday < 3);
       setTimeout(() => spawnParkFireworkBurst3D(false), 260);
       triggerPurinJoyHop(1.1);
-      if (state.park.fireworksToday >= 5) {
-        showToast('🎆', '¡Cielo iluminado!', 'Los fuegos siguen brillando toda la noche (5/5 recompensas diarias ya recogidas).');
+      if (state.park.fireworksToday >= 3) {
+        showToast('🎆', '¡Cielo iluminado!', 'Los fuegos siguen brillando toda la noche (3/3 recompensas diarias ya recogidas).');
       }
     }
 
@@ -21552,7 +21693,7 @@
         <button type="button" id="btn-bar-park-date" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-[#FCE7F3] hover:bg-[#FBCFE8] border border-[#F472B6] text-[#831843] active:scale-95">🎡 Cita VIP${dateReady ? ' ✨' : ''}</button>
         <button type="button" id="btn-bar-park-fair" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-gradient-to-b from-[#FFE6A3] to-[#F7C96B] border border-[#D99B16] text-[#4A2618] shadow-sm active:scale-95">🎯 Feria</button>
         <button type="button" id="btn-bar-park-shop" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] bg-white hover:bg-[#FFF5FA] border border-[#F9A8D4] text-[#831843] active:scale-95">🎟️ ${state.park.tickets}</button>
-        <span id="badge-bar-park-fireworks" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] ${night ? 'bg-gradient-to-b from-[#6366F1] to-[#4338CA] text-white shadow-sm' : 'bg-[#F1F5F9] text-[#64748B]'}">🎆 ${night ? `Auto (${Math.max(0, 5 - state.park.fireworksToday)}/5)` : 'Noche 20h'}</span>
+        <span id="badge-bar-park-fireworks" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] ${night ? 'bg-gradient-to-b from-[#6366F1] to-[#4338CA] text-white shadow-sm' : 'bg-[#F1F5F9] text-[#64748B]'}">🎆 ${night ? `Auto (${Math.max(0, 3 - state.park.fireworksToday)}/3)` : 'Noche 20h'}</span>
         ${pb.active ? `<span class="px-2 py-0.5 rounded-full bg-[#FFE4F2] border border-[#F472B6] text-[10px] font-extrabold text-[#831843]">🎤 Feria ${pb.pieces}/3</span>` : ''}
       `;
       document.getElementById('btn-bar-park-date').addEventListener('click', () => openParkDateModal());
@@ -22440,9 +22581,10 @@
 
       if (activeParkShopTab === 'treats') {
         const gachaBoughtToday = !state.debugInfinite && state.park.gachaPackDay === getTodayDateKey();
+        const popcornBoughtToday = !state.debugInfinite && state.park.popcornDay === getTodayDateKey();
         const items = [
           { id: 'cotton', icon: '🍭', name: 'Algodón de Azúcar Nube', cost: 6, desc: '+40% 💖 Ánimo, +30% ⚡ Energía y Brillo +45% 🍮/s (120s).' },
-          { id: 'popcorn', icon: '🍿', name: 'Palomitas de Caramelo', cost: 8, desc: 'Llena 🍽️ Panza al 100% y otorga +2 🌟 Estrellas Doradas.' },
+          { id: 'popcorn', icon: '🍿', name: 'Palomitas de Caramelo (1/día)', cost: 8, dailyLocked: popcornBoughtToday, desc: 'Llena 🍽️ Panza al 100%, +30% 💖 Ánimo y +1 🌟 Estrella Dorada (máx. 1/día).' },
           { id: 'gacha_pack', icon: '🎟️', name: 'Bono 3 Fichas Gachapon (1/día)', cost: 12, dailyLocked: gachaBoughtToday, desc: 'Añade +3 🎟️ Fichas para canjear premios en el Gachapon (máx. 1 compra al día).' }
         ];
         elParkShopBody.innerHTML = items.map(it => {
@@ -22461,6 +22603,11 @@
         elParkShopBody.querySelectorAll('button[data-park-treat]').forEach(btn => {
           btn.addEventListener('click', () => {
             const tid = btn.dataset.parkTreat;
+            if (tid === 'popcorn' && !state.debugInfinite && state.park.popcornDay === getTodayDateKey()) {
+              audio.playError();
+              showToast('🍿', 'Límite diario alcanzado', 'Solo puedes comprar Palomitas de Caramelo 1 vez al día.');
+              return;
+            }
             if (tid === 'gacha_pack' && !state.debugInfinite && state.park.gachaPackDay === getTodayDateKey()) {
               audio.playError();
               showToast('🎟️', 'Límite diario alcanzado', 'Solo puedes comprar el Bono de Fichas Gachapon 1 vez al día.');
@@ -22478,9 +22625,10 @@
               showToast('🍭', '¡Qué dulce!', '+40% 💖 Ánimo • +30% ⚡ Energía • +45% 🍮/s (120s)');
             } else if (tid === 'popcorn') {
               state.tummy = 100;
-              state.goldenCurrency = (state.goldenCurrency || 0) + 2;
-              state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 2;
-              showToast('🍿', '¡Palomitas de Caramelo!', 'Panza 100% llena y +2 🌟 Estrellas Doradas.');
+              state.mood = Math.min(100, (state.mood || 50) + 30);
+              state.park.popcornDay = getTodayDateKey();
+              addGoldenCurrency(1);
+              showToast('🍿', '¡Palomitas de Caramelo (1/día)!', 'Panza 100%, +30% 💖 Ánimo y +1 🌟 Estrella Dorada.');
             } else if (tid === 'gacha_pack') {
               ensureGachaDefaults();
               state.gacha.tickets += 3;
@@ -22700,11 +22848,10 @@
           showToast(pickFossil ? '🦕✨' : '👑✨', `¡${pickFossil ? 'Fósil' : 'Tesoro'} descubierto: ${chosen.name}!`, 'Llévalo al 🏛️ Museo para donarlo.');
         }
       } else {
-        state.goldenCurrency = (state.goldenCurrency || 0) + 2;
-        state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 2;
+        addGoldenCurrency(1);
         if (showPopup) {
           audio.playGolden();
-          showToast('🌟', `${pickFossil ? 'Fósil' : 'Tesoro'} repetido: ${chosen.name}`, 'Un coleccionista te dio +2 🌟 Estrellas Doradas.');
+          showToast('🌟', `${pickFossil ? 'Fósil' : 'Tesoro'} repetido: ${chosen.name}`, 'Un coleccionista te dio +1 🌟 Estrella Dorada.');
         }
       }
       renderMuseumStatusBar();
@@ -22779,9 +22926,8 @@
               state.museum.foundFossils.push(it.id);
               summary.push(`🦕 ${it.name} (¡NUEVO!)`);
             } else {
-              state.goldenCurrency = (state.goldenCurrency || 0) + 3;
-              state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 3;
-              summary.push(`🦕 ${it.name} (+3 🌟)`);
+              addGoldenCurrency(1);
+              summary.push(`🦕 ${it.name} (+1 🌟)`);
             }
           } else if (it.isRelic) {
             const isNew = !state.museum.foundRelics.includes(it.id);
@@ -22789,9 +22935,8 @@
               state.museum.foundRelics.push(it.id);
               summary.push(`👑 ${it.name} (¡NUEVO!)`);
             } else {
-              state.goldenCurrency = (state.goldenCurrency || 0) + 3;
-              state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 3;
-              summary.push(`👑 ${it.name} (+3 🌟)`);
+              addGoldenCurrency(1);
+              summary.push(`👑 ${it.name} (+1 🌟)`);
             }
           } else if (it.kind === 'gold') {
             state.goldenCurrency = (state.goldenCurrency || 0) + it.qty;
@@ -23591,6 +23736,15 @@
       else openMuseumModal('milestones');
     }
 
+    function getMuseumSpecimenDonateReward(spec) {
+      const isHigh = spec && (spec.rarity === 'epic' || spec.rarity === 'legendary');
+      const ppsMult = spec?.rarity === 'legendary' ? 45 : (spec?.rarity === 'epic' ? 35 : (spec?.rarity === 'rare' ? 28 : 18));
+      return {
+        gold: isHigh ? 1 : 0,
+        puddings: Math.max(400, Math.floor(getEffectivePPS() * ppsMult))
+      };
+    }
+
     function renderMuseumGalleryPanel() {
       const panel = document.getElementById('museum-gallery-panel');
       if (!panel) return;
@@ -23615,6 +23769,7 @@
         const filterBtnHtml = donatedCount > 0
           ? `<button type="button" id="btn-gal-fish-filter" class="px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold border shrink-0 transition active:scale-95 ${museumAquariumDonatedOnly ? 'bg-[#0284C7] border-[#0284C7] text-white' : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'}">${museumAquariumDonatedOnly ? `🐠 En acuario (${donatedCount})` : `📋 Todos (${len})`}</button>`
           : '';
+        const fRew = getMuseumSpecimenDonateReward(f);
         panel.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <button type="button" id="btn-gal-prev" class="w-7 h-7 rounded-full bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0C4A6E] font-extrabold text-xs flex items-center justify-center shrink-0">◀</button>
@@ -23640,7 +23795,7 @@
             ${donated
               ? '<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">En acuario ✓</span>'
               : (caughtRec
-                  ? `<button type="button" id="btn-gal-donate-fish" class="tama-btn tama-btn-gold px-2 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +1 🌟</button>`
+                  ? `<button type="button" id="btn-gal-donate-fish" class="tama-btn tama-btn-gold px-2 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">${fRew.gold > 0 ? 'Donar +1 🌟' : 'Donar +🍮'}</button>`
                   : '<span class="text-[10px] font-bold text-[#94A3B8] shrink-0">🔒 Falta</span>')}
           </div>
         `;
@@ -23664,18 +23819,20 @@
         if (bDF) {
           bDF.addEventListener('click', () => {
             if (state.museum.donatedFish.includes(f.id)) return;
+            const rew = getMuseumSpecimenDonateReward(f);
             state.museum.donatedFish.push(f.id);
-            state.goldenCurrency = (state.goldenCurrency || 0) + 1;
-            state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 1;
+            if (rew.puddings > 0) addPuddings(rew.puddings);
+            if (rew.gold > 0) addGoldenCurrency(rew.gold);
             audio.playGolden();
             rebuildMuseumExhibits3D();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             updateMuseumCloseUpLabel();
             if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
+            checkRankUp();
             updateHUD();
             saveGame();
-            showToast('🐠✨', `¡${f.name} donado al Acuario!`, '+1 🌟 Estrella Dorada.');
+            showToast('🐠✨', `¡${f.name} donado al Acuario!`, `+${formatNum(rew.puddings)} 🍮${rew.gold > 0 ? ` • +${rew.gold} 🌟` : ''}.`);
           });
         }
       } else if (activeMuseumRoom === 'treasures') {
@@ -23713,7 +23870,7 @@
             ${donated
               ? '<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">Expuesto ✓</span>'
               : (found
-                  ? `<button type="button" id="btn-gal-donate-relic" class="tama-btn tama-btn-gold px-2 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +2 🌟</button>`
+                  ? `<button type="button" id="btn-gal-donate-relic" class="tama-btn tama-btn-gold px-2 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +1 🌟</button>`
                   : '<span class="text-[10px] font-bold text-[#94A3B8] shrink-0">🔒 Falta</span>')}
           </div>
         `;
@@ -23724,16 +23881,16 @@
           bDR.addEventListener('click', () => {
             if (state.museum.donatedRelics.includes(r.id)) return;
             state.museum.donatedRelics.push(r.id);
-            state.goldenCurrency = (state.goldenCurrency || 0) + 2;
-            state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 2;
+            addGoldenCurrency(1);
             audio.playRankUp();
             rebuildMuseumExhibits3D();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             updateMuseumCloseUpLabel();
+            checkRankUp();
             updateHUD();
             saveGame();
-            showToast('👑✨', `¡${r.name} expuesto en Tesoros!`, '+2 🌟 Estrellas Doradas.');
+            showToast('👑✨', `¡${r.name} expuesto en Tesoros!`, '+1 🌟 Estrella Dorada.');
           });
         }
       } else if (activeMuseumRoom === 'fossils') {
@@ -23770,7 +23927,7 @@
                 return `<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] border border-[#86EFAC] text-[#166534] font-bold text-[10px]">${p.icon} ${p.partLabel} ✓</span>`;
               }
               if (isFound) {
-                return `<button type="button" data-gal-donate-fossil="${p.id}" class="px-2 py-0.5 rounded-full bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#78350F] font-extrabold text-[10px] active:scale-95">${p.icon} Donar ${p.partLabel} +2🌟</button>`;
+                return `<button type="button" data-gal-donate-fossil="${p.id}" class="px-2 py-0.5 rounded-full bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#78350F] font-extrabold text-[10px] active:scale-95">${p.icon} Donar ${p.partLabel} +1🌟</button>`;
               }
               return `<span class="px-2 py-0.5 rounded-full bg-[#F1F5F9] border border-[#CBD5E1] text-[#94A3B8] font-bold text-[10px]">🔒 ${p.partLabel}</span>`;
             }).join('')}
@@ -23783,18 +23940,19 @@
             const fid = btn.dataset.galDonateFossil;
             if (state.museum.donatedFossils.includes(fid)) return;
             state.museum.donatedFossils.push(fid);
-            state.goldenCurrency = (state.goldenCurrency || 0) + 2;
-            state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 2;
             const nowDone = parts.every(p => state.museum.donatedFossils.includes(p.id));
+            const fGold = 1 + (nowDone ? 2 : 0);
+            addGoldenCurrency(fGold);
             audio.playRankUp();
             if (nowDone) triggerPurinJoyHop(1.35);
             rebuildMuseumExhibits3D();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             updateMuseumCloseUpLabel();
+            checkRankUp();
             updateHUD();
             saveGame();
-            showToast(nowDone ? '🦕🏆' : '🦕✨', nowDone ? `¡Esqueleto ${set.name} COMPLETADO!` : '¡Pieza fósil ensamblada!', nowDone ? '¡Has completado las 5 piezas del esqueleto! +2 🌟' : '+2 🌟 Estrellas Doradas.');
+            showToast(nowDone ? '🦕🏆' : '🦕✨', nowDone ? `¡Esqueleto ${set.name} COMPLETADO!` : '¡Pieza fósil ensamblada!', nowDone ? '¡Has completado las 5 piezas del esqueleto! +3 🌟 (+2 🌟 bono)' : '+1 🌟 Estrella Dorada.');
           });
         });
       } else if (activeMuseumRoom === 'bugs') {
@@ -23814,6 +23972,7 @@
         const filterBtnHtml = donatedCount > 0
           ? `<button type="button" id="btn-gal-bug-filter" class="px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold border shrink-0 transition active:scale-95 ${museumBugsDonatedOnly ? 'bg-[#DB2777] border-[#DB2777] text-white' : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'}">${museumBugsDonatedOnly ? `🦋 En sala (${donatedCount})` : `📋 Todos (${len})`}</button>`
           : '';
+        const bRew = getMuseumSpecimenDonateReward(b);
         panel.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <button type="button" id="btn-gal-prev" class="w-7 h-7 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#831843] font-extrabold text-xs flex items-center justify-center shrink-0">◀</button>
@@ -23839,7 +23998,7 @@
             ${donated
               ? '<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">En sala ✓</span>'
               : (caughtRec
-                  ? `<button type="button" id="btn-gal-donate-bug" class="tama-btn tama-btn-gold px-2 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +1 🌟</button>`
+                  ? `<button type="button" id="btn-gal-donate-bug" class="tama-btn tama-btn-gold px-2 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">${bRew.gold > 0 ? 'Donar +1 🌟' : 'Donar +🍮'}</button>`
                   : '<span class="text-[10px] font-bold text-[#94A3B8] shrink-0">🔒 Falta</span>')}
           </div>
         `;
@@ -23863,8 +24022,10 @@
         if (bDB) {
           bDB.addEventListener('click', () => {
             if (state.museum.donatedBugs.includes(b.id)) return;
+            const rew = getMuseumSpecimenDonateReward(b);
             state.museum.donatedBugs.push(b.id);
-            addGoldenCurrency(1);
+            if (rew.puddings > 0) addPuddings(rew.puddings);
+            if (rew.gold > 0) addGoldenCurrency(rew.gold);
             audio.playGolden();
             rebuildMuseumExhibits3D();
             renderMuseumGalleryPanel();
@@ -23874,7 +24035,7 @@
             checkRankUp();
             updateHUD();
             saveGame();
-            showToast('🦋✨', `¡${b.name} donado al Invernadero!`, '+1 🌟 Estrella Dorada.');
+            showToast('🦋✨', `¡${b.name} donado al Invernadero!`, `+${formatNum(rew.puddings)} 🍮${rew.gold > 0 ? ` • +${rew.gold} 🌟` : ''}.`);
           });
         }
       }
@@ -23972,6 +24133,7 @@
             const imgHtml = fThumb
               ? `<img src="${fThumb}" alt="" class="w-10 h-10 object-contain pointer-events-none select-none ${caught || donated ? 'drop-shadow-sm' : 'brightness-0 opacity-25'}" />`
               : (caught ? f.icon : '❓');
+            const rew = getMuseumSpecimenDonateReward(f);
             return `
               <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${donated ? 'bg-[#F0FDF4] border-[#86EFAC]' : 'bg-white border-[#DBEAFE]'}">
                 <div class="w-11 h-11 rounded-xl bg-[#F0F9FF] flex items-center justify-center shrink-0 overflow-hidden">${imgHtml}</div>
@@ -23982,7 +24144,7 @@
                 ${donated
                   ? '<span class="px-2 py-1 rounded-xl bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">Donado ✓</span>'
                   : (caught
-                      ? `<button type="button" data-donate-fish="${f.id}" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +1 🌟</button>`
+                      ? `<button type="button" data-donate-fish="${f.id}" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">${rew.gold > 0 ? 'Donar +1 🌟' : 'Donar +🍮'}</button>`
                       : '<span class="text-xs text-[#94A3B8] shrink-0">🔒</span>')
                 }
               </div>`;
@@ -23992,20 +24154,29 @@
         if (bAll) {
           bAll.addEventListener('click', () => {
             let n = 0;
+            let totalGold = 0;
+            let totalPud = 0;
             donatable.forEach(f => {
-              if (!state.museum.donatedFish.includes(f.id)) { state.museum.donatedFish.push(f.id); n++; }
+              if (!state.museum.donatedFish.includes(f.id)) {
+                state.museum.donatedFish.push(f.id);
+                const rew = getMuseumSpecimenDonateReward(f);
+                totalGold += rew.gold;
+                totalPud += rew.puddings;
+                n++;
+              }
             });
             if (n > 0) {
-              state.goldenCurrency = (state.goldenCurrency || 0) + n;
-              state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + n;
+              if (totalPud > 0) addPuddings(totalPud);
+              if (totalGold > 0) addGoldenCurrency(totalGold);
               audio.playRankUp();
               rebuildMuseumExhibits3D();
               renderMuseumModal();
               renderMuseumGalleryPanel();
               renderMuseumStatusBar();
+              checkRankUp();
               updateHUD();
               saveGame();
-              showToast('🐠✨', `¡${n} peces donados al Acuario!`, `+${n} 🌟 Estrellas Doradas.`);
+              showToast('🐠✨', `¡${n} peces donados al Acuario!`, `+${formatNum(totalPud)} 🍮${totalGold > 0 ? ` • +${totalGold} 🌟` : ''}`);
             }
           });
         }
@@ -24013,16 +24184,20 @@
           btn.addEventListener('click', () => {
             const fid = btn.dataset.donateFish;
             if (state.museum.donatedFish.includes(fid)) return;
+            const fObj = FISH_SPECIES_CATALOG.find(x => x.id === fid);
+            const rew = getMuseumSpecimenDonateReward(fObj);
             state.museum.donatedFish.push(fid);
-            state.goldenCurrency = (state.goldenCurrency || 0) + 1;
-            state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 1;
+            if (rew.puddings > 0) addPuddings(rew.puddings);
+            if (rew.gold > 0) addGoldenCurrency(rew.gold);
             audio.playGolden();
             rebuildMuseumExhibits3D();
             renderMuseumModal();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
+            checkRankUp();
             updateHUD();
             saveGame();
+            showToast('🐠✨', `¡${fObj ? fObj.name : 'Pez'} donado al Acuario!`, `+${formatNum(rew.puddings)} 🍮${rew.gold > 0 ? ` • +${rew.gold} 🌟` : ''}.`);
           });
         });
       } else if (activeMuseumTab === 'relics') {
@@ -24057,7 +24232,7 @@
                 ${donated
                   ? '<span class="px-2 py-1 rounded-xl bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">Expuesto ✓</span>'
                   : (found
-                      ? `<button type="button" data-donate-relic="${r.id}" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +2 🌟</button>`
+                      ? `<button type="button" data-donate-relic="${r.id}" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +1 🌟</button>`
                       : '<span class="text-xs text-[#94A3B8] shrink-0">🔒</span>')
                 }
               </div>`;
@@ -24071,16 +24246,16 @@
               if (!state.museum.donatedRelics.includes(r.id)) { state.museum.donatedRelics.push(r.id); n++; }
             });
             if (n > 0) {
-              state.goldenCurrency = (state.goldenCurrency || 0) + n * 2;
-              state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + n * 2;
+              addGoldenCurrency(n);
               audio.playRankUp();
               rebuildMuseumExhibits3D();
               renderMuseumModal();
               renderMuseumGalleryPanel();
               renderMuseumStatusBar();
+              checkRankUp();
               updateHUD();
               saveGame();
-              showToast('👑✨', `¡${n} tesoros donados al Museo!`, `+${n * 2} 🌟 Estrellas Doradas.`);
+              showToast('👑✨', `¡${n} tesoros donados al Museo!`, `+${n} 🌟 Estrellas Doradas.`);
             }
           });
         }
@@ -24089,16 +24264,16 @@
             const rid = btn.dataset.donateRelic;
             if (state.museum.donatedRelics.includes(rid)) return;
             state.museum.donatedRelics.push(rid);
-            state.goldenCurrency = (state.goldenCurrency || 0) + 2;
-            state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 2;
+            addGoldenCurrency(1);
             audio.playRankUp();
             rebuildMuseumExhibits3D();
             renderMuseumModal();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
+            checkRankUp();
             updateHUD();
             saveGame();
-            showToast('👑✨', '¡Tesoro expuesto en la Sala de Tesoros!', '+2 🌟 Estrellas Doradas.');
+            showToast('👑✨', '¡Tesoro expuesto en la Sala de Tesoros!', '+1 🌟 Estrella Dorada.');
           });
         });
       } else if (activeMuseumTab === 'fossils') {
@@ -24110,7 +24285,7 @@
               ${donatableFossils.length ? `<button type="button" id="btn-museum-donate-all-fossils" class="tama-btn tama-btn-gold px-2.5 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar todos (${donatableFossils.length})</button>` : ''}
             </div>
             <div class="text-[10px] font-bold text-[#6D28D9] leading-snug">
-              Reúne las 5 piezas de cada criatura extinta para ensamblar su esqueleto 3D completo en la Sala de Fósiles.
+              Reúne las 5 piezas de cada criatura extinta para ensamblar su esqueleto 3D completo (+2 🌟 extra al completarlo).
             </div>
           </div>
           ${MUSEUM_FOSSIL_SETS.map(set => {
@@ -24137,7 +24312,7 @@
                       return `<span class="px-2 py-1 rounded-xl bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px]">${p.icon} ${p.partLabel} ✓</span>`;
                     }
                     if (isFound) {
-                      return `<button type="button" data-donate-fossil="${p.id}" class="tama-btn tama-btn-gold px-2 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618]">${p.icon} ${p.partLabel} (+2 🌟)</button>`;
+                      return `<button type="button" data-donate-fossil="${p.id}" class="tama-btn tama-btn-gold px-2 py-1 rounded-xl font-display font-bold text-[10px] text-[#4A2618]">${p.icon} ${p.partLabel} (+1 🌟)</button>`;
                     }
                     return `<span class="px-2 py-1 rounded-xl bg-[#F1F5F9] text-[#94A3B8] font-bold text-[10px]">🔒 ${p.partLabel}</span>`;
                   }).join('')}
@@ -24149,21 +24324,34 @@
         const bAllFos = document.getElementById('btn-museum-donate-all-fossils');
         if (bAllFos) {
           bAllFos.addEventListener('click', () => {
+            const wasDoneSets = new Set(
+              MUSEUM_FOSSIL_SETS
+                .filter(set => MUSEUM_FOSSILS_CATALOG.filter(f => f.setId === set.id).every(p => state.museum.donatedFossils.includes(p.id)))
+                .map(set => set.id)
+            );
             let n = 0;
             donatableFossils.forEach(f => {
               if (!state.museum.donatedFossils.includes(f.id)) { state.museum.donatedFossils.push(f.id); n++; }
             });
             if (n > 0) {
-              state.goldenCurrency = (state.goldenCurrency || 0) + n * 2;
-              state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + n * 2;
+              let completedNowCount = 0;
+              MUSEUM_FOSSIL_SETS.forEach(set => {
+                if (!wasDoneSets.has(set.id) && MUSEUM_FOSSILS_CATALOG.filter(f => f.setId === set.id).every(p => state.museum.donatedFossils.includes(p.id))) {
+                  completedNowCount++;
+                }
+              });
+              const totalGold = n + completedNowCount * 2;
+              addGoldenCurrency(totalGold);
               audio.playRankUp();
+              if (completedNowCount > 0) triggerPurinJoyHop(1.35);
               rebuildMuseumExhibits3D();
               renderMuseumModal();
               renderMuseumGalleryPanel();
               renderMuseumStatusBar();
+              checkRankUp();
               updateHUD();
               saveGame();
-              showToast('🦕✨', `¡${n} piezas fósiles ensambladas!`, `+${n * 2} 🌟 Estrellas Doradas.`);
+              showToast('🦕✨', `¡${n} piezas fósiles ensambladas!`, `+${totalGold} 🌟${completedNowCount ? ` (incluye +${completedNowCount * 2} 🌟 por completar ${completedNowCount} esqueleto(s) 🏆)` : ''}`);
             }
           });
         }
@@ -24173,20 +24361,21 @@
             if (state.museum.donatedFossils.includes(fid)) return;
             const fObj = MUSEUM_FOSSILS_CATALOG.find(x => x.id === fid);
             state.museum.donatedFossils.push(fid);
-            state.goldenCurrency = (state.goldenCurrency || 0) + 2;
-            state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + 2;
             const setParts = fObj ? MUSEUM_FOSSILS_CATALOG.filter(x => x.setId === fObj.setId) : [];
             const setDone = setParts.length > 0 && setParts.every(x => state.museum.donatedFossils.includes(x.id));
             const setObj = fObj ? MUSEUM_FOSSIL_SETS.find(s => s.id === fObj.setId) : null;
+            const fGold = 1 + (setDone ? 2 : 0);
+            addGoldenCurrency(fGold);
             audio.playRankUp();
             if (setDone) triggerPurinJoyHop(1.35);
             rebuildMuseumExhibits3D();
             renderMuseumModal();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
+            checkRankUp();
             updateHUD();
             saveGame();
-            showToast(setDone ? '🦕🏆' : '🦕✨', setDone && setObj ? `¡Esqueleto ${setObj.name} COMPLETADO!` : '¡Fósil ensamblado en el Museo!', '+2 🌟 Estrellas Doradas.');
+            showToast(setDone ? '🦕🏆' : '🦕✨', setDone && setObj ? `¡Esqueleto ${setObj.name} COMPLETADO!` : '¡Fósil ensamblado en el Museo!', setDone ? '+3 🌟 (+2 🌟 bono por esqueleto completo).' : '+1 🌟 Estrella Dorada.');
           });
         });
       } else if (activeMuseumTab === 'bugs') {
@@ -24205,6 +24394,7 @@
             const imgHtml = bThumb
               ? `<img src="${bThumb}" alt="" class="w-10 h-10 object-contain pointer-events-none select-none ${caught || donated ? 'drop-shadow-sm' : 'brightness-0 opacity-25'}" />`
               : (caught ? b.icon : '❓');
+            const rew = getMuseumSpecimenDonateReward(b);
             return `
               <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${donated ? 'bg-[#F0FDF4] border-[#86EFAC]' : 'bg-white border-[#FBCFE8]'}">
                 <div class="w-11 h-11 rounded-xl bg-[#FFF5F9] flex items-center justify-center shrink-0 overflow-hidden">${imgHtml}</div>
@@ -24215,18 +24405,27 @@
                 ${donated
                   ? '<span class="px-2 py-1 rounded-xl bg-[#DCFCE7] text-[#166534] font-display font-bold text-[10px] shrink-0">En sala ✓</span>'
                   : (caught
-                      ? `<button type="button" data-donate-bug="${b.id}" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Donar +1 🌟</button>`
+                      ? `<button type="button" data-donate-bug="${b.id}" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">${rew.gold > 0 ? 'Donar +1 🌟' : 'Donar +🍮'}</button>`
                       : '<span class="text-xs text-[#94A3B8] shrink-0">🔒</span>')}
               </div>`;
           }).join('')}
         `;
         document.getElementById('btn-museum-donate-all-bugs')?.addEventListener('click', () => {
           let n = 0;
+          let totalGold = 0;
+          let totalPud = 0;
           donatableBugs.forEach(b => {
-            if (!state.museum.donatedBugs.includes(b.id)) { state.museum.donatedBugs.push(b.id); n++; }
+            if (!state.museum.donatedBugs.includes(b.id)) {
+              state.museum.donatedBugs.push(b.id);
+              const rew = getMuseumSpecimenDonateReward(b);
+              totalGold += rew.gold;
+              totalPud += rew.puddings;
+              n++;
+            }
           });
           if (n > 0) {
-            addGoldenCurrency(n);
+            if (totalPud > 0) addPuddings(totalPud);
+            if (totalGold > 0) addGoldenCurrency(totalGold);
             audio.playRankUp();
             rebuildMuseumExhibits3D();
             renderMuseumModal();
@@ -24235,15 +24434,18 @@
             checkRankUp();
             updateHUD();
             saveGame();
-            showToast('🦋✨', `¡${n} insectos donados al Invernadero!`, `+${n} 🌟 Estrellas Doradas.`);
+            showToast('🦋✨', `¡${n} insectos donados al Invernadero!`, `+${formatNum(totalPud)} 🍮${totalGold > 0 ? ` • +${totalGold} 🌟` : ''}`);
           }
         });
         elMuseumBody.querySelectorAll('button[data-donate-bug]').forEach(btn => {
           btn.addEventListener('click', () => {
             const bid = btn.dataset.donateBug;
             if (state.museum.donatedBugs.includes(bid)) return;
+            const bObj = BUG_SPECIES_CATALOG.find(x => x.id === bid);
+            const rew = getMuseumSpecimenDonateReward(bObj);
             state.museum.donatedBugs.push(bid);
-            addGoldenCurrency(1);
+            if (rew.puddings > 0) addPuddings(rew.puddings);
+            if (rew.gold > 0) addGoldenCurrency(rew.gold);
             audio.playGolden();
             rebuildMuseumExhibits3D();
             renderMuseumModal();
@@ -24252,6 +24454,7 @@
             checkRankUp();
             updateHUD();
             saveGame();
+            showToast('🦋✨', `¡${bObj ? bObj.name : 'Insecto'} donado al Invernadero!`, `+${formatNum(rew.puddings)} 🍮${rew.gold > 0 ? ` • +${rew.gold} 🌟` : ''}.`);
           });
         });
       } else {
@@ -25111,11 +25314,12 @@
         if (spotToRemove) consumeForestWildBug(spotToRemove);
 
         if (isFirst) {
-          addGoldenCurrency(2);
-          showToast(bug.icon, `¡Nuevo insecto: ${bug.name}!`, `${mm} mm • +2 🌟 • Llévalo a la 🦋 Sala de Bichos del Museo.`);
-        } else if (isNewRec) {
           addGoldenCurrency(1);
-          showToast('🏆', `¡Nuevo récord: ${bug.name}!`, `${mm} mm • +1 🌟 Estrella Dorada.`);
+          showToast(bug.icon, `¡Nuevo insecto: ${bug.name}!`, `${mm} mm • +1 🌟 • Llévalo a la 🦋 Sala de Bichos del Museo.`);
+        } else if (isNewRec) {
+          const recPud = Math.max(250, Math.floor(getEffectivePPS() * 15));
+          addPuddings(recPud);
+          showToast('🏆', `¡Nuevo récord: ${bug.name}!`, `${mm} mm • +${formatNum(recPud)} 🍮 de premio por récord.`);
         } else {
           showToast(bug.icon, `¡${bug.name} atrapado!`, `${mm} mm • Guardado en tu bolsa.`);
         }
@@ -25193,20 +25397,27 @@
 
       const bagIds = Object.keys(state.forest.bugBag).filter(id => (state.forest.bugBag[id] || 0) > 0);
       let bagTotalQty = 0;
+      let bagTotalPuddings = 0;
       let bagTotalGold = 0;
       bagIds.forEach(id => {
         const qty = state.forest.bugBag[id] || 0;
         const b = BUG_SPECIES_CATALOG.find(x => x.id === id);
         if (b && qty > 0) {
           bagTotalQty += qty;
-          bagTotalGold += qty * (b.sellGold || 1);
+          const unitPud = Math.max(120, Math.floor(getEffectivePPS() * (b.sellPuddingMult || 8)));
+          const unitGold = Math.max(0, Number(b.sellGold) || 0);
+          bagTotalPuddings += qty * unitPud;
+          bagTotalGold += qty * unitGold;
         }
       });
 
+      const bagValLabel = `${formatNum(bagTotalPuddings)} 🍮${bagTotalGold > 0 ? ` + ${bagTotalGold} 🌟` : ''}`;
+      const sellBtnLabel = `+${formatNum(bagTotalPuddings)} 🍮${bagTotalGold > 0 ? ` +${bagTotalGold} 🌟` : ''}`;
+
       elForestDexBody.innerHTML = `
         <div class="rounded-2xl p-2.5 bg-gradient-to-r from-[#FFF1F6] to-[#FEF3C7] border border-[#F9A8D4] flex items-center justify-between gap-2">
-          <div class="text-[11px] font-bold text-[#831843]">🎒 En bolsa: <b>${bagTotalQty}</b> bichos (${bagTotalGold} 🌟)</div>
-          ${bagTotalQty > 0 ? `<button type="button" id="btn-forest-sell-all" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Vender bolsa +${bagTotalGold} 🌟</button>` : ''}
+          <div class="text-[11px] font-bold text-[#831843]">🎒 En bolsa: <b>${bagTotalQty}</b> bichos (${bagValLabel})</div>
+          ${bagTotalQty > 0 ? `<button type="button" id="btn-forest-sell-all" class="tama-btn tama-btn-gold px-2.5 py-1.5 rounded-xl font-display font-bold text-[10px] text-[#4A2618] shrink-0">Vender bolsa ${sellBtnLabel}</button>` : ''}
         </div>
         ${BUG_SPECIES_CATALOG.map(b => {
           const rec = state.forest.caughtBugs[b.id];
@@ -25235,13 +25446,14 @@
       document.getElementById('btn-forest-sell-all')?.addEventListener('click', () => {
         if (bagTotalQty <= 0) return;
         state.forest.bugBag = {};
-        addGoldenCurrency(bagTotalGold);
+        if (bagTotalPuddings > 0) addPuddings(bagTotalPuddings);
+        if (bagTotalGold > 0) addGoldenCurrency(bagTotalGold);
         audio.playRankUp();
         renderForestDexModal();
         renderForestStatusBar();
         updateHUD();
         saveGame();
-        showToast('🌸💰', `¡${bagTotalQty} insectos vendidos!`, `Has ganado +${bagTotalGold} 🌟 Estrellas Doradas.`);
+        showToast('🌸💰', `¡${bagTotalQty} insectos vendidos!`, `Has ganado +${formatNum(bagTotalPuddings)} 🍮${bagTotalGold > 0 ? ` y +${bagTotalGold} 🌟` : ''}.`);
       });
     }
 
@@ -25851,7 +26063,7 @@
               audio.playRankUp();
               showToast('🦕🌱', `¡Fósil bajo las raíces: ${res.relic.name}!`, 'Llévalo al 🏛️ Museo para donarlo a la vitrina 3D.');
             } else {
-              showToast('🦕🌟', `Fósil repetido entre raíces: ${res.relic.name}`, 'Recibiste +2 🌟 Estrellas Doradas.');
+              showToast('🦕🌟', `Fósil repetido entre raíces: ${res.relic.name}`, 'Recibiste +1 🌟 Estrella Dorada.');
             }
             updateHUD();
           }, 420);

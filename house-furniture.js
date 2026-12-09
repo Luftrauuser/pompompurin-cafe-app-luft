@@ -137,6 +137,54 @@ export const BUILDER_FURNITURE_CATALOG = [
     maxOwned: 1,
     uniqueGroup: 'bed'
   },
+  {
+    id: 'bed_sakura',
+    cat: 'beds',
+    name: 'Cama Futón Sakura',
+    icon: '🌸',
+    desc: 'Tatami suave con acolchado rosa cerezo, cabecero de flores y manta pastel.',
+    cost: 42000,
+    currency: 'puddings',
+    ppsBonus: 620,
+    maxOwned: 1,
+    uniqueGroup: 'bed'
+  },
+  {
+    id: 'bed_pudding',
+    cat: 'beds',
+    name: 'Cama Pudin Gigante VIP',
+    icon: '🍮',
+    desc: 'Exclusiva 🌟: enorme pudin mullido con baño de caramelo y boina decorativa.',
+    cost: 16,
+    currency: 'golden',
+    ppsBonus: 14500,
+    maxOwned: 1,
+    uniqueGroup: 'bed'
+  },
+  {
+    id: 'bed_princess',
+    cat: 'beds',
+    name: 'Cama Carruaje Real',
+    icon: '🎀',
+    desc: 'Exclusiva 🌟: cama carroza dorada con arco de lazos rosa y rueditas ornamentales.',
+    cost: 26,
+    currency: 'golden',
+    ppsBonus: 32000,
+    maxOwned: 1,
+    uniqueGroup: 'bed'
+  },
+  {
+    id: 'bed_starlight',
+    cat: 'beds',
+    name: 'Cama Media Luna Estelar',
+    icon: '🌙',
+    desc: 'Exclusiva 🌟: arco celestial de luna creciente dorada con estrella colgante luminosa.',
+    cost: 34,
+    currency: 'golden',
+    ppsBonus: 48000,
+    maxOwned: 1,
+    uniqueGroup: 'bed'
+  },
 
   // === COCINA ===
   {
@@ -231,6 +279,87 @@ export const BUILDER_FURNITURE_CATALOG = [
     maxOwned: 3,
     repeatable: true
   },
+  {
+    id: 'k_coffee_bar',
+    cat: 'kitchen',
+    name: 'Estación de Café Latte',
+    icon: '☕',
+    desc: 'Barra barista crema con máquina espresso cromada, molinillo y tacitas (hasta 2).',
+    cost: 9200,
+    currency: 'puddings',
+    ppsBonus: 130,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'k_pantry',
+    cat: 'kitchen',
+    name: 'Alacena Vintage de Tarros',
+    icon: '🍯',
+    desc: 'Estantería de cocina pastel llena de tarros de miel, mermelada y harina (hasta 2).',
+    cost: 12500,
+    currency: 'puddings',
+    ppsBonus: 175,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'k_bar_stool',
+    cat: 'kitchen',
+    name: 'Taburete Alto de Barra',
+    icon: '🪑',
+    desc: 'Taburete giratorio cromado con asiento mullido rosa fresa (hasta 6).',
+    cost: 2400,
+    currency: 'puddings',
+    ppsBonus: 32,
+    maxOwned: 6,
+    repeatable: true
+  },
+  {
+    id: 'k_bakery_case',
+    cat: 'kitchen',
+    name: 'Vitrina de Pastelería Oro',
+    icon: '🍰',
+    desc: 'Exclusiva 🌟: vitrina curva de cristal iluminada con tartas, flanes y macarons (hasta 2).',
+    cost: 12,
+    currency: 'golden',
+    ppsBonus: 7200,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'k_choco_fountain',
+    cat: 'kitchen',
+    name: 'Fuente de Chocolate & Caramelo',
+    icon: '🍫',
+    desc: 'Exclusiva 🌟: cascada dorada de chocolate caliente con brochetas de fresa.',
+    cost: 18,
+    currency: 'golden',
+    ppsBonus: 15500,
+    maxOwned: 1
+  },
+  {
+    id: 'k_tea_bar_star',
+    cat: 'kitchen',
+    name: 'Barra de Té Matcha & Boba VIP',
+    icon: '🧋',
+    desc: 'Exclusiva 🌟: barra luminosa con dispensadores de perlas boba, tetera y carteles estrella.',
+    cost: 15,
+    currency: 'golden',
+    ppsBonus: 11200,
+    maxOwned: 1
+  },
+  {
+    id: 'k_oven_royal',
+    cat: 'kitchen',
+    name: 'Horno Artesanal de Leña Pastel',
+    icon: '🥖',
+    desc: 'Exclusiva 🌟: gran horno abovedado con fuego dorado, chimenea y panes recién horneados.',
+    cost: 22,
+    currency: 'golden',
+    ppsBonus: 21000,
+    maxOwned: 1
+  },
 
   // === BAÑO ===
   {
@@ -300,6 +429,75 @@ export const BUILDER_FURNITURE_CATALOG = [
     currency: 'puddings',
     ppsBonus: 240,
     maxOwned: 1
+  },
+  {
+    id: 'b_shower',
+    cat: 'bathroom',
+    name: 'Ducha de Cristal Lluvia',
+    icon: '🚿',
+    desc: 'Cabina de ducha esquinera con mampara celeste, plato mármol y rociador dorado.',
+    cost: 14500,
+    currency: 'puddings',
+    ppsBonus: 210,
+    maxOwned: 1
+  },
+  {
+    id: 'b_scale_basket',
+    cat: 'bathroom',
+    name: 'Cesta Spa & Sales de Baño',
+    icon: '🧴',
+    desc: 'Mesita de bambú con esponjas, aceites esenciales y toallas enrolladas (hasta 3).',
+    cost: 3200,
+    currency: 'puddings',
+    ppsBonus: 42,
+    maxOwned: 3,
+    repeatable: true
+  },
+  {
+    id: 'b_mirror_lamp',
+    cat: 'bathroom',
+    name: 'Espejo Cuerpo Entero con Luz',
+    icon: '🪞',
+    desc: 'Espejo alto arqueado con marco de bambú y tira de bombillas cálidas (hasta 2).',
+    cost: 7800,
+    currency: 'puddings',
+    ppsBonus: 108,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'b_onsen_hinoki',
+    cat: 'bathroom',
+    name: 'Onsen Japonés de Ciprés',
+    icon: '♨️',
+    desc: 'Exclusiva 🌟: bañera termal tradicional de madera hinoki con agua turquesa, piedras y patito.',
+    cost: 20,
+    currency: 'golden',
+    ppsBonus: 18500,
+    maxOwned: 1
+  },
+  {
+    id: 'b_jacuzzi_star',
+    cat: 'bathroom',
+    name: 'Jacuzzi Burbujas Celestial',
+    icon: '🫧',
+    desc: 'Exclusiva 🌟: amplio spa hexagonal de mármol con chorros dorados y leds relajantes.',
+    cost: 28,
+    currency: 'golden',
+    ppsBonus: 34000,
+    maxOwned: 1
+  },
+  {
+    id: 'b_aroma_candle',
+    cat: 'bathroom',
+    name: 'Altar de Velas Aromáticas',
+    icon: '🕯️',
+    desc: 'Exclusiva 🌟: trípode dorado con velas encendidas de vainilla y pétalos de rosa (hasta 3).',
+    cost: 8,
+    currency: 'golden',
+    ppsBonus: 4200,
+    maxOwned: 3,
+    repeatable: true
   },
 
   // === DORMITORIO ===
@@ -372,6 +570,87 @@ export const BUILDER_FURNITURE_CATALOG = [
     ppsBonus: 44,
     maxOwned: 4,
     repeatable: true
+  },
+  {
+    id: 'd_bookshelf_arch',
+    cat: 'bedroom',
+    name: 'Librería Arco Pastel',
+    icon: '📚',
+    desc: 'Estantería arqueada crema llena de cuentos coloridos y una plantita colgante (hasta 3).',
+    cost: 9600,
+    currency: 'puddings',
+    ppsBonus: 135,
+    maxOwned: 3,
+    repeatable: true
+  },
+  {
+    id: 'd_beanbag',
+    cat: 'bedroom',
+    name: 'Puf Gigante Osito',
+    icon: '🧸',
+    desc: 'Sillón puf súper blando con orejitas de oso caramelo para descansar (hasta 4).',
+    cost: 4500,
+    currency: 'puddings',
+    ppsBonus: 62,
+    maxOwned: 4,
+    repeatable: true
+  },
+  {
+    id: 'd_clothes_rack',
+    cat: 'bedroom',
+    name: 'Perchero Boutique Kawaii',
+    icon: '👗',
+    desc: 'Burro dorado con vestiditos pastel colgados y cajita de zapatos abajo (hasta 2).',
+    cost: 6800,
+    currency: 'puddings',
+    ppsBonus: 92,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'd_neon_gaming',
+    cat: 'bedroom',
+    name: 'Setup Gamer Pastel RGB',
+    icon: '🎮',
+    desc: 'Exclusiva 🌟: escritorio con doble monitor neón, torre iluminada y silla orejitas gamer.',
+    cost: 22,
+    currency: 'golden',
+    ppsBonus: 22500,
+    maxOwned: 1
+  },
+  {
+    id: 'd_star_projector_lamp',
+    cat: 'bedroom',
+    name: 'Lámpara Proyector de Galaxia',
+    icon: '🌌',
+    desc: 'Exclusiva 🌟: esfera planetario luminosa sobre trípode con anillos cósmicos (hasta 2).',
+    cost: 11,
+    currency: 'golden',
+    ppsBonus: 6800,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'd_music_box_stand',
+    cat: 'bedroom',
+    name: 'Caja de Música Gigante Purin',
+    icon: '🎶',
+    desc: 'Exclusiva 🌟: pedestal musical pastel con minifigura dorada giratoria bajo cúpula.',
+    cost: 16,
+    currency: 'golden',
+    ppsBonus: 13000,
+    maxOwned: 1
+  },
+  {
+    id: 'd_light_tent',
+    cat: 'bedroom',
+    name: 'Tipi de Lectura con Luces',
+    icon: '⛺',
+    desc: 'Exclusiva 🌟: tienda acogedora de tela crema con cojines suaves y guirnalda cálida.',
+    cost: 14,
+    currency: 'golden',
+    ppsBonus: 10500,
+    maxOwned: 1
   },
 
   // === SALÓN Y DIVISORES ===
@@ -480,6 +759,215 @@ export const BUILDER_FURNITURE_CATALOG = [
     ppsBonus: 15,
     maxOwned: 6,
     repeatable: true
+  },
+  {
+    id: 'l_corner_sofa',
+    cat: 'living',
+    name: 'Sofá Rinconera en L',
+    icon: '🛋️',
+    desc: 'Amplio sofá modular en forma de L con manta tejida y cojines pastel (hasta 2).',
+    cost: 24000,
+    currency: 'puddings',
+    ppsBonus: 360,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'l_floor_lamp',
+    cat: 'living',
+    name: 'Lámpara de Pie Tulipán',
+    icon: '🌷',
+    desc: 'Esbelto pie dorado con doble pantalla floral que ilumina el rincón favorito (hasta 4).',
+    cost: 5400,
+    currency: 'puddings',
+    ppsBonus: 72,
+    maxOwned: 4,
+    repeatable: true
+  },
+  {
+    id: 'l_cat_tree',
+    cat: 'living',
+    name: 'Torre Rascador de Felpa',
+    icon: '🐾',
+    desc: 'Árbol multinivel de peluche crema con casita, pompones y hamaca (hasta 2).',
+    cost: 11200,
+    currency: 'puddings',
+    ppsBonus: 158,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'l_vinyl_console',
+    cat: 'living',
+    name: 'Mueble Tocadiscos Retro',
+    icon: '📻',
+    desc: 'Aparador de nogal con giradiscos de vinilo, altavoces estéreo y colección de discos.',
+    cost: 16000,
+    currency: 'puddings',
+    ppsBonus: 235,
+    maxOwned: 1
+  },
+  {
+    id: 'l_light_aquarium',
+    cat: 'living',
+    name: 'Acuario Panorámico de Salón',
+    icon: '🐠',
+    desc: 'Exclusiva 🌟: pecera luminosa panorámica sobre mueble blanco con corales y peces de colores.',
+    cost: 24,
+    currency: 'golden',
+    ppsBonus: 25000,
+    maxOwned: 1
+  },
+  {
+    id: 'l_grand_piano_gold',
+    cat: 'living',
+    name: 'Piano de Cola Dorado VIP',
+    icon: '🎹',
+    desc: 'Exclusiva 🌟: majestuoso piano de cola blanco marfil con tapa abierta, arpa dorada y banqueta.',
+    cost: 32,
+    currency: 'golden',
+    ppsBonus: 42000,
+    maxOwned: 1
+  },
+  {
+    id: 'l_jukebox_neon',
+    cat: 'living',
+    name: 'Jukebox Retro Neón',
+    icon: '🎵',
+    desc: 'Exclusiva 🌟: gramola vintage con arcos neón arcoíris brillantes y altavoz dorado.',
+    cost: 19,
+    currency: 'golden',
+    ppsBonus: 17500,
+    maxOwned: 1
+  },
+  {
+    id: 'l_kotatsu_table',
+    cat: 'living',
+    name: 'Mesa Kotatsu Japonesa',
+    icon: '🍊',
+    desc: 'Exclusiva 🌟: mesita baja acogedora con edredón acolchado, té verde y mandarinas encima.',
+    cost: 13,
+    currency: 'golden',
+    ppsBonus: 9200,
+    maxOwned: 1
+  },
+  {
+    id: 'l_star_display',
+    cat: 'living',
+    name: 'Vitrina Real de Trofeos',
+    icon: '🏆',
+    desc: 'Exclusiva 🌟: expositor iluminado con copa de oro, gemas y recuerdos del museo (hasta 2).',
+    cost: 16,
+    currency: 'golden',
+    ppsBonus: 12500,
+    maxOwned: 2,
+    repeatable: true
+  },
+
+  // === JARDÍN Y EXTERIOR ===
+  {
+    id: 'g_bench',
+    cat: 'garden',
+    name: 'Banco de Jardín Pastel',
+    icon: '🪑',
+    desc: 'Banco romántico de hierro crema y listones miel ideal para paseos al aire libre (hasta 4).',
+    cost: 4800,
+    currency: 'puddings',
+    ppsBonus: 68,
+    maxOwned: 4,
+    repeatable: true
+  },
+  {
+    id: 'g_picnic_set',
+    cat: 'garden',
+    name: 'Mesa de Picnic con Sombrilla',
+    icon: '⛱️',
+    desc: 'Mesa de campo con mantel vichy rosa, cesta de merienda y sombrilla pastel (hasta 2).',
+    cost: 11500,
+    currency: 'puddings',
+    ppsBonus: 165,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'g_flower_bed',
+    cat: 'garden',
+    name: 'Jardinera de Tulipanes',
+    icon: '🌷',
+    desc: 'Macetero alargado de madera repleto de tulipanes rosas, amarillos y lila (hasta 6).',
+    cost: 3200,
+    currency: 'puddings',
+    ppsBonus: 44,
+    maxOwned: 6,
+    repeatable: true
+  },
+  {
+    id: 'g_stone_lantern',
+    cat: 'garden',
+    name: 'Farol de Piedra Zen',
+    icon: '🏮',
+    desc: 'Exclusiva 🌟: farolillo japonés Tōrō tallado con cálida luz interior de papel (hasta 4).',
+    cost: 7,
+    currency: 'golden',
+    ppsBonus: 3600,
+    maxOwned: 4,
+    repeatable: true
+  },
+  {
+    id: 'g_sakura_lantern_gazebo',
+    cat: 'garden',
+    name: 'Cenador Sakura Imperial',
+    icon: '🌸',
+    desc: 'Exclusiva 🌟: pabellón abierto con pilares blancos, techo de cerezos y farolillos encendidos.',
+    cost: 28,
+    currency: 'golden',
+    ppsBonus: 35000,
+    maxOwned: 1
+  },
+  {
+    id: 'g_koi_pond',
+    cat: 'garden',
+    name: 'Estanque Koi con Nenúfares',
+    icon: '🎏',
+    desc: 'Exclusiva 🌟: estanque de piedras naturales con nenúfares floridos y pececitos koi naranjas.',
+    cost: 22,
+    currency: 'golden',
+    ppsBonus: 22000,
+    maxOwned: 1
+  },
+  {
+    id: 'g_swing_chair',
+    cat: 'garden',
+    name: 'Columpio Huevo de Mimbre',
+    icon: '🌿',
+    desc: 'Exclusiva 🌟: sillón colgante trenzado suspendido de un arco dorado con cojín pastel (hasta 2).',
+    cost: 15,
+    currency: 'golden',
+    ppsBonus: 11800,
+    maxOwned: 2,
+    repeatable: true
+  },
+  {
+    id: 'g_marble_fountain',
+    cat: 'garden',
+    name: 'Fuente Jardín de los Deseos',
+    icon: '⛲',
+    desc: 'Exclusiva 🌟: fuente clásica de dos pisos en mármol blanco con agua turquesa y destellos oro.',
+    cost: 25,
+    currency: 'golden',
+    ppsBonus: 28000,
+    maxOwned: 1
+  },
+  {
+    id: 'g_tea_pergola',
+    cat: 'garden',
+    name: 'Mesa de Té de Jardín VIP',
+    icon: '🫖',
+    desc: 'Exclusiva 🌟: mesita forjada con pérgola floral, tetera dorada y torre de scones dulces.',
+    cost: 18,
+    currency: 'golden',
+    ppsBonus: 15800,
+    maxOwned: 1
   },
   // === RECOMPENSAS EXCLUSIVAS DEL LIBRO DE AMISTAD VIP (Cuadros Retrato y Peluches 3D) ===
   { id: 'vip_portrait_pochacco', cat: 'living', name: 'Cuadro de Pochacco', icon: '🖼️', desc: 'Retrato firmado de Pochacco (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
@@ -1206,6 +1694,597 @@ export function createBuilderFurnitureMesh(THREE, itemId) {
       );
       artMesh.position.set(0, 1.34, 0.072);
       g.add(artMesh);
+      break;
+    }
+
+    // === +42 NUEVOS MUEBLES 3D PROCEDURALES (CAMAS, COCINA, BAÑO, DORMITORIO, SALÓN Y JARDÍN) ===
+    case 'bed_sakura': {
+      const tatami = mat('#DCE4B2', 0.85);
+      const sakura = mat('#F9A8D4', 0.65);
+      const sakuraDeep = mat('#EC4899', 0.55);
+      addBox(1.75, 0.14, 1.95, wood, 0, 0.07, 0);
+      addBox(1.58, 0.06, 1.78, tatami, 0, 0.16, 0);
+      addBox(1.40, 0.18, 1.62, cream, 0, 0.28, 0.02);
+      addBox(1.42, 0.14, 1.02, sakura, 0, 0.36, 0.28);
+      addSph(0.24, mat('#FFF1F2', 0.85), 0, 0.44, -0.56, 1.45, 0.42, 0.82);
+      addBox(1.62, 0.68, 0.10, darkWood, 0, 0.46, -0.90);
+      for (let i = 0; i < 5; i++) {
+        const fx = -0.52 + i * 0.26;
+        addSph(0.08, i % 2 === 0 ? sakura : sakuraDeep, fx, 0.72 + (i % 2) * 0.06, -0.83, 1, 1, 0.45);
+      }
+      break;
+    }
+    case 'bed_pudding': {
+      const puddingBody = mat('#FFE07D', 0.72);
+      const glaze = mat('#8A421A', 0.38, 0.08);
+      addCyl(0.88, 0.94, 0.20, cream, 0, 0.10, 0, 28);
+      addCyl(0.74, 0.86, 0.34, puddingBody, 0, 0.30, 0, 28);
+      addCyl(0.75, 0.75, 0.09, glaze, 0, 0.44, 0, 28);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        addSph(0.11, glaze, Math.cos(a) * 0.74, 0.36, Math.sin(a) * 0.74, 0.8, 1.35, 0.8);
+      }
+      addSph(0.24, mat('#FFFDF5', 0.85), 0, 0.52, -0.44, 1.35, 0.45, 0.85);
+      addCyl(0.18, 0.20, 0.08, glaze, -0.42, 0.50, -0.48, 16);
+      break;
+    }
+    case 'bed_princess': {
+      const pearl = mat('#FFF7FB', 0.45, 0.15);
+      const rose = mat('#FB7185', 0.55);
+      addBox(1.65, 0.22, 1.88, gold, 0, 0.20, 0);
+      addBox(1.48, 0.20, 1.72, pearl, 0, 0.36, 0);
+      addBox(1.50, 0.14, 1.06, pastelPink, 0, 0.44, 0.28);
+      addSph(0.24, rose, 0, 0.54, -0.56, 1.45, 0.45, 0.85);
+      [[-0.78, -0.68], [0.78, -0.68], [-0.78, 0.68], [0.78, 0.68]].forEach(([wx, wz]) => {
+        const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.035, 8, 20), gold);
+        wheel.rotation.y = Math.PI / 2;
+        wheel.position.set(wx, 0.21, wz);
+        g.add(wheel);
+      });
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.045, 10, 28, Math.PI), gold);
+      arch.position.set(0, 0.65, -0.82);
+      g.add(arch);
+      addSph(0.12, rose, 0, 1.50, -0.82, 1.4, 0.8, 0.7);
+      break;
+    }
+    case 'bed_starlight': {
+      const midnight = mat('#1E295E', 0.48, 0.15);
+      const glowStar = mat('#FDE047', 0.2, 0.5, '#FACC15', 0.65);
+      addBox(1.66, 0.26, 1.88, midnight, 0, 0.15, 0);
+      addBox(1.50, 0.20, 1.72, mat('#EEF2FF', 0.75), 0, 0.36, 0);
+      addBox(1.52, 0.14, 1.08, mat('#818CF8', 0.65), 0, 0.43, 0.28);
+      addSph(0.24, cream, 0, 0.52, -0.54, 1.45, 0.45, 0.85);
+      const moon = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.08, 12, 32, Math.PI * 1.25), gold);
+      moon.position.set(-0.08, 0.96, -0.88);
+      moon.rotation.z = -0.35;
+      g.add(moon);
+      addCyl(0.012, 0.012, 0.36, gold, 0.44, 1.38, -0.86, 8);
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), glowStar);
+      star.position.set(0.44, 1.15, -0.86);
+      g.add(star);
+      break;
+    }
+
+    case 'k_coffee_bar': {
+      addBox(1.26, 0.86, 0.64, cream, 0, 0.43, 0);
+      addBox(1.32, 0.07, 0.68, wood, 0, 0.89, 0);
+      addBox(0.56, 0.42, 0.34, mat('#F87171', 0.35, 0.25), -0.22, 1.13, -0.05);
+      addBox(0.48, 0.08, 0.26, chrome, -0.22, 1.36, -0.05);
+      addCyl(0.05, 0.05, 0.12, chrome, -0.32, 1.12, 0.15, 10);
+      addCyl(0.05, 0.05, 0.12, chrome, -0.12, 1.12, 0.15, 10);
+      addCyl(0.09, 0.11, 0.28, caramel, 0.32, 1.06, -0.06, 12);
+      addCyl(0.11, 0.08, 0.10, cream, 0.24, 0.97, 0.18, 12);
+      addCyl(0.11, 0.08, 0.10, pastelPink, 0.42, 0.97, 0.18, 12);
+      break;
+    }
+    case 'k_pantry': {
+      const sage = mat('#B8DEC7', 0.62);
+      addBox(1.06, 1.72, 0.48, sage, 0, 0.86, 0);
+      addBox(0.96, 1.14, 0.42, cream, 0, 1.08, 0.04);
+      [0.62, 0.98, 1.34].forEach((sy, r) => {
+        addBox(0.94, 0.04, 0.42, wood, 0, sy, 0.05);
+        [-0.28, 0, 0.28].forEach((jx, c) => {
+          const jarMat = (r + c) % 3 === 0 ? gold : ((r + c) % 3 === 1 ? pastelPink : pastelBlue);
+          addCyl(0.08, 0.08, 0.20, jarMat, jx, sy + 0.12, 0.08, 12);
+          addCyl(0.085, 0.085, 0.04, darkWood, jx, sy + 0.23, 0.08, 12);
+        });
+      });
+      break;
+    }
+    case 'k_bar_stool': {
+      addCyl(0.28, 0.30, 0.05, chrome, 0, 0.03, 0, 20);
+      addCyl(0.045, 0.045, 0.68, chrome, 0, 0.38, 0, 12);
+      const footRing = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.02, 8, 20), chrome);
+      footRing.rotation.x = Math.PI / 2;
+      footRing.position.y = 0.26;
+      g.add(footRing);
+      addCyl(0.25, 0.23, 0.12, pastelPink, 0, 0.76, 0, 22);
+      addBox(0.42, 0.20, 0.08, pastelPink, 0, 0.88, -0.20);
+      addBox(0.44, 0.04, 0.10, cream, 0, 0.98, -0.20);
+      break;
+    }
+    case 'k_bakery_case': {
+      const glass = mat('#E0F7FF', 0.12, 0.1, '#FFF8D6', 0.28);
+      glass.transparent = true; glass.opacity = 0.45;
+      const warmGlow = mat('#FFF3B0', 0.25, 0.2, '#FDE047', 0.55);
+      addBox(1.38, 0.58, 0.68, cream, 0, 0.29, 0);
+      addBox(1.42, 0.06, 0.72, gold, 0, 0.60, 0);
+      addBox(1.30, 0.66, 0.56, glass, 0, 0.96, -0.02);
+      addBox(1.34, 0.05, 0.60, gold, 0, 1.31, -0.02);
+      addBox(1.22, 0.03, 0.42, warmGlow, 0, 0.92, -0.02);
+      [-0.38, 0, 0.38].forEach((cx, i) => {
+        addCyl(0.12, 0.12, 0.12, i === 0 ? pastelPink : (i === 1 ? mat('#FBBF24', 0.5) : pastelMint), cx, 0.70, 0.04, 14);
+        addCyl(0.11, 0.13, 0.11, i === 1 ? pastelPink : caramel, cx, 1.00, 0.02, 14);
+      });
+      break;
+    }
+    case 'k_choco_fountain': {
+      const choco = mat('#4E2712', 0.22, 0.15, '#2A1205', 0.1);
+      addBox(0.76, 0.72, 0.76, cream, 0, 0.36, 0);
+      addBox(0.80, 0.06, 0.80, gold, 0, 0.74, 0);
+      addCyl(0.32, 0.30, 0.12, chrome, 0, 0.82, 0, 22);
+      addCyl(0.28, 0.28, 0.04, choco, 0, 0.88, 0, 20);
+      addCyl(0.09, 0.11, 0.58, choco, 0, 1.16, 0, 16);
+      addCyl(0.22, 0.22, 0.06, choco, 0, 1.08, 0, 20);
+      addCyl(0.15, 0.15, 0.05, choco, 0, 1.30, 0, 18);
+      addSph(0.07, mat('#FB7185', 0.5), 0.24, 0.92, 0.22);
+      addSph(0.07, mat('#FB7185', 0.5), -0.24, 0.92, 0.22);
+      break;
+    }
+    case 'k_tea_bar_star': {
+      const matcha = mat('#86EFAC', 0.5);
+      const neonSign = mat('#FDE047', 0.2, 0.4, '#F59E0B', 0.6);
+      addBox(1.44, 0.90, 0.66, wood, 0, 0.45, 0);
+      addBox(1.50, 0.07, 0.72, cream, 0, 0.93, 0);
+      addBox(0.08, 0.92, 0.08, darkWood, -0.62, 1.38, -0.24);
+      addBox(0.08, 0.92, 0.08, darkWood, 0.62, 1.38, -0.24);
+      addBox(1.46, 0.22, 0.14, matcha, 0, 1.80, -0.24);
+      addSph(0.11, neonSign, 0, 1.80, -0.14);
+      [-0.36, 0, 0.36].forEach((bx, i) => {
+        const jarM = i === 0 ? matcha : (i === 1 ? pastelPink : caramel);
+        addCyl(0.11, 0.11, 0.34, jarM, bx, 1.14, 0, 14);
+        addCyl(0.12, 0.12, 0.04, gold, bx, 1.32, 0, 14);
+      });
+      break;
+    }
+    case 'k_oven_royal': {
+      const brick = mat('#E6A88A', 0.8);
+      const fireGlow = mat('#FF9E3D', 0.25, 0, '#FF6B1A', 0.85);
+      addBox(1.30, 0.72, 1.02, cream, 0, 0.36, 0);
+      addBox(1.36, 0.07, 1.08, wood, 0, 0.74, 0);
+      addSph(0.56, brick, 0, 0.98, -0.04, 1.08, 0.92, 0.92);
+      addBox(0.54, 0.38, 0.14, mat('#3A2820', 0.6), 0, 0.96, 0.42);
+      addBox(0.42, 0.26, 0.08, fireGlow, 0, 0.92, 0.44);
+      addCyl(0.12, 0.14, 0.68, brick, 0, 1.66, -0.18, 14);
+      addCyl(0.16, 0.13, 0.08, gold, 0, 2.00, -0.18, 14);
+      addBox(0.42, 0.06, 0.28, caramel, 0, 0.79, 0.44);
+      break;
+    }
+
+    case 'b_shower': {
+      const glass = mat('#D8F3FF', 0.15, 0.1);
+      glass.transparent = true; glass.opacity = 0.42;
+      addBox(1.06, 0.12, 1.06, cream, 0, 0.06, 0);
+      addBox(0.98, 0.03, 0.98, pastelBlue, 0, 0.13, 0);
+      addBox(0.06, 1.90, 1.02, glass, -0.49, 1.07, 0);
+      addBox(1.02, 1.90, 0.06, glass, 0, 1.07, -0.49);
+      addCyl(0.03, 0.03, 1.85, gold, 0, 1.05, -0.44, 10);
+      addBox(0.05, 0.05, 0.40, gold, 0, 1.94, -0.24);
+      addCyl(0.15, 0.05, 0.08, gold, 0, 1.90, -0.04, 16);
+      addCyl(0.02, 0.02, 0.24, pastelBlue, -0.05, 1.55, -0.04, 6);
+      addCyl(0.02, 0.02, 0.24, pastelBlue, 0.06, 1.48, -0.04, 6);
+      break;
+    }
+    case 'b_scale_basket': {
+      const bamboo = mat('#D8B579', 0.65);
+      addBox(0.76, 0.62, 0.44, bamboo, 0, 0.31, 0);
+      addBox(0.72, 0.04, 0.40, cream, 0, 0.64, 0);
+      addCyl(0.14, 0.12, 0.18, wood, -0.18, 0.75, 0, 14);
+      addCyl(0.06, 0.06, 0.20, pastelPink, 0.16, 0.76, -0.06, 12);
+      addCyl(0.06, 0.06, 0.16, pastelMint, 0.28, 0.74, 0.04, 12);
+      addCyl(0.09, 0.09, 0.28, cream, -0.16, 0.32, 0, 12);
+      addCyl(0.09, 0.09, 0.28, pastelPink, 0.16, 0.32, 0, 12);
+      break;
+    }
+    case 'b_mirror_lamp': {
+      const bamboo = mat('#D4A36A', 0.6);
+      const mirrorGlass = mat('#EAF8FF', 0.1, 0.85, '#B8E8FF', 0.22);
+      const bulb = mat('#FFF7C2', 0.2, 0, '#FDE047', 0.85);
+      addBox(0.74, 0.12, 0.42, bamboo, 0, 0.06, 0);
+      addBox(0.68, 1.54, 0.08, bamboo, 0, 0.89, -0.04);
+      addBox(0.56, 1.40, 0.05, mirrorGlass, 0, 0.90, 0);
+      [-0.24, 0, 0.24].forEach(bx => addSph(0.045, bulb, bx, 1.58, 0.04));
+      addSph(0.045, bulb, -0.30, 1.15, 0.04);
+      addSph(0.045, bulb, 0.30, 1.15, 0.04);
+      break;
+    }
+    case 'b_onsen_hinoki': {
+      const hinoki = mat('#E7BE8A', 0.58);
+      const water = mat('#5CE1E6', 0.18, 0.1, '#26B6C6', 0.25);
+      water.transparent = true; water.opacity = 0.82;
+      const stone = mat('#78716C', 0.85);
+      addCyl(0.86, 0.82, 0.54, hinoki, 0, 0.27, 0, 26);
+      addCyl(0.75, 0.75, 0.06, water, 0, 0.52, 0, 24);
+      addCyl(0.10, 0.10, 0.28, darkWood, 0, 0.40, 0.80, 10);
+      addSph(0.14, stone, -0.62, 0.56, -0.45, 1.2, 0.7, 1);
+      addSph(0.11, stone, -0.42, 0.56, -0.58, 1, 0.65, 1);
+      addSph(0.085, mat('#FACC15', 0.4), 0.22, 0.58, 0.14);
+      addSph(0.06, mat('#FACC15', 0.4), 0.26, 0.66, 0.18);
+      break;
+    }
+    case 'b_jacuzzi_star': {
+      const marble = mat('#FFFDF9', 0.25, 0.12);
+      const aqua = mat('#38BDF8', 0.15, 0.2, '#0EA5E9', 0.45);
+      aqua.transparent = true; aqua.opacity = 0.85;
+      addCyl(1.02, 1.08, 0.52, marble, 0, 0.26, 0, 6);
+      addCyl(1.06, 1.06, 0.08, gold, 0, 0.54, 0, 6);
+      addCyl(0.88, 0.88, 0.06, aqua, 0, 0.52, 0, 6);
+      [0, 1, 2, 3].forEach(i => {
+        const a = (i / 4) * Math.PI * 2 + 0.4;
+        addSph(0.09, mat('#FFFFFF', 0.35, 0, '#BAE6FD', 0.3), Math.cos(a) * 0.45, 0.56, Math.sin(a) * 0.45);
+      });
+      addBox(0.50, 0.18, 0.30, wood, 0, 0.09, 1.02);
+      break;
+    }
+    case 'b_aroma_candle': {
+      const wax1 = mat('#FFE4EC', 0.6);
+      const wax2 = mat('#FEF3C7', 0.6);
+      const flame = mat('#FDE047', 0.2, 0, '#FB923C', 0.95);
+      addCyl(0.28, 0.32, 0.06, gold, 0, 0.03, 0, 20);
+      addCyl(0.04, 0.05, 0.72, gold, 0, 0.40, 0, 12);
+      addCyl(0.32, 0.32, 0.05, cream, 0, 0.78, 0, 20);
+      [[-0.14, 0.26, 0.04, wax1], [0.12, 0.34, -0.06, wax2], [0.02, 0.20, 0.14, pastelMint]].forEach(([cx, h, cz, m]) => {
+        addCyl(0.065, 0.065, h, m, cx, 0.80 + h / 2, cz, 12);
+        addSph(0.035, flame, cx, 0.83 + h, cz, 0.75, 1.5, 0.75);
+      });
+      break;
+    }
+
+    case 'd_bookshelf_arch': {
+      addBox(1.12, 1.62, 0.42, cream, 0, 0.81, 0);
+      const topArch = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.42, 20, 1, false, 0, Math.PI), cream);
+      topArch.rotation.x = Math.PI / 2;
+      topArch.rotation.z = Math.PI / 2;
+      topArch.position.set(0, 1.62, 0);
+      g.add(topArch);
+      [0.34, 0.78, 1.22].forEach((sy, row) => {
+        addBox(0.98, 0.04, 0.38, wood, 0, sy, 0.04);
+        [-0.32, -0.18, -0.04, 0.12, 0.28].forEach((bx, idx) => {
+          const bm = (row + idx) % 3 === 0 ? pastelPink : ((row + idx) % 3 === 1 ? pastelBlue : pastelMint);
+          addBox(0.09, 0.26 + ((idx % 2) * 0.05), 0.26, bm, bx, sy + 0.16, 0.06);
+        });
+      });
+      break;
+    }
+    case 'd_beanbag': {
+      addSph(0.54, mat('#E6A96E', 0.88), 0, 0.34, 0, 1.15, 0.76, 1.12);
+      addSph(0.40, caramel, 0, 0.54, -0.24, 1.15, 0.92, 0.78);
+      addSph(0.16, caramel, -0.36, 0.84, -0.22, 1, 1.15, 0.65);
+      addSph(0.16, caramel, 0.36, 0.84, -0.22, 1, 1.15, 0.65);
+      addSph(0.22, cream, 0, 0.32, 0.18, 1.1, 0.55, 0.9);
+      break;
+    }
+    case 'd_clothes_rack': {
+      addBox(1.16, 0.12, 0.48, wood, 0, 0.06, 0);
+      addCyl(0.03, 0.03, 1.56, gold, -0.52, 0.84, 0, 10);
+      addCyl(0.03, 0.03, 1.56, gold, 0.52, 0.84, 0, 10);
+      addCyl(0.03, 0.03, 1.14, gold, 0, 1.60, 0, 10).rotation.z = Math.PI / 2;
+      [[-0.28, pastelPink], [0, pastelBlue], [0.28, mat('#FDE047', 0.65)]].forEach(([dx, dm]) => {
+        addCyl(0.08, 0.20, 0.66, dm, dx, 1.18, 0, 14);
+      });
+      addBox(0.32, 0.18, 0.28, pastelPink, -0.26, 0.21, 0);
+      break;
+    }
+    case 'd_neon_gaming': {
+      const rgbPink = mat('#F472B6', 0.25, 0.2, '#EC4899', 0.68);
+      const rgbCyan = mat('#38BDF8', 0.25, 0.2, '#0EA5E9', 0.68);
+      addBox(1.52, 0.07, 0.76, cream, 0, 0.74, 0);
+      addBox(0.10, 0.74, 0.66, pastelPink, -0.66, 0.37, 0);
+      addBox(0.10, 0.74, 0.66, pastelBlue, 0.66, 0.37, 0);
+      addBox(0.56, 0.38, 0.04, mat('#1E1B4B', 0.3), -0.28, 1.06, -0.18);
+      addBox(0.50, 0.32, 0.05, rgbPink, -0.28, 1.06, -0.16);
+      addBox(0.52, 0.36, 0.04, mat('#1E1B4B', 0.3), 0.28, 1.05, -0.14).rotation.y = -0.28;
+      addBox(0.46, 0.30, 0.05, rgbCyan, 0.28, 1.05, -0.12).rotation.y = -0.28;
+      addBox(0.24, 0.44, 0.38, cream, 0.54, 0.99, -0.08);
+      addBox(0.18, 0.36, 0.04, rgbCyan, 0.54, 0.99, 0.12);
+      addBox(0.46, 0.10, 0.46, pastelPink, 0, 0.42, 0.42);
+      addCyl(0.04, 0.04, 0.38, chrome, 0, 0.21, 0.42, 10);
+      addBox(0.42, 0.58, 0.08, pastelPink, 0, 0.72, 0.62);
+      break;
+    }
+    case 'd_star_projector_lamp': {
+      const planet = mat('#6366F1', 0.25, 0.3, '#818CF8', 0.75);
+      addCyl(0.28, 0.32, 0.06, gold, 0, 0.03, 0, 20);
+      addCyl(0.045, 0.055, 0.88, darkWood, 0, 0.48, 0, 12);
+      addCyl(0.22, 0.26, 0.12, gold, 0, 0.94, 0, 18);
+      addSph(0.24, planet, 0, 1.18, 0);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.028, 8, 28), mat('#FDE047', 0.25, 0.5, '#FACC15', 0.55));
+      ring.position.set(0, 1.18, 0);
+      ring.rotation.x = 1.15;
+      ring.rotation.y = 0.35;
+      g.add(ring);
+      break;
+    }
+    case 'd_music_box_stand': {
+      const jewel = mat('#FBBF24', 0.2, 0.7, '#F59E0B', 0.4);
+      const dome = mat('#E0F2FE', 0.1, 0.15);
+      dome.transparent = true; dome.opacity = 0.42;
+      addCyl(0.40, 0.46, 0.74, cream, 0, 0.37, 0, 22);
+      addCyl(0.42, 0.42, 0.08, gold, 0, 0.76, 0, 22);
+      addCyl(0.26, 0.30, 0.14, pastelPink, 0, 0.86, 0, 20);
+      addSph(0.14, jewel, 0, 1.08, 0);
+      addCyl(0.11, 0.12, 0.05, caramel, 0, 1.22, 0, 14);
+      addSph(0.32, dome, 0, 1.08, 0, 1, 1.18, 1);
+      addBox(0.14, 0.05, 0.05, gold, 0.42, 0.50, 0);
+      break;
+    }
+    case 'd_light_tent': {
+      const cloth = mat('#FFF7E8', 0.85);
+      const warmLight = mat('#FDE047', 0.2, 0, '#F59E0B', 0.8);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.92, 1.62, 6, 1, false), cloth);
+      cone.position.y = 0.81;
+      g.add(cone);
+      addCyl(0.76, 0.76, 0.06, pastelPink, 0, 0.03, 0, 22);
+      [0, 1, 2].forEach(i => {
+        const a = (i / 3) * Math.PI * 2;
+        addCyl(0.03, 0.035, 1.72, wood, Math.cos(a) * 0.42, 0.86, Math.sin(a) * 0.42, 8);
+      });
+      addSph(0.22, pastelBlue, -0.18, 0.16, 0.12, 1.2, 0.55, 1);
+      addSph(0.18, pastelMint, 0.22, 0.14, -0.10, 1.1, 0.55, 1);
+      [-0.34, 0, 0.34].forEach((lx, i) => addSph(0.045, warmLight, lx, 1.02 - Math.abs(lx) * 0.4, 0.48 + (i === 1 ? 0.08 : 0)));
+      break;
+    }
+
+    case 'l_corner_sofa': {
+      addBox(1.88, 0.34, 0.78, cream, 0.14, 0.24, -0.34);
+      addBox(1.88, 0.50, 0.18, cream, 0.14, 0.58, -0.66);
+      addBox(0.78, 0.34, 1.10, cream, -0.44, 0.24, 0.42);
+      addBox(0.18, 0.50, 1.10, cream, -0.76, 0.58, 0.42);
+      addBox(0.16, 0.44, 0.78, wood, 1.00, 0.34, -0.34);
+      addSph(0.18, pastelPink, -0.36, 0.52, -0.34, 1, 0.85, 0.7);
+      addSph(0.18, pastelBlue, 0.52, 0.52, -0.34, 1, 0.85, 0.7);
+      addBox(0.56, 0.12, 0.66, pastelMint, 0.36, 0.44, -0.26);
+      break;
+    }
+    case 'l_floor_lamp': {
+      const shade = mat('#FFE4EC', 0.35, 0, '#FFB8D0', 0.55);
+      addCyl(0.24, 0.26, 0.06, gold, 0, 0.03, 0, 18);
+      addCyl(0.035, 0.04, 1.48, gold, 0, 0.76, 0, 10);
+      const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.38, 8), gold);
+      branch.position.set(0.14, 1.24, 0);
+      branch.rotation.z = -0.65;
+      g.add(branch);
+      addCyl(0.18, 0.10, 0.24, shade, 0, 1.56, 0, 14);
+      addCyl(0.14, 0.08, 0.20, shade, 0.28, 1.36, 0, 14);
+      break;
+    }
+    case 'l_cat_tree': {
+      const plush = mat('#F6DEC1', 0.9);
+      const sisal = mat('#C49563', 0.88);
+      addBox(0.86, 0.10, 0.86, plush, 0, 0.05, 0);
+      addCyl(0.08, 0.08, 0.62, sisal, -0.20, 0.38, 0, 12);
+      addCyl(0.08, 0.08, 0.96, sisal, 0.20, 0.54, 0, 12);
+      addBox(0.48, 0.42, 0.46, pastelPink, -0.20, 0.86, 0);
+      addCyl(0.24, 0.24, 0.08, plush, 0.20, 1.04, 0, 16);
+      addCyl(0.07, 0.07, 0.46, sisal, 0.20, 1.28, 0, 12);
+      addCyl(0.26, 0.22, 0.10, cream, 0.20, 1.54, 0, 16);
+      addSph(0.08, pastelPink, -0.02, 1.40, 0.12);
+      break;
+    }
+    case 'l_vinyl_console': {
+      const walnut = mat('#7A4423', 0.55);
+      const vinyl = mat('#1E293B', 0.25, 0.3);
+      addBox(1.38, 0.62, 0.56, walnut, 0, 0.46, 0);
+      [[-0.56, -0.20], [0.56, -0.20], [-0.56, 0.20], [0.56, 0.20]].forEach(([lx, lz]) => {
+        addCyl(0.035, 0.025, 0.18, gold, lx, 0.09, lz, 8);
+      });
+      addBox(0.56, 0.12, 0.42, cream, -0.24, 0.83, 0);
+      addCyl(0.16, 0.16, 0.02, vinyl, -0.26, 0.90, 0, 20);
+      addCyl(0.05, 0.05, 0.025, pastelPink, -0.26, 0.91, 0, 12);
+      addBox(0.26, 0.38, 0.28, darkWood, 0.46, 0.96, -0.04);
+      addCyl(0.10, 0.10, 0.04, gold, 0.46, 0.98, 0.10, 16).rotation.x = Math.PI / 2;
+      break;
+    }
+    case 'l_light_aquarium': {
+      const tankWater = mat('#38BDF8', 0.12, 0.1, '#0EA5E9', 0.58);
+      tankWater.transparent = true; tankWater.opacity = 0.52;
+      addBox(1.56, 0.66, 0.58, cream, 0, 0.33, 0);
+      addBox(1.52, 0.78, 0.50, tankWater, 0, 1.06, 0);
+      addBox(1.56, 0.08, 0.54, gold, 0, 1.48, 0);
+      addCyl(0.06, 0.08, 0.24, pastelPink, -0.44, 0.80, 0, 10);
+      addCyl(0.05, 0.07, 0.28, pastelMint, 0.42, 0.82, 0.04, 10);
+      addSph(0.09, mat('#FB923C', 0.4), -0.14, 1.08, 0.04, 1.45, 0.85, 0.65);
+      addSph(0.08, mat('#FDE047', 0.4), 0.24, 1.18, -0.04, 1.45, 0.85, 0.65);
+      break;
+    }
+    case 'l_grand_piano_gold': {
+      const ivory = mat('#FFFBF2', 0.24, 0.12);
+      addCyl(0.045, 0.035, 0.62, gold, -0.62, 0.31, 0.46, 10);
+      addCyl(0.045, 0.035, 0.62, gold, 0.62, 0.31, 0.46, 10);
+      addCyl(0.045, 0.035, 0.62, gold, 0, 0.31, -0.68, 10);
+      addBox(1.42, 0.22, 0.92, ivory, 0, 0.72, 0.08);
+      addCyl(0.62, 0.62, 0.22, ivory, -0.06, 0.72, -0.34, 22);
+      addBox(1.26, 0.06, 0.22, mat('#FFFFFF', 0.2), 0, 0.74, 0.54);
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.05, 1.10), ivory);
+      lid.position.set(-0.08, 1.06, -0.10);
+      lid.rotation.z = 0.42;
+      g.add(lid);
+      addCyl(0.02, 0.02, 0.46, gold, 0.44, 1.02, -0.10, 8);
+      addBox(0.72, 0.10, 0.34, pastelPink, 0, 0.46, 0.92);
+      addCyl(0.03, 0.03, 0.44, gold, -0.28, 0.22, 0.92, 8);
+      addCyl(0.03, 0.03, 0.44, gold, 0.28, 0.22, 0.92, 8);
+      break;
+    }
+    case 'l_jukebox_neon': {
+      const jukeBody = mat('#8B3A2B', 0.45);
+      const neonArch = mat('#38BDF8', 0.2, 0.3, '#0EA5E9', 0.85);
+      const neonPink = mat('#F472B6', 0.2, 0.3, '#EC4899', 0.85);
+      addBox(0.84, 1.08, 0.58, jukeBody, 0, 0.54, 0);
+      addCyl(0.42, 0.42, 0.58, jukeBody, 0, 1.08, 0, 20, ).rotation.x = Math.PI / 2;
+      const archOuter = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.045, 10, 24, Math.PI), neonArch);
+      archOuter.position.set(0, 1.08, 0.30);
+      g.add(archOuter);
+      const archInner = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.04, 10, 22, Math.PI), neonPink);
+      archInner.position.set(0, 1.08, 0.30);
+      g.add(archInner);
+      addBox(0.56, 0.56, 0.06, gold, 0, 0.48, 0.30);
+      addBox(0.10, 0.92, 0.08, neonArch, -0.39, 0.62, 0.30);
+      addBox(0.10, 0.92, 0.08, neonPink, 0.39, 0.62, 0.30);
+      break;
+    }
+    case 'l_kotatsu_table': {
+      const quilt = mat('#FFB7C5', 0.88);
+      const orange = mat('#FB923C', 0.45);
+      addBox(1.52, 0.26, 1.52, quilt, 0, 0.13, 0);
+      addBox(1.16, 0.14, 1.16, quilt, 0, 0.28, 0);
+      addBox(1.06, 0.07, 1.06, wood, 0, 0.39, 0);
+      addCyl(0.22, 0.20, 0.05, cream, 0, 0.45, 0, 16);
+      addSph(0.065, orange, -0.06, 0.52, 0.04);
+      addSph(0.065, orange, 0.08, 0.52, -0.04);
+      addCyl(0.08, 0.06, 0.10, pastelMint, -0.30, 0.47, 0.24, 12);
+      addCyl(0.08, 0.06, 0.10, pastelMint, 0.30, 0.47, -0.24, 12);
+      break;
+    }
+    case 'l_star_display': {
+      const glass = mat('#E0F7FF', 0.12, 0.2, '#FEF08A', 0.2);
+      glass.transparent = true; glass.opacity = 0.36;
+      const trophyGold = mat('#FFD447', 0.2, 0.75, '#F59E0B', 0.4);
+      addBox(0.92, 0.48, 0.52, cream, 0, 0.24, 0);
+      addBox(0.86, 1.18, 0.46, glass, 0, 1.07, 0);
+      addBox(0.92, 0.06, 0.52, gold, 0, 1.69, 0);
+      addBox(0.82, 0.04, 0.42, wood, 0, 1.06, 0);
+      addCyl(0.11, 0.07, 0.20, trophyGold, 0, 1.24, 0, 14);
+      addCyl(0.16, 0.08, 0.16, trophyGold, 0, 1.40, 0, 14);
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), mat('#38BDF8', 0.15, 0.7, '#0EA5E9', 0.45));
+      gem.position.set(-0.22, 0.68, 0);
+      g.add(gem);
+      addSph(0.10, pastelPink, 0.22, 0.66, 0);
+      break;
+    }
+
+    case 'g_bench': {
+      const iron = mat('#FFF7EB', 0.55, 0.2);
+      addBox(1.56, 0.07, 0.56, wood, 0, 0.46, 0);
+      addBox(1.56, 0.07, 0.10, wood, 0, 0.74, -0.24);
+      addBox(1.56, 0.07, 0.10, wood, 0, 0.90, -0.24);
+      addBox(0.08, 0.46, 0.56, iron, -0.68, 0.23, 0);
+      addBox(0.08, 0.46, 0.56, iron, 0.68, 0.23, 0);
+      addBox(0.08, 0.52, 0.08, iron, -0.68, 0.72, -0.24);
+      addBox(0.08, 0.52, 0.08, iron, 0.68, 0.72, -0.24);
+      break;
+    }
+    case 'g_picnic_set': {
+      addBox(1.36, 0.08, 0.86, wood, 0, 0.68, 0);
+      addBox(0.92, 0.09, 0.88, pastelPink, 0, 0.69, 0);
+      addBox(1.36, 0.07, 0.28, wood, 0, 0.38, -0.62);
+      addBox(1.36, 0.07, 0.28, wood, 0, 0.38, 0.62);
+      addBox(0.10, 0.68, 0.10, darkWood, -0.52, 0.34, 0);
+      addBox(0.10, 0.68, 0.10, darkWood, 0.52, 0.34, 0);
+      addCyl(0.04, 0.04, 1.92, cream, 0, 1.00, 0, 10);
+      const canopy = new THREE.Mesh(new THREE.ConeGeometry(1.12, 0.44, 8), pastelPink);
+      canopy.position.y = 2.02;
+      g.add(canopy);
+      addBox(0.34, 0.20, 0.24, wood, -0.22, 0.82, 0.06);
+      break;
+    }
+    case 'g_flower_bed': {
+      const soil = mat('#5C3A21', 0.95);
+      const stem = mat('#4ADE80', 0.65);
+      addBox(1.48, 0.34, 0.58, wood, 0, 0.17, 0);
+      addBox(1.38, 0.08, 0.48, soil, 0, 0.33, 0);
+      [-0.50, -0.25, 0, 0.25, 0.50].forEach((fx, i) => {
+        const flCol = i % 3 === 0 ? pastelPink : (i % 3 === 1 ? mat('#FACC15', 0.5) : mat('#C084FC', 0.5));
+        addCyl(0.025, 0.025, 0.28, stem, fx, 0.48, (i % 2 ? 0.08 : -0.08), 6);
+        addSph(0.095, flCol, fx, 0.65, (i % 2 ? 0.08 : -0.08), 0.9, 1.2, 0.9);
+      });
+      break;
+    }
+    case 'g_stone_lantern': {
+      const stone = mat('#CBD5E1', 0.88);
+      const darkStone = mat('#94A3B8', 0.85);
+      const paperGlow = mat('#FEF08A', 0.2, 0, '#F59E0B', 0.9);
+      addCyl(0.32, 0.38, 0.14, darkStone, 0, 0.07, 0, 6);
+      addCyl(0.14, 0.18, 0.58, stone, 0, 0.42, 0, 8);
+      addCyl(0.28, 0.22, 0.10, darkStone, 0, 0.76, 0, 6);
+      addBox(0.30, 0.28, 0.30, paperGlow, 0, 0.95, 0);
+      addBox(0.36, 0.28, 0.06, stone, 0, 0.95, 0.14);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.26, 6), darkStone);
+      roof.position.y = 1.22;
+      g.add(roof);
+      addSph(0.08, stone, 0, 1.38, 0);
+      break;
+    }
+    case 'g_sakura_lantern_gazebo': {
+      const whiteWood = mat('#FFF8F0', 0.55);
+      const sakura = mat('#F9A8D4', 0.65);
+      const lantern = mat('#FDE047', 0.2, 0, '#F59E0B', 0.85);
+      addCyl(1.16, 1.24, 0.12, cream, 0, 0.06, 0, 8);
+      [[-0.78, -0.78], [0.78, -0.78], [-0.78, 0.78], [0.78, 0.78]].forEach(([px, pz]) => {
+        addCyl(0.06, 0.07, 1.64, whiteWood, px, 0.92, pz, 10);
+      });
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(1.42, 0.58, 8), sakura);
+      roof.position.y = 2.02;
+      g.add(roof);
+      addSph(0.11, gold, 0, 2.34, 0);
+      [[-0.58, 0.58], [0.58, 0.58]].forEach(([lx, lz]) => {
+        addCyl(0.015, 0.015, 0.20, gold, lx, 1.64, lz, 6);
+        addSph(0.11, lantern, lx, 1.50, lz, 0.85, 1.2, 0.85);
+      });
+      addBox(0.86, 0.34, 0.42, wood, 0, 0.28, -0.26);
+      break;
+    }
+    case 'g_koi_pond': {
+      const rock = mat('#94A3B8', 0.85);
+      const pondWater = mat('#22D3EE', 0.15, 0.15, '#0891B2', 0.35);
+      pondWater.transparent = true; pondWater.opacity = 0.85;
+      const lily = mat('#22C55E', 0.7);
+      const koi = mat('#FB923C', 0.35);
+      addCyl(1.06, 1.14, 0.18, rock, 0, 0.09, 0, 14);
+      addCyl(0.92, 0.92, 0.06, pondWater, 0, 0.17, 0, 24);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        addSph(0.20, rock, Math.cos(a) * 0.98, 0.18, Math.sin(a) * 0.98, 1.1, 0.72, 1.1);
+      }
+      addCyl(0.18, 0.18, 0.03, lily, -0.34, 0.21, 0.22, 14);
+      addCyl(0.15, 0.15, 0.03, lily, 0.38, 0.21, -0.24, 14);
+      addSph(0.08, pastelPink, -0.34, 0.25, 0.22);
+      addSph(0.10, koi, 0.16, 0.20, 0.28, 1.75, 0.7, 0.65);
+      addSph(0.09, mat('#FACC15', 0.35), -0.18, 0.20, -0.32, 1.65, 0.7, 0.65);
+      break;
+    }
+    case 'g_swing_chair': {
+      const rattan = mat('#D6A77A', 0.78);
+      addCyl(0.56, 0.58, 0.06, gold, 0, 0.03, 0, 22);
+      addCyl(0.045, 0.05, 1.66, gold, 0, 0.86, -0.42, 10);
+      addBox(0.08, 0.06, 0.62, gold, 0, 1.68, -0.12);
+      addCyl(0.018, 0.018, 0.34, gold, 0, 1.50, 0.12, 8);
+      addSph(0.46, rattan, 0, 0.92, 0.12, 1.0, 1.24, 0.86);
+      addSph(0.32, pastelPink, 0, 0.80, 0.18, 1.08, 0.58, 0.92);
+      break;
+    }
+    case 'g_marble_fountain': {
+      const marble = mat('#FFFDF9', 0.25, 0.1);
+      const water = mat('#38BDF8', 0.15, 0.2, '#0EA5E9', 0.45);
+      water.transparent = true; water.opacity = 0.85;
+      addCyl(1.00, 1.10, 0.24, marble, 0, 0.12, 0, 24);
+      addCyl(0.88, 0.88, 0.06, water, 0, 0.24, 0, 22);
+      addCyl(0.16, 0.22, 0.64, marble, 0, 0.56, 0, 16);
+      addCyl(0.56, 0.34, 0.14, marble, 0, 0.92, 0, 20);
+      addCyl(0.48, 0.48, 0.04, water, 0, 1.00, 0, 18);
+      addCyl(0.10, 0.14, 0.42, gold, 0, 1.22, 0, 14);
+      addSph(0.12, water, 0, 1.48, 0, 1, 1.35, 1);
+      break;
+    }
+    case 'g_tea_pergola': {
+      addBox(0.08, 1.72, 0.08, cream, -0.68, 0.86, -0.44);
+      addBox(0.08, 1.72, 0.08, cream, 0.68, 0.86, -0.44);
+      addBox(1.56, 0.08, 0.96, wood, 0, 1.74, -0.14);
+      addSph(0.20, pastelPink, -0.52, 1.80, -0.14, 1.2, 0.6, 1.2);
+      addSph(0.20, pastelPink, 0.52, 1.80, -0.14, 1.2, 0.6, 1.2);
+      addCyl(0.42, 0.44, 0.06, cream, 0, 0.72, 0.12, 20);
+      addCyl(0.06, 0.10, 0.68, cream, 0, 0.36, 0.12, 12);
+      addSph(0.11, gold, -0.14, 0.84, 0.12);
+      addCyl(0.10, 0.10, 0.22, pastelPink, 0.16, 0.86, 0.12, 14);
       break;
     }
     default: {
