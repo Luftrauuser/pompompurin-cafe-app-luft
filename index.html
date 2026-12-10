@@ -2721,59 +2721,65 @@
         id: 'whisk',
         name: 'Caricias Suaves',
         icon: '🤚',
-        desc: '¡Mimos súper rentables! +4 🍮 base y +14% de tu 🍮/s añadido a cada toque.',
-        baseCost: 45,
-        costMult: 1.68,
+        desc: '¡Mimos rentables! +2 🍮 base y +4% de tu 🍮/s añadido a cada toque (máx. Nv.5).',
+        baseCost: 40,
+        costMult: 1.55,
+        maxLevel: 5,
         effectType: 'click',
-        effectValue: 4
+        effectValue: 2
       },
       {
         id: 'oven',
         name: 'Receta de Caramelo',
         icon: '🍮',
-        desc: 'Hornea pudines calentitos automáticamente. (+0,8 🍮/s)',
-        baseCost: 120,
-        costMult: 1.72,
+        desc: 'Hornea pudines calentitos automáticamente. (+0,15 🍮/s)',
+        baseCost: 90,
+        costMult: 1.45,
+        maxLevel: 5,
         effectType: 'pps',
-        effectValue: 0.8
+        effectValue: 0.15
       },
       {
         id: 'milktea',
         name: 'Barra de Té con Leche',
         icon: '🧋',
-        desc: 'Delicioso té con caramelo que impulsa la cafetería. (+3,5 🍮/s)',
-        baseCost: 650,
-        costMult: 1.74,
+        desc: 'Delicioso té con caramelo para tus clientes. (+0,25 🍮/s)',
+        baseCost: 220,
+        costMult: 1.45,
+        maxLevel: 5,
         effectType: 'pps',
-        effectValue: 3.5
+        effectValue: 0.25
       },
       {
         id: 'pillow',
         name: 'Cojín Mullido',
         icon: '☁️',
-        desc: '+20% Pudines de Sueño y descanso algo más rápido en la siesta.',
-        baseCost: 1200,
-        costMult: 1.85,
+        desc: '+15% Pudines de Sueño y descanso algo más rápido en la siesta.',
+        baseCost: 380,
+        costMult: 1.50,
+        maxLevel: 5,
         effectType: 'nap',
-        effectValue: 0.20
+        effectValue: 0.15
       },
       {
         id: 'shoeshelf',
         name: 'Caramelo Dorado',
         icon: '✨',
-        desc: 'Salsa de caramelo artesanal de lujo. (+14 🍮/s)',
-        baseCost: 3200,
-        costMult: 1.75,
+        desc: 'Salsa de caramelo artesanal de lujo. (+0,35 🍮/s)',
+        baseCost: 580,
+        costMult: 1.45,
+        maxLevel: 5,
         effectType: 'pps',
-        effectValue: 14
+        effectValue: 0.35
       },
       {
         id: 'golden_magnet',
         name: 'Amuletos de Suerte',
         icon: '🧲',
         desc: 'Aumenta ligeramente la frecuencia de los raros Pudines Dorados voladores (+1 🌟 extra al Nv.6).',
-        baseCost: 9500,
-        costMult: 2.60,
+        baseCost: 1400,
+        costMult: 1.60,
+        maxLevel: 6,
         effectType: 'golden',
         effectValue: 1
       },
@@ -2781,106 +2787,122 @@
         id: 'patisserie',
         name: 'Vitrina de Macarons',
         icon: '🧁',
-        desc: 'Dulces pastel franceses que enamoran a todos los clientes. (+55 🍮/s)',
-        baseCost: 16000,
-        costMult: 1.76,
+        desc: 'Dulces macarons que encantan en el Comedor. (+0,45 🍮/s y +4% propinas en comandas)',
+        baseCost: 1200,
+        costMult: 1.45,
+        maxLevel: 5,
         effectType: 'pps',
-        effectValue: 55
+        effectValue: 0.45,
+        orderTipBonus: 0.04
       },
       {
         id: 'kpop_speaker',
         name: 'Altavoces Hi-Fi Idol',
         icon: '🔊',
-        desc: '¡Ritmo K-Pop en la cafetería! (+190 🍮/s y +45 🍮/toque)',
-        baseCost: 65000,
-        costMult: 1.78,
+        desc: '¡Ritmo K-Pop en la cafetería! (+0,55 🍮/s y +2 🍮/toque)',
+        baseCost: 2400,
+        costMult: 1.45,
+        maxLevel: 5,
         effectType: 'hybrid',
-        effectValue: 190,
-        clickValue: 45
+        effectValue: 0.55,
+        clickValue: 2
       },
       {
         id: 'artisan_bakery',
         name: 'Obrador Artesanal',
         icon: '🥐',
-        desc: 'Hornos de piedra con brioches y flanes recién salidos. (+680 🍮/s)',
-        baseCost: 260000,
-        costMult: 1.78,
+        desc: 'Hornos de piedra con brioches recién hechos. (+0,65 🍮/s y +5% propinas en comandas)',
+        baseCost: 4500,
+        costMult: 1.45,
+        maxLevel: 5,
         effectType: 'pps',
-        effectValue: 680
+        effectValue: 0.65,
+        orderTipBonus: 0.05
       },
       {
         id: 'caramel_fountain',
         name: 'Fuente de Caramelo',
         icon: '⛲',
-        desc: 'Cascada infinita de caramelo dorado tibio. (+2,4k 🍮/s)',
-        baseCost: 1100000,
-        costMult: 1.80,
+        desc: 'Cascada suave de caramelo dorado tibio. (+0,75 🍮/s)',
+        baseCost: 7800,
+        costMult: 1.45,
+        maxLevel: 5,
         effectType: 'pps',
-        effectValue: 2400
+        effectValue: 0.75
       },
       {
         id: 'barista_team',
         name: 'Equipo de Baristas',
         icon: '🧑‍🍳',
-        desc: 'Baristas expertos sirviendo latte art sin parar. (+8,5k 🍮/s y +650 🍮/toque)',
-        baseCost: 4500000,
-        costMult: 1.80,
+        desc: 'Baristas expertos en latte art. (+0,85 🍮/s, +4 🍮/toque y +6% propinas en comandas)',
+        baseCost: 13000,
+        costMult: 1.45,
+        maxLevel: 5,
         effectType: 'hybrid',
-        effectValue: 8500,
-        clickValue: 650
+        effectValue: 0.85,
+        clickValue: 4,
+        orderTipBonus: 0.06
       },
       {
         id: 'sanrio_franchise',
         name: 'Cadena SMORS Mundial',
         icon: '🏰',
-        desc: '¡Cafeterías por Tokio, Seúl y París! (+29k 🍮/s y +2,4k 🍮/toque)',
-        baseCost: 18000000,
-        costMult: 1.82,
+        desc: 'Alianza SMORS con pescadores y exploradores. (+0,95 🍮/s, +6 🍮/toque y +5% 🍮 en pesca/bichos)',
+        baseCost: 20000,
+        costMult: 1.45,
+        maxLevel: 5,
         effectType: 'hybrid',
-        effectValue: 29000,
-        clickValue: 2400
+        effectValue: 0.95,
+        clickValue: 6,
+        catchSaleBonus: 0.05
       },
       {
         id: 'boba_factory',
         name: 'Fábrica de Bubble Tea',
         icon: '🧋',
-        desc: 'Producción premium de perlas de tapioca acarameladas. (+105k 🍮/s)',
-        baseCost: 75000000,
-        costMult: 1.84,
+        desc: 'Producción artesanal de perlas de tapioca acarameladas. (+1,05 🍮/s)',
+        baseCost: 29000,
+        costMult: 1.44,
+        maxLevel: 5,
         effectType: 'pps',
-        effectValue: 105000
+        effectValue: 1.05
       },
       {
         id: 'idol_agency',
         name: 'Agencia Idol Pompom',
         icon: '🎤',
-        desc: 'Conciertos y giras internacionales con fans. (+380k 🍮/s y +18k 🍮/toque)',
-        baseCost: 310000000,
-        costMult: 1.85,
+        desc: 'Conciertos acogedores con fans de la cafetería. (+1,15 🍮/s y +8 🍮/toque)',
+        baseCost: 42000,
+        costMult: 1.42,
+        maxLevel: 5,
         effectType: 'hybrid',
-        effectValue: 380000,
-        clickValue: 18000
+        effectValue: 1.15,
+        clickValue: 8
       },
       {
         id: 'pudding_palace',
         name: 'Palacio del Caramelo',
         icon: '🏛️',
-        desc: 'Un palacio real enteramente esculpido en flan y crema. (+1,35M 🍮/s)',
-        baseCost: 1300000000,
-        costMult: 1.88,
+        desc: 'Salón real de flan y crema. (+1,25 🍮/s y +5% 🍮 en pesca/bichos)',
+        baseCost: 58000,
+        costMult: 1.42,
+        maxLevel: 5,
         effectType: 'pps',
-        effectValue: 1350000
+        effectValue: 1.25,
+        catchSaleBonus: 0.05
       },
       {
         id: 'galactic_cafe',
         name: 'Estación Espacial SMORS',
         icon: '🚀',
-        desc: 'La cafetería más famosa de toda la galaxia. (+4,9M 🍮/s y +120k 🍮/toque)',
-        baseCost: 5500000000,
-        costMult: 1.90,
+        desc: 'La joya estelar de SMORS CAFE. (+1,4 🍮/s, +10 🍮/toque y +5% propinas en comandas)',
+        baseCost: 78000,
+        costMult: 1.42,
+        maxLevel: 5,
         effectType: 'hybrid',
-        effectValue: 4900000,
-        clickValue: 120000
+        effectValue: 1.40,
+        clickValue: 10,
+        orderTipBonus: 0.05
       }
     ];
 
@@ -2890,172 +2912,172 @@
         id: 'fairyLights',
         name: 'Guirnalda de Luces',
         icon: '✨',
-        desc: 'Luces cálidas alrededor del borde de la sala. (+0,6 🍮/s)',
-        cost: 350,
+        desc: 'Luces cálidas alrededor del borde de la sala. (+0,15 🍮/s)',
+        cost: 250,
         currency: 'puddings',
-        ppsBonus: 0.6
+        ppsBonus: 0.15
       },
       {
         id: 'muffin',
         name: 'Muffin el Hámster',
         icon: '🐹',
-        desc: '¡El adorable mejor amigo hámster salta en la sala! (+1,8 🍮/s)',
-        cost: 1200,
+        desc: '¡El adorable mejor amigo hámster salta en la sala! (+0,25 🍮/s)',
+        cost: 600,
         currency: 'puddings',
-        ppsBonus: 1.8
+        ppsBonus: 0.25
       },
       {
         id: 'shoeBasket',
         name: 'Cesta de Zapatos',
         icon: '🧺',
-        desc: 'Una cesta repleta de los zapatitos secretos favoritos. (+4,5 🍮/s)',
-        cost: 3600,
+        desc: 'Una cesta repleta de los zapatitos secretos favoritos. (+0,35 🍮/s)',
+        cost: 1200,
         currency: 'puddings',
-        ppsBonus: 4.5
+        ppsBonus: 0.35
       },
       {
         id: 'plant',
         name: 'Planta Monstera',
         icon: '🪴',
-        desc: 'Planta decorativa en maceta de cerámica que se mece. (+11 🍮/s)',
-        cost: 10000,
+        desc: 'Planta decorativa en maceta de cerámica que se mece. (+0,45 🍮/s)',
+        cost: 2200,
         currency: 'puddings',
-        ppsBonus: 11
+        ppsBonus: 0.45
       },
       {
         id: 'sconeFriend',
         name: 'Scone la Ratita',
         icon: '🐭',
-        desc: '¡Otra amiga inseparable con lacito rosa saltando en la sala! (+25 🍮/s)',
-        cost: 26000,
+        desc: '¡Otra amiga inseparable con lacito rosa saltando en la sala! (+0,55 🍮/s)',
+        cost: 3600,
         currency: 'puddings',
-        ppsBonus: 25
+        ppsBonus: 0.55
       },
       {
         id: 'catTower',
         name: 'Sillón Puff de Caramelo',
         icon: '🛋️',
-        desc: 'Enorme puff mullido con forma de pudin y cojín de estrellita. (+58 🍮/s)',
-        cost: 65000,
+        desc: 'Enorme puff mullido con forma de pudin y cojín de estrellita. (+0,65 🍮/s)',
+        cost: 5600,
         currency: 'puddings',
-        ppsBonus: 58
+        ppsBonus: 0.65
       },
       {
         id: 'giantPudding',
         name: 'Pudin Gigante Tembloroso',
         icon: '🍮',
-        desc: '¡Un pudin colosal de caramelo bailando en la mesita! (+130 🍮/s)',
-        cost: 160000,
+        desc: '¡Un pudin colosal de caramelo bailando en la mesita! (+0,75 🍮/s)',
+        cost: 8500,
         currency: 'puddings',
-        ppsBonus: 130
+        ppsBonus: 0.75
       },
       {
         id: 'macaronFriend',
         name: 'Macaron la Perrita',
         icon: '🐶',
-        desc: '¡Amiguita dulce con lazo rosa moviendo las orejitas! (+310 🍮/s)',
-        cost: 420000,
+        desc: '¡Amiguita dulce con lazo rosa moviendo las orejitas! (+0,85 🍮/s)',
+        cost: 12500,
         currency: 'puddings',
-        ppsBonus: 310
+        ppsBonus: 0.85
       },
       {
         id: 'espressoMachine',
         name: 'Carrito Barista Espresso',
         icon: '☕',
-        desc: 'Carrito crema con cafetera espresso y vapor aromático en 3D. (+720 🍮/s)',
-        cost: 1100000,
+        desc: 'Carrito crema con cafetera espresso y vapor aromático en 3D. (+0,95 🍮/s)',
+        cost: 17500,
         currency: 'puddings',
-        ppsBonus: 720
+        ppsBonus: 0.95
       },
       {
         id: 'puddingShowcase',
         name: 'Vitrina de Pasteles 3D',
         icon: '🍰',
-        desc: 'Vitrina de cristal con tartas de fresa, macarons y mini flanes. (+1,65k 🍮/s)',
-        cost: 2800000,
+        desc: 'Vitrina de cristal con tartas de fresa, macarons y mini flanes. (+1,05 🍮/s)',
+        cost: 24000,
         currency: 'puddings',
-        ppsBonus: 1650
+        ppsBonus: 1.05
       },
       {
         id: 'recordPlayer',
         name: 'Tocadiscos de Vinilo',
         icon: '🎵',
-        desc: 'Vinilo giratorio con notas musicales flotantes. (+3,9k 🍮/s)',
-        cost: 7200000,
+        desc: 'Vinilo giratorio con notas musicales flotantes. (+1,15 🍮/s)',
+        cost: 32000,
         currency: 'puddings',
-        ppsBonus: 3900
+        ppsBonus: 1.15
       },
       {
         id: 'bookshelfCafe',
         name: 'Estantería de Recetas',
         icon: '📚',
-        desc: 'Librería de roble llena de recetarios pastel, tetera y peluchitos. (+8,8k 🍮/s)',
-        cost: 18000000,
+        desc: 'Librería de roble llena de recetarios pastel, tetera y peluchitos. (+1,25 🍮/s)',
+        cost: 42000,
         currency: 'puddings',
-        ppsBonus: 8800
+        ppsBonus: 1.25
       },
       {
         id: 'bobaCounter',
         name: 'Barra de Bubble Tea 3D',
         icon: '🧋',
-        desc: 'Mostrador kawaii con vasos gigantes de boba de fresa, taro y matcha. (+21k 🍮/s)',
-        cost: 48000000,
+        desc: 'Mostrador kawaii con vasos gigantes de boba de fresa, taro y matcha. (+1,35 🍮/s)',
+        cost: 55000,
         currency: 'puddings',
-        ppsBonus: 21000
+        ppsBonus: 1.35
       },
       {
         id: 'kpopStage',
         name: 'Mini Escenario K-Pop',
         icon: '🎤',
-        desc: 'Tarima iluminada con focos neón cambiantes y micrófono de escenario. (+50k 🍮/s)',
-        cost: 130000000,
+        desc: 'Tarima iluminada con focos neón cambiantes y micrófono de escenario. (+1,45 🍮/s)',
+        cost: 72000,
         currency: 'puddings',
-        ppsBonus: 50000
+        ppsBonus: 1.45
       },
       {
         id: 'cherryTree',
         name: 'Bonsái de Cerezo 3D',
         icon: '🌸',
-        desc: 'Precioso arbolito sakura en flor que mece sus ramas rosadas. (+125k 🍮/s)',
-        cost: 360000000,
+        desc: 'Precioso arbolito sakura en flor que mece sus ramas rosadas. (+1,55 🍮/s)',
+        cost: 92000,
         currency: 'puddings',
-        ppsBonus: 125000
+        ppsBonus: 1.55
       },
       {
         id: 'arcadeCabinet',
         name: 'Máquina Arcade Purin',
         icon: '🕹️',
-        desc: 'Recreativa retro pastel con pantalla iluminada y palanca 3D. (+340k 🍮/s)',
-        cost: 1100000000,
+        desc: 'Recreativa retro pastel con pantalla iluminada y palanca 3D. (+1,7 🍮/s)',
+        cost: 118000,
         currency: 'puddings',
-        ppsBonus: 340000
+        ppsBonus: 1.70
       },
       {
         id: 'neonSign',
         name: 'Letrero Neón SMORS',
         icon: '💖',
-        desc: 'Cartel luminoso neón de corazón y estrellas sobre la ventana. (+950k 🍮/s)',
-        cost: 3500000000,
+        desc: 'Cartel luminoso neón de corazón y estrellas sobre la ventana. (+1,9 🍮/s)',
+        cost: 150000,
         currency: 'puddings',
-        ppsBonus: 950000
+        ppsBonus: 1.90
       },
       {
         id: 'crystalChandelier',
         name: 'Lámpara Araña Imperial',
         icon: '👑',
-        desc: 'Exclusiva de Pudines Dorados: araña dorada con cristales flotantes. (+45k 🍮/s)',
+        desc: 'Exclusiva de Pudines Dorados: araña dorada con cristales flotantes. (+1,2 🍮/s)',
         cost: 28,
         currency: 'golden',
-        ppsBonus: 45000
+        ppsBonus: 1.2
       },
       {
         id: 'purinGirlfriend',
         name: 'Macaron, la Novia de Purin 💕',
         icon: '💖',
-        desc: 'Compañera VIP exclusiva: acompaña a tu mascota con corazoncitos 3D y reduce un 55% la pérdida de Energía mientras no juegas (+85k 🍮/s).',
+        desc: 'Compañera VIP exclusiva: acompaña a tu mascota con corazoncitos 3D y reduce un 55% la pérdida de Energía mientras no juegas (+1,8 🍮/s).',
         cost: 75,
         currency: 'golden',
-        ppsBonus: 85000,
+        ppsBonus: 1.8,
         offlineEnergyMult: 0.45
       }
     ];
@@ -3063,10 +3085,10 @@
     // 6 Músicas Desbloqueables para la Gramola SMORS
     const MUSIC_CATALOG = [
       { id: 'music_lofi', name: 'Cafetería Lo-Fi Clásica', icon: '☕', desc: 'Acordes cálidos de piano eléctrico ideales para cuidar la cafetería.', cost: 0, currency: 'puddings' },
-      { id: 'music_sakura', name: 'Brisa de Cerezos (Sakura)', icon: '🌸', desc: 'Arpa pentatónica japonesa súper relajante y primaveral.', cost: 1800, currency: 'puddings' },
-      { id: 'music_musicbox', name: 'Cajita de Música Dulce', icon: '🎠', desc: 'Vals tierno de campanitas para siestas y noches acogedoras.', cost: 14000, currency: 'puddings' },
-      { id: 'music_kpop', name: 'Seúl Pop & Dance K-Pop', icon: '🎤', desc: 'Ritmo energético con bajo pop y sintetizador brillante de escenario.', cost: 120000, currency: 'puddings' },
-      { id: 'music_retro', name: 'Arcade 8-Bit Chiptune', icon: '🕹️', desc: 'Melodía retro chispeante inspirada en recreativas clásicas.', cost: 1200000, currency: 'puddings' },
+      { id: 'music_sakura', name: 'Brisa de Cerezos (Sakura)', icon: '🌸', desc: 'Arpa pentatónica japonesa súper relajante y primaveral.', cost: 1200, currency: 'puddings' },
+      { id: 'music_musicbox', name: 'Cajita de Música Dulce', icon: '🎠', desc: 'Vals tierno de campanitas para siestas y noches acogedoras.', cost: 4500, currency: 'puddings' },
+      { id: 'music_kpop', name: 'Seúl Pop & Dance K-Pop', icon: '🎤', desc: 'Ritmo energético con bajo pop y sintetizador brillante de escenario.', cost: 14000, currency: 'puddings' },
+      { id: 'music_retro', name: 'Arcade 8-Bit Chiptune', icon: '🕹️', desc: 'Melodía retro chispeante inspirada en recreativas clásicas.', cost: 38000, currency: 'puddings' },
       { id: 'music_royal', name: 'Vals Real del Caramelo VIP', icon: '👑', desc: 'Edición exclusiva de Pudines Dorados: arpa y cuerdas majestuosas.', cost: 15, currency: 'golden' },
       { id: 'music_wonderwall', name: 'Wonderwall (Oasis • Café)', icon: '🎸', desc: 'Clásico acústico de Oasis versionado al estilo cálido de la cafetería.', cost: 18, currency: 'golden' },
       { id: 'music_everlong', name: 'Everlong Acoustic (Foo Fighters)', icon: '🌟', desc: 'Edición Pudines Dorados: versión acústica y soñadora de Everlong para tardes tranquilas.', cost: 16, currency: 'golden' },
@@ -3077,10 +3099,10 @@
     // Fondos Editables 3D: Papel de Pared, Suelo y Ventana
     const WALLPAPER_CATALOG = [
       { id: 'wall_cream', name: 'Crema Rayas Clásico', icon: '🍮', desc: 'El papel pintado crema vainilla original de SMORS CAFE.', cost: 0, currency: 'puddings', bg: '#FDF3DF', stripe: '#F6E4C1', accent: '#E8CFA2', pattern: 'stripes', curtain: '#F3C7C3', trim: '#7A4933' },
-      { id: 'wall_strawberry', name: 'Fresitas Pastel', icon: '🍓', desc: 'Papel rosa leche con lunares dulces y cortinas frambuesa.', cost: 1500, currency: 'puddings', bg: '#FFE8F0', stripe: '#FFD1E1', accent: '#FF8FB3', pattern: 'dots', curtain: '#FF9BB8', trim: '#A84E68' },
-      { id: 'wall_matcha', name: 'Té Matcha & Cuadros', icon: '🍵', desc: 'Cuadros vichy verde matcha con molduras de madera cálida.', cost: 18000, currency: 'puddings', bg: '#E7F3D8', stripe: '#D3E8BC', accent: '#A8CC86', pattern: 'gingham', curtain: '#F6E7C8', trim: '#5B6E43' },
-      { id: 'wall_sky', name: 'Nubes de Algodón', icon: '☁️', desc: 'Cielo azul pastel lleno de nubecitas esponjosas.', cost: 140000, currency: 'puddings', bg: '#DFF2FF', stripe: '#C6E6FF', accent: '#FFFFFF', pattern: 'clouds', curtain: '#FFF4C7', trim: '#4F779E' },
-      { id: 'wall_kpop', name: 'Estudio Neón Seúl', icon: '🎤', desc: 'Papel lila estrellado con destellos pop para conciertos.', cost: 1600000, currency: 'puddings', bg: '#EAE0FF', stripe: '#D8C5FF', accent: '#FF70C6', pattern: 'stars', curtain: '#C59BFF', trim: '#5C3A8C' },
+      { id: 'wall_strawberry', name: 'Fresitas Pastel', icon: '🍓', desc: 'Papel rosa leche con lunares dulces y cortinas frambuesa.', cost: 1000, currency: 'puddings', bg: '#FFE8F0', stripe: '#FFD1E1', accent: '#FF8FB3', pattern: 'dots', curtain: '#FF9BB8', trim: '#A84E68' },
+      { id: 'wall_matcha', name: 'Té Matcha & Cuadros', icon: '🍵', desc: 'Cuadros vichy verde matcha con molduras de madera cálida.', cost: 5500, currency: 'puddings', bg: '#E7F3D8', stripe: '#D3E8BC', accent: '#A8CC86', pattern: 'gingham', curtain: '#F6E7C8', trim: '#5B6E43' },
+      { id: 'wall_sky', name: 'Nubes de Algodón', icon: '☁️', desc: 'Cielo azul pastel lleno de nubecitas esponjosas.', cost: 18000, currency: 'puddings', bg: '#DFF2FF', stripe: '#C6E6FF', accent: '#FFFFFF', pattern: 'clouds', curtain: '#FFF4C7', trim: '#4F779E' },
+      { id: 'wall_kpop', name: 'Estudio Neón Seúl', icon: '🎤', desc: 'Papel lila estrellado con destellos pop para conciertos.', cost: 45000, currency: 'puddings', bg: '#EAE0FF', stripe: '#D8C5FF', accent: '#FF70C6', pattern: 'stars', curtain: '#C59BFF', trim: '#5C3A8C' },
       { id: 'wall_royal', name: 'Salón Real Dorado VIP', icon: '👑', desc: 'Exclusivo 🌟: papel marfil con rombos y destellos de oro.', cost: 18, currency: 'golden', bg: '#FFF7E0', stripe: '#F8E3A3', accent: '#E6AF2E', pattern: 'diamonds', curtain: '#D94B6A', trim: '#9B6514' },
       { id: 'wall_sakura_gold', name: 'Jardín Sakura y Oro VIP', icon: '🌸', desc: 'Exclusivo 🌟: papel rosa seda con pétalos de cerezo y detalles dorados.', cost: 14, currency: 'golden', bg: '#FFF0F6', stripe: '#FFD9E8', accent: '#E6AF2E', pattern: 'sakura', curtain: '#F9A8D4', trim: '#A84E68' },
       { id: 'wall_celestial', name: 'Palacio Estelar VIP', icon: '🌙', desc: 'Exclusivo 🌟: terciopelo azul noche con lunas crecientes y constelaciones de oro.', cost: 22, currency: 'golden', bg: '#1E2554', stripe: '#2A3370', accent: '#FDE047', pattern: 'celestial', curtain: '#6366F1', trim: '#D97706' }
@@ -3088,19 +3110,19 @@
 
     const FLOOR_CATALOG = [
       { id: 'floor_oak', name: 'Roble Miel Clásico', icon: '🪵', desc: 'Tarima cálida de roble natural recién barnizada.', cost: 0, currency: 'puddings', c1: '#DFAD76', c2: '#CF995E', line: '#B98149', pattern: 'planks' },
-      { id: 'floor_checker', name: 'Damero Cafetería Retro', icon: '🏁', desc: 'Baldosas crema y caramelo estilo pastelería clásica.', cost: 2800, currency: 'puddings', c1: '#FFF3DC', c2: '#D9A77A', line: '#C49062', pattern: 'checker' },
-      { id: 'floor_pinkwood', name: 'Madera Cerezo Pastel', icon: '🌸', desc: 'Tablones suaves rosados con veta satinada.', cost: 35000, currency: 'puddings', c1: '#F4C6D2', c2: '#E7B1C0', line: '#D193A5', pattern: 'planks' },
-      { id: 'floor_tatami', name: 'Tatami Japonés Zen', icon: '🎋', desc: 'Esteras de tatami tradicional con ribete verde bosque.', cost: 320000, currency: 'puddings', c1: '#DCE3B3', c2: '#CED7A0', line: '#566E45', pattern: 'tatami' },
-      { id: 'floor_terrazzo', name: 'Terrazo Pastel Kawaii', icon: '🎨', desc: 'Piedra crema pulida con destellos pastel rosa, menta y caramelo.', cost: 85000, currency: 'puddings', c1: '#FDF6EA', c2: '#F6E8D5', line: '#D9B99B', pattern: 'terrazzo' },
+      { id: 'floor_checker', name: 'Damero Cafetería Retro', icon: '🏁', desc: 'Baldosas crema y caramelo estilo pastelería clásica.', cost: 1800, currency: 'puddings', c1: '#FFF3DC', c2: '#D9A77A', line: '#C49062', pattern: 'checker' },
+      { id: 'floor_pinkwood', name: 'Madera Cerezo Pastel', icon: '🌸', desc: 'Tablones suaves rosados con veta satinada.', cost: 8500, currency: 'puddings', c1: '#F4C6D2', c2: '#E7B1C0', line: '#D193A5', pattern: 'planks' },
+      { id: 'floor_tatami', name: 'Tatami Japonés Zen', icon: '🎋', desc: 'Esteras de tatami tradicional con ribete verde bosque.', cost: 38000, currency: 'puddings', c1: '#DCE3B3', c2: '#CED7A0', line: '#566E45', pattern: 'tatami' },
+      { id: 'floor_terrazzo', name: 'Terrazo Pastel Kawaii', icon: '🎨', desc: 'Piedra crema pulida con destellos pastel rosa, menta y caramelo.', cost: 22000, currency: 'puddings', c1: '#FDF6EA', c2: '#F6E8D5', line: '#D9B99B', pattern: 'terrazzo' },
       { id: 'floor_marble', name: 'Mármol Blanco y Oro VIP', icon: '✨', desc: 'Exclusivo 🌟: baldosas de mármol brillante con vetas doradas.', cost: 16, currency: 'golden', c1: '#FFFDF8', c2: '#F6EFE0', line: '#E2BA58', pattern: 'marble' },
       { id: 'floor_starry_carpet', name: 'Alfombra Galaxia Real VIP', icon: '🌌', desc: 'Exclusivo 🌟: moqueta azul zafiro bordada con estrellas y ribete dorado.', cost: 18, currency: 'golden', c1: '#1E295E', c2: '#2C3A7A', line: '#FACC15', pattern: 'starry_carpet' }
     ];
 
     const WINDOW_CATALOG = [
       { id: 'win_sunny', name: 'Cielo Soleado Clásico', icon: '☀️', desc: 'Cielo azul despejado con nubes suaves y brisa cálida.', cost: 0, currency: 'puddings', theme: 'sunny' },
-      { id: 'win_sunset', name: 'Atardecer Caramelo', icon: '🌇', desc: 'Cielo melocotón y rosado con sol poniente dorado.', cost: 3500, currency: 'puddings', theme: 'sunset' },
-      { id: 'win_sakura', name: 'Parque de Cerezos', icon: '🌸', desc: 'Vista a un jardín de cerezos en flor con pétalos al viento.', cost: 48000, currency: 'puddings', theme: 'sakura' },
-      { id: 'win_starry', name: 'Noche Estrellada y Luna', icon: '🌙', desc: 'Cielo nocturno añil lleno de estrellas y media luna brillante.', cost: 450000, currency: 'puddings', theme: 'starry' },
+      { id: 'win_sunset', name: 'Atardecer Caramelo', icon: '🌇', desc: 'Cielo melocotón y rosado con sol poniente dorado.', cost: 2400, currency: 'puddings', theme: 'sunset' },
+      { id: 'win_sakura', name: 'Parque de Cerezos', icon: '🌸', desc: 'Vista a un jardín de cerezos en flor con pétalos al viento.', cost: 12000, currency: 'puddings', theme: 'sakura' },
+      { id: 'win_starry', name: 'Noche Estrellada y Luna', icon: '🌙', desc: 'Cielo nocturno añil lleno de estrellas y media luna brillante.', cost: 42000, currency: 'puddings', theme: 'starry' },
       { id: 'win_aurora', name: 'Aurora Boreal Mágica VIP', icon: '🌌', desc: 'Exclusivo 🌟: cortinas luminosas turquesa y violeta en el cielo.', cost: 18, currency: 'golden', theme: 'aurora' },
       { id: 'win_rainbow_clouds', name: 'Arcoíris entre Nubes VIP', icon: '🌈', desc: 'Exclusivo 🌟: cielo pastel despejado con gran arcoíris brillante y nubecitas.', cost: 14, currency: 'golden', theme: 'rainbow' },
       { id: 'win_lantern_festival', name: 'Festival de Farolillos VIP', icon: '🏮', desc: 'Exclusivo 🌟: cielo nocturno violeta iluminado por decenas de farolillos dorados flotantes.', cost: 20, currency: 'golden', theme: 'lanterns' }
@@ -3160,9 +3182,9 @@
         icon: '🎀',
         style: 'Coquette',
         desc: 'Lazo rosa pastel con perla central para un look súper dulce.',
-        cost: 90,
+        cost: 120,
         currency: 'puddings',
-        ppsBonus: 0.5,
+        ppsBonus: 0.05,
         clickBonus: 0
       },
       {
@@ -3174,7 +3196,7 @@
         desc: 'Pantuflas mullidas rosa y crema con orejitas de conejo.',
         cost: 140,
         currency: 'puddings',
-        ppsBonus: 0.8,
+        ppsBonus: 0.05,
         clickBonus: 0
       },
       {
@@ -3184,9 +3206,9 @@
         icon: '🧣',
         style: 'Cozy',
         desc: 'Bufanda calentita a rayas carmesí y crema con flecos.',
-        cost: 220,
+        cost: 160,
         currency: 'puddings',
-        ppsBonus: 1.2,
+        ppsBonus: 0.05,
         clickBonus: 0
       },
       {
@@ -3197,9 +3219,9 @@
         icon: '🩰',
         style: 'Coquette',
         desc: 'Zapatitos charol rosa pastel con calcetín con volantes crema.',
-        cost: 340,
+        cost: 190,
         currency: 'puddings',
-        ppsBonus: 1.8,
+        ppsBonus: 0.05,
         clickBonus: 0
       },
       {
@@ -3210,10 +3232,10 @@
         icon: '👗',
         style: 'Coquette',
         desc: 'Vestidito rosa empolvado con puntilla crema, lazos y perlas 3D.',
-        cost: 520,
+        cost: 220,
         currency: 'puddings',
-        ppsBonus: 2.8,
-        clickBonus: 1
+        ppsBonus: 0.05,
+        clickBonus: 0
       },
       {
         id: 'head_sleep_cap',
@@ -3223,10 +3245,10 @@
         icon: '🌙',
         style: 'Pijama',
         desc: 'Gorrito nocturno rosa suave con borla blanca mullida.',
-        cost: 760,
+        cost: 260,
         currency: 'puddings',
-        ppsBonus: 4.0,
-        clickBonus: 1
+        ppsBonus: 0.05,
+        clickBonus: 0
       },
       {
         id: 'shoes_bear_slippers',
@@ -3236,10 +3258,10 @@
         icon: '🧸',
         style: 'Pijama',
         desc: 'Pantuflas calentitas con carita de osito miel y orejitas.',
-        cost: 1050,
+        cost: 300,
         currency: 'puddings',
-        ppsBonus: 5.5,
-        clickBonus: 1
+        ppsBonus: 0.05,
+        clickBonus: 0
       },
       {
         id: 'top_strawberry_pj',
@@ -3249,10 +3271,10 @@
         icon: '🍓',
         style: 'Pijama',
         desc: 'Pijama abotonado crema pastel con estampado de fresas dulces.',
-        cost: 1450,
+        cost: 340,
         currency: 'puddings',
-        ppsBonus: 7.5,
-        clickBonus: 1
+        ppsBonus: 0.05,
+        clickBonus: 0
       },
       {
         id: 'shoes_canvas',
@@ -3261,10 +3283,10 @@
         icon: '👟',
         style: 'Clásico',
         desc: 'Zapatillas rojas clásicas con puntera blanca y cordones.',
-        cost: 1900,
+        cost: 400,
         currency: 'puddings',
-        ppsBonus: 9.5,
-        clickBonus: 1
+        ppsBonus: 0.05,
+        clickBonus: 0
       },
       {
         id: 'top_sailor',
@@ -3273,10 +3295,10 @@
         icon: '⚓',
         style: 'Marinero',
         desc: 'Camiseta a rayas blancas y azul marino con pañuelo rojo.',
-        cost: 2600,
+        cost: 480,
         currency: 'puddings',
-        ppsBonus: 13.0,
-        clickBonus: 1
+        ppsBonus: 0.05,
+        clickBonus: 0
       },
       {
         id: 'head_chef',
@@ -3286,10 +3308,10 @@
         icon: '👨‍🍳',
         style: 'Cafetería',
         desc: 'Alto gorro plisado de maestro pastelero de pudines.',
-        cost: 3600,
+        cost: 560,
         currency: 'puddings',
-        ppsBonus: 18.0,
-        clickBonus: 2
+        ppsBonus: 0.05,
+        clickBonus: 0
       },
       {
         id: 'shoes_loafers',
@@ -3299,10 +3321,10 @@
         icon: '👞',
         style: 'Cafetería',
         desc: 'Mocasines tostados elegantes con hebilla dorada brillante.',
-        cost: 4900,
+        cost: 640,
         currency: 'puddings',
-        ppsBonus: 24.0,
-        clickBonus: 2
+        ppsBonus: 0.05,
+        clickBonus: 0
       },
       {
         id: 'top_apron',
@@ -3312,10 +3334,10 @@
         icon: '☕',
         style: 'Cafetería',
         desc: 'Delantal color café con bolsillo frontal y lazo crema atrás.',
-        cost: 6800,
+        cost: 740,
         currency: 'puddings',
-        ppsBonus: 33.0,
-        clickBonus: 2
+        ppsBonus: 0.1,
+        clickBonus: 0
       },
       {
         id: 'shoes_boots',
@@ -3324,10 +3346,10 @@
         icon: '🥾',
         style: 'Kawaii',
         desc: 'Botitas celestes brillantes con ribete amarillo soleado.',
-        cost: 9200,
+        cost: 880,
         currency: 'puddings',
-        ppsBonus: 44.0,
-        clickBonus: 2
+        ppsBonus: 0.1,
+        clickBonus: 0
       },
       {
         id: 'head_maid_frill',
@@ -3337,10 +3359,10 @@
         icon: '🤍',
         style: 'Maid Café',
         desc: 'Diadema clásica de cafetería japonesa con volantes blancos y lacitos.',
-        cost: 12500,
+        cost: 1000,
         currency: 'puddings',
-        ppsBonus: 58.0,
-        clickBonus: 3
+        ppsBonus: 0.1,
+        clickBonus: 0
       },
       {
         id: 'shoes_maid_heels',
@@ -3350,10 +3372,10 @@
         icon: '🖤',
         style: 'Maid Café',
         desc: 'Charol negro brillante con calcetines blancos rematados en encaje.',
-        cost: 17000,
+        cost: 1200,
         currency: 'puddings',
-        ppsBonus: 78.0,
-        clickBonus: 3
+        ppsBonus: 0.1,
+        clickBonus: 1
       },
       {
         id: 'top_maid_dress',
@@ -3363,10 +3385,10 @@
         icon: '🎀',
         style: 'Maid Café',
         desc: 'Elegante vestido negro con delantal blanco fruncido y lazo rosa.',
-        cost: 24000,
+        cost: 1400,
         currency: 'puddings',
-        ppsBonus: 110.0,
-        clickBonus: 4
+        ppsBonus: 0.1,
+        clickBonus: 1
       },
       {
         id: 'head_cap',
@@ -3376,10 +3398,10 @@
         icon: '🧢',
         style: 'Streetwear',
         desc: 'Gorra azul marino y crema con visera curva y emblema.',
-        cost: 34000,
+        cost: 1600,
         currency: 'puddings',
-        ppsBonus: 150.0,
-        clickBonus: 5
+        ppsBonus: 0.1,
+        clickBonus: 1
       },
       {
         id: 'shoes_chunky',
@@ -3389,10 +3411,10 @@
         icon: '👟',
         style: 'Streetwear',
         desc: 'Zapatillas urbanas blancas y violetas de suela escultórica.',
-        cost: 48000,
+        cost: 1850,
         currency: 'puddings',
-        ppsBonus: 210.0,
-        clickBonus: 6
+        ppsBonus: 0.1,
+        clickBonus: 1
       },
       {
         id: 'top_hoodie',
@@ -3402,10 +3424,10 @@
         icon: '🧥',
         style: 'Streetwear',
         desc: 'Sudadera lavanda pastel con bolsillo canguro, cordones y capucha.',
-        cost: 68000,
+        cost: 2200,
         currency: 'puddings',
-        ppsBonus: 295.0,
-        clickBonus: 7
+        ppsBonus: 0.1,
+        clickBonus: 1
       },
       {
         id: 'head_headphones',
@@ -3414,10 +3436,10 @@
         icon: '🎧',
         style: 'Gamer',
         desc: 'Diadema oscura con almohadillas iluminadas cian y rosa neón.',
-        cost: 95000,
+        cost: 2550,
         currency: 'puddings',
-        ppsBonus: 410.0,
-        clickBonus: 9
+        ppsBonus: 0.1,
+        clickBonus: 1
       },
       {
         id: 'head_academy_beret',
@@ -3427,10 +3449,10 @@
         icon: '🎓',
         style: 'Academia',
         desc: 'Boina azul marino preppy con tartán burdeos e insignia dorada.',
-        cost: 135000,
+        cost: 2950,
         currency: 'puddings',
-        ppsBonus: 580.0,
-        clickBonus: 11
+        ppsBonus: 0.1,
+        clickBonus: 1
       },
       {
         id: 'shoes_academy_oxfords',
@@ -3440,10 +3462,10 @@
         icon: '👞',
         style: 'Academia',
         desc: 'Zapatos oxford marrones de colegio con calcetín alto crema.',
-        cost: 185000,
+        cost: 3450,
         currency: 'puddings',
-        ppsBonus: 790.0,
-        clickBonus: 13
+        ppsBonus: 0.1,
+        clickBonus: 1
       },
       {
         id: 'top_academy_blazer',
@@ -3453,10 +3475,10 @@
         icon: '🧥',
         style: 'Academia',
         desc: 'Blazer colegial azul marino con corbata tartán roja y escudo.',
-        cost: 260000,
+        cost: 4000,
         currency: 'puddings',
-        ppsBonus: 1100.0,
-        clickBonus: 16
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'head_frog',
@@ -3465,10 +3487,10 @@
         icon: '🐸',
         style: 'Kawaii',
         desc: 'Adorables ojitos saltones de rana sobre gorrito verde suave.',
-        cost: 360000,
+        cost: 4650,
         currency: 'puddings',
-        ppsBonus: 1500.0,
-        clickBonus: 18
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'head_kpop_beret',
@@ -3478,10 +3500,10 @@
         icon: '🎤',
         style: 'K-Pop',
         desc: 'Boina negra estilo Seúl con cadena plateada, estrella y micro de escenario.',
-        cost: 500000,
+        cost: 5500,
         currency: 'puddings',
-        ppsBonus: 2100.0,
-        clickBonus: 24
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'shoes_kpop_platforms',
@@ -3491,10 +3513,10 @@
         icon: '🖤',
         style: 'K-Pop',
         desc: 'Botas chunky negras con doble hebilla plateada y ribete lila.',
-        cost: 700000,
+        cost: 6250,
         currency: 'puddings',
-        ppsBonus: 2950.0,
-        clickBonus: 30
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'top_kpop_stage',
@@ -3504,10 +3526,10 @@
         icon: '✨',
         style: 'K-Pop',
         desc: 'Blazer crop de debut negro y fucsia con corbata, cadenas y hombreras.',
-        cost: 980000,
+        cost: 7500,
         currency: 'puddings',
-        ppsBonus: 4200.0,
-        clickBonus: 38
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'head_visor_retro',
@@ -3517,10 +3539,10 @@
         icon: '🕶️',
         style: 'Retro',
         desc: 'Visera turquesa ochentera con gafas de sol fucsia sobre la frente.',
-        cost: 1400000,
+        cost: 8500,
         currency: 'puddings',
-        ppsBonus: 5900.0,
-        clickBonus: 48
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'top_varsity',
@@ -3530,10 +3552,10 @@
         icon: '⚾',
         style: 'Retro',
         desc: 'Bomber universitaria carmesí y crema con botones y puños a rayas.',
-        cost: 2000000,
+        cost: 10000,
         currency: 'puddings',
-        ppsBonus: 8400.0,
-        clickBonus: 60
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'shoes_roller',
@@ -3543,10 +3565,10 @@
         icon: '🛼',
         style: 'Retro',
         desc: 'Patines clásicos turquesa de cuatro ruedas rosas en cada patita.',
-        cost: 2800000,
+        cost: 11750,
         currency: 'puddings',
-        ppsBonus: 11800.0,
-        clickBonus: 75
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'head_pirate_hat',
@@ -3556,10 +3578,10 @@
         icon: '🏴‍☠️',
         style: 'Pirata',
         desc: 'Sombrero de capitán de los mares del caramelo con pluma carmesí.',
-        cost: 4100000,
+        cost: 13500,
         currency: 'puddings',
-        ppsBonus: 17000.0,
-        clickBonus: 95
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'shoes_pirate_boots',
@@ -3569,10 +3591,10 @@
         icon: '👢',
         style: 'Pirata',
         desc: 'Botas de cuero oscuro con vuelta dorada y hebilla de tesoro.',
-        cost: 5900000,
+        cost: 15750,
         currency: 'puddings',
-        ppsBonus: 24500.0,
-        clickBonus: 120
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'top_pirate_coat',
@@ -3582,10 +3604,10 @@
         icon: '⚓',
         style: 'Pirata',
         desc: 'Casaca carmesí y azul marino con charreteras doradas y cinturón.',
-        cost: 8500000,
+        cost: 18500,
         currency: 'puddings',
-        ppsBonus: 35000.0,
-        clickBonus: 155
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'head_wizard',
@@ -3595,10 +3617,10 @@
         icon: '🧙‍♂️',
         style: 'Fantasía',
         desc: 'Sombrero puntiagudo azul medianoche con estrellas doradas.',
-        cost: 12500000,
+        cost: 21500,
         currency: 'puddings',
-        ppsBonus: 51000.0,
-        clickBonus: 200
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'shoes_wizard_boots',
@@ -3608,10 +3630,10 @@
         icon: '✨',
         style: 'Fantasía',
         desc: 'Botitas mágicas azul medianoche con puntera rizada y estrella dorada.',
-        cost: 18000000,
+        cost: 25000,
         currency: 'puddings',
-        ppsBonus: 72000.0,
-        clickBonus: 260
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'top_wizard_robe',
@@ -3621,10 +3643,10 @@
         icon: '🌙',
         style: 'Fantasía',
         desc: 'Túnica azul galaxia con constelaciones doradas y broche de luna.',
-        cost: 26000000,
+        cost: 29000,
         currency: 'puddings',
-        ppsBonus: 105000.0,
-        clickBonus: 340
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'head_rock_shades',
@@ -3634,10 +3656,10 @@
         icon: '🎸',
         style: 'Rockero',
         desc: 'Bandana rockera carmesí con tachuelas y gafas en forma de estrella.',
-        cost: 38000000,
+        cost: 34000,
         currency: 'puddings',
-        ppsBonus: 152000.0,
-        clickBonus: 450
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'top_biker',
@@ -3647,10 +3669,10 @@
         icon: '🖤',
         style: 'Rockero',
         desc: 'Chaqueta de cuero negro con solapas plateadas, cremallera y tachuelas.',
-        cost: 55000000,
+        cost: 39500,
         currency: 'puddings',
-        ppsBonus: 220000.0,
-        clickBonus: 580
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'shoes_punk_boots',
@@ -3660,10 +3682,10 @@
         icon: '🥾',
         style: 'Rockero',
         desc: 'Botas altas negras con correas plateadas y suela dentada.',
-        cost: 78000000,
+        cost: 46000,
         currency: 'puddings',
-        ppsBonus: 310000.0,
-        clickBonus: 750
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'head_astro_helmet',
@@ -3673,10 +3695,10 @@
         icon: '🧑‍🚀',
         style: 'Espacial',
         desc: 'Visor espacial esférico translúcido con antenita dorada brillante.',
-        cost: 115000000,
+        cost: 53500,
         currency: 'puddings',
-        ppsBonus: 460000.0,
-        clickBonus: 980
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'shoes_astro_boots',
@@ -3686,10 +3708,10 @@
         icon: '🚀',
         style: 'Espacial',
         desc: 'Botas espaciales blancas con franja naranja y propulsores celestes.',
-        cost: 165000000,
+        cost: 62500,
         currency: 'puddings',
-        ppsBonus: 650000.0,
-        clickBonus: 1300
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'top_astro_suit',
@@ -3699,10 +3721,10 @@
         icon: '🛸',
         style: 'Espacial',
         desc: 'Traje espacial acolchado con panel de control y mochila propulsora.',
-        cost: 240000000,
+        cost: 73000,
         currency: 'puddings',
-        ppsBonus: 940000.0,
-        clickBonus: 1750
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'shoes_wings',
@@ -3712,10 +3734,10 @@
         icon: '🪽',
         style: 'Realeza',
         desc: 'Zapatillas blancas y doradas con alitas que aletean suavemente.',
-        cost: 360000000,
+        cost: 85000,
         currency: 'puddings',
-        ppsBonus: 1400000.0,
-        clickBonus: 2400
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'head_crown',
@@ -3725,10 +3747,10 @@
         icon: '👑',
         style: 'Realeza',
         desc: 'Corona dorada con gemas y un mini pudin de caramelo en la cima.',
-        cost: 540000000,
+        cost: 98500,
         currency: 'puddings',
-        ppsBonus: 2100000.0,
-        clickBonus: 3400
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'top_cape',
@@ -3738,10 +3760,10 @@
         icon: '🧣',
         style: 'Realeza',
         desc: 'Capa de terciopelo carmesí con cuello de armiño y broche dorado.',
-        cost: 820000000,
+        cost: 115000,
         currency: 'puddings',
-        ppsBonus: 3200000.0,
-        clickBonus: 5000
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
 
       // === 9 PRENDAS EXCLUSIVAS DE DIVISA DORADA (🌟 SOLO POR PUDINES DORADOS VOLADORES) ===
@@ -3755,8 +3777,8 @@
         desc: 'Máscara tradicional japonesa ladeada con borlas rojas y flor sakura 3D.',
         cost: 8,
         currency: 'golden',
-        ppsBonus: 450.0,
-        clickBonus: 18
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'shoes_geta',
@@ -3768,8 +3790,8 @@
         desc: 'Geta artesanales de madera clara con tiras carmesí y calcetín tabi.',
         cost: 8,
         currency: 'golden',
-        ppsBonus: 450.0,
-        clickBonus: 18
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'top_yukata',
@@ -3781,8 +3803,8 @@
         desc: 'Yukata rosa pastel estampado con flores de cerezo y faja obi dorada.',
         cost: 12,
         currency: 'golden',
-        ppsBonus: 1100.0,
-        clickBonus: 35
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'head_kpop_crown_mic',
@@ -3794,8 +3816,8 @@
         desc: 'Diadema holográfica con estrellitas y headset dorado de gira mundial.',
         cost: 12,
         currency: 'golden',
-        ppsBonus: 3500.0,
-        clickBonus: 80
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'shoes_kpop_neon',
@@ -3807,8 +3829,8 @@
         desc: 'Botines blancos y holográficos con suela neón cian y fucsia brillante.',
         cost: 12,
         currency: 'golden',
-        ppsBonus: 3500.0,
-        clickBonus: 80
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'top_kpop_hologram',
@@ -3820,8 +3842,8 @@
         desc: 'Blazer K-Pop iridiscente con medallas doradas, lazo satén y brillo de estadio.',
         cost: 18,
         currency: 'golden',
-        ppsBonus: 9000.0,
-        clickBonus: 160
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'head_fairy_tiara',
@@ -3833,8 +3855,8 @@
         desc: 'Corona élfica dorada con flores luminosas y mariposita brillante.',
         cost: 18,
         currency: 'golden',
-        ppsBonus: 45000.0,
-        clickBonus: 420
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'shoes_fairy_sandals',
@@ -3846,8 +3868,8 @@
         desc: 'Sandalias doradas con cintas pastel y destellos de polvo de hadas.',
         cost: 18,
         currency: 'golden',
-        ppsBonus: 45000.0,
-        clickBonus: 420
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'top_fairy_wings_dress',
@@ -3859,8 +3881,8 @@
         desc: 'Vestido nacarado de ensueño con grandes alas translúcidas de hada 3D.',
         cost: 26,
         currency: 'golden',
-        ppsBonus: 120000.0,
-        clickBonus: 950
+        ppsBonus: 0.25,
+        clickBonus: 2
       },
 
       // === 12 PRENDAS VIP DESBLOQUEABLES POR MINIJUEGOS (3 Victorias + 🌟 Pudines Dorados) ===
@@ -3876,8 +3898,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: gorro maestro VIP con fresa glaseada.',
         cost: 10,
         currency: 'golden',
-        ppsBonus: 1800,
-        clickBonus: 65
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'top_pastry_vest',
@@ -3891,8 +3913,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: chaquetilla crema VIP con botones dorados.',
         cost: 15,
         currency: 'golden',
-        ppsBonus: 4200,
-        clickBonus: 140
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'shoes_chef_clogs',
@@ -3906,8 +3928,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Atrapa-Pudines: zuecos redondeados caramelo VIP con brillo.',
         cost: 10,
         currency: 'golden',
-        ppsBonus: 1800,
-        clickBonus: 65
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'head_cyber_visor',
@@ -3921,8 +3943,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: visor holográfico VIP con antenitas LED.',
         cost: 15,
         currency: 'golden',
-        ppsBonus: 32000,
-        clickBonus: 480
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'top_cyber_jacket',
@@ -3936,8 +3958,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: chaqueta futurista VIP cian y magenta.',
         cost: 22,
         currency: 'golden',
-        ppsBonus: 78000,
-        clickBonus: 980
+        ppsBonus: 0.25,
+        clickBonus: 2
       },
       {
         id: 'shoes_cyber_kicks',
@@ -3951,8 +3973,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Ritmo K-Pop: zapatillas aerodinámicas VIP con halo LED.',
         cost: 15,
         currency: 'golden',
-        ppsBonus: 32000,
-        clickBonus: 480
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'head_clock_hat',
@@ -3966,8 +3988,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: chistera índigo VIP con engranajes dorados.',
         cost: 20,
         currency: 'golden',
-        ppsBonus: 150000,
-        clickBonus: 1200
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'top_star_cloak',
@@ -3981,8 +4003,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: capa astronómica VIP con broche reloj de arena.',
         cost: 30,
         currency: 'golden',
-        ppsBonus: 340000,
-        clickBonus: 2500
+        ppsBonus: 0.25,
+        clickBonus: 2
       },
       {
         id: 'shoes_time_boots',
@@ -3996,8 +4018,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Memoria Dulce: botines estelares VIP con hebillas de reloj.',
         cost: 20,
         currency: 'golden',
-        ppsBonus: 150000,
-        clickBonus: 1200
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'head_clover_beret',
@@ -4011,8 +4033,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: boina verde menta VIP con trébol dorado.',
         cost: 12,
         currency: 'golden',
-        ppsBonus: 8500,
-        clickBonus: 190
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
       {
         id: 'top_lucky_cardigan',
@@ -4026,8 +4048,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: cárdigan crema y esmeralda VIP con rombos dorados.',
         cost: 18,
         currency: 'golden',
-        ppsBonus: 20000,
-        clickBonus: 420
+        ppsBonus: 0.2,
+        clickBonus: 2
       },
       {
         id: 'shoes_lucky_sneakers',
@@ -4041,8 +4063,8 @@
         desc: 'Desbloqueable venciendo 3 veces en Bingo Dulce: deportivas redondeadas menta VIP con broche trébol.',
         cost: 12,
         currency: 'golden',
-        ppsBonus: 8500,
-        clickBonus: 190
+        ppsBonus: 0.15,
+        clickBonus: 1
       },
 
       // === 3 PRENDAS SUPREMAS DE PUDIN DE DIAMANTE (💎) ===
@@ -4056,8 +4078,8 @@
         desc: 'Exclusiva de Pudines de Diamante: corona facetada de cristal celeste con halo prismático.',
         cost: 12,
         currency: 'diamond',
-        ppsBonus: 420000,
-        clickBonus: 3200
+        ppsBonus: 0.35,
+        clickBonus: 3
       },
       {
         id: 'top_diamond_cape',
@@ -4069,8 +4091,8 @@
         desc: 'Exclusivo de Pudines de Diamante: manto real zafiro con cuello de armiño brillante y broche cristal.',
         cost: 20,
         currency: 'diamond',
-        ppsBonus: 880000,
-        clickBonus: 6500
+        ppsBonus: 0.4,
+        clickBonus: 4
       },
       {
         id: 'shoes_diamond_boots',
@@ -4082,39 +4104,39 @@
         desc: 'Exclusivos de Pudines de Diamante: botines de cristal hielo con destellos estelares y suela celeste.',
         cost: 14,
         currency: 'diamond',
-        ppsBonus: 420000,
-        clickBonus: 3200
+        ppsBonus: 0.35,
+        clickBonus: 3
       },
       // Gorros exclusivos del Libro de Amistad VIP (Nv.3)
-      { id: 'vip_hat_pochacco', slot: 'head', name: 'Orejas y Cinta de Pochacco', icon: '🐶', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Pochacco: orejitas negras y cinta deportiva roja.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
-      { id: 'vip_hat_cinnamoroll', slot: 'head', name: 'Diadema Nube de Cinnamoroll', icon: '☁️', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Cinnamoroll: largas orejas blancas y lazo celeste.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
-      { id: 'vip_hat_keroppi', slot: 'head', name: 'Gorrito Rana de Keroppi', icon: '🐸', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Keroppi: gorrito verde con ojitos simpáticos.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
-      { id: 'vip_hat_kuromi', slot: 'head', name: 'Capucha Bufón de Kuromi', icon: '😈', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Kuromi: capucha negra con pompones y calavera rosa.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
-      { id: 'vip_hat_badtzmaru', slot: 'head', name: 'Corona Rebelde de Badtz-Maru', icon: '🐧', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Badtz-Maru: mechones en punta y estrella dorada.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
-      { id: 'vip_hat_mymelody', slot: 'head', name: 'Capucha Rosa de My Melody', icon: '🐰', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de My Melody: capucha rosa con orejitas de conejo y flor.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
-      { id: 'vip_hat_hellokitty', slot: 'head', name: 'Diadema Lazo de Hello Kitty', icon: '🎀', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Hello Kitty: orejitas blancas y su icónico lazo rojo.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
-      { id: 'vip_hat_tuxedosam', slot: 'head', name: 'Gorrito Marinero de Tuxedosam', icon: '⛵', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Tuxedosam: gorrito marinero blanco con cinta azul.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 1200, clickBonus: 25 },
-      { id: 'gacha_hat_capsule', slot: 'head', name: 'Gorrito Cápsula Gacha', icon: '🔮', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: media cápsula transparente con estrellita dorada dentro.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 650, clickBonus: 15 },
-      { id: 'gacha_hat_lucky_cat', slot: 'head', name: 'Diadema Maneki-Neko', icon: '🐱', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: orejitas de gatito de la suerte y cascabel dorado.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 800, clickBonus: 20 },
-      { id: 'gacha_hat_dice', slot: 'head', name: 'Sombrero Dado de la Suerte', icon: '🎲', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: dado crema ladeado con puntos de caramelo.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 1400, clickBonus: 30 },
-      { id: 'gacha_hat_joker_crown', slot: 'head', name: 'Corona Bufón del Casino', icon: '🃏', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: gorrito bufón real con cascabeles dorados.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 1800, clickBonus: 38 },
-      { id: 'gacha_hat_galactic_tiara', slot: 'head', name: 'Tiara Galáctica Diamante', icon: '💠', style: 'Gachapon 🎰', desc: 'Legendario de Gachapon: tiara de cristal zafiro con halo estelar flotante.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 3500, clickBonus: 65 },
-      { id: 'gacha_hat_beret_berry', slot: 'head', name: 'Boina Fresa Pastel', icon: '🍓', style: 'Gachapon 🎰', desc: 'Boina rosa fresa con hojitas verdes ganada en el Gachapon.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 260, clickBonus: 8 },
-      { id: 'gacha_hat_angel_halo', slot: 'head', name: 'Halo y Alitas de Cristal', icon: '👼', style: 'Gachapon 💎', desc: 'Exclusivo 💎: aureola de cristal luminoso con dos mini alitas celestiales.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 2800, clickBonus: 55 },
-      { id: 'gacha_top_pastel_hoodie', slot: 'top', name: 'Sudadera Menta Gacha', icon: '🧥', style: 'Gachapon 🎰', desc: 'Sudadera verde menta súper acogedora con bolsillo crema.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 280, clickBonus: 8 },
-      { id: 'gacha_top_retro_sweater', slot: 'top', name: 'Jersey Retro Arcade', icon: '👾', style: 'Gachapon 🎰', desc: 'Jersey violeta arcade con franja neón y botón estelar.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 720, clickBonus: 18 },
-      { id: 'gacha_top_casino_vest', slot: 'top', name: 'Chaleco Crupier Purin', icon: '♠️', style: 'Gachapon 🎰', desc: 'Elegante chaleco granate del Casino Purin con pajarita dorada.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 1550, clickBonus: 34 },
-      { id: 'gacha_top_star_kimono', slot: 'top', name: 'Haori Estelar Dorado', icon: '👘', style: 'Gachapon 🎰', desc: 'Legendario: haori azul noche con ribetes dorados y broche solar.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 3200, clickBonus: 60 },
-      { id: 'gacha_top_diamond_tux', slot: 'top', name: 'Esmoquin Gala Diamante', icon: '🤵', style: 'Gachapon 💎', desc: 'Exclusivo 💎: esmoquin blanco perlado con solapas zafiro y gema brillante.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 4600, clickBonus: 85 },
-      { id: 'gacha_top_galaxy_dress', slot: 'top', name: 'Vestido Galaxia Estelar', icon: '🌌', style: 'Gachapon 💎', desc: 'Exclusivo 💎: vestido cósmico turquesa-violeta con constelaciones.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 4900, clickBonus: 90 },
-      { id: 'gacha_shoes_pastel', slot: 'shoes', name: 'Deportivas Pastel Gacha', icon: '👟', style: 'Gachapon 🎰', desc: 'Zapatillas crema y rosa chicle con suela esponjosa.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 240, clickBonus: 7 },
-      { id: 'gacha_shoes_lucky', slot: 'shoes', name: 'Zapatos Trébol Dorado', icon: '🍀', style: 'Gachapon 🎰', desc: 'Botitas verde esmeralda con hebilla dorada de la suerte.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 680, clickBonus: 16 },
-      { id: 'gacha_shoes_neon', slot: 'shoes', name: 'Botines Neón Arcade', icon: '⚡', style: 'Gachapon 🎰', desc: 'Botines morados con suela neón luminosa del Centro Lúdico.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 1450, clickBonus: 32 },
-      { id: 'gacha_shoes_crystal', slot: 'shoes', name: 'Zapatitos de Cristal Zafiro', icon: '👠', style: 'Gachapon 💎', desc: 'Exclusivo 💎: calzado cristalino brillante con gema celeste.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 3100, clickBonus: 58 },
+      { id: 'vip_hat_pochacco', slot: 'head', name: 'Orejas y Cinta de Pochacco', icon: '🐶', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Pochacco: orejitas negras y cinta deportiva roja.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'vip_hat_cinnamoroll', slot: 'head', name: 'Diadema Nube de Cinnamoroll', icon: '☁️', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Cinnamoroll: largas orejas blancas y lazo celeste.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'vip_hat_keroppi', slot: 'head', name: 'Gorrito Rana de Keroppi', icon: '🐸', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Keroppi: gorrito verde con ojitos simpáticos.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'vip_hat_kuromi', slot: 'head', name: 'Capucha Bufón de Kuromi', icon: '😈', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Kuromi: capucha negra con pompones y calavera rosa.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'vip_hat_badtzmaru', slot: 'head', name: 'Corona Rebelde de Badtz-Maru', icon: '🐧', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Badtz-Maru: mechones en punta y estrella dorada.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'vip_hat_mymelody', slot: 'head', name: 'Capucha Rosa de My Melody', icon: '🐰', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de My Melody: capucha rosa con orejitas de conejo y flor.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'vip_hat_hellokitty', slot: 'head', name: 'Diadema Lazo de Hello Kitty', icon: '🎀', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Hello Kitty: orejitas blancas y su icónico lazo rojo.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'vip_hat_tuxedosam', slot: 'head', name: 'Gorrito Marinero de Tuxedosam', icon: '⛵', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Tuxedosam: gorrito marinero blanco con cinta azul.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_hat_capsule', slot: 'head', name: 'Gorrito Cápsula Gacha', icon: '🔮', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: media cápsula transparente con estrellita dorada dentro.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_hat_lucky_cat', slot: 'head', name: 'Diadema Maneki-Neko', icon: '🐱', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: orejitas de gatito de la suerte y cascabel dorado.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_hat_dice', slot: 'head', name: 'Sombrero Dado de la Suerte', icon: '🎲', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: dado crema ladeado con puntos de caramelo.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_hat_joker_crown', slot: 'head', name: 'Corona Bufón del Casino', icon: '🃏', style: 'Gachapon 🎰', desc: 'Exclusivo de Gachapon: gorrito bufón real con cascabeles dorados.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_hat_galactic_tiara', slot: 'head', name: 'Tiara Galáctica Diamante', icon: '💠', style: 'Gachapon 🎰', desc: 'Legendario de Gachapon: tiara de cristal zafiro con halo estelar flotante.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.2, clickBonus: 2 },
+      { id: 'gacha_hat_beret_berry', slot: 'head', name: 'Boina Fresa Pastel', icon: '🍓', style: 'Gachapon 🎰', desc: 'Boina rosa fresa con hojitas verdes ganada en el Gachapon.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_hat_angel_halo', slot: 'head', name: 'Halo y Alitas de Cristal', icon: '👼', style: 'Gachapon 💎', desc: 'Exclusivo 💎: aureola de cristal luminoso con dos mini alitas celestiales.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.2, clickBonus: 2 },
+      { id: 'gacha_top_pastel_hoodie', slot: 'top', name: 'Sudadera Menta Gacha', icon: '🧥', style: 'Gachapon 🎰', desc: 'Sudadera verde menta súper acogedora con bolsillo crema.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_top_retro_sweater', slot: 'top', name: 'Jersey Retro Arcade', icon: '👾', style: 'Gachapon 🎰', desc: 'Jersey violeta arcade con franja neón y botón estelar.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_top_casino_vest', slot: 'top', name: 'Chaleco Crupier Purin', icon: '♠️', style: 'Gachapon 🎰', desc: 'Elegante chaleco granate del Casino Purin con pajarita dorada.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_top_star_kimono', slot: 'top', name: 'Haori Estelar Dorado', icon: '👘', style: 'Gachapon 🎰', desc: 'Legendario: haori azul noche con ribetes dorados y broche solar.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.2, clickBonus: 2 },
+      { id: 'gacha_top_diamond_tux', slot: 'top', name: 'Esmoquin Gala Diamante', icon: '🤵', style: 'Gachapon 💎', desc: 'Exclusivo 💎: esmoquin blanco perlado con solapas zafiro y gema brillante.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.2, clickBonus: 2 },
+      { id: 'gacha_top_galaxy_dress', slot: 'top', name: 'Vestido Galaxia Estelar', icon: '🌌', style: 'Gachapon 💎', desc: 'Exclusivo 💎: vestido cósmico turquesa-violeta con constelaciones.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.2, clickBonus: 2 },
+      { id: 'gacha_shoes_pastel', slot: 'shoes', name: 'Deportivas Pastel Gacha', icon: '👟', style: 'Gachapon 🎰', desc: 'Zapatillas crema y rosa chicle con suela esponjosa.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_shoes_lucky', slot: 'shoes', name: 'Zapatos Trébol Dorado', icon: '🍀', style: 'Gachapon 🎰', desc: 'Botitas verde esmeralda con hebilla dorada de la suerte.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_shoes_neon', slot: 'shoes', name: 'Botines Neón Arcade', icon: '⚡', style: 'Gachapon 🎰', desc: 'Botines morados con suela neón luminosa del Centro Lúdico.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'gacha_shoes_crystal', slot: 'shoes', name: 'Zapatitos de Cristal Zafiro', icon: '👠', style: 'Gachapon 💎', desc: 'Exclusivo 💎: calzado cristalino brillante con gema celeste.', cost: 0, currency: 'secret', gachaRewardOnly: true, ppsBonus: 0.2, clickBonus: 2 },
       // Traje de Pescador Maestro (efectos especiales en Playa Caramelo 🏖️)
-      { id: 'head_fisher_hat', slot: 'head', setId: 'set_fisher', name: 'Sombrero de Pescador', icon: '🎣', style: 'Playa 🏖️', desc: 'Gorro impermeable amarillo con cinta marina y flotador rojo. ¡Potencia tu pesca en Playa Caramelo!', cost: 12000, currency: 'puddings', ppsBonus: 260, clickBonus: 12 },
-      { id: 'top_fisher_vest', slot: 'top', setId: 'set_fisher', name: 'Chaleco de Pescador', icon: '🦺', style: 'Playa 🏖️', desc: 'Chaleco multibolsillos caqui-crema con pañuelo marinero. Reduce la tensión del sedal al pescar.', cost: 22000, currency: 'puddings', ppsBonus: 480, clickBonus: 22 },
-      { id: 'shoes_fisher_boots', slot: 'shoes', setId: 'set_fisher', name: 'Botas de Agua Amarillas', icon: '🥾', style: 'Playa 🏖️', desc: 'Botitas impermeables para pisar la orilla sin resbalar. ¡Con el traje completo ganas +1 🐚 extra por pez!', cost: 16000, currency: 'puddings', ppsBonus: 340, clickBonus: 16 }
+      { id: 'head_fisher_hat', slot: 'head', setId: 'set_fisher', name: 'Sombrero de Pescador', icon: '🎣', style: 'Playa 🏖️', desc: 'Gorro impermeable amarillo con cinta marina y flotador rojo. ¡Potencia tu pesca en Playa Caramelo!', cost: 6500, currency: 'puddings', ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'top_fisher_vest', slot: 'top', setId: 'set_fisher', name: 'Chaleco de Pescador', icon: '🦺', style: 'Playa 🏖️', desc: 'Chaleco multibolsillos caqui-crema con pañuelo marinero. Reduce la tensión del sedal al pescar.', cost: 11500, currency: 'puddings', ppsBonus: 0.2, clickBonus: 1 },
+      { id: 'shoes_fisher_boots', slot: 'shoes', setId: 'set_fisher', name: 'Botas de Agua Amarillas', icon: '🥾', style: 'Playa 🏖️', desc: 'Botitas impermeables para pisar la orilla sin resbalar. ¡Con el traje completo ganas +1 🐚 extra por pez!', cost: 8500, currency: 'puddings', ppsBonus: 0.15, clickBonus: 1 }
     ];
 
     // 20 Trajes Completos combinados (13 por 🍮 + 3 exclusivos por 🌟 + 4 desbloqueables con Minijuegos 🎮)
@@ -4482,9 +4504,9 @@
         icon: '🍓',
         desc: 'Suave tono fresa pastel con boina frambuesa y trazo cereza.',
         effectLabel: 'Acabado pastel fresa',
-        cost: 1800,
+        cost: 1200,
         currency: 'puddings',
-        ppsBonus: 12,
+        ppsBonus: 0.2,
         bodyColor: '#FFD6E0',
         bodyEmissive: '#4D1C2B',
         bodyEmissiveIntensity: 0.11,
@@ -4502,9 +4524,9 @@
         icon: '🍑',
         desc: 'Tono melocotón aterciopelado con boina coral dulce.',
         effectLabel: 'Peluche melocotón',
-        cost: 8500,
+        cost: 3500,
         currency: 'puddings',
-        ppsBonus: 45,
+        ppsBonus: 0.3,
         bodyColor: '#FFD9B8',
         bodyEmissive: '#4A2614',
         bodyEmissiveIntensity: 0.11,
@@ -4522,9 +4544,9 @@
         icon: '🍵',
         desc: 'Verde matcha cremoso con boina de caramelo y contorno bosque.',
         effectLabel: 'Tono té verde zen',
-        cost: 32000,
+        cost: 8500,
         currency: 'puddings',
-        ppsBonus: 145,
+        ppsBonus: 0.4,
         bodyColor: '#D6E8B8',
         bodyEmissive: '#1E2E14',
         bodyEmissiveIntensity: 0.11,
@@ -4542,9 +4564,9 @@
         icon: '🍦',
         desc: 'Helado refrescante de menta pastel con boina de chocolate negro.',
         effectLabel: 'Acabado helado menta',
-        cost: 120000,
+        cost: 16000,
         currency: 'puddings',
-        ppsBonus: 520,
+        ppsBonus: 0.5,
         bodyColor: '#B8F2E6',
         bodyEmissive: '#143832',
         bodyEmissiveIntensity: 0.12,
@@ -4562,9 +4584,9 @@
         icon: '🍫',
         desc: 'Chocolate con leche calentito coronado con boina de nata montada.',
         effectLabel: 'Textura cacao dulce',
-        cost: 480000,
+        cost: 28000,
         currency: 'puddings',
-        ppsBonus: 1850,
+        ppsBonus: 0.6,
         bodyColor: '#C88E62',
         bodyEmissive: '#2B1508',
         bodyEmissiveIntensity: 0.10,
@@ -4582,9 +4604,9 @@
         icon: '🌸',
         desc: 'Crema perlado primaveral con lluvia suave de pétalos sakura en 3D.',
         effectLabel: '🌸 Pétalos 3D cayendo',
-        cost: 2200000,
+        cost: 52000,
         currency: 'puddings',
-        ppsBonus: 7800,
+        ppsBonus: 0.8,
         bodyColor: '#FFEBF0',
         bodyEmissive: '#542234',
         bodyEmissiveIntensity: 0.14,
@@ -4602,9 +4624,9 @@
         icon: '🌌',
         desc: 'Lavanda cósmico luminoso con estrellitas brillantes orbitando en 3D.',
         effectLabel: '✨ Estrellas 3D orbitando',
-        cost: 16000000,
+        cost: 95000,
         currency: 'puddings',
-        ppsBonus: 48000,
+        ppsBonus: 1.0,
         bodyColor: '#BFA8FF',
         bodyEmissive: '#4D3099',
         bodyEmissiveIntensity: 0.25,
@@ -4622,9 +4644,9 @@
         icon: '🌟',
         desc: 'Oro satinado metálico con boina caramelo brillante y destellos 3D.',
         effectLabel: '🌟 Destellos dorados 3D',
-        cost: 140000000,
+        cost: 165000,
         currency: 'puddings',
-        ppsBonus: 380000,
+        ppsBonus: 1.2,
         bodyColor: '#FFD84D',
         bodyEmissive: '#7A4A00',
         bodyEmissiveIntensity: 0.22,
@@ -4646,7 +4668,7 @@
         effectLabel: '🎤 Aura K-Pop Neón 3D',
         cost: 14,
         currency: 'golden',
-        ppsBonus: 1800,
+        ppsBonus: 0.4,
         bodyColor: '#FFF5FB',
         bodyEmissive: '#8A2BE2',
         bodyEmissiveIntensity: 0.20,
@@ -4666,7 +4688,7 @@
         effectLabel: '☁️ Nubes y corazones 3D',
         cost: 20,
         currency: 'golden',
-        ppsBonus: 6500,
+        ppsBonus: 0.5,
         bodyColor: '#D6F0FF',
         bodyEmissive: '#386FA4',
         bodyEmissiveIntensity: 0.16,
@@ -4686,7 +4708,7 @@
         effectLabel: '🌈 Luces Boreales 3D',
         cost: 28,
         currency: 'golden',
-        ppsBonus: 24000,
+        ppsBonus: 0.7,
         bodyColor: '#A8F5E8',
         bodyEmissive: '#1D6B87',
         bodyEmissiveIntensity: 0.24,
@@ -4706,7 +4728,7 @@
         effectLabel: '💎 Gemas prismáticas 3D',
         cost: 36,
         currency: 'golden',
-        ppsBonus: 78000,
+        ppsBonus: 0.9,
         bodyColor: '#B8F2FF',
         bodyEmissive: '#1D84B5',
         bodyEmissiveIntensity: 0.26,
@@ -4726,7 +4748,7 @@
         effectLabel: '🌹 Aros Oro Rosa 3D',
         cost: 45,
         currency: 'golden',
-        ppsBonus: 220000,
+        ppsBonus: 1.1,
         bodyColor: '#F7C6C7',
         bodyEmissive: '#8A3B4C',
         bodyEmissiveIntensity: 0.22,
@@ -4746,7 +4768,7 @@
         effectLabel: '☀️ Halo y anillos solares 3D',
         cost: 60,
         currency: 'golden',
-        ppsBonus: 650000,
+        ppsBonus: 1.3,
         bodyColor: '#FFF6D1',
         bodyEmissive: '#B87A00',
         bodyEmissiveIntensity: 0.28,
@@ -4767,7 +4789,7 @@
         cost: 0,
         currency: 'secret',
         secretAllAchievements: true,
-        ppsBonus: 1500000,
+        ppsBonus: 1.6,
         bodyColor: '#F3FAFF',
         bodyEmissive: '#8E6BFF',
         bodyEmissiveIntensity: 0.36,
@@ -4784,35 +4806,35 @@
     // 30 Niveles de Progresión Global de Cafetería (+4% 🍮/s por nivel + recompensas en 🍮, 🌟, 💎 y 🎟️)
     const CAFE_LEVELS = [
       { level: 1, icon: '🥄', name: 'Bolita de Flan', xpReq: 0, scoreReq: 0, puddingReward: 0, goldReward: 0, diamondReward: 0, ticketReward: 0 },
-      { level: 2, icon: '🍮', name: 'Cucharita Dulce', xpReq: 180, scoreReq: 180, puddingReward: 120, goldReward: 1, diamondReward: 0, ticketReward: 0 },
-      { level: 3, icon: '🍓', name: 'Fresita Glaseada', xpReq: 420, scoreReq: 420, puddingReward: 320, goldReward: 1, diamondReward: 0, ticketReward: 0 },
-      { level: 4, icon: '🧁', name: 'Pastelito de Nata', xpReq: 780, scoreReq: 780, puddingReward: 850, goldReward: 1, diamondReward: 0, ticketReward: 0 },
-      { level: 5, icon: '🍯', name: 'Corazón de Caramelo', xpReq: 1300, scoreReq: 1300, puddingReward: 2400, goldReward: 2, diamondReward: 0, ticketReward: 1 },
-      { level: 6, icon: '🎀', name: 'Lacito Coquette', xpReq: 2000, scoreReq: 2000, puddingReward: 6500, goldReward: 1, diamondReward: 0, ticketReward: 0 },
-      { level: 7, icon: '🧋', name: 'Burbujita de Boba', xpReq: 2900, scoreReq: 2900, puddingReward: 16000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
-      { level: 8, icon: '☁️', name: 'Nubecita de Vainilla', xpReq: 4050, scoreReq: 4050, puddingReward: 42000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
-      { level: 9, icon: '🎤', name: 'Estrellita Pop', xpReq: 5500, scoreReq: 5500, puddingReward: 110000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
-      { level: 10, icon: '🧸', name: 'Peluchito Dorado', xpReq: 7300, scoreReq: 7300, puddingReward: 280000, goldReward: 3, diamondReward: 1, ticketReward: 0 },
-      { level: 11, icon: '🌙', name: 'Lunaluz de Miel', xpReq: 9500, scoreReq: 9500, puddingReward: 700000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
-      { level: 12, icon: '🍒', name: 'Cerecita Brillante', xpReq: 12200, scoreReq: 12200, puddingReward: 1800000, goldReward: 2, diamondReward: 0, ticketReward: 1 },
-      { level: 13, icon: '🌸', name: 'Pétalo de Sakura', xpReq: 15500, scoreReq: 15500, puddingReward: 4500000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 14, icon: '🪐', name: 'Astropudin Cósmico', xpReq: 19500, scoreReq: 19500, puddingReward: 11000000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 15, icon: '👑', name: 'Principito del Flan', xpReq: 24500, scoreReq: 24500, puddingReward: 28000000, goldReward: 4, diamondReward: 2, ticketReward: 0 },
-      { level: 16, icon: '🍪', name: 'Galletita de Mantequilla', xpReq: 30500, scoreReq: 30500, puddingReward: 65000000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 17, icon: '🦋', name: 'Guardián del Jardín', xpReq: 38000, scoreReq: 38000, puddingReward: 150000000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 18, icon: '🌊', name: 'Marinero Caramelo', xpReq: 47000, scoreReq: 47000, puddingReward: 340000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 19, icon: '🥐', name: 'Bollito Dorado', xpReq: 58000, scoreReq: 58000, puddingReward: 750000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 20, icon: '🌠', name: 'Embajador Sanrio', xpReq: 71000, scoreReq: 71000, puddingReward: 1600000000, goldReward: 5, diamondReward: 3, ticketReward: 2 },
-      { level: 21, icon: '🎡', name: 'Anfitrión de la Feria', xpReq: 86000, scoreReq: 86000, puddingReward: 3200000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 22, icon: '🍵', name: 'Maestro Matcha Flan', xpReq: 104000, scoreReq: 104000, puddingReward: 6400000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 23, icon: '🌈', name: 'Prisma de Azúcar', xpReq: 125000, scoreReq: 125000, puddingReward: 12000000000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 24, icon: '🐚', name: 'Oráculo de Caramelo', xpReq: 150000, scoreReq: 150000, puddingReward: 22000000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 25, icon: '💎', name: 'Soberano Caramelo', xpReq: 180000, scoreReq: 180000, puddingReward: 38000000000, goldReward: 6, diamondReward: 4, ticketReward: 0 },
-      { level: 26, icon: '🏛️', name: 'Mecenas del Gran Salón', xpReq: 215000, scoreReq: 215000, puddingReward: 62000000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 27, icon: '☄️', name: 'Cometa de Canela', xpReq: 255000, scoreReq: 255000, puddingReward: 98000000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 28, icon: '🦢', name: 'Duque del Suspiro', xpReq: 305000, scoreReq: 305000, puddingReward: 150000000000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 29, icon: '☀️', name: 'Solecito Eterno', xpReq: 365000, scoreReq: 365000, puddingReward: 230000000000, goldReward: 6, diamondReward: 0, ticketReward: 0 },
-      { level: 30, icon: '✨', name: 'Hada Suprema SMORS', xpReq: 440000, scoreReq: 440000, puddingReward: 360000000000, goldReward: 8, diamondReward: 5, ticketReward: 3 }
+      { level: 2, icon: '🍮', name: 'Cucharita Dulce', xpReq: 180, scoreReq: 180, puddingReward: 150, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 3, icon: '🍓', name: 'Fresita Glaseada', xpReq: 420, scoreReq: 420, puddingReward: 280, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 4, icon: '🧁', name: 'Pastelito de Nata', xpReq: 780, scoreReq: 780, puddingReward: 450, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 5, icon: '🍯', name: 'Corazón de Caramelo', xpReq: 1300, scoreReq: 1300, puddingReward: 750, goldReward: 2, diamondReward: 0, ticketReward: 1 },
+      { level: 6, icon: '🎀', name: 'Lacito Coquette', xpReq: 2000, scoreReq: 2000, puddingReward: 1100, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 7, icon: '🧋', name: 'Burbujita de Boba', xpReq: 2900, scoreReq: 2900, puddingReward: 1500, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 8, icon: '☁️', name: 'Nubecita de Vainilla', xpReq: 4050, scoreReq: 4050, puddingReward: 2000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 9, icon: '🎤', name: 'Estrellita Pop', xpReq: 5500, scoreReq: 5500, puddingReward: 2600, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 10, icon: '🧸', name: 'Peluchito Dorado', xpReq: 7300, scoreReq: 7300, puddingReward: 3500, goldReward: 3, diamondReward: 1, ticketReward: 0 },
+      { level: 11, icon: '🌙', name: 'Lunaluz de Miel', xpReq: 9500, scoreReq: 9500, puddingReward: 4500, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 12, icon: '🍒', name: 'Cerecita Brillante', xpReq: 12200, scoreReq: 12200, puddingReward: 5800, goldReward: 2, diamondReward: 0, ticketReward: 1 },
+      { level: 13, icon: '🌸', name: 'Pétalo de Sakura', xpReq: 15500, scoreReq: 15500, puddingReward: 7200, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 14, icon: '🪐', name: 'Astropudin Cósmico', xpReq: 19500, scoreReq: 19500, puddingReward: 8800, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 15, icon: '👑', name: 'Principito del Flan', xpReq: 24500, scoreReq: 24500, puddingReward: 11000, goldReward: 4, diamondReward: 2, ticketReward: 0 },
+      { level: 16, icon: '🍪', name: 'Galletita de Mantequilla', xpReq: 30500, scoreReq: 30500, puddingReward: 13000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 17, icon: '🦋', name: 'Guardián del Jardín', xpReq: 38000, scoreReq: 38000, puddingReward: 15500, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 18, icon: '🌊', name: 'Marinero Caramelo', xpReq: 47000, scoreReq: 47000, puddingReward: 18000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 19, icon: '🥐', name: 'Bollito Dorado', xpReq: 58000, scoreReq: 58000, puddingReward: 21000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 20, icon: '🌠', name: 'Embajador Sanrio', xpReq: 71000, scoreReq: 71000, puddingReward: 25000, goldReward: 5, diamondReward: 3, ticketReward: 2 },
+      { level: 21, icon: '🎡', name: 'Anfitrión de la Feria', xpReq: 86000, scoreReq: 86000, puddingReward: 29000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 22, icon: '🍵', name: 'Maestro Matcha Flan', xpReq: 104000, scoreReq: 104000, puddingReward: 33000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 23, icon: '🌈', name: 'Prisma de Azúcar', xpReq: 125000, scoreReq: 125000, puddingReward: 38000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 24, icon: '🐚', name: 'Oráculo de Caramelo', xpReq: 150000, scoreReq: 150000, puddingReward: 43000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 25, icon: '💎', name: 'Soberano Caramelo', xpReq: 180000, scoreReq: 180000, puddingReward: 48000, goldReward: 6, diamondReward: 4, ticketReward: 0 },
+      { level: 26, icon: '🏛️', name: 'Mecenas del Gran Salón', xpReq: 215000, scoreReq: 215000, puddingReward: 54000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 27, icon: '☄️', name: 'Cometa de Canela', xpReq: 255000, scoreReq: 255000, puddingReward: 60000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 28, icon: '🦢', name: 'Duque del Suspiro', xpReq: 305000, scoreReq: 305000, puddingReward: 66000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 29, icon: '☀️', name: 'Solecito Eterno', xpReq: 365000, scoreReq: 365000, puddingReward: 74000, goldReward: 6, diamondReward: 0, ticketReward: 0 },
+      { level: 30, icon: '✨', name: 'Hada Suprema SMORS', xpReq: 440000, scoreReq: 440000, puddingReward: 85000, goldReward: 8, diamondReward: 5, ticketReward: 3 }
     ];
     const CAFE_RANKS = CAFE_LEVELS;
 
@@ -4850,44 +4872,44 @@
 
     // Catálogo oficial de 46 Logros Recogibles en Castellano (Al recogerlos otorgan 🍮 y 🌟 Pudines Dorados)
     const ACHIEVEMENTS_CATALOG = [
-      { id: 'pet_10', icon: '💛', title: 'Primeros Mimos', desc: 'Acaricia a tu mascota 10 veces.', reward: 80, goldenReward: 1, target: 10, getProgress: (s) => s.totalPets },
-      { id: 'pet_100', icon: '🧈', title: 'Manos de Mantequilla', desc: 'Acaricia a tu mascota 100 veces.', reward: 550, goldenReward: 1, target: 100, getProgress: (s) => s.totalPets },
-      { id: 'pet_500', icon: '💞', title: 'Amor Incondicional', desc: 'Acaricia a tu mascota 500 veces.', reward: 5500, goldenReward: 2, target: 500, getProgress: (s) => s.totalPets },
-      { id: 'pet_1500', icon: '💗', title: 'Abrazos Infinitos', desc: 'Acaricia a tu mascota 1.500 veces.', reward: 55000, goldenReward: 2, target: 1500, getProgress: (s) => s.totalPets },
-      { id: 'pet_5000', icon: '💝', title: 'Alma Gemela de Purin', desc: 'Acaricia a tu mascota 5.000 veces.', reward: 600000, goldenReward: 3, target: 5000, getProgress: (s) => s.totalPets },
+      { id: 'pet_10', icon: '💛', title: 'Primeros Mimos', desc: 'Acaricia a tu mascota 10 veces.', reward: 100, goldenReward: 1, target: 10, getProgress: (s) => s.totalPets },
+      { id: 'pet_100', icon: '🧈', title: 'Manos de Mantequilla', desc: 'Acaricia a tu mascota 100 veces.', reward: 450, goldenReward: 1, target: 100, getProgress: (s) => s.totalPets },
+      { id: 'pet_500', icon: '💞', title: 'Amor Incondicional', desc: 'Acaricia a tu mascota 500 veces.', reward: 2500, goldenReward: 2, target: 500, getProgress: (s) => s.totalPets },
+      { id: 'pet_1500', icon: '💗', title: 'Abrazos Infinitos', desc: 'Acaricia a tu mascota 1.500 veces.', reward: 12000, goldenReward: 2, target: 1500, getProgress: (s) => s.totalPets },
+      { id: 'pet_5000', icon: '💝', title: 'Alma Gemela de Purin', desc: 'Acaricia a tu mascota 5.000 veces.', reward: 35000, goldenReward: 3, target: 5000, getProgress: (s) => s.totalPets },
 
-      { id: 'air_60s', icon: '🎈', title: '¡Sin Tocar el Suelo!', desc: 'Mantén a tu mascota en el aire sin tocar el suelo durante 1 minuto (60s) con toques seguidos.', reward: 15000, goldenReward: 5, target: 60, getProgress: (s) => Math.floor(s.maxAirTime || 0) },
+      { id: 'air_60s', icon: '🎈', title: '¡Sin Tocar el Suelo!', desc: 'Mantén a tu mascota en el aire sin tocar el suelo durante 1 minuto (60s) con toques seguidos.', reward: 6500, goldenReward: 5, target: 60, getProgress: (s) => Math.floor(s.maxAirTime || 0) },
 
-      { id: 'feed_5', icon: '🍮', title: 'Chef de Caramelo', desc: 'Dale 5 pudines para calmar su hambre.', reward: 120, goldenReward: 1, target: 5, getProgress: (s) => s.totalFeeds },
-      { id: 'feed_25', icon: '🍰', title: 'Banquete Real', desc: 'Dale 25 pudines deliciosos.', reward: 1200, goldenReward: 1, target: 25, getProgress: (s) => s.totalFeeds },
-      { id: 'feed_100', icon: '🎂', title: 'Buffet Infinito', desc: 'Dale 100 pudines deliciosos.', reward: 28000, goldenReward: 2, target: 100, getProgress: (s) => s.totalFeeds },
+      { id: 'feed_5', icon: '🍮', title: 'Chef de Caramelo', desc: 'Dale 5 pudines para calmar su hambre.', reward: 150, goldenReward: 1, target: 5, getProgress: (s) => s.totalFeeds },
+      { id: 'feed_25', icon: '🍰', title: 'Banquete Real', desc: 'Dale 25 pudines deliciosos.', reward: 1000, goldenReward: 1, target: 25, getProgress: (s) => s.totalFeeds },
+      { id: 'feed_100', icon: '🎂', title: 'Buffet Infinito', desc: 'Dale 100 pudines deliciosos.', reward: 8500, goldenReward: 2, target: 100, getProgress: (s) => s.totalFeeds },
 
-      { id: 'play_5', icon: '👟', title: 'Hora de Jugar', desc: 'Juega 5 veces con el zapatito.', reward: 160, goldenReward: 1, target: 5, getProgress: (s) => s.totalPlays },
-      { id: 'play_25', icon: '🎈', title: 'Campeón del Zapatito', desc: 'Juega 25 veces con el zapatito.', reward: 1800, goldenReward: 1, target: 25, getProgress: (s) => s.totalPlays },
-      { id: 'play_100', icon: '⚽', title: 'Atleta de la Cafetería', desc: 'Juega 100 veces con el zapatito.', reward: 40000, goldenReward: 2, target: 100, getProgress: (s) => s.totalPlays },
+      { id: 'play_5', icon: '👟', title: 'Hora de Jugar', desc: 'Juega 5 veces con el zapatito.', reward: 180, goldenReward: 1, target: 5, getProgress: (s) => s.totalPlays },
+      { id: 'play_25', icon: '🎈', title: 'Campeón del Zapatito', desc: 'Juega 25 veces con el zapatito.', reward: 1200, goldenReward: 1, target: 25, getProgress: (s) => s.totalPlays },
+      { id: 'play_100', icon: '⚽', title: 'Atleta de la Cafetería', desc: 'Juega 100 veces con el zapatito.', reward: 9500, goldenReward: 2, target: 100, getProgress: (s) => s.totalPlays },
 
-      { id: 'nap_3', icon: '🌙', title: 'Rey de la Siesta', desc: 'Haz que eche 3 siestas en su camita.', reward: 220, goldenReward: 1, target: 3, getProgress: (s) => s.totalNaps },
-      { id: 'nap_15', icon: '💤', title: 'Maestro de los Sueños', desc: 'Haz que eche 15 siestas en su camita.', reward: 8000, goldenReward: 2, target: 15, getProgress: (s) => s.totalNaps },
+      { id: 'nap_3', icon: '🌙', title: 'Rey de la Siesta', desc: 'Haz que eche 3 siestas en su camita.', reward: 250, goldenReward: 1, target: 3, getProgress: (s) => s.totalNaps },
+      { id: 'nap_15', icon: '💤', title: 'Maestro de los Sueños', desc: 'Haz que eche 15 siestas en su camita.', reward: 3500, goldenReward: 2, target: 15, getProgress: (s) => s.totalNaps },
 
-      { id: 'golden_3', icon: '✨', title: 'Cazador Dorado', desc: 'Atrapa 3 Pudines Dorados voladores.', reward: 1200, goldenReward: 2, target: 3, getProgress: (s) => s.totalGolden },
-      { id: 'golden_15', icon: '🌟', title: 'Imán de Estrellas', desc: 'Atrapa 15 Pudines Dorados voladores.', reward: 35000, goldenReward: 3, target: 15, getProgress: (s) => s.totalGolden },
-      { id: 'golden_40', icon: '🌠', title: 'Leyenda Dorada', desc: 'Atrapa 40 Pudines Dorados voladores.', reward: 850000, goldenReward: 5, target: 40, getProgress: (s) => s.totalGolden },
+      { id: 'golden_3', icon: '✨', title: 'Cazador Dorado', desc: 'Atrapa 3 Pudines Dorados voladores.', reward: 900, goldenReward: 2, target: 3, getProgress: (s) => s.totalGolden },
+      { id: 'golden_15', icon: '🌟', title: 'Imán de Estrellas', desc: 'Atrapa 15 Pudines Dorados voladores.', reward: 7500, goldenReward: 3, target: 15, getProgress: (s) => s.totalGolden },
+      { id: 'golden_40', icon: '🌠', title: 'Leyenda Dorada', desc: 'Atrapa 40 Pudines Dorados voladores.', reward: 25000, goldenReward: 5, target: 40, getProgress: (s) => s.totalGolden },
 
-      { id: 'room_3', icon: '🛋️', title: 'Decorador Cozy', desc: 'Desbloquea 3 objetos 3D de la sala.', reward: 900, goldenReward: 1, target: 3, getProgress: (s) => s.ownedRoom.length },
-      { id: 'room_all', icon: '🏡', title: 'Salón Clásico Completo', desc: 'Desbloquea 10 objetos 3D de la sala.', reward: 160000, goldenReward: 2, target: 10, getProgress: (s) => s.ownedRoom.length },
-      { id: 'room_15', icon: '🌸', title: 'Arquitecto Sanrio', desc: 'Desbloquea 15 objetos 3D de la sala.', reward: 15000000, goldenReward: 3, target: 15, getProgress: (s) => s.ownedRoom.length },
-      { id: 'room_master', icon: '🏰', title: 'Mansión SMORS Total', desc: 'Desbloquea los 19 objetos 3D de la sala.', reward: 250000000, goldenReward: 5, target: 19, getProgress: (s) => s.ownedRoom.length },
+      { id: 'room_3', icon: '🛋️', title: 'Decorador Cozy', desc: 'Desbloquea 3 objetos 3D de la sala.', reward: 750, goldenReward: 1, target: 3, getProgress: (s) => s.ownedRoom.length },
+      { id: 'room_all', icon: '🏡', title: 'Salón Clásico Completo', desc: 'Desbloquea 10 objetos 3D de la sala.', reward: 9500, goldenReward: 2, target: 10, getProgress: (s) => s.ownedRoom.length },
+      { id: 'room_15', icon: '🌸', title: 'Arquitecto Sanrio', desc: 'Desbloquea 15 objetos 3D de la sala.', reward: 22000, goldenReward: 3, target: 15, getProgress: (s) => s.ownedRoom.length },
+      { id: 'room_master', icon: '🏰', title: 'Mansión SMORS Total', desc: 'Desbloquea los 19 objetos 3D de la sala.', reward: 45000, goldenReward: 5, target: 19, getProgress: (s) => s.ownedRoom.length },
 
-      { id: 'hat_3', icon: '🎀', title: 'Moda Sanrio', desc: 'Consigue 3 accesorios de cabeza (incluyendo la boina).', reward: 650, goldenReward: 1, target: 3, getProgress: (s) => 1 + s.ownedClothes.filter(id => id.startsWith('head_')).length },
-      { id: 'hat_all', icon: '👑', title: 'Sombrerero Real', desc: 'Consigue 10 accesorios de cabeza distintos.', reward: 75000, goldenReward: 2, target: 10, getProgress: (s) => s.ownedClothes.filter(id => id.startsWith('head_')).length },
-      { id: 'hat_18', icon: '🎩', title: 'Colección Suprema de Sombreros', desc: 'Consigue 18 accesorios de cabeza distintos.', reward: 30000000, goldenReward: 4, target: 18, getProgress: (s) => s.ownedClothes.filter(id => id.startsWith('head_')).length },
+      { id: 'hat_3', icon: '🎀', title: 'Moda Sanrio', desc: 'Consigue 3 accesorios de cabeza (incluyendo la boina).', reward: 600, goldenReward: 1, target: 3, getProgress: (s) => 1 + s.ownedClothes.filter(id => id.startsWith('head_')).length },
+      { id: 'hat_all', icon: '👑', title: 'Sombrerero Real', desc: 'Consigue 10 accesorios de cabeza distintos.', reward: 8000, goldenReward: 2, target: 10, getProgress: (s) => s.ownedClothes.filter(id => id.startsWith('head_')).length },
+      { id: 'hat_18', icon: '🎩', title: 'Colección Suprema de Sombreros', desc: 'Consigue 18 accesorios de cabeza distintos.', reward: 26000, goldenReward: 4, target: 18, getProgress: (s) => s.ownedClothes.filter(id => id.startsWith('head_')).length },
 
       {
         id: 'fashion_stylist',
         icon: '✨',
         title: 'Estilista Novato',
         desc: 'Lleva 3 prendas comprables puestas a la vez (Cabeza, Arriba y Pies).',
-        reward: 600,
+        reward: 650,
         goldenReward: 1,
         target: 3,
         getProgress: (s) =>
@@ -4895,13 +4917,13 @@
           (s.equippedTop && s.equippedTop !== 'none' ? 1 : 0) +
           (s.equippedShoes && s.equippedShoes !== 'none' ? 1 : 0)
       },
-      { id: 'set_first', icon: '🌟', title: 'Conjunto Perfecto', desc: 'Completa y equípate un Traje combinado completo (3/3 piezas).', reward: 1600, goldenReward: 2, target: 1, getProgress: (s) => (getActiveOutfitSet(s) ? 1 : 0) },
+      { id: 'set_first', icon: '🌟', title: 'Conjunto Perfecto', desc: 'Completa y equípate un Traje combinado completo (3/3 piezas).', reward: 1400, goldenReward: 2, target: 1, getProgress: (s) => (getActiveOutfitSet(s) ? 1 : 0) },
       {
         id: 'set_kpop_debut',
         icon: '🎤',
         title: '¡Debut K-Pop!',
         desc: 'Reúne las 3 piezas del Traje K-Pop Idol Debut.',
-        reward: 420000,
+        reward: 12000,
         goldenReward: 3,
         target: 3,
         getProgress: (s) => ['head_kpop_beret', 'top_kpop_stage', 'shoes_kpop_platforms'].filter(id => s.ownedClothes.includes(id)).length
@@ -4911,7 +4933,7 @@
         icon: '💫',
         title: 'Pasarela de Tokio y Seúl',
         desc: 'Reúne las piezas completas de 5 Trajes distintos.',
-        reward: 240000,
+        reward: 15000,
         goldenReward: 3,
         target: 5,
         getProgress: (s) => OUTFIT_SETS.filter(set =>
@@ -4925,7 +4947,7 @@
         icon: '👑',
         title: 'Diseñador de Alta Costura',
         desc: 'Reúne las piezas completas de 10 Trajes distintos.',
-        reward: 24000000,
+        reward: 32000,
         goldenReward: 5,
         target: 10,
         getProgress: (s) => OUTFIT_SETS.filter(set =>
@@ -4935,17 +4957,17 @@
         ).length
       },
 
-      { id: 'fashion_10', icon: '👗', title: 'Fondo de Armario', desc: 'Compra 10 prendas de ropa distintas en el armario.', reward: 4200, goldenReward: 2, target: 10, getProgress: (s) => s.ownedClothes.length },
-      { id: 'fashion_25', icon: '🛍️', title: 'Icono de Moda', desc: 'Compra 25 prendas de ropa distintas en el armario.', reward: 280000, goldenReward: 3, target: 25, getProgress: (s) => s.ownedClothes.length },
-      { id: 'fashion_all', icon: '💎', title: 'Estrella de Pasarela', desc: 'Compra 40 prendas de ropa distintas en el armario.', reward: 14000000, goldenReward: 4, target: 40, getProgress: (s) => s.ownedClothes.length },
-      { id: 'fashion_55', icon: '🌈', title: 'Armario Imperial Completo', desc: 'Colecciona las 64 prendas del armario.', reward: 650000000, goldenReward: 5, target: 64, getProgress: (s) => s.ownedClothes.length },
+      { id: 'fashion_10', icon: '👗', title: 'Fondo de Armario', desc: 'Compra 10 prendas de ropa distintas en el armario.', reward: 2400, goldenReward: 2, target: 10, getProgress: (s) => s.ownedClothes.length },
+      { id: 'fashion_25', icon: '🛍️', title: 'Icono de Moda', desc: 'Compra 25 prendas de ropa distintas en el armario.', reward: 11000, goldenReward: 3, target: 25, getProgress: (s) => s.ownedClothes.length },
+      { id: 'fashion_all', icon: '💎', title: 'Estrella de Pasarela', desc: 'Compra 40 prendas de ropa distintas en el armario.', reward: 24000, goldenReward: 4, target: 40, getProgress: (s) => s.ownedClothes.length },
+      { id: 'fashion_55', icon: '🌈', title: 'Armario Imperial Completo', desc: 'Colecciona las 64 prendas del armario.', reward: 52000, goldenReward: 5, target: 64, getProgress: (s) => s.ownedClothes.length },
 
       {
         id: 'golden_boutique',
         icon: '🦊',
         title: 'Cliente VIP Dorado',
         desc: 'Desbloquea tu primer diseño exclusivo con Pudines Dorados (🌟).',
-        reward: 12000,
+        reward: 4500,
         goldenReward: 2,
         target: 1,
         getProgress: (s) => {
@@ -4955,20 +4977,20 @@
           return exClothes + exSkins + exRoom;
         }
       },
-      { id: 'skin_1', icon: '🎨', title: 'Cambio de Look', desc: 'Desbloquea tu primera skin para tu mascota.', reward: 1200, goldenReward: 1, target: 1, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
-      { id: 'skin_all', icon: '🌈', title: 'Coleccionista de Skins', desc: 'Desbloquea 6 skins distintas.', reward: 850000, goldenReward: 3, target: 6, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
-      { id: 'skin_12', icon: '💎', title: 'Camaleón Legendario', desc: 'Desbloquea 12 skins distintas.', reward: 110000000, goldenReward: 5, target: 12, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
+      { id: 'skin_1', icon: '🎨', title: 'Cambio de Look', desc: 'Desbloquea tu primera skin para tu mascota.', reward: 900, goldenReward: 1, target: 1, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
+      { id: 'skin_all', icon: '🌈', title: 'Coleccionista de Skins', desc: 'Desbloquea 6 skins distintas.', reward: 14000, goldenReward: 3, target: 6, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
+      { id: 'skin_12', icon: '💎', title: 'Camaleón Legendario', desc: 'Desbloquea 12 skins distintas.', reward: 38000, goldenReward: 5, target: 12, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
 
-      { id: 'rank_5', icon: '🏅', title: 'Cafetería Famosa', desc: 'Alcanza el Nivel 5: Corazón de Caramelo.', reward: 9500, goldenReward: 2, target: 5, getProgress: (s) => getCafeLevelOnly(s) },
-      { id: 'rank_10', icon: '🧸', title: 'Nivel 10: Peluchito Dorado', desc: 'Alcanza el Nivel 10 de Cafetería.', reward: 1800000, goldenReward: 3, target: 10, getProgress: (s) => getCafeLevelOnly(s) },
-      { id: 'rank_15', icon: '👑', title: 'Nivel 15: Principito del Flan', desc: 'Alcanza el Nivel 15 de Cafetería.', reward: 260000000, goldenReward: 4, target: 15, getProgress: (s) => getCafeLevelOnly(s) },
-      { id: 'rank_18', icon: '✨', title: 'Veterano Nivel 18', desc: 'Alcanza el Nivel 18 de Cafetería (rumbo al Nv.30).', reward: 5000000000, goldenReward: 5, target: 18, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_5', icon: '🏅', title: 'Cafetería Famosa', desc: 'Alcanza el Nivel 5: Corazón de Caramelo.', reward: 2500, goldenReward: 2, target: 5, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_10', icon: '🧸', title: 'Nivel 10: Peluchito Dorado', desc: 'Alcanza el Nivel 10 de Cafetería.', reward: 12000, goldenReward: 3, target: 10, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_15', icon: '👑', title: 'Nivel 15: Principito del Flan', desc: 'Alcanza el Nivel 15 de Cafetería.', reward: 28000, goldenReward: 4, target: 15, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_18', icon: '✨', title: 'Veterano Nivel 18', desc: 'Alcanza el Nivel 18 de Cafetería (rumbo al Nv.30).', reward: 48000, goldenReward: 5, target: 18, getProgress: (s) => getCafeLevelOnly(s) },
 
       { id: 'secret_back', icon: '⭐', title: 'El Secreto de Pompompurin', desc: 'Gira la cámara 360° para ver su famoso detalle trasero (*).', reward: 400, goldenReward: 2, target: 1, getProgress: (s) => (s.sawBackSecret ? 1 : 0) },
-      { id: 'pudding_10k', icon: '🏆', title: 'Maestro del Pudin', desc: 'Acumula 10k Puntos de Pudin en total.', reward: 3200, goldenReward: 1, target: 10000, getProgress: (s) => Math.floor(s.totalEarned) },
-      { id: 'pudding_250k', icon: '👑', title: 'Magnate del Caramelo', desc: 'Acumula 250k Puntos de Pudin en total.', reward: 85000, goldenReward: 2, target: 250000, getProgress: (s) => Math.floor(s.totalEarned) },
-      { id: 'pudding_50m', icon: '🏛️', title: 'Imperio del Caramelo', desc: 'Acumula 50M Puntos de Pudin en total.', reward: 15000000, goldenReward: 4, target: 50000000, getProgress: (s) => Math.floor(s.totalEarned) },
-      { id: 'cloud_sync', icon: '☁️', title: 'Recuerdo en la Nube', desc: 'Sincroniza tu partida en la nube.', reward: 200, goldenReward: 1, target: 1, getProgress: (s) => (s.hasCloudSynced ? 1 : 0) }
+      { id: 'pudding_10k', icon: '🏆', title: 'Maestro del Pudin', desc: 'Acumula 10k Puntos de Pudin en total.', reward: 1200, goldenReward: 1, target: 10000, getProgress: (s) => Math.floor(s.totalEarned) },
+      { id: 'pudding_250k', icon: '👑', title: 'Magnate del Caramelo', desc: 'Acumula 150k Puntos de Pudin en total.', reward: 8500, goldenReward: 2, target: 150000, getProgress: (s) => Math.floor(s.totalEarned) },
+      { id: 'pudding_50m', icon: '🏛️', title: 'Imperio del Caramelo', desc: 'Acumula 1M Puntos de Pudin en total.', reward: 35000, goldenReward: 4, target: 1000000, getProgress: (s) => Math.floor(s.totalEarned) },
+      { id: 'cloud_sync', icon: '☁️', title: 'Recuerdo en la Nube', desc: 'Sincroniza tu partida en la nube.', reward: 250, goldenReward: 1, target: 1, getProgress: (s) => (s.hasCloudSynced ? 1 : 0) }
     ];
 
     const SPEECH_LINES = {
@@ -5091,7 +5113,8 @@
         friendship: {
           xp: {},
           claimed: {},
-          activeMiniatures: []
+          activeMiniatures: [],
+          giftDays: {}
         },
         gacha: {
           totalPulls: 0,
@@ -5117,7 +5140,8 @@
           fireworksDay: '',
           fireworksToday: 0,
           gachaPackDay: '',
-          popcornDay: ''
+          popcornDay: '',
+          puddingTicketDay: ''
         },
         photo: {
           ownedPoses: ['pose_normal', 'pose_wave'],
@@ -5152,7 +5176,8 @@
           shootingStarsToday: 0
         },
         profile: {
-          equippedTitleId: ''
+          equippedTitleId: '',
+          economyVersion: 2
         },
         daily: {
           streak: 0,
@@ -5247,10 +5272,33 @@
       return unlocked.filter(id => !claimed.includes(id)).length;
     }
 
-    // Cálculos incrementales, Trajes Completos y Rangos de Cafetería
+    // Cálculos de mejoras (con tope), Trajes Completos y Rangos de Cafetería
+    function getUpgradeMaxLevel(upg) {
+      return Math.max(1, Number(upg?.maxLevel) || 5);
+    }
+
     function getUpgradeCost(upg) {
       const lvl = state.upgrades[upg.id] || 0;
-      return Math.floor(upg.baseCost * Math.pow(upg.costMult, lvl));
+      const raw = upg.baseCost * Math.pow(upg.costMult, lvl);
+      if (raw >= 5000) return Math.round(raw / 50) * 50;
+      if (raw >= 250) return Math.round(raw / 10) * 10;
+      return Math.floor(raw);
+    }
+
+    function getCafeOrderTipMult(s = state) {
+      let bonus = 0;
+      UPGRADES_CATALOG.forEach(u => {
+        if (u.orderTipBonus) bonus += (s.upgrades?.[u.id] || 0) * u.orderTipBonus;
+      });
+      return 1 + bonus;
+    }
+
+    function getCatchSaleBonusMult(s = state) {
+      let bonus = 0;
+      UPGRADES_CATALOG.forEach(u => {
+        if (u.catchSaleBonus) bonus += (s.upgrades?.[u.id] || 0) * u.catchSaleBonus;
+      });
+      return 1 + bonus;
     }
 
     function getMoodTier() {
@@ -5280,9 +5328,10 @@
 
     function ensureProfileDefaults() {
       if (!state.profile || typeof state.profile !== 'object') {
-        state.profile = { equippedTitleId: '' };
+        state.profile = { equippedTitleId: '', economyVersion: 2 };
       }
       if (typeof state.profile.equippedTitleId !== 'string') state.profile.equippedTitleId = '';
+      if (!state.profile.economyVersion) state.profile.economyVersion = 2;
     }
 
     function countCompletedFossilSets(s = state) {
@@ -5307,7 +5356,7 @@
       const upgLevels = Object.values(s.upgrades || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
       const unlockedRooms = Array.isArray(s.house?.unlockedRooms) ? Math.max(0, s.house.unlockedRooms.length - 1) : 0;
       const earnedLog = Math.max(0, Math.log10(Math.max(15, Number(s.totalEarned) || 15)) - 1.18);
-      const cafe = Math.floor(earnedLog * 1800) + upgLevels * 55 + unlockedRooms * 750;
+      const cafe = Math.min(18000, Math.floor(earnedLog * 2600)) + upgLevels * 55 + unlockedRooms * 750;
 
       const donatedTotal = countDonatedTotal(s);
       const completedSets = countCompletedFossilSets(s);
@@ -5478,10 +5527,10 @@
     let bathBuffTimeLeft = 0;
     let bathCooldownUntil = 0;
 
-    // Ganancias por toque escalan MÁS RÁPIDO que las pasivas para premiar el juego activo
+    // Ganancias por toque escalan con el juego activo y un porcentaje acotado de tu producción pasiva
     function getPetPower() {
       const whiskLvl = state.upgrades.whisk || 0;
-      let base = 2 + whiskLvl * 4;
+      let base = 2 + whiskLvl * 2;
       UPGRADES_CATALOG.forEach(u => {
         if (u.effectType === 'hybrid' && u.clickValue) {
           base += (state.upgrades[u.id] || 0) * u.clickValue;
@@ -5492,8 +5541,8 @@
           base += item.clickBonus;
         }
       });
-      // Sinergia activa: cada toque también hereda un % creciente de tu producción pasiva
-      const ppsSynergy = getBasePPS() * (0.25 + whiskLvl * 0.14);
+      // Sinergia activa: cada toque también hereda un % equilibrado de tu producción pasiva
+      const ppsSynergy = getBasePPS() * (0.10 + whiskLvl * 0.04);
       const rankMult = getCafeRank().ppsMult;
       const activeSet = getActiveOutfitSet();
       const setMult = activeSet ? (1 + activeSet.bonusMult) : 1;
@@ -5531,7 +5580,7 @@
         BUILDER_FURNITURE_CATALOG.forEach(item => {
           const qty = Math.max(0, Math.floor(Number(inv[item.id]) || 0));
           if (qty > 0 && item.ppsBonus) {
-            pps += qty * item.ppsBonus;
+            pps += item.ppsBonus;
           }
         });
       }
@@ -5548,7 +5597,7 @@
       const bathMult = bathBuffTimeLeft > 0 ? (1 + bathBuffMult) : 1.0;
       let pps = getBasePPS() * getMoodTier().mult * rankMult * setMult * passiveMgMult * feverMult * recipeMult * bathMult;
       if (state.isNapping) {
-        const pillowBonus = 1.30 + (state.upgrades.pillow || 0) * 0.20;
+        const pillowBonus = 1.25 + (state.upgrades.pillow || 0) * 0.15;
         pps *= pillowBonus;
       }
       return pps;
@@ -5565,6 +5614,8 @@
 
     function formatPPS(n) {
       const num = Number(n) || 0;
+      if (num > 0 && num < 10 && Math.round(num * 100) % 10 !== 0) return num.toFixed(2).replace('.', ',');
+      if (num > 0 && num < 1) return num.toFixed(2).replace('.', ',').replace(/0$/, '');
       if (num < 100) return num.toFixed(1).replace('.', ',');
       if (num < 1000) return Math.round(num).toLocaleString('es-ES');
       if (num < 1e6) return (num / 1e3).toFixed(1).replace('.', ',').replace(',0', '') + 'k';
@@ -13551,7 +13602,7 @@
       if (goldenPudding && purinCanInteract) {
         const gHits = raycaster.intersectObject(goldenPudding, true);
         if (gHits.length > 0) {
-          const burst = Math.max(35, Math.floor(getEffectivePPS() * 14 + getPetPower() * 8));
+          const burst = Math.max(200, Math.floor(250 + getEffectivePPS() * 10 + getPetPower() * 5));
           const goldenGain = Math.min(2, 1 + Math.floor((state.upgrades.golden_magnet || 0) / 6));
           addPuddings(burst);
           addGoldenCurrency(goldenGain);
@@ -14243,17 +14294,22 @@
             const fr = (state.friendship && typeof state.friendship === 'object') ? state.friendship : {};
             const cleanXp = {};
             const cleanClaimed = {};
+            const cleanGiftDays = {};
             VIP_CUSTOMERS_CATALOG.forEach(v => {
               const x = Math.max(0, Math.floor(Number(fr.xp?.[v.id]) || 0));
               if (x > 0) cleanXp[v.id] = x;
               if (Array.isArray(fr.claimed?.[v.id]) && fr.claimed[v.id].length) {
                 cleanClaimed[v.id] = [...new Set(fr.claimed[v.id].map(Number).filter(n => n >= 1 && n <= 4))];
               }
+              if (typeof fr.giftDays?.[v.id] === 'string' && fr.giftDays[v.id]) {
+                cleanGiftDays[v.id] = fr.giftDays[v.id];
+              }
             });
             return {
               xp: cleanXp,
               claimed: cleanClaimed,
-              activeMiniatures: Array.isArray(fr.activeMiniatures) ? [...new Set(fr.activeMiniatures.map(String))] : []
+              activeMiniatures: Array.isArray(fr.activeMiniatures) ? [...new Set(fr.activeMiniatures.map(String))] : [],
+              giftDays: cleanGiftDays
             };
           })(),
           gacha: {
@@ -14304,6 +14360,7 @@
               fireworksToday: Math.max(0, Math.floor(Number(pk.fireworksToday) || 0)),
               gachaPackDay: typeof pk.gachaPackDay === 'string' ? pk.gachaPackDay : '',
               popcornDay: typeof pk.popcornDay === 'string' ? pk.popcornDay : '',
+              puddingTicketDay: typeof pk.puddingTicketDay === 'string' ? pk.puddingTicketDay : '',
               vipWish: (pk.vipWish && typeof pk.vipWish.vipId === 'string' && typeof pk.vipWish.forDate === 'string')
                 ? { vipId: pk.vipWish.vipId, forDate: pk.vipWish.forDate }
                 : null
@@ -14351,7 +14408,8 @@
             shootingStarsToday: Math.max(0, Math.min(3, Math.floor(Number(state.weatherPrefs?.shootingStarsToday) || 0)))
           },
           profile: {
-            equippedTitleId: typeof state.profile?.equippedTitleId === 'string' ? state.profile.equippedTitleId : ''
+            equippedTitleId: typeof state.profile?.equippedTitleId === 'string' ? state.profile.equippedTitleId : '',
+            economyVersion: 2
           }
         },
         lastSavedAt: now
@@ -14561,13 +14619,13 @@
 
     function triggerOfflineWelcomeIfEligible(savedTimestamp) {
       if (cloud.offlineModalShown || !savedTimestamp) return;
-      // Progresión offline más equilibrada: tope 8h y rendimiento del 35% de la producción base
-      const elapsedSec = Math.min((Date.now() - savedTimestamp) / 1000, 8 * 3600);
+      // Progresión offline más equilibrada: tope 6h y rendimiento del 14% de la producción base
+      const elapsedSec = Math.min((Date.now() - savedTimestamp) / 1000, 6 * 3600);
       if (elapsedSec < 25) return;
 
       cloud.offlineModalShown = true;
       const deltas = applyOfflineNeedsDecay(elapsedSec);
-      const offlineRateMult = state.tummy < 25 ? 0.22 : 0.35;
+      const offlineRateMult = state.tummy < 25 ? 0.09 : 0.14;
       const offlinePPS = getBasePPS() * offlineRateMult;
       const earned = Math.max(0, Math.floor(elapsedSec * offlinePPS));
       pendingOfflineEarned = earned;
@@ -14598,6 +14656,14 @@
       setTimeout(() => {
         document.getElementById('offline-modal').classList.remove('hidden');
       }, 450);
+    }
+
+    let economyV2ToastShown = false;
+    function compressLegacyPuddings(val, maxCap = 250000) {
+      const n = Math.max(0, Number(val) || 0);
+      if (n <= 15000) return Math.floor(n);
+      const compressed = Math.round(15000 + Math.pow(Math.log10(n / 15000), 1.55) * 18000);
+      return Math.min(maxCap, compressed);
     }
 
     function applyLoadedData(parsed, checkOffline = false) {
@@ -14807,7 +14873,8 @@
           return {
             xp: (rf.xp && typeof rf.xp === 'object') ? { ...rf.xp } : {},
             claimed: (rf.claimed && typeof rf.claimed === 'object') ? { ...rf.claimed } : {},
-            activeMiniatures: Array.isArray(rf.activeMiniatures) ? [...new Set(rf.activeMiniatures.map(String))] : []
+            activeMiniatures: Array.isArray(rf.activeMiniatures) ? [...new Set(rf.activeMiniatures.map(String))] : [],
+            giftDays: (rf.giftDays && typeof rf.giftDays === 'object') ? { ...rf.giftDays } : {}
           };
         })(),
         gacha: {
@@ -14846,6 +14913,7 @@
             fireworksToday: Math.max(0, Math.floor(Number(rp.fireworksToday) || 0)),
             gachaPackDay: typeof rp.gachaPackDay === 'string' ? rp.gachaPackDay : '',
             popcornDay: typeof rp.popcornDay === 'string' ? rp.popcornDay : '',
+            puddingTicketDay: typeof rp.puddingTicketDay === 'string' ? rp.puddingTicketDay : '',
             vipWish: (rp.vipWish && typeof rp.vipWish.vipId === 'string' && typeof rp.vipWish.forDate === 'string')
               ? { vipId: rp.vipWish.vipId, forDate: rp.vipWish.forDate }
               : null
@@ -14908,7 +14976,8 @@
           };
         })(),
         profile: {
-          equippedTitleId: typeof rawExtras.profile?.equippedTitleId === 'string' ? rawExtras.profile.equippedTitleId : ''
+          equippedTitleId: typeof rawExtras.profile?.equippedTitleId === 'string' ? rawExtras.profile.equippedTitleId : '',
+          economyVersion: 2
         },
         daily: srcDaily ? {
           streak: Math.max(0, Math.floor(Number(srcDaily.streak) || 0)),
@@ -14938,24 +15007,10 @@
         manualNight: (new Date().getHours() >= 20 || new Date().getHours() < 7),
         muted: Boolean(parsed.muted),
         musicMuted: Boolean(parsed.musicMuted),
-        upgrades: {
-          whisk: Math.max(0, Math.floor(Number(rawUpgrades.whisk) || 0)),
-          oven: Math.max(0, Math.floor(Number(rawUpgrades.oven) || 0)),
-          milktea: Math.max(0, Math.floor(Number(rawUpgrades.milktea) || 0)),
-          pillow: Math.max(0, Math.floor(Number(rawUpgrades.pillow) || 0)),
-          shoeshelf: Math.max(0, Math.floor(Number(rawUpgrades.shoeshelf) || 0)),
-          golden_magnet: Math.max(0, Math.floor(Number(rawUpgrades.golden_magnet) || 0)),
-          patisserie: Math.max(0, Math.floor(Number(rawUpgrades.patisserie) || 0)),
-          kpop_speaker: Math.max(0, Math.floor(Number(rawUpgrades.kpop_speaker) || 0)),
-          artisan_bakery: Math.max(0, Math.floor(Number(rawUpgrades.artisan_bakery) || 0)),
-          caramel_fountain: Math.max(0, Math.floor(Number(rawUpgrades.caramel_fountain) || 0)),
-          barista_team: Math.max(0, Math.floor(Number(rawUpgrades.barista_team) || 0)),
-          sanrio_franchise: Math.max(0, Math.floor(Number(rawUpgrades.sanrio_franchise) || 0)),
-          boba_factory: Math.max(0, Math.floor(Number(rawUpgrades.boba_factory) || 0)),
-          idol_agency: Math.max(0, Math.floor(Number(rawUpgrades.idol_agency) || 0)),
-          pudding_palace: Math.max(0, Math.floor(Number(rawUpgrades.pudding_palace) || 0)),
-          galactic_cafe: Math.max(0, Math.floor(Number(rawUpgrades.galactic_cafe) || 0))
-        },
+        upgrades: UPGRADES_CATALOG.reduce((acc, u) => {
+          acc[u.id] = Math.min(getUpgradeMaxLevel(u), Math.max(0, Math.floor(Number(rawUpgrades[u.id]) || 0)));
+          return acc;
+        }, {}),
         ownedRoom,
         ownedClothes: migratedClothes,
         equippedHead: resolvedHead,
@@ -14980,6 +15035,17 @@
         debugInfinite: Boolean(srcDebug),
         lastSavedAt: loadedTs
       };
+
+      const loadedEconVer = Math.max(0, Math.floor(Number(rawExtras.profile?.economyVersion) || 0));
+      if (loadedEconVer < 2) {
+        const oldPud = state.puddings;
+        state.puddings = compressLegacyPuddings(state.puddings, 250000);
+        state.totalEarned = Math.max(state.puddings, compressLegacyPuddings(state.totalEarned, 1500000));
+        if (!state.debugInfinite && oldPud > 15000 && !economyV2ToastShown) {
+          economyV2ToastShown = true;
+          setTimeout(() => showToast('🍮✨', '¡Economía de Pudines reequilibrada!', 'Tus objetos, muebles, 🌟 y 💎 siguen intactos; tu saldo se adaptó a la nueva escala cozy.', true), 1200);
+        }
+      }
 
       if (state.debugInfinite) {
         state.puddings = Math.max(state.puddings, 999e9);
@@ -15198,7 +15264,7 @@
 
     function hasAffordableShopItem() {
       for (const u of UPGRADES_CATALOG) {
-        if (state.puddings >= getUpgradeCost(u)) return true;
+        if ((state.upgrades[u.id] || 0) < getUpgradeMaxLevel(u) && state.puddings >= getUpgradeCost(u)) return true;
       }
       for (const r of ROOM_ITEMS_CATALOG) {
         if (!state.ownedRoom.includes(r.id) && canAffordItem(r)) return true;
@@ -15517,29 +15583,32 @@
       if (currentShopTab === 'upgrades') {
         UPGRADES_CATALOG.forEach(upg => {
           const lvl = state.upgrades[upg.id] || 0;
+          const maxLvl = getUpgradeMaxLevel(upg);
+          const isMax = lvl >= maxLvl;
           const cost = getUpgradeCost(upg);
-          const canAfford = state.debugInfinite || state.puddings >= cost;
+          const canAfford = !isMax && (state.debugInfinite || state.puddings >= cost);
 
           const card = document.createElement('div');
-          card.className = 'bg-[#FFFDF7] border-2 border-[#EFE0C5] rounded-2xl p-3 flex items-center gap-3 shadow-sm';
+          card.className = `border-2 rounded-2xl p-3 flex items-center gap-3 shadow-sm ${isMax ? 'bg-[#F7FCF4] border-[#CBE5BE]' : 'bg-[#FFFDF7] border-[#EFE0C5]'}`;
           card.innerHTML = `
-            <div class="w-12 h-12 rounded-2xl bg-[#FFF3D4] border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0">
+            <div class="w-12 h-12 rounded-2xl ${isMax ? 'bg-[#E3F5D8]' : 'bg-[#FFF3D4]'} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0">
               ${upg.icon}
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="font-display font-bold text-sm text-[#4A2618] truncate">${upg.name}</span>
-                <span class="px-1.5 py-0.5 rounded-lg bg-[#F5E7CE] text-[#7D4B2A] text-[10px] font-extrabold">Nv.${lvl}</span>
+                <span class="px-1.5 py-0.5 rounded-lg bg-[#F5E7CE] text-[#7D4B2A] text-[10px] font-extrabold">Nv.${lvl}/${maxLvl}</span>
               </div>
               <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${upg.desc}</p>
             </div>
-            <button data-buy-upgrade="${upg.id}" data-cost="${cost}" data-currency="puddings" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
-              canAfford
-                ? 'tama-btn tama-btn-gold'
-                : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
-            }">
-              ${formatNum(cost)} 🍮
-            </button>
+            ${isMax
+              ? `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#DDF2D2] text-[#2F7538] font-display font-bold text-xs">MAX ✓</span>`
+              : `<button data-buy-upgrade="${upg.id}" data-cost="${cost}" data-currency="puddings" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
+                  canAfford
+                    ? 'tama-btn tama-btn-gold'
+                    : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+                }">${formatNum(cost)} 🍮</button>`
+            }
           `;
           elShopList.appendChild(card);
         });
@@ -16087,13 +16156,16 @@
       if (btn.dataset.buyUpgrade) {
         const upg = UPGRADES_CATALOG.find(u => u.id === btn.dataset.buyUpgrade);
         if (!upg) return;
+        const maxLvl = getUpgradeMaxLevel(upg);
+        const curLvl = state.upgrades[upg.id] || 0;
+        if (curLvl >= maxLvl) return;
         const cost = getUpgradeCost(upg);
         if (!state.debugInfinite && state.puddings < cost) return;
         if (!state.debugInfinite) state.puddings -= cost;
-        state.upgrades[upg.id] = (state.upgrades[upg.id] || 0) + 1;
+        state.upgrades[upg.id] = curLvl + 1;
         audio.playBuy();
         triggerPurinJoyHop(0.8);
-        showToast(upg.icon, `¡${upg.name} mejorado!`, `Ahora es Nivel ${state.upgrades[upg.id]}`);
+        showToast(upg.icon, `¡${upg.name} mejorado!`, `Ahora es Nivel ${state.upgrades[upg.id]}/${maxLvl}`);
         checkAchievements();
         renderShop();
         saveGame();
@@ -16828,7 +16900,7 @@
     function finishMinigame(mgId, won, summaryText) {
       stopActiveMinigame();
       const mg = MINIGAMES_CATALOG.find(m => m.id === mgId);
-      const rewardPud = Math.max(40, Math.round(getPetPower() * (won ? 18 : 4)));
+      const rewardPud = won ? (350 + Math.round(getPetPower() * 6)) : (90 + Math.round(getPetPower() * 2));
       addPuddings(rewardPud);
       state.mood = Math.min(100, state.mood + (won ? 10 : 4));
 
@@ -17907,7 +17979,7 @@
           const isClaimed = state.daily.missionClaimed.includes(m.id);
           const isReady = prog >= m.target && !isClaimed;
           const pct = Math.round((prog / m.target) * 100);
-          const scaledPud = Math.max(m.puddings, Math.floor(getEffectivePPS() * 45 + m.puddings));
+          const scaledPud = Math.floor(m.puddings + getEffectivePPS() * 12);
           const rewardParts = [`+${formatNum(scaledPud)} 🍮`];
           if (m.golden) rewardParts.push(`+${m.golden} 🌟`);
           if (m.diamond) rewardParts.push(`+${m.diamond} 💎`);
@@ -17959,7 +18031,7 @@
         state.daily.streak = nextDay;
         state.daily.lastLoginClaimDate = today;
 
-        const pudGain = Math.max(r.puddings, Math.floor(getEffectivePPS() * (35 + nextDay * 12) + r.puddings));
+        const pudGain = Math.floor(r.puddings + getEffectivePPS() * (10 + nextDay * 3));
         addPuddings(pudGain);
         if (r.golden) addGoldenCurrency(r.golden);
         if (r.diamond) addDiamondCurrency(r.diamond);
@@ -17990,7 +18062,7 @@
         if (prog < m.target) return;
 
         state.daily.missionClaimed.push(m.id);
-        const scaledPud = Math.max(m.puddings, Math.floor(getEffectivePPS() * 45 + m.puddings));
+        const scaledPud = Math.floor(m.puddings + getEffectivePPS() * 12);
         addPuddings(scaledPud);
         if (m.golden) addGoldenCurrency(m.golden);
         if (m.diamond) addDiamondCurrency(m.diamond);
@@ -18075,11 +18147,12 @@
 
     function ensureFriendshipDefaults() {
       if (!state.friendship || typeof state.friendship !== 'object') {
-        state.friendship = { xp: {}, claimed: {}, activeMiniatures: [] };
+        state.friendship = { xp: {}, claimed: {}, activeMiniatures: [], giftDays: {} };
       }
       if (!state.friendship.xp || typeof state.friendship.xp !== 'object') state.friendship.xp = {};
       if (!state.friendship.claimed || typeof state.friendship.claimed !== 'object') state.friendship.claimed = {};
       if (!Array.isArray(state.friendship.activeMiniatures)) state.friendship.activeMiniatures = [];
+      if (!state.friendship.giftDays || typeof state.friendship.giftDays !== 'object') state.friendship.giftDays = {};
     }
 
     function syncVipMiniaturesVisual() {
@@ -18192,6 +18265,9 @@
         if (!vipDef) { selectedFriendshipVipId = null; renderFriendshipModal(); return; }
         const { xp, level, maxXp, milestones } = getVipFriendshipLevel(vipDef.id);
         const pct = Math.min(100, Math.round((xp / Math.max(1, maxXp)) * 100));
+        const todayKey = getLocalDateKey(0);
+        const giftDoneToday = !state.debugInfinite && state.friendship.giftDays[vipDef.id] === todayKey;
+        const canAffordGift = !giftDoneToday && (state.debugInfinite || state.puddings >= 6000);
 
         elFriendshipDetail.innerHTML = `
           <div class="flex items-center justify-between gap-2">
@@ -18209,6 +18285,16 @@
               <div class="text-[10px] font-extrabold text-[#6E3B23] mt-0.5">${xp} / ${maxXp} pts de amistad (más puntos cuanto mejor cocines)</div>
             </div>
           </div>
+          ${xp < maxXp ? `
+            <div class="rounded-2xl border-2 border-[#FDE68A] bg-gradient-to-r from-[#FFFDF5] to-[#FFFBEB] p-2.5 flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-[#FEF3C7] flex items-center justify-center text-xl shrink-0">🎁</div>
+              <div class="flex-1 min-w-0">
+                <div class="font-display font-bold text-xs text-[#78350F]">Caja de Pudines Artesanales (1/día)</div>
+                <div class="text-[10px] font-bold text-[#92400E]">Regala dulces a ${vipDef.name} para ganar <b>+15 pts de amistad</b>.</div>
+              </div>
+              <button type="button" data-fr-gift-vip="${vipDef.id}" class="shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-xs ${canAffordGift ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">${giftDoneToday ? 'Mañana ✓' : '6k 🍮'}</button>
+            </div>
+          ` : ''}
           <div class="space-y-2">
             ${milestones.map(m => {
               const unlocked = xp >= m.xp;
@@ -18315,6 +18401,33 @@
           syncVipMiniaturesVisual();
           renderFriendshipModal();
           saveGame();
+        } else if (b.dataset.frGiftVip) {
+          const vid = b.dataset.frGiftVip;
+          ensureFriendshipDefaults();
+          const vipDef = VIP_CUSTOMERS_CATALOG.find(v => v.id === vid);
+          if (!vipDef) return;
+          const today = getLocalDateKey(0);
+          if (!state.debugInfinite && state.friendship.giftDays[vid] === today) {
+            audio.playError();
+            showToast('🎁', 'Límite diario alcanzado', `Ya enviaste un regalo a ${vipDef.name} hoy.`);
+            return;
+          }
+          const { xp, maxXp } = getVipFriendshipLevel(vid);
+          if (xp >= maxXp) return;
+          const giftCost = 6000;
+          if (!state.debugInfinite && state.puddings < giftCost) {
+            audio.playError();
+            showToast('🍮', 'Faltan pudines', `Necesitas ${formatNum(giftCost)} 🍮.`);
+            return;
+          }
+          if (!state.debugInfinite) state.puddings -= giftCost;
+          state.friendship.giftDays[vid] = today;
+          addVipFriendshipXp(vid, 15);
+          audio.playBuy();
+          renderFriendshipModal();
+          updateHUD();
+          saveGame();
+          showToast('🎁💖', `¡Regalo enviado a ${vipDef.name}!`, '+15 pts de amistad (-6k 🍮)');
         }
       });
     }
@@ -18606,7 +18719,7 @@
 
       state.mood = Math.min(100, (state.mood || 50) + 40);
       state.energy = Math.min(100, (state.energy || 50) + 32);
-      const pudReward = Math.max(2000, Math.round(getEffectivePPS() * 26 + score * 500));
+      const pudReward = Math.round(650 + score * 45 + getEffectivePPS() * 6);
       addPuddings(pudReward);
 
       audio.playRankUp();
@@ -20667,38 +20780,48 @@
         });
       } else if (activeBeachShopTab === 'baits') {
         const baitDefs = [
-          { id: 'berry', lvl: 'Nv.2', icon: '🍓', name: 'Cebo de Fresa (×3)', qty: 3, cost: 4, border: 'border-[#FBCFE8] bg-white', desc: 'Atrae peces Raros y Épicos en Orilla y Arrecife.' },
-          { id: 'shrimp', lvl: 'Nv.3', icon: '🦐', name: 'Camarón Caramelo (×3)', qty: 3, cost: 7, border: 'border-[#FDBA74] bg-[#FFF7ED]', desc: 'Especial para Arrecife y Alta Mar: +Épicos y peces de marea.' },
-          { id: 'star', lvl: 'Nv.4', icon: '⭐', name: 'Cebo Estelar (×2)', qty: 2, cost: 12, border: 'border-[#FDE047] bg-[#FFFBEB]', desc: 'Alta probabilidad de Legendarios y -15% tensión del sedal.' },
-          { id: 'royal', lvl: 'Nv.5', icon: '💎', name: 'Cebo Dorado Real (×2)', qty: 2, cost: 18, border: 'border-[#7DD3FC] bg-gradient-to-r from-[#EFF6FF] to-[#FFFBEB]', desc: 'Máxima tasa de Legendarios, +20% captura y sedal reforzado (-25% tensión).' }
+          { id: 'berry', buyId: 'berry_shells', lvl: 'Nv.2', icon: '🍓', name: 'Cebo de Fresa (×3)', qty: 3, cost: 4, currency: 'shells', border: 'border-[#FBCFE8] bg-white', desc: 'Atrae peces Raros y Épicos en Orilla y Arrecife.' },
+          { id: 'shrimp', buyId: 'shrimp_shells', lvl: 'Nv.3', icon: '🦐', name: 'Camarón Caramelo (×3)', qty: 3, cost: 7, currency: 'shells', border: 'border-[#FDBA74] bg-[#FFF7ED]', desc: 'Especial para Arrecife y Alta Mar: +Épicos y peces de marea.' },
+          { id: 'star', buyId: 'star_shells', lvl: 'Nv.4', icon: '⭐', name: 'Cebo Estelar (×2)', qty: 2, cost: 12, currency: 'shells', border: 'border-[#FDE047] bg-[#FFFBEB]', desc: 'Alta probabilidad de Legendarios y -15% tensión del sedal.' },
+          { id: 'royal', buyId: 'royal_shells', lvl: 'Nv.5', icon: '💎', name: 'Cebo Dorado Real (×2)', qty: 2, cost: 18, currency: 'shells', border: 'border-[#7DD3FC] bg-gradient-to-r from-[#EFF6FF] to-[#FFFBEB]', desc: 'Máxima tasa de Legendarios, +20% captura y sedal reforzado (-25% tensión).' },
+          { id: 'berry', buyId: 'berry_pud', lvl: '🍮 Tienda', icon: '🍓', name: 'Cebo de Fresa (×3)', qty: 3, cost: 2200, currency: 'puddings', border: 'border-[#FDE68A] bg-[#FFFBEB]', desc: 'Compra cebos directamente con tus 🍮 Pudines de la cafetería.' },
+          { id: 'star', buyId: 'star_pud', lvl: '🍮 Tienda', icon: '⭐', name: 'Cebo Estelar (×2)', qty: 2, cost: 6500, currency: 'puddings', border: 'border-[#FDE047] bg-[#FFFDF2]', desc: 'Cebo Estelar para Legendarios pagando con 🍮 Pudines.' }
         ];
         elBeachShopBody.innerHTML = baitDefs.map(bd => {
-          const can = state.debugInfinite || state.beach.shells >= bd.cost;
+          const isPud = bd.currency === 'puddings';
+          const can = state.debugInfinite || (isPud ? (state.puddings >= bd.cost) : (state.beach.shells >= bd.cost));
           const owned = state.beach.baits[bd.id] || 0;
           return `
             <div class="rounded-2xl p-2.5 border-2 ${bd.border} flex items-center gap-2.5">
               <div class="w-10 h-10 rounded-xl bg-white/90 flex items-center justify-center text-2xl shrink-0">${bd.icon}</div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-1.5 py-0.2 rounded-full bg-[#E0F2FE] text-[#0369A1] text-[9px] font-extrabold">${bd.lvl}</span>
+                  <span class="px-1.5 py-0.2 rounded-full ${isPud ? 'bg-[#FEF3C7] text-[#92400E]' : 'bg-[#E0F2FE] text-[#0369A1]'} text-[9px] font-extrabold">${bd.lvl}</span>
                   <span class="font-display font-bold text-xs text-[#0C4A6E]">${bd.name} • Tienes ${owned}</span>
                 </div>
                 <div class="text-[10px] font-bold text-[#475569] leading-snug mt-0.5">${bd.desc}</div>
               </div>
-              <button type="button" data-buy-bait="${bd.id}" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${can ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">${bd.cost} 🐚</button>
+              <button type="button" data-buy-bait="${bd.buyId}" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${can ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">${formatNum(bd.cost)} ${isPud ? '🍮' : '🐚'}</button>
             </div>
           `;
         }).join('');
         elBeachShopBody.querySelectorAll('button[data-buy-bait]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const bd = baitDefs.find(x => x.id === btn.dataset.buyBait);
+            const bd = baitDefs.find(x => x.buyId === btn.dataset.buyBait || x.id === btn.dataset.buyBait);
             if (!bd) return;
-            if (!state.debugInfinite && state.beach.shells < bd.cost) { audio.playError(); return; }
-            if (!state.debugInfinite) state.beach.shells -= bd.cost;
+            const isPud = bd.currency === 'puddings';
+            if (isPud) {
+              if (!state.debugInfinite && state.puddings < bd.cost) { audio.playError(); showToast('🍮', 'Faltan pudines', `Necesitas ${formatNum(bd.cost)} 🍮.`); return; }
+              if (!state.debugInfinite) state.puddings -= bd.cost;
+            } else {
+              if (!state.debugInfinite && state.beach.shells < bd.cost) { audio.playError(); return; }
+              if (!state.debugInfinite) state.beach.shells -= bd.cost;
+            }
             state.beach.baits[bd.id] = (state.beach.baits[bd.id] || 0) + bd.qty;
             audio.playBuy();
             renderBeachStatusBar();
             renderBeachShopModal();
+            updateHUD();
             saveGame();
           });
         });
@@ -20894,8 +21017,10 @@
       const outfitShells = fb.full ? 1 : 0;
       const totalShells = f.shells + outfitShells;
       state.beach.shells += totalShells;
+      const fishPud = Math.round((f.catchPuddings || 160) * getCatchSaleBonusMult());
+      addPuddings(fishPud);
 
-      const bonuses = [`+${totalShells} 🐚${outfitShells ? ' (🎣)' : ''}`];
+      const bonuses = [`+${formatNum(fishPud)} 🍮`, `+${totalShells} 🐚${outfitShells ? ' (🎣)' : ''}`];
       if (f.bonusGold) {
         state.goldenCurrency = (state.goldenCurrency || 0) + f.bonusGold;
         state.totalGoldenCurrencyEarned = (state.totalGoldenCurrencyEarned || 0) + f.bonusGold;
@@ -21416,7 +21541,7 @@
 
     function ensureParkDefaults() {
       if (!state.park || typeof state.park !== 'object') {
-        state.park = { tickets: 0, lastDateDay: '', totalDates: 0, ownedDecor: [], activeDecor: [], fireworksDay: '', fireworksToday: 0, gachaPackDay: '', popcornDay: '' };
+        state.park = { tickets: 0, lastDateDay: '', totalDates: 0, ownedDecor: [], activeDecor: [], fireworksDay: '', fireworksToday: 0, gachaPackDay: '', popcornDay: '', puddingTicketDay: '' };
       }
       state.park.tickets = Math.max(0, Math.floor(Number(state.park.tickets) || 0));
       if (typeof state.park.lastDateDay !== 'string') state.park.lastDateDay = '';
@@ -21427,6 +21552,7 @@
       state.park.fireworksToday = Math.max(0, Math.floor(Number(state.park.fireworksToday) || 0));
       if (typeof state.park.gachaPackDay !== 'string') state.park.gachaPackDay = '';
       if (typeof state.park.popcornDay !== 'string') state.park.popcornDay = '';
+      if (typeof state.park.puddingTicketDay !== 'string') state.park.puddingTicketDay = '';
       if (state.park.fireworksDay !== getTodayDateKey()) {
         state.park.fireworksDay = getTodayDateKey();
         state.park.fireworksToday = 0;
@@ -22180,7 +22306,7 @@
       const baseTickets = fairMg.score >= 15 ? Math.max(1, Math.min(5, Math.round(oldTickets * 0.30))) : 0;
       const tickets = baseTickets > 0 ? Math.max(baseTickets, Math.round(baseTickets * (1 + 0.35 * pbFair.ratio))) : 0;
       state.park.tickets += tickets;
-      const pudGain = Math.max(800, Math.round(getEffectivePPS() * 10 + fairMg.score * 35));
+      const pudGain = Math.round(350 + fairMg.score * 22 + getEffectivePPS() * 4);
       addPuddings(pudGain);
       audio.playRankUp();
       if (elBtnStartFair) elBtnStartFair.textContent = `🔄 Jugar otra vez (+${tickets} 🎟️)`;
@@ -22582,21 +22708,24 @@
       if (activeParkShopTab === 'treats') {
         const gachaBoughtToday = !state.debugInfinite && state.park.gachaPackDay === getTodayDateKey();
         const popcornBoughtToday = !state.debugInfinite && state.park.popcornDay === getTodayDateKey();
+        const puddingTicketBoughtToday = !state.debugInfinite && state.park.puddingTicketDay === getTodayDateKey();
         const items = [
-          { id: 'cotton', icon: '🍭', name: 'Algodón de Azúcar Nube', cost: 6, desc: '+40% 💖 Ánimo, +30% ⚡ Energía y Brillo +45% 🍮/s (120s).' },
-          { id: 'popcorn', icon: '🍿', name: 'Palomitas de Caramelo (1/día)', cost: 8, dailyLocked: popcornBoughtToday, desc: 'Llena 🍽️ Panza al 100%, +30% 💖 Ánimo y +1 🌟 Estrella Dorada (máx. 1/día).' },
-          { id: 'gacha_pack', icon: '🎟️', name: 'Bono 3 Fichas Gachapon (1/día)', cost: 12, dailyLocked: gachaBoughtToday, desc: 'Añade +3 🎟️ Fichas para canjear premios en el Gachapon (máx. 1 compra al día).' }
+          { id: 'cotton', icon: '🍭', name: 'Algodón de Azúcar Nube', cost: 6, currency: 'tickets', desc: '+40% 💖 Ánimo, +30% ⚡ Energía y Brillo +45% 🍮/s (120s).' },
+          { id: 'popcorn', icon: '🍿', name: 'Palomitas de Caramelo (1/día)', cost: 8, currency: 'tickets', dailyLocked: popcornBoughtToday, desc: 'Llena 🍽️ Panza al 100%, +30% 💖 Ánimo y +1 🌟 Estrella Dorada (máx. 1/día).' },
+          { id: 'gacha_pack', icon: '🎟️', name: 'Bono 3 Fichas Gachapon (1/día)', cost: 12, currency: 'tickets', dailyLocked: gachaBoughtToday, desc: 'Añade +3 🎟️ Fichas para canjear premios en el Gachapon (máx. 1 compra al día).' },
+          { id: 'pudding_tickets', icon: '🎟️', name: 'Pase Diario de Feria (1/día)', cost: 4500, currency: 'puddings', dailyLocked: puddingTicketBoughtToday, desc: 'Canjea Pudines por +4 🎟️ Tickets de Feria (máx. 1 compra al día).' }
         ];
         elParkShopBody.innerHTML = items.map(it => {
-          const can = !it.dailyLocked && (state.debugInfinite || state.park.tickets >= it.cost);
+          const isPud = it.currency === 'puddings';
+          const can = !it.dailyLocked && (state.debugInfinite || (isPud ? (state.puddings >= it.cost) : (state.park.tickets >= it.cost)));
           return `
-            <div class="rounded-2xl p-3 border-2 border-[#FBCFE8] bg-white flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-[#FFF1F7] flex items-center justify-center text-2xl shrink-0">${it.icon}</div>
+            <div class="rounded-2xl p-3 border-2 ${isPud ? 'border-[#FDE68A] bg-[#FFFBEB]' : 'border-[#FBCFE8] bg-white'} flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl ${isPud ? 'bg-[#FEF3C7]' : 'bg-[#FFF1F7]'} flex items-center justify-center text-2xl shrink-0">${it.icon}</div>
               <div class="flex-1 min-w-0">
                 <div class="font-display font-bold text-xs text-[#831843]">${it.name}</div>
                 <div class="text-[10px] font-bold text-[#9D174D]">${it.desc}</div>
               </div>
-              <button type="button" data-park-treat="${it.id}" class="px-3 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${can ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">${it.dailyLocked ? 'Mañana ✓' : `${it.cost} 🎟️`}</button>
+              <button type="button" data-park-treat="${it.id}" class="px-3 py-1.5 rounded-xl font-display font-bold text-xs shrink-0 ${can ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}">${it.dailyLocked ? 'Mañana ✓' : `${formatNum(it.cost)} ${isPud ? '🍮' : '🎟️'}`}</button>
             </div>
           `;
         }).join('');
@@ -22611,6 +22740,25 @@
             if (tid === 'gacha_pack' && !state.debugInfinite && state.park.gachaPackDay === getTodayDateKey()) {
               audio.playError();
               showToast('🎟️', 'Límite diario alcanzado', 'Solo puedes comprar el Bono de Fichas Gachapon 1 vez al día.');
+              return;
+            }
+            if (tid === 'pudding_tickets' && !state.debugInfinite && state.park.puddingTicketDay === getTodayDateKey()) {
+              audio.playError();
+              showToast('🎟️', 'Límite diario alcanzado', 'Solo puedes canjear el Pase Diario de Feria 1 vez al día.');
+              return;
+            }
+            if (tid === 'pudding_tickets') {
+              const pCost = 4500;
+              if (!state.debugInfinite && state.puddings < pCost) { audio.playError(); showToast('🍮', 'Faltan pudines', `Necesitas ${formatNum(pCost)} 🍮.`); return; }
+              if (!state.debugInfinite) state.puddings -= pCost;
+              state.park.tickets += 4;
+              state.park.puddingTicketDay = getTodayDateKey();
+              showToast('🎟️✨', '¡Pase Diario de Feria!', '+4 🎟️ Tickets de Feria añadidos (-4,5k 🍮).');
+              audio.playBuy();
+              renderParkShopModal();
+              renderParkStatusBar();
+              updateHUD();
+              saveGame();
               return;
             }
             const costMap = { cotton: 6, popcorn: 8, gacha_pack: 12 };
@@ -22951,8 +23099,7 @@
             state.beach.shells += it.qty;
             summary.push(`+${it.qty} 🐚`);
           } else if (it.kind === 'puddings') {
-            state.puddings += it.qty;
-            state.totalPuddings += it.qty;
+            addPuddings(it.qty);
             summary.push(`+${formatNum(it.qty)} 🍮`);
           }
         });
@@ -23738,10 +23885,10 @@
 
     function getMuseumSpecimenDonateReward(spec) {
       const isHigh = spec && (spec.rarity === 'epic' || spec.rarity === 'legendary');
-      const ppsMult = spec?.rarity === 'legendary' ? 45 : (spec?.rarity === 'epic' ? 35 : (spec?.rarity === 'rare' ? 28 : 18));
+      const pudMap = { common: 500, rare: 1000, epic: 2200, legendary: 4500 };
       return {
         gold: isHigh ? 1 : 0,
-        puddings: Math.max(400, Math.floor(getEffectivePPS() * ppsMult))
+        puddings: pudMap[spec?.rarity] || 500
       };
     }
 
@@ -25317,7 +25464,8 @@
           addGoldenCurrency(1);
           showToast(bug.icon, `¡Nuevo insecto: ${bug.name}!`, `${mm} mm • +1 🌟 • Llévalo a la 🦋 Sala de Bichos del Museo.`);
         } else if (isNewRec) {
-          const recPud = Math.max(250, Math.floor(getEffectivePPS() * 15));
+          const recMap = { common: 250, rare: 500, epic: 1100, legendary: 2400 };
+          const recPud = Math.round((recMap[bug.rarity] || 250) * getCatchSaleBonusMult());
           addPuddings(recPud);
           showToast('🏆', `¡Nuevo récord: ${bug.name}!`, `${mm} mm • +${formatNum(recPud)} 🍮 de premio por récord.`);
         } else {
@@ -25399,12 +25547,13 @@
       let bagTotalQty = 0;
       let bagTotalPuddings = 0;
       let bagTotalGold = 0;
+      const catchMult = getCatchSaleBonusMult();
       bagIds.forEach(id => {
         const qty = state.forest.bugBag[id] || 0;
         const b = BUG_SPECIES_CATALOG.find(x => x.id === id);
         if (b && qty > 0) {
           bagTotalQty += qty;
-          const unitPud = Math.max(120, Math.floor(getEffectivePPS() * (b.sellPuddingMult || 8)));
+          const unitPud = Math.round((b.sellPuddings || 220) * catchMult);
           const unitGold = Math.max(0, Number(b.sellGold) || 0);
           bagTotalPuddings += qty * unitPud;
           bagTotalGold += qty * unitGold;
@@ -25599,7 +25748,7 @@
     let gardenPopoverOpenedAt = 0;
     let gardenLastStages = ['', '', '', '', '', ''];
 
-    const WATER_COST_PUDDINGS = 500;
+    const WATER_COST_PUDDINGS = 150;
     const WATER_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutos entre riegos
     const INSTANT_FINISH_COST_DIAMOND = 1;
 
@@ -26648,7 +26797,7 @@
       const isVip = Boolean(order && order.isVip);
 
       const nextStreak = (quality.id === 'burnt') ? 0 : ((state.cooking.serviceStreak || 0) + 1);
-      const reward = calculateCafeOrderReward(recipe, quality, state.cooking.serviceStreak || 0, isVip);
+      const reward = calculateCafeOrderReward(recipe, quality, state.cooking.serviceStreak || 0, isVip, getCafeOrderTipMult());
       state.cooking.ordersServed++;
       state.cooking.serviceStreak = nextStreak;
 
@@ -26904,7 +27053,7 @@
         } else if (!kitchenReady) {
           btnHtml = `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] font-display font-bold text-[10px] text-center">🔒 Requiere<br>Cocina 🍳</span>`;
         } else if (urgentOrder) {
-          const estPerfect = calculateCafeOrderReward(r, { id: 'perfect' }, state.cooking.serviceStreak || 0, urgentOrder.isVip);
+          const estPerfect = calculateCafeOrderReward(r, { id: 'perfect' }, state.cooking.serviceStreak || 0, urgentOrder.isVip, getCafeOrderTipMult());
           btnHtml = `
             <div class="shrink-0 flex flex-col gap-1.5">
               <button type="button" data-serve-order="${urgentOrder.id}" data-serve-recipe="${r.id}" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] leading-tight transition ${
@@ -27364,7 +27513,7 @@
       if (cookMg.serveOrderId) {
         const srvOrd = cafeOrders.find(o => o.id === cookMg.serveOrderId);
         const isVip = Boolean(srvOrd && srvOrd.isVip);
-        const estRew = calculateCafeOrderReward(cookMg.recipe, q, state.cooking?.serviceStreak || 0, isVip);
+        const estRew = calculateCafeOrderReward(cookMg.recipe, q, state.cooking?.serviceStreak || 0, isVip, getCafeOrderTipMult());
         if (elCookMgBuffPreview) {
           elCookMgBuffPreview.textContent = `Premio: +${formatNum(estRew.puddings)}🍮${isVip && q.id !== 'burnt' ? ' (+1💎 VIP)' : ''}`;
         }
@@ -28238,11 +28387,11 @@
       } else {
         audio.resumeFromBackground();
         if (hiddenAtTimestamp > 0) {
-          const awaySec = Math.min((Date.now() - hiddenAtTimestamp) / 1000, 8 * 3600);
+          const awaySec = Math.min((Date.now() - hiddenAtTimestamp) / 1000, 6 * 3600);
           hiddenAtTimestamp = 0;
           if (awaySec >= 20) {
             applyOfflineNeedsDecay(awaySec);
-            const awayEarned = Math.floor(awaySec * getBasePPS() * (state.tummy < 25 ? 0.22 : 0.35));
+            const awayEarned = Math.floor(awaySec * getBasePPS() * (state.tummy < 25 ? 0.09 : 0.14));
             if (awayEarned > 0) addPuddings(awayEarned);
             updateHUD();
             saveLocalCache();

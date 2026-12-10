@@ -58,9 +58,12 @@ const FISH_RAW_50 = [
   ['fish_phoenix_koi', 'Koi Fénix Celestial', '🔥', 'legendary', 'deep', 'day', 10, 95, 160, '#F97316', 1.54, 1.98, { bonusGold: 3, bonusDiamond: 1 }, 'Horizonte dorado', 'Atardecer cálido', 'Sus aletas llameantes de oro y rubí convierten cada salto en un fuego artificial.']
 ];
 
-export const FISH_SPECIES_CATALOG = FISH_RAW_50.map(([id, name, icon, rarity, zone, time, shells, minCm, maxCm, color, speed, stamina, extras, habitat, weather, desc]) => ({
+const FISH_CATCH_PUDDINGS = { common: 160, rare: 400, epic: 1050, legendary: 2800 };
+
+export const FISH_SPECIES_CATALOG = FISH_RAW_50.map(([id, name, icon, rarity, zone, time, shells, minCm, maxCm, color, speed, stamina, extras, habitat, weather, desc], idx) => ({
   id, name, icon, rarity, zone, time, shells, minCm, maxCm, color, speed, stamina,
   ...(extras || {}),
+  catchPuddings: Math.round(((FISH_CATCH_PUDDINGS[rarity] || 160) * (0.9 + (idx % 5) * 0.05)) / 10) * 10,
   habitat, weather, desc
 }));
 

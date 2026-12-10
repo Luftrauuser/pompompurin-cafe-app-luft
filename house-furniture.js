@@ -21,7 +21,7 @@ export const HOUSE_ROOMS_CATALOG = [
     shortName: 'Cocina',
     icon: '🍳',
     desc: 'Espacio ideal para montar fogones, nevera, encimeras y preparar recetas.',
-    cost: 25000,
+    cost: 12000,
     currency: 'puddings',
     defaultWall: 'wall_matcha',
     defaultFloor: 'floor_checker',
@@ -33,7 +33,7 @@ export const HOUSE_ROOMS_CATALOG = [
     shortName: 'Comedor',
     icon: '🍽️',
     desc: 'Sala anexa a la Cocina para recibir clientes y servir pedidos. Incluye 1 mesa (ampliable hasta 4 mesas).',
-    cost: 40000,
+    cost: 22000,
     currency: 'puddings',
     requiresRoom: 'kitchen',
     limitedDiningRoom: true,
@@ -47,7 +47,7 @@ export const HOUSE_ROOMS_CATALOG = [
     shortName: 'Dormitorio',
     icon: '🛏️',
     desc: 'Tu habitación acogedora para colocar la cama de Purin, tocador y armario.',
-    cost: 85000,
+    cost: 42000,
     currency: 'puddings',
     defaultWall: 'wall_sky',
     defaultFloor: 'floor_pinkwood',
@@ -59,7 +59,7 @@ export const HOUSE_ROOMS_CATALOG = [
     shortName: 'Baño',
     icon: '🛁',
     desc: 'Relajante cuarto de baño para bañera de espuma, lavabo y toallas.',
-    cost: 240000,
+    cost: 75000,
     currency: 'puddings',
     defaultWall: 'wall_strawberry',
     defaultFloor: 'floor_checker',
@@ -82,7 +82,7 @@ export const HOUSE_ROOMS_CATALOG = [
 
 export const ROOM_EXPANSION_TIERS = [
   { level: 1, name: 'Estándar', radius: 5.20, dragRadius: 4.45, cost: 0, currency: 'puddings' },
-  { level: 2, name: 'Amplia', radius: 6.45, dragRadius: 5.65, cost: 45000, currency: 'puddings' },
+  { level: 2, name: 'Amplia', radius: 6.45, dragRadius: 5.65, cost: 28000, currency: 'puddings' },
   { level: 3, name: 'Mansión', radius: 7.75, dragRadius: 6.85, cost: 14, currency: 'golden' }
 ];
 
@@ -109,7 +109,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Cama con columnas de madera, cortinas rosa pastel y corona. Reemplaza la cama activa.',
     cost: 18000,
     currency: 'puddings',
-    ppsBonus: 280,
+    ppsBonus: 0.15,
     maxOwned: 1,
     uniqueGroup: 'bed'
   },
@@ -121,7 +121,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: colchón en forma de nube esponjosa con estrellitas doradas.',
     cost: 14,
     currency: 'golden',
-    ppsBonus: 9500,
+    ppsBonus: 0.3,
     maxOwned: 1,
     uniqueGroup: 'bed'
   },
@@ -133,7 +133,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 💎: lecho real zafiro con pilares de cristal luminoso.',
     cost: 10,
     currency: 'diamond',
-    ppsBonus: 180000,
+    ppsBonus: 0.6,
     maxOwned: 1,
     uniqueGroup: 'bed'
   },
@@ -145,7 +145,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Tatami suave con acolchado rosa cerezo, cabecero de flores y manta pastel.',
     cost: 42000,
     currency: 'puddings',
-    ppsBonus: 620,
+    ppsBonus: 0.35,
     maxOwned: 1,
     uniqueGroup: 'bed'
   },
@@ -157,7 +157,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: enorme pudin mullido con baño de caramelo y boina decorativa.',
     cost: 16,
     currency: 'golden',
-    ppsBonus: 14500,
+    ppsBonus: 0.35,
     maxOwned: 1,
     uniqueGroup: 'bed'
   },
@@ -169,7 +169,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: cama carroza dorada con arco de lazos rosa y rueditas ornamentales.',
     cost: 26,
     currency: 'golden',
-    ppsBonus: 32000,
+    ppsBonus: 0.45,
     maxOwned: 1,
     uniqueGroup: 'bed'
   },
@@ -181,7 +181,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: arco celestial de luna creciente dorada con estrella colgante luminosa.',
     cost: 34,
     currency: 'golden',
-    ppsBonus: 48000,
+    ppsBonus: 0.5,
     maxOwned: 1,
     uniqueGroup: 'bed'
   },
@@ -195,7 +195,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Nevera redondeada color menta con tiradores cromados y pegatina de flan.',
     cost: 3200,
     currency: 'puddings',
-    ppsBonus: 45,
+    ppsBonus: 0.05,
     maxOwned: 1
   },
   {
@@ -206,7 +206,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Cocina crema con 4 fogones, horno con ventana y ollita de caramelo.',
     cost: 5800,
     currency: 'puddings',
-    ppsBonus: 82,
+    ppsBonus: 0.1,
     maxOwned: 1
   },
   {
@@ -217,7 +217,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Módulo de cocina repetible (hasta 6) para diseñar tu encimera a medida.',
     cost: 1800,
     currency: 'puddings',
-    ppsBonus: 22,
+    ppsBonus: 0.05,
     maxOwned: 6,
     repeatable: true
   },
@@ -229,7 +229,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Encimera con pila de acero, grifo curvo y esponjita amarilla.',
     cost: 3600,
     currency: 'puddings',
-    ppsBonus: 50,
+    ppsBonus: 0.05,
     maxOwned: 1
   },
   {
@@ -240,7 +240,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Gran barra central con tabla de amasar y bandeja de flanes recién hechos.',
     cost: 14000,
     currency: 'puddings',
-    ppsBonus: 195,
+    ppsBonus: 0.15,
     maxOwned: 1
   },
   {
@@ -251,7 +251,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Mesa familiar de madera cálida con mantelito crema (hasta 4 unidades).',
     cost: 4200,
     currency: 'puddings',
-    ppsBonus: 58,
+    ppsBonus: 0.05,
     maxOwned: 4,
     repeatable: true
   },
@@ -263,7 +263,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Silla kawaii con respaldo redondeado y cojín pastel (hasta 8 unidades).',
     cost: 950,
     currency: 'puddings',
-    ppsBonus: 12,
+    ppsBonus: 0.05,
     maxOwned: 8,
     repeatable: true
   },
@@ -275,7 +275,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Carrito con ruedas lleno de magdalenas, tetera y pudines (hasta 3 unidades).',
     cost: 2800,
     currency: 'puddings',
-    ppsBonus: 36,
+    ppsBonus: 0.05,
     maxOwned: 3,
     repeatable: true
   },
@@ -287,7 +287,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Barra barista crema con máquina espresso cromada, molinillo y tacitas (hasta 2).',
     cost: 9200,
     currency: 'puddings',
-    ppsBonus: 130,
+    ppsBonus: 0.1,
     maxOwned: 2,
     repeatable: true
   },
@@ -299,7 +299,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Estantería de cocina pastel llena de tarros de miel, mermelada y harina (hasta 2).',
     cost: 12500,
     currency: 'puddings',
-    ppsBonus: 175,
+    ppsBonus: 0.15,
     maxOwned: 2,
     repeatable: true
   },
@@ -311,7 +311,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Taburete giratorio cromado con asiento mullido rosa fresa (hasta 6).',
     cost: 2400,
     currency: 'puddings',
-    ppsBonus: 32,
+    ppsBonus: 0.05,
     maxOwned: 6,
     repeatable: true
   },
@@ -323,7 +323,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: vitrina curva de cristal iluminada con tartas, flanes y macarons (hasta 2).',
     cost: 12,
     currency: 'golden',
-    ppsBonus: 7200,
+    ppsBonus: 0.3,
     maxOwned: 2,
     repeatable: true
   },
@@ -335,7 +335,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: cascada dorada de chocolate caliente con brochetas de fresa.',
     cost: 18,
     currency: 'golden',
-    ppsBonus: 15500,
+    ppsBonus: 0.35,
     maxOwned: 1
   },
   {
@@ -346,7 +346,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: barra luminosa con dispensadores de perlas boba, tetera y carteles estrella.',
     cost: 15,
     currency: 'golden',
-    ppsBonus: 11200,
+    ppsBonus: 0.3,
     maxOwned: 1
   },
   {
@@ -357,7 +357,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: gran horno abovedado con fuego dorado, chimenea y panes recién horneados.',
     cost: 22,
     currency: 'golden',
-    ppsBonus: 21000,
+    ppsBonus: 0.4,
     maxOwned: 1
   },
 
@@ -370,7 +370,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Bañera vintage de patitas doradas llena de burbujas y un patito de goma.',
     cost: 9500,
     currency: 'puddings',
-    ppsBonus: 135,
+    ppsBonus: 0.1,
     maxOwned: 1
   },
   {
@@ -381,7 +381,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Mueble de baño celeste con espejo ovalado, grifo y botecitos de jabón.',
     cost: 6200,
     currency: 'puddings',
-    ppsBonus: 88,
+    ppsBonus: 0.1,
     maxOwned: 1
   },
   {
@@ -392,7 +392,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Porcelana blanca brillante con tapa crema y portarrollos de madera.',
     cost: 4800,
     currency: 'puddings',
-    ppsBonus: 64,
+    ppsBonus: 0.1,
     maxOwned: 1
   },
   {
@@ -403,7 +403,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Alfombrilla mullida antideslizante en tono mantequilla (hasta 4 unidades).',
     cost: 1400,
     currency: 'puddings',
-    ppsBonus: 18,
+    ppsBonus: 0.05,
     maxOwned: 4,
     repeatable: true
   },
@@ -415,7 +415,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Soporte con toallas esponjosas rosas y crema (hasta 3 unidades).',
     cost: 2200,
     currency: 'puddings',
-    ppsBonus: 28,
+    ppsBonus: 0.05,
     maxOwned: 3,
     repeatable: true
   },
@@ -427,7 +427,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Lavadora frontal con ojo de buey transparente y cesta de ropa limpia.',
     cost: 16500,
     currency: 'puddings',
-    ppsBonus: 240,
+    ppsBonus: 0.15,
     maxOwned: 1
   },
   {
@@ -438,7 +438,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Cabina de ducha esquinera con mampara celeste, plato mármol y rociador dorado.',
     cost: 14500,
     currency: 'puddings',
-    ppsBonus: 210,
+    ppsBonus: 0.15,
     maxOwned: 1
   },
   {
@@ -449,7 +449,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Mesita de bambú con esponjas, aceites esenciales y toallas enrolladas (hasta 3).',
     cost: 3200,
     currency: 'puddings',
-    ppsBonus: 42,
+    ppsBonus: 0.05,
     maxOwned: 3,
     repeatable: true
   },
@@ -461,7 +461,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Espejo alto arqueado con marco de bambú y tira de bombillas cálidas (hasta 2).',
     cost: 7800,
     currency: 'puddings',
-    ppsBonus: 108,
+    ppsBonus: 0.1,
     maxOwned: 2,
     repeatable: true
   },
@@ -473,7 +473,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: bañera termal tradicional de madera hinoki con agua turquesa, piedras y patito.',
     cost: 20,
     currency: 'golden',
-    ppsBonus: 18500,
+    ppsBonus: 0.4,
     maxOwned: 1
   },
   {
@@ -484,7 +484,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: amplio spa hexagonal de mármol con chorros dorados y leds relajantes.',
     cost: 28,
     currency: 'golden',
-    ppsBonus: 34000,
+    ppsBonus: 0.5,
     maxOwned: 1
   },
   {
@@ -495,7 +495,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: trípode dorado con velas encendidas de vainilla y pétalos de rosa (hasta 3).',
     cost: 8,
     currency: 'golden',
-    ppsBonus: 4200,
+    ppsBonus: 0.25,
     maxOwned: 3,
     repeatable: true
   },
@@ -509,7 +509,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Mesilla con cajón dorado y despertador pollito (hasta 4 unidades).',
     cost: 2100,
     currency: 'puddings',
-    ppsBonus: 28,
+    ppsBonus: 0.05,
     maxOwned: 4,
     repeatable: true
   },
@@ -521,7 +521,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Gran armario de dos puertas en crema y miel para guardar todos tus trajes.',
     cost: 11500,
     currency: 'puddings',
-    ppsBonus: 165,
+    ppsBonus: 0.1,
     maxOwned: 2,
     repeatable: true
   },
@@ -533,7 +533,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Tocador pastel con espejo con lucecitas, taburete y perfumes dulces.',
     cost: 15000,
     currency: 'puddings',
-    ppsBonus: 220,
+    ppsBonus: 0.15,
     maxOwned: 1
   },
   {
@@ -544,7 +544,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Escritorio con portátil rosa, flexo cálido y cuaderno de recetas.',
     cost: 12800,
     currency: 'puddings',
-    ppsBonus: 185,
+    ppsBonus: 0.15,
     maxOwned: 1
   },
   {
@@ -555,7 +555,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Vitrina abierta con peluchitos y trofeos pastel (hasta 3 unidades).',
     cost: 7400,
     currency: 'puddings',
-    ppsBonus: 105,
+    ppsBonus: 0.1,
     maxOwned: 3,
     repeatable: true
   },
@@ -567,7 +567,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Alfombra blanca esponjosa en forma de nube (hasta 4 unidades).',
     cost: 3400,
     currency: 'puddings',
-    ppsBonus: 44,
+    ppsBonus: 0.05,
     maxOwned: 4,
     repeatable: true
   },
@@ -579,7 +579,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Estantería arqueada crema llena de cuentos coloridos y una plantita colgante (hasta 3).',
     cost: 9600,
     currency: 'puddings',
-    ppsBonus: 135,
+    ppsBonus: 0.1,
     maxOwned: 3,
     repeatable: true
   },
@@ -591,7 +591,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Sillón puf súper blando con orejitas de oso caramelo para descansar (hasta 4).',
     cost: 4500,
     currency: 'puddings',
-    ppsBonus: 62,
+    ppsBonus: 0.05,
     maxOwned: 4,
     repeatable: true
   },
@@ -603,7 +603,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Burro dorado con vestiditos pastel colgados y cajita de zapatos abajo (hasta 2).',
     cost: 6800,
     currency: 'puddings',
-    ppsBonus: 92,
+    ppsBonus: 0.1,
     maxOwned: 2,
     repeatable: true
   },
@@ -615,7 +615,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: escritorio con doble monitor neón, torre iluminada y silla orejitas gamer.',
     cost: 22,
     currency: 'golden',
-    ppsBonus: 22500,
+    ppsBonus: 0.4,
     maxOwned: 1
   },
   {
@@ -626,7 +626,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: esfera planetario luminosa sobre trípode con anillos cósmicos (hasta 2).',
     cost: 11,
     currency: 'golden',
-    ppsBonus: 6800,
+    ppsBonus: 0.25,
     maxOwned: 2,
     repeatable: true
   },
@@ -638,7 +638,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: pedestal musical pastel con minifigura dorada giratoria bajo cúpula.',
     cost: 16,
     currency: 'golden',
-    ppsBonus: 13000,
+    ppsBonus: 0.35,
     maxOwned: 1
   },
   {
@@ -649,7 +649,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: tienda acogedora de tela crema con cojines suaves y guirnalda cálida.',
     cost: 14,
     currency: 'golden',
-    ppsBonus: 10500,
+    ppsBonus: 0.3,
     maxOwned: 1
   },
 
@@ -662,7 +662,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Sofá de 2 plazas súper blandito con cojines pastel (hasta 3 unidades).',
     cost: 8500,
     currency: 'puddings',
-    ppsBonus: 120,
+    ppsBonus: 0.1,
     maxOwned: 3,
     repeatable: true
   },
@@ -674,7 +674,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Sillón individual acogedor para leer junto a la ventana (hasta 4 unidades).',
     cost: 4600,
     currency: 'puddings',
-    ppsBonus: 62,
+    ppsBonus: 0.05,
     maxOwned: 4,
     repeatable: true
   },
@@ -686,7 +686,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Mesita baja ovalada con bandeja de galletas y té (hasta 3 unidades).',
     cost: 3100,
     currency: 'puddings',
-    ppsBonus: 42,
+    ppsBonus: 0.05,
     maxOwned: 3,
     repeatable: true
   },
@@ -698,7 +698,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Mueble de salón con televisor pastel encendido y manditos de consola.',
     cost: 19000,
     currency: 'puddings',
-    ppsBonus: 290,
+    ppsBonus: 0.2,
     maxOwned: 1
   },
   {
@@ -709,7 +709,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Chimenea crema con ladrillos suaves, fuego cálido y reloj encima.',
     cost: 32000,
     currency: 'puddings',
-    ppsBonus: 520,
+    ppsBonus: 0.3,
     maxOwned: 1
   },
   {
@@ -720,7 +720,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Pared divisoria de madera y crema para separar zonas dentro de una sala (hasta 8).',
     cost: 2600,
     currency: 'puddings',
-    ppsBonus: 30,
+    ppsBonus: 0.05,
     maxOwned: 8,
     repeatable: true
   },
@@ -732,7 +732,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Arco decorativo con flores para unir zonas de tu sala (hasta 4).',
     cost: 5200,
     currency: 'puddings',
-    ppsBonus: 70,
+    ppsBonus: 0.1,
     maxOwned: 4,
     repeatable: true
   },
@@ -744,7 +744,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Maceta cerámica con ficus frondoso para dar vida a cualquier esquina (hasta 6).',
     cost: 1900,
     currency: 'puddings',
-    ppsBonus: 24,
+    ppsBonus: 0.05,
     maxOwned: 6,
     repeatable: true
   },
@@ -756,7 +756,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Cojín redondo blandito con glaseado caramelo (hasta 6 unidades).',
     cost: 1200,
     currency: 'puddings',
-    ppsBonus: 15,
+    ppsBonus: 0.05,
     maxOwned: 6,
     repeatable: true
   },
@@ -768,7 +768,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Amplio sofá modular en forma de L con manta tejida y cojines pastel (hasta 2).',
     cost: 24000,
     currency: 'puddings',
-    ppsBonus: 360,
+    ppsBonus: 0.2,
     maxOwned: 2,
     repeatable: true
   },
@@ -780,7 +780,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Esbelto pie dorado con doble pantalla floral que ilumina el rincón favorito (hasta 4).',
     cost: 5400,
     currency: 'puddings',
-    ppsBonus: 72,
+    ppsBonus: 0.1,
     maxOwned: 4,
     repeatable: true
   },
@@ -792,7 +792,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Árbol multinivel de peluche crema con casita, pompones y hamaca (hasta 2).',
     cost: 11200,
     currency: 'puddings',
-    ppsBonus: 158,
+    ppsBonus: 0.1,
     maxOwned: 2,
     repeatable: true
   },
@@ -804,7 +804,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Aparador de nogal con giradiscos de vinilo, altavoces estéreo y colección de discos.',
     cost: 16000,
     currency: 'puddings',
-    ppsBonus: 235,
+    ppsBonus: 0.15,
     maxOwned: 1
   },
   {
@@ -815,7 +815,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: pecera luminosa panorámica sobre mueble blanco con corales y peces de colores.',
     cost: 24,
     currency: 'golden',
-    ppsBonus: 25000,
+    ppsBonus: 0.45,
     maxOwned: 1
   },
   {
@@ -826,7 +826,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: majestuoso piano de cola blanco marfil con tapa abierta, arpa dorada y banqueta.',
     cost: 32,
     currency: 'golden',
-    ppsBonus: 42000,
+    ppsBonus: 0.5,
     maxOwned: 1
   },
   {
@@ -837,7 +837,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: gramola vintage con arcos neón arcoíris brillantes y altavoz dorado.',
     cost: 19,
     currency: 'golden',
-    ppsBonus: 17500,
+    ppsBonus: 0.35,
     maxOwned: 1
   },
   {
@@ -848,7 +848,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: mesita baja acogedora con edredón acolchado, té verde y mandarinas encima.',
     cost: 13,
     currency: 'golden',
-    ppsBonus: 9200,
+    ppsBonus: 0.3,
     maxOwned: 1
   },
   {
@@ -859,7 +859,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: expositor iluminado con copa de oro, gemas y recuerdos del museo (hasta 2).',
     cost: 16,
     currency: 'golden',
-    ppsBonus: 12500,
+    ppsBonus: 0.35,
     maxOwned: 2,
     repeatable: true
   },
@@ -873,7 +873,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Banco romántico de hierro crema y listones miel ideal para paseos al aire libre (hasta 4).',
     cost: 4800,
     currency: 'puddings',
-    ppsBonus: 68,
+    ppsBonus: 0.1,
     maxOwned: 4,
     repeatable: true
   },
@@ -885,7 +885,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Mesa de campo con mantel vichy rosa, cesta de merienda y sombrilla pastel (hasta 2).',
     cost: 11500,
     currency: 'puddings',
-    ppsBonus: 165,
+    ppsBonus: 0.1,
     maxOwned: 2,
     repeatable: true
   },
@@ -897,7 +897,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Macetero alargado de madera repleto de tulipanes rosas, amarillos y lila (hasta 6).',
     cost: 3200,
     currency: 'puddings',
-    ppsBonus: 44,
+    ppsBonus: 0.05,
     maxOwned: 6,
     repeatable: true
   },
@@ -909,7 +909,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: farolillo japonés Tōrō tallado con cálida luz interior de papel (hasta 4).',
     cost: 7,
     currency: 'golden',
-    ppsBonus: 3600,
+    ppsBonus: 0.2,
     maxOwned: 4,
     repeatable: true
   },
@@ -921,7 +921,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: pabellón abierto con pilares blancos, techo de cerezos y farolillos encendidos.',
     cost: 28,
     currency: 'golden',
-    ppsBonus: 35000,
+    ppsBonus: 0.5,
     maxOwned: 1
   },
   {
@@ -932,7 +932,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: estanque de piedras naturales con nenúfares floridos y pececitos koi naranjas.',
     cost: 22,
     currency: 'golden',
-    ppsBonus: 22000,
+    ppsBonus: 0.4,
     maxOwned: 1
   },
   {
@@ -943,7 +943,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: sillón colgante trenzado suspendido de un arco dorado con cojín pastel (hasta 2).',
     cost: 15,
     currency: 'golden',
-    ppsBonus: 11800,
+    ppsBonus: 0.3,
     maxOwned: 2,
     repeatable: true
   },
@@ -955,7 +955,7 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: fuente clásica de dos pisos en mármol blanco con agua turquesa y destellos oro.',
     cost: 25,
     currency: 'golden',
-    ppsBonus: 28000,
+    ppsBonus: 0.45,
     maxOwned: 1
   },
   {
@@ -966,56 +966,56 @@ export const BUILDER_FURNITURE_CATALOG = [
     desc: 'Exclusiva 🌟: mesita forjada con pérgola floral, tetera dorada y torre de scones dulces.',
     cost: 18,
     currency: 'golden',
-    ppsBonus: 15800,
+    ppsBonus: 0.35,
     maxOwned: 1
   },
   // === RECOMPENSAS EXCLUSIVAS DEL LIBRO DE AMISTAD VIP (Cuadros Retrato y Peluches 3D) ===
-  { id: 'vip_portrait_pochacco', cat: 'living', name: 'Cuadro de Pochacco', icon: '🖼️', desc: 'Retrato firmado de Pochacco (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_plush_pochacco', cat: 'living', name: 'Peluche de Pochacco', icon: '🧸', desc: 'Peluche 3D coleccionable de Pochacco (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_portrait_cinnamoroll', cat: 'living', name: 'Cuadro de Cinnamoroll', icon: '🖼️', desc: 'Retrato celestial de Cinnamoroll (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_plush_cinnamoroll', cat: 'living', name: 'Peluche de Cinnamoroll', icon: '🧸', desc: 'Peluche 3D esponjoso de Cinnamoroll (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_portrait_keroppi', cat: 'living', name: 'Cuadro de Keroppi', icon: '🖼️', desc: 'Retrato alegre de Keroppi (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_plush_keroppi', cat: 'living', name: 'Peluche de Keroppi', icon: '🧸', desc: 'Peluche 3D de Keroppi (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_portrait_kuromi', cat: 'living', name: 'Cuadro de Kuromi', icon: '🖼️', desc: 'Retrato kawaii-rebelde de Kuromi (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_plush_kuromi', cat: 'living', name: 'Peluche de Kuromi', icon: '🧸', desc: 'Peluche 3D de Kuromi (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_portrait_badtzmaru', cat: 'living', name: 'Cuadro de Badtz-Maru', icon: '🖼️', desc: 'Retrato rebelde de Badtz-Maru (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_plush_badtzmaru', cat: 'living', name: 'Peluche de Badtz-Maru', icon: '🧸', desc: 'Peluche 3D de Badtz-Maru (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_portrait_mymelody', cat: 'living', name: 'Cuadro de My Melody', icon: '🖼️', desc: 'Retrato dulcísimo de My Melody (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_plush_mymelody', cat: 'living', name: 'Peluche de My Melody', icon: '🧸', desc: 'Peluche 3D de My Melody con su capucha rosa (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_portrait_hellokitty', cat: 'living', name: 'Cuadro de Hello Kitty', icon: '🖼️', desc: 'Retrato icónico de Hello Kitty (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_plush_hellokitty', cat: 'living', name: 'Peluche de Hello Kitty', icon: '🧸', desc: 'Peluche 3D de Hello Kitty con su lazo rojo (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_portrait_tuxedosam', cat: 'living', name: 'Cuadro de Tuxedosam', icon: '🖼️', desc: 'Retrato marinero de Tuxedosam (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 180, maxOwned: 1, vipRewardOnly: true },
-  { id: 'vip_plush_tuxedosam', cat: 'living', name: 'Peluche de Tuxedosam', icon: '🧸', desc: 'Peluche 3D de Tuxedosam con su pajarita roja (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 420, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_pochacco', cat: 'living', name: 'Cuadro de Pochacco', icon: '🖼️', desc: 'Retrato firmado de Pochacco (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_pochacco', cat: 'living', name: 'Peluche de Pochacco', icon: '🧸', desc: 'Peluche 3D coleccionable de Pochacco (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_cinnamoroll', cat: 'living', name: 'Cuadro de Cinnamoroll', icon: '🖼️', desc: 'Retrato celestial de Cinnamoroll (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_cinnamoroll', cat: 'living', name: 'Peluche de Cinnamoroll', icon: '🧸', desc: 'Peluche 3D esponjoso de Cinnamoroll (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_keroppi', cat: 'living', name: 'Cuadro de Keroppi', icon: '🖼️', desc: 'Retrato alegre de Keroppi (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_keroppi', cat: 'living', name: 'Peluche de Keroppi', icon: '🧸', desc: 'Peluche 3D de Keroppi (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_kuromi', cat: 'living', name: 'Cuadro de Kuromi', icon: '🖼️', desc: 'Retrato kawaii-rebelde de Kuromi (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_kuromi', cat: 'living', name: 'Peluche de Kuromi', icon: '🧸', desc: 'Peluche 3D de Kuromi (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_badtzmaru', cat: 'living', name: 'Cuadro de Badtz-Maru', icon: '🖼️', desc: 'Retrato rebelde de Badtz-Maru (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_badtzmaru', cat: 'living', name: 'Peluche de Badtz-Maru', icon: '🧸', desc: 'Peluche 3D de Badtz-Maru (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_mymelody', cat: 'living', name: 'Cuadro de My Melody', icon: '🖼️', desc: 'Retrato dulcísimo de My Melody (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_mymelody', cat: 'living', name: 'Peluche de My Melody', icon: '🧸', desc: 'Peluche 3D de My Melody con su capucha rosa (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_hellokitty', cat: 'living', name: 'Cuadro de Hello Kitty', icon: '🖼️', desc: 'Retrato icónico de Hello Kitty (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_hellokitty', cat: 'living', name: 'Peluche de Hello Kitty', icon: '🧸', desc: 'Peluche 3D de Hello Kitty con su lazo rojo (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_tuxedosam', cat: 'living', name: 'Cuadro de Tuxedosam', icon: '🖼️', desc: 'Retrato marinero de Tuxedosam (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_tuxedosam', cat: 'living', name: 'Peluche de Tuxedosam', icon: '🧸', desc: 'Peluche 3D de Tuxedosam con su pajarita roja (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
   // === RECOMPENSAS EXCLUSIVAS DE GACHAPON (Centro Lúdico / Casino Purin) ===
-  { id: 'gacha_mini_capsule', cat: 'living', name: 'Capsulero Pastel Gacha', icon: '🔮', desc: 'Expositor 3D con cápsulas coleccionables del Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 120, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_plush_claw', cat: 'living', name: 'Osito de Máquina Gancho', icon: '🧸', desc: 'Adorable peluche pastel con lazo ganado en el Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 350, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_mini_machine', cat: 'living', name: 'Mini Máquina Gachapon', icon: '🎰', desc: 'Réplica 3D con cúpula de cristal y cápsulas de colores para tu sala.', cost: 0, currency: 'puddings', ppsBonus: 480, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_neon_star', cat: 'living', name: 'Lámpara Neón Lucky Star', icon: '⭐', desc: 'Estrella luminosa dorada sobre pedestal del Casino Purin.', cost: 0, currency: 'puddings', ppsBonus: 950, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_arcade_cabinet', cat: 'living', name: 'Recreativa Retro SMORS', icon: '🕹️', desc: 'Cabina arcade 3D legendaria con pantalla brillante y joystick.', cost: 0, currency: 'puddings', ppsBonus: 2400, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_diamond_throne', cat: 'living', name: 'Trono de Cristal Casino', icon: '👑', desc: 'Trono majestuoso de terciopelo rubí y pilares de cristal zafiro.', cost: 0, currency: 'puddings', ppsBonus: 4200, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_mini_capsule', cat: 'living', name: 'Capsulero Pastel Gacha', icon: '🔮', desc: 'Expositor 3D con cápsulas coleccionables del Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_plush_claw', cat: 'living', name: 'Osito de Máquina Gancho', icon: '🧸', desc: 'Adorable peluche pastel con lazo ganado en el Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_mini_machine', cat: 'living', name: 'Mini Máquina Gachapon', icon: '🎰', desc: 'Réplica 3D con cúpula de cristal y cápsulas de colores para tu sala.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_neon_star', cat: 'living', name: 'Lámpara Neón Lucky Star', icon: '⭐', desc: 'Estrella luminosa dorada sobre pedestal del Casino Purin.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_arcade_cabinet', cat: 'living', name: 'Recreativa Retro SMORS', icon: '🕹️', desc: 'Cabina arcade 3D legendaria con pantalla brillante y joystick.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_diamond_throne', cat: 'living', name: 'Trono de Cristal Casino', icon: '👑', desc: 'Trono majestuoso de terciopelo rubí y pilares de cristal zafiro.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
   // Nuevos muebles Gachapon Dorado
-  { id: 'gacha_pudding_stool', cat: 'living', name: 'Taburete Pudin Pastel', icon: '🍮', desc: 'Taburete blandito con forma de pudin de caramelo del Gachapon.', cost: 0, currency: 'puddings', ppsBonus: 140, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_lucky_vase', cat: 'living', name: 'Jarrón Flores de la Suerte', icon: '🌷', desc: 'Jarrón pastel con tulipanes y tréboles dorados.', cost: 0, currency: 'puddings', ppsBonus: 160, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_plush_bunny', cat: 'living', name: 'Peluche Conejito Fresa', icon: '🐰', desc: 'Tierno peluche de conejito rosa ganado en el Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 190, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_candy_jar', cat: 'living', name: 'Tarro Caramelos Arcoíris', icon: '🍬', desc: 'Dispensador de cristal lleno de caramelos de colores.', cost: 0, currency: 'puddings', ppsBonus: 380, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_sakura_lamp', cat: 'living', name: 'Farolillo Sakura Neón', icon: '🏮', desc: 'Lámpara japonesa de flores de cerezo con brillo rosado cálido.', cost: 0, currency: 'puddings', ppsBonus: 920, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_claw_machine', cat: 'living', name: 'Máquina Gancho Peluches', icon: '🪝', desc: 'Máquina recreativa 3D con gancho metálico y peluches pastel dentro.', cost: 0, currency: 'puddings', ppsBonus: 2600, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_pudding_stool', cat: 'living', name: 'Taburete Pudin Pastel', icon: '🍮', desc: 'Taburete blandito con forma de pudin de caramelo del Gachapon.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_lucky_vase', cat: 'living', name: 'Jarrón Flores de la Suerte', icon: '🌷', desc: 'Jarrón pastel con tulipanes y tréboles dorados.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_plush_bunny', cat: 'living', name: 'Peluche Conejito Fresa', icon: '🐰', desc: 'Tierno peluche de conejito rosa ganado en el Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_candy_jar', cat: 'living', name: 'Tarro Caramelos Arcoíris', icon: '🍬', desc: 'Dispensador de cristal lleno de caramelos de colores.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_sakura_lamp', cat: 'living', name: 'Farolillo Sakura Neón', icon: '🏮', desc: 'Lámpara japonesa de flores de cerezo con brillo rosado cálido.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_claw_machine', cat: 'living', name: 'Máquina Gancho Peluches', icon: '🪝', desc: 'Máquina recreativa 3D con gancho metálico y peluches pastel dentro.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
   // Cuadros de pared Gachapon Dorado (8)
-  { id: 'gacha_art_pudding', cat: 'living', name: 'Cuadro "Pudin Pop-Art"', icon: '🖼️', desc: 'Lienzo colorido estilo pop-art de un pudin sonriente.', cost: 0, currency: 'puddings', ppsBonus: 150, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_sakura', cat: 'living', name: 'Cuadro "Brisa de Cerezos"', icon: '🌸', desc: 'Pintura pastel de pétalos de sakura volando al viento.', cost: 0, currency: 'puddings', ppsBonus: 160, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_sunset', cat: 'living', name: 'Cuadro "Atardecer SMORS"', icon: '🌇', desc: 'Paisaje cálido del atardecer dorado sobre la cafetería.', cost: 0, currency: 'puddings', ppsBonus: 170, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_strawberry', cat: 'living', name: 'Cuadro "Tarta de Fresas"', icon: '🍓', desc: 'Ilustración dulce de pastelería con fresas y nata.', cost: 0, currency: 'puddings', ppsBonus: 360, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_cat', cat: 'living', name: 'Cuadro "Gatito Maneki"', icon: '🐱', desc: 'Obra kawaii del gatito de la buena suerte con cascabel.', cost: 0, currency: 'puddings', ppsBonus: 400, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_starry', cat: 'living', name: 'Cuadro "Noche Estrellada"', icon: '🌌', desc: 'Cielo nocturno añil con estrellas remolinantes y luna crema.', cost: 0, currency: 'puddings', ppsBonus: 880, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_neon_cafe', cat: 'living', name: 'Cuadro "Neón Tokio Café"', icon: '🌃', desc: 'Arte nocturno vibrante con neones rosas y cian.', cost: 0, currency: 'puddings', ppsBonus: 960, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_golden_crown', cat: 'living', name: 'Cuadro "Retrato Real Oro"', icon: '👑', desc: 'Obra maestra con marco dorado y corona legendaria.', cost: 0, currency: 'puddings', ppsBonus: 2200, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_pudding', cat: 'living', name: 'Cuadro "Pudin Pop-Art"', icon: '🖼️', desc: 'Lienzo colorido estilo pop-art de un pudin sonriente.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_sakura', cat: 'living', name: 'Cuadro "Brisa de Cerezos"', icon: '🌸', desc: 'Pintura pastel de pétalos de sakura volando al viento.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_sunset', cat: 'living', name: 'Cuadro "Atardecer SMORS"', icon: '🌇', desc: 'Paisaje cálido del atardecer dorado sobre la cafetería.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_strawberry', cat: 'living', name: 'Cuadro "Tarta de Fresas"', icon: '🍓', desc: 'Ilustración dulce de pastelería con fresas y nata.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_cat', cat: 'living', name: 'Cuadro "Gatito Maneki"', icon: '🐱', desc: 'Obra kawaii del gatito de la buena suerte con cascabel.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_starry', cat: 'living', name: 'Cuadro "Noche Estrellada"', icon: '🌌', desc: 'Cielo nocturno añil con estrellas remolinantes y luna crema.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_neon_cafe', cat: 'living', name: 'Cuadro "Neón Tokio Café"', icon: '🌃', desc: 'Arte nocturno vibrante con neones rosas y cian.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_golden_crown', cat: 'living', name: 'Cuadro "Retrato Real Oro"', icon: '👑', desc: 'Obra maestra con marco dorado y corona legendaria.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
   // Muebles y cuadros EXCLUSIVOS de Gachapon Diamante 💎 (6)
-  { id: 'gacha_dia_chandelier_stand', cat: 'living', name: 'Lámpara Pie de Diamantes', icon: '💎', desc: 'Exclusivo 💎: lámpara de pie con prismas de cristal zafiro luminosos.', cost: 0, currency: 'puddings', ppsBonus: 1900, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_dia_fountain', cat: 'living', name: 'Fuente de Cristal Zafiro', icon: '⛲', desc: 'Exclusivo 💎: fuente interior luminosa de agua turquesa y cristales.', cost: 0, currency: 'puddings', ppsBonus: 4600, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_dia_piano', cat: 'living', name: 'Piano de Cola Cristalino', icon: '🎹', desc: 'Exclusivo 💎: piano de cola blanco perlado con teclas y brillo zafiro.', cost: 0, currency: 'puddings', ppsBonus: 5200, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_dia_galaxy', cat: 'living', name: 'Cuadro "Nebulosa Diamante"', icon: '🌠', desc: 'Exclusivo 💎: lienzo holográfico galáctico con marco zafiro.', cost: 0, currency: 'puddings', ppsBonus: 1850, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_dia_palace', cat: 'living', name: 'Cuadro "Palacio de Cristal"', icon: '🏰', desc: 'Exclusivo 💎: pintura de un castillo cristalino sobre nubes.', cost: 0, currency: 'puddings', ppsBonus: 2100, maxOwned: 1, gachaRewardOnly: true },
-  { id: 'gacha_art_dia_angel', cat: 'living', name: 'Cuadro "Purin Celestial"', icon: '👼', desc: 'Exclusivo 💎: retablo legendario dorado con aureola de diamante.', cost: 0, currency: 'puddings', ppsBonus: 4400, maxOwned: 1, gachaRewardOnly: true }
+  { id: 'gacha_dia_chandelier_stand', cat: 'living', name: 'Lámpara Pie de Diamantes', icon: '💎', desc: 'Exclusivo 💎: lámpara de pie con prismas de cristal zafiro luminosos.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_dia_fountain', cat: 'living', name: 'Fuente de Cristal Zafiro', icon: '⛲', desc: 'Exclusivo 💎: fuente interior luminosa de agua turquesa y cristales.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_dia_piano', cat: 'living', name: 'Piano de Cola Cristalino', icon: '🎹', desc: 'Exclusivo 💎: piano de cola blanco perlado con teclas y brillo zafiro.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_dia_galaxy', cat: 'living', name: 'Cuadro "Nebulosa Diamante"', icon: '🌠', desc: 'Exclusivo 💎: lienzo holográfico galáctico con marco zafiro.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_dia_palace', cat: 'living', name: 'Cuadro "Palacio de Cristal"', icon: '🏰', desc: 'Exclusivo 💎: pintura de un castillo cristalino sobre nubes.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
+  { id: 'gacha_art_dia_angel', cat: 'living', name: 'Cuadro "Purin Celestial"', icon: '👼', desc: 'Exclusivo 💎: retablo legendario dorado con aureola de diamante.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true }
 ];
 
 export function createBuilderFurnitureMesh(THREE, itemId) {

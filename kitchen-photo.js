@@ -25,9 +25,9 @@ export const RECIPES_CATALOG = [
     name: 'Pancakes de Fresa & Nata',
     icon: '🥞',
     desc: 'Torre de tortitas esponjosas con sirope y fresas frescas. +25% 🍮/s durante 60s.',
-    unlockCost: 12000,
+    unlockCost: 4500,
     unlockCurrency: 'puddings',
-    cookCost: 1800,
+    cookCost: 250,
     difficulty: 1,
     tummy: 24,
     mood: 12,
@@ -42,9 +42,9 @@ export const RECIPES_CATALOG = [
     name: 'Macarons Pastel',
     icon: '🧁',
     desc: 'Trío parisino de macarons crujientes de fresa, menta y lavanda con crema suave. +30% 🍮/s durante 70s.',
-    unlockCost: 28000,
+    unlockCost: 11000,
     unlockCurrency: 'puddings',
-    cookCost: 3500,
+    cookCost: 500,
     difficulty: 2,
     tummy: 22,
     mood: 18,
@@ -59,9 +59,9 @@ export const RECIPES_CATALOG = [
     name: 'Matcha Latte Cremoso',
     icon: '🍵',
     desc: 'Té matcha batido con espuma de leche en forma de osito. Recarga +24% Energía y +35% 🍮/s (75s).',
-    unlockCost: 45000,
+    unlockCost: 20000,
     unlockCurrency: 'puddings',
-    cookCost: 5200,
+    cookCost: 800,
     difficulty: 2,
     tummy: 16,
     mood: 10,
@@ -76,7 +76,7 @@ export const RECIPES_CATALOG = [
     name: 'Fresas con Chocolate',
     icon: '🍓',
     desc: 'Fresas frescas bañadas en chocolate fundido y virutas dulces — las favoritas de la cochina. +45% 🍮/s durante 85s.',
-    unlockCost: 85000,
+    unlockCost: 28000,
     unlockCurrency: 'puddings',
     cookCost: 0,
     ingredientsReq: [{ cropId: 'crop_strawberry', qty: 1 }, { cropId: 'crop_cocoa', qty: 1 }],
@@ -94,9 +94,9 @@ export const RECIPES_CATALOG = [
     name: 'Parfait Real de Caramelo',
     icon: '🍨',
     desc: 'Copa alta con capas de pudin, helado, nata y galleta. +50% 🍮/s durante 90s.',
-    unlockCost: 150000,
+    unlockCost: 48000,
     unlockCurrency: 'puddings',
-    cookCost: 16000,
+    cookCost: 1400,
     difficulty: 3,
     tummy: 36,
     mood: 22,
@@ -113,7 +113,7 @@ export const RECIPES_CATALOG = [
     desc: 'Receta Exclusiva 🌟: bizcocho pastel de 5 capas con chispas mágicas. +75% 🍮/s durante 120s.',
     unlockCost: 10,
     unlockCurrency: 'golden',
-    cookCost: 32000,
+    cookCost: 2200,
     difficulty: 4,
     tummy: 50,
     mood: 35,
@@ -148,7 +148,7 @@ export const RECIPES_CATALOG = [
     desc: 'Receta Suprema 🌟: soufflé esponjoso con oro comestible. ¡DOBLA (+100%) tus ganancias durante 150s!',
     unlockCost: 22,
     unlockCurrency: 'golden',
-    cookCost: 75000,
+    cookCost: 3500,
     difficulty: 5,
     tummy: 68,
     mood: 45,
@@ -264,7 +264,7 @@ export const RECIPES_CATALOG = [
     name: 'Sushi Caramelo de Purin',
     icon: '🍣',
     desc: 'Receta Marinera 🐟: nigiris frescos y makis preparados con filetes de tu pesca en Playa Caramelo. +42% 🍮/s durante 85s.',
-    unlockCost: 22000,
+    unlockCost: 14000,
     unlockCurrency: 'puddings',
     cookCost: 0,
     ingredientsReq: [{ cropId: 'fish_fillet', qty: 2 }],
@@ -282,7 +282,7 @@ export const RECIPES_CATALOG = [
     name: 'Fish & Chips del Muelle',
     icon: '🍤',
     desc: 'Receta Marinera 🐟: filetes dorados y crujientes con patatitas y salsa tártara dulce. +55% 🍮/s durante 95s.',
-    unlockCost: 48000,
+    unlockCost: 32000,
     unlockCurrency: 'puddings',
     cookCost: 0,
     ingredientsReq: [{ cropId: 'fish_fillet', qty: 2 }],
@@ -300,7 +300,7 @@ export const RECIPES_CATALOG = [
     name: 'Ramen Marinero SMORS',
     icon: '🍲',
     desc: 'Receta Marinera Especial 🐟: caldo caliente de mar con filetes tiernos, naruto y huevito. +78% 🍮/s durante 120s.',
-    unlockCost: 110000,
+    unlockCost: 65000,
     unlockCurrency: 'puddings',
     cookCost: 0,
     ingredientsReq: [{ cropId: 'fish_fillet', qty: 3 }],
@@ -482,17 +482,17 @@ export function evaluateCookingQuality(avgScore) {
 export const PHOTO_POSES_CATALOG = [
   { id: 'pose_normal', name: 'Natural', icon: '😊', cost: 0, currency: 'puddings' },
   { id: 'pose_wave', name: 'Saludo', icon: '👋', cost: 0, currency: 'puddings' },
-  { id: 'pose_wink', name: 'Guiño', icon: '😉', cost: 4500, currency: 'puddings' },
-  { id: 'pose_jump', name: 'Salto', icon: '⭐', cost: 18000, currency: 'puddings' },
+  { id: 'pose_wink', name: 'Guiño', icon: '😉', cost: 2500, currency: 'puddings' },
+  { id: 'pose_jump', name: 'Salto', icon: '⭐', cost: 9000, currency: 'puddings' },
   { id: 'pose_hug_pudding', name: 'Abrazo Pudin', icon: '🍮', cost: 8, currency: 'golden' },
   { id: 'pose_idol', name: 'Idol VIP', icon: '🎤', cost: 15, currency: 'golden' }
 ];
 
 export const PHOTO_BGS_CATALOG = [
   { id: 'bg_room', name: 'Tu Sala 3D', icon: '🏠', cost: 0, currency: 'puddings', hideRoom: false, color: null },
-  { id: 'bg_pastel_pink', name: 'Rosa Algodón', icon: '🌸', cost: 3500, currency: 'puddings', hideRoom: true, color: '#FFDCEB' },
-  { id: 'bg_mint_sky', name: 'Cielo Menta', icon: '☁️', cost: 12000, currency: 'puddings', hideRoom: true, color: '#D6F5EB' },
-  { id: 'bg_sunset_gold', name: 'Atardecer', icon: '🌇', cost: 45000, currency: 'puddings', hideRoom: true, color: '#FFD9B3' },
+  { id: 'bg_pastel_pink', name: 'Rosa Algodón', icon: '🌸', cost: 2000, currency: 'puddings', hideRoom: true, color: '#FFDCEB' },
+  { id: 'bg_mint_sky', name: 'Cielo Menta', icon: '☁️', cost: 6500, currency: 'puddings', hideRoom: true, color: '#D6F5EB' },
+  { id: 'bg_sunset_gold', name: 'Atardecer', icon: '🌇', cost: 20000, currency: 'puddings', hideRoom: true, color: '#FFD9B3' },
   { id: 'bg_kpop_stage', name: 'Neón K-Pop', icon: '💜', cost: 10, currency: 'golden', hideRoom: true, color: '#2B1B4D' },
   { id: 'bg_starlight', name: 'Galaxia VIP', icon: '🌌', cost: 18, currency: 'golden', hideRoom: true, color: '#181A3D' }
 ];
@@ -500,7 +500,7 @@ export const PHOTO_BGS_CATALOG = [
 export const PHOTO_FRAMES_CATALOG = [
   { id: 'frame_none', name: 'Sin marco', icon: '⬜', cost: 0, currency: 'puddings' },
   { id: 'frame_polaroid', name: 'Polaroid', icon: '🖼️', cost: 0, currency: 'puddings' },
-  { id: 'frame_lace', name: 'Coquette', icon: '🎀', cost: 6000, currency: 'puddings' },
+  { id: 'frame_lace', name: 'Coquette', icon: '🎀', cost: 3500, currency: 'puddings' },
   { id: 'frame_magazine', name: 'Revista Idol', icon: '✨', cost: 9, currency: 'golden' },
   { id: 'frame_royal_gold', name: 'Real Dorado', icon: '👑', cost: 16, currency: 'golden' }
 ];
@@ -939,9 +939,9 @@ export const MAX_DINING_TABLES = 4;
 
 export const DINING_TABLES_CONFIG = [
   { index: 0, name: 'Mesa 1 (Incluida)', cost: 0, currency: 'puddings', x: -1.85, z: -1.35, rotY: 0.35, clothColor: 0xffe4ec },
-  { index: 1, name: 'Mesa 2 de Café', cost: 35000, currency: 'puddings', x: 1.85, z: -1.35, rotY: -0.35, clothColor: 0xfff0c2 },
-  { index: 2, name: 'Mesa 3 Pastel', cost: 120000, currency: 'puddings', x: -1.85, z: 1.45, rotY: 0.25, clothColor: 0xdff5e3 },
-  { index: 3, name: 'Mesa 4 VIP', cost: 380000, currency: 'puddings', x: 1.85, z: 1.45, rotY: -0.25, clothColor: 0xe6e0ff }
+  { index: 1, name: 'Mesa 2 de Café', cost: 18000, currency: 'puddings', x: 1.85, z: -1.35, rotY: -0.35, clothColor: 0xfff0c2 },
+  { index: 2, name: 'Mesa 3 Pastel', cost: 52000, currency: 'puddings', x: -1.85, z: 1.45, rotY: 0.25, clothColor: 0xdff5e3 },
+  { index: 3, name: 'Mesa 4 VIP', cost: 120000, currency: 'puddings', x: 1.85, z: 1.45, rotY: -0.25, clothColor: 0xe6e0ff }
 ];
 
 export const CAFE_CUSTOMERS_CATALOG = [
@@ -964,13 +964,15 @@ export const VIP_CUSTOMERS_CATALOG = [
   { id: 'tuxedosam', name: 'Tuxedosam', title: 'VIP • Pingüino Marinero', icon: '🐧🎀', isVip: true, vipStyle: 'tuxedosam', bodyColor: 0x7dd3fc, bellyColor: 0xffffff, scarfColor: 0xe63946, shirtColor: 0x7dd3fc, minDishes: 2, maxDishes: 3 }
 ];
 
-// Calcula recompensas según receta, precisión del minijuego, racha y si es cliente VIP
-export function calculateCafeOrderReward(recipe, quality, streak = 0, isVip = false) {
+// Calcula recompensas según receta, precisión del minijuego, racha, si es cliente VIP y bono de propinas
+export function calculateCafeOrderReward(recipe, quality, streak = 0, isVip = false, tipMult = 1) {
   const diff = Math.max(1, Math.min(5, recipe?.difficulty || 1));
-  const basePuddings = Math.max(2500, Math.round((recipe?.cookCost || 800) * 3.2 + diff * 3500));
+  const isGardenOrCraft = Boolean(recipe?.ingredientCropId || (recipe?.ingredientsReq && recipe.ingredientsReq.length > 0));
+  const cookCost = Math.max(0, Number(recipe?.cookCost) || 0);
+  const basePuddings = Math.round(350 + diff * 420 + (isGardenOrCraft ? diff * 380 : cookCost * 1.55));
   const qualityMultMap = {
-    perfect: 2.0,
-    great: 1.45,
+    perfect: 1.85,
+    great: 1.4,
     good: 1.0,
     burnt: 0.55
   };
@@ -978,7 +980,8 @@ export function calculateCafeOrderReward(recipe, quality, streak = 0, isVip = fa
   const qMult = qualityMultMap[qId] ?? 1.0;
   const streakBonus = 1 + Math.min(0.5, Math.max(0, streak) * 0.1);
   const vipMult = isVip ? 1.45 : 1.0;
-  const puddings = Math.round(basePuddings * qMult * streakBonus * vipMult);
+  const safeTipMult = Math.max(1, Number(tipMult) || 1);
+  const puddings = Math.round(basePuddings * qMult * streakBonus * vipMult * safeTipMult);
 
   // El diamante VIP (1 💎 máximo al día) se entrega al completar la comanda VIP siempre que no salga fatal ('burnt')
   const diamonds = 0;
@@ -1492,7 +1495,7 @@ export function createCustomerMesh(THREE, customerDef, status = 'waiting') {
 
 export const GARDEN_PLOTS_CONFIG = [
   { index: 0, name: 'Maceta 1 (Incluida)', cost: 0, currency: 'puddings', x: -2.05, z: -1.45 },
-  { index: 1, name: 'Maceta 2 de Madera', cost: 45000, currency: 'puddings', x: 2.05, z: -1.45 },
+  { index: 1, name: 'Maceta 2 de Madera', cost: 24000, currency: 'puddings', x: 2.05, z: -1.45 },
   { index: 2, name: 'Maceta 3 Dorada', cost: 6, currency: 'golden', x: -2.05, z: 0.05 },
   { index: 3, name: 'Maceta 4 Dorada', cost: 10, currency: 'golden', x: 2.05, z: 0.05 },
   { index: 4, name: 'Maceta 5 Diamante', cost: 5, currency: 'diamond', x: -2.05, z: 1.55 },
@@ -1506,9 +1509,9 @@ export const GARDEN_CROPS_CATALOG = [
     fertilizerCost: 1,
     icon: '🍓',
     ingredientName: 'Fresa Fresca',
-    unlockCost: 15000,
+    unlockCost: 6000,
     unlockCurrency: 'puddings',
-    seedCost: 2500,
+    seedCost: 400,
     seedCurrency: 'puddings',
     growSeconds: 300, // 5 minutos
     yieldQty: 2,
@@ -1523,9 +1526,9 @@ export const GARDEN_CROPS_CATALOG = [
     fertilizerCost: 1,
     icon: '🍵',
     ingredientName: 'Hoja de Matcha',
-    unlockCost: 55000,
+    unlockCost: 18000,
     unlockCurrency: 'puddings',
-    seedCost: 6000,
+    seedCost: 900,
     seedCurrency: 'puddings',
     growSeconds: 1500, // 25 minutos
     yieldQty: 2,
@@ -1540,9 +1543,9 @@ export const GARDEN_CROPS_CATALOG = [
     fertilizerCost: 2,
     icon: '🌼',
     ingredientName: 'Flor de Vainilla',
-    unlockCost: 140000,
+    unlockCost: 42000,
     unlockCurrency: 'puddings',
-    seedCost: 14000,
+    seedCost: 1800,
     seedCurrency: 'puddings',
     growSeconds: 5400, // 1 hora 30 min
     yieldQty: 2,
@@ -1559,7 +1562,7 @@ export const GARDEN_CROPS_CATALOG = [
     ingredientName: 'Grano de Cacao',
     unlockCost: 6,
     unlockCurrency: 'golden',
-    seedCost: 28000,
+    seedCost: 3200,
     seedCurrency: 'puddings',
     growSeconds: 14400, // 4 horas
     yieldQty: 2,

@@ -94,11 +94,11 @@ const BUG_RAW_50 = [
   ['bug_starlight_fairy', 'Luciérnaga Estrella Fugaz', '🌠', 'glow', 'legendary', 'Centro del estanque', 'Estrellada o tormenta', ['starry', 'storm', 'snow'], 'night', 24, 36, '#FDE047', '#C084FC', 3, 'Leyenda luminosa que solo desciende cuando el cielo brilla con magia real.']
 ];
 
-const BUG_PUDDING_MULT = { common: 8, rare: 18, epic: 40, legendary: 90 };
+const BUG_SELL_PUDDINGS = { common: 220, rare: 550, epic: 1400, legendary: 3800 };
 
 export const BUG_SPECIES_CATALOG = BUG_RAW_50.map(([
   id, name, icon, category, rarity, habitat, weather, weatherTags, timeOfDay, minMm, maxMm, color, accentColor, sellGold, desc
-]) => ({
+], idx) => ({
   id,
   name,
   icon,
@@ -113,7 +113,7 @@ export const BUG_SPECIES_CATALOG = BUG_RAW_50.map(([
   color,
   accentColor,
   sellGold,
-  sellPuddingMult: BUG_PUDDING_MULT[rarity] || 8,
+  sellPuddings: Math.round(((BUG_SELL_PUDDINGS[rarity] || 220) * (0.9 + (idx % 5) * 0.05)) / 10) * 10,
   desc
 }));
 

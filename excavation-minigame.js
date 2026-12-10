@@ -5,7 +5,7 @@
 // =========================================================================
 
 const BONUS_GEMS_CATALOG = [
-  { id: 'gem_pudding', kind: 'puddings', qty: 1500, name: 'Esfera Caramelo', icon: '🍮', color: '#FB923C', shape: [[1], [1]], weight: 50 },
+  { id: 'gem_pudding', kind: 'puddings', qty: 1200, name: 'Esfera Caramelo', icon: '🍮', color: '#FB923C', shape: [[1], [1]], weight: 50 },
   { id: 'gem_shell', kind: 'shells', qty: 3, name: 'Concha Fósil', icon: '🐚', color: '#F472B6', shape: [[1, 1]], weight: 32 },
   { id: 'gem_star', kind: 'gold', qty: 1, name: 'Esfera Dorada', icon: '🌟', color: '#FBBF24', shape: [[1, 1], [1, 1]], weight: 14 },
   { id: 'gem_diamond', kind: 'diamond', qty: 1, name: 'Prisma Diamante', icon: '💎', color: '#38BDF8', shape: [[1, 1], [1, 1]], weight: 4 }
