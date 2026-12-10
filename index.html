@@ -6056,13 +6056,25 @@
       });
     }
 
-    function closeLevelUpModal() {
+    const LEVELUP_SAFE_LOCK_MS = 1200;
+    let levelUpUnlockAt = 0;
+    let levelUpUnlockTimer = 0;
+    let levelUpIsReviewOnly = false;
+
+    function closeLevelUpModal(force = false) {
+      if (!force && Date.now() < levelUpUnlockAt) return;
+      if (levelUpUnlockTimer) {
+        clearTimeout(levelUpUnlockTimer);
+        levelUpUnlockTimer = 0;
+      }
+      levelUpUnlockAt = 0;
       const modal = document.getElementById('levelup-modal');
       if (modal) modal.classList.add('hidden');
     }
 
     function handleLevelUpAction(actionId) {
-      closeLevelUpModal();
+      if (Date.now() < levelUpUnlockAt) return;
+      closeLevelUpModal(true);
       if (actionId === 'shop_rooms') {
         if (typeof setShopOpen === 'function') setShopOpen(true);
         document.querySelector('button.shop-tab[data-tab="room"]')?.click();
@@ -6089,7 +6101,12 @@
       const modal = document.getElementById('levelup-modal');
       const body = document.getElementById('levelup-modal-body');
       if (!modal || !body || !payload || !payload.rank) return;
+      if (levelUpUnlockTimer) {
+        clearTimeout(levelUpUnlockTimer);
+        levelUpUnlockTimer = 0;
+      }
       const reviewOnly = Boolean(opts.reviewOnly);
+      levelUpIsReviewOnly = reviewOnly;
       const rank = payload.rank;
       const guides = Array.isArray(payload.guides) ? payload.guides : getLevelUnlockGuides(rank.level);
       const rew = payload.rewards || {};
@@ -6154,8 +6171,10 @@
         ${fallbackHtml}
       `;
 
-      body.querySelectorAll('button[data-lu-action]').forEach(btn => {
+      const actionBtns = Array.from(body.querySelectorAll('button[data-lu-action]'));
+      actionBtns.forEach(btn => {
         btn.addEventListener('click', () => {
+          if (Date.now() < levelUpUnlockAt) return;
           audio.init();
           audio.playUiClick();
           handleLevelUpAction(btn.dataset.luAction);
@@ -6163,7 +6182,55 @@
       });
 
       const okBtn = document.getElementById('btn-levelup-ok');
-      if (okBtn) okBtn.textContent = reviewOnly ? 'Cerrar ✓' : '¡Genial, a jugar! ✨';
+      const closeBtn = document.getElementById('btn-close-levelup');
+      if (!reviewOnly) {
+        levelUpUnlockAt = Date.now() + LEVELUP_SAFE_LOCK_MS;
+        if (okBtn) {
+          okBtn.disabled = true;
+          okBtn.classList.add('opacity-60', 'cursor-wait');
+          okBtn.textContent = '✨ ¡Subida de nivel! ...';
+        }
+        if (closeBtn) {
+          closeBtn.disabled = true;
+          closeBtn.classList.add('opacity-40', 'pointer-events-none');
+        }
+        actionBtns.forEach(btn => {
+          btn.disabled = true;
+          btn.classList.add('opacity-60', 'pointer-events-none');
+        });
+        levelUpUnlockTimer = setTimeout(() => {
+          levelUpUnlockTimer = 0;
+          levelUpUnlockAt = 0;
+          if (okBtn) {
+            okBtn.disabled = false;
+            okBtn.classList.remove('opacity-60', 'cursor-wait');
+            okBtn.textContent = '¡Genial, a jugar! ✨';
+          }
+          if (closeBtn) {
+            closeBtn.disabled = false;
+            closeBtn.classList.remove('opacity-40', 'pointer-events-none');
+          }
+          actionBtns.forEach(btn => {
+            btn.disabled = false;
+            btn.classList.remove('opacity-60', 'pointer-events-none');
+          });
+        }, LEVELUP_SAFE_LOCK_MS);
+      } else {
+        levelUpUnlockAt = 0;
+        if (okBtn) {
+          okBtn.disabled = false;
+          okBtn.classList.remove('opacity-60', 'cursor-wait');
+          okBtn.textContent = 'Cerrar ✓';
+        }
+        if (closeBtn) {
+          closeBtn.disabled = false;
+          closeBtn.classList.remove('opacity-40', 'pointer-events-none');
+        }
+        actionBtns.forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove('opacity-60', 'pointer-events-none');
+        });
+      }
       modal.classList.remove('hidden');
     }
 
@@ -6177,17 +6244,21 @@
     }
 
     document.getElementById('btn-close-levelup')?.addEventListener('click', () => {
+      if (Date.now() < levelUpUnlockAt) return;
       audio.init();
       audio.playUiClick();
       closeLevelUpModal();
     });
     document.getElementById('btn-levelup-ok')?.addEventListener('click', () => {
+      if (Date.now() < levelUpUnlockAt) return;
       audio.init();
       audio.playUiClick();
       closeLevelUpModal();
     });
     document.getElementById('levelup-modal')?.addEventListener('click', (e) => {
-      if (e.target && e.target.id === 'levelup-modal') closeLevelUpModal();
+      if (e.target && e.target.id === 'levelup-modal' && levelUpIsReviewOnly && Date.now() >= levelUpUnlockAt) {
+        closeLevelUpModal();
+      }
     });
 
     function checkRankUp(silent = false) {
