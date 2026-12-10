@@ -789,9 +789,9 @@
     <div id="shop-list" class="flex-1 overflow-y-auto cozy-scroll p-3 space-y-2.5"></div>
   </aside>
 
-  <!-- ==================== MODAL DE LOGROS (46 LOGROS RECOGIBLES CON 🌟) ==================== -->
+  <!-- ==================== MODAL DE LOGROS (78 LOGROS RECOGIBLES CON 🍮 + 🌟) ==================== -->
   <div id="achievements-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/45 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="cozy-panel rounded-[30px] max-w-lg w-full p-5 sm:p-6 flex flex-col gap-3.5 max-h-[86vh]">
+    <div class="cozy-panel rounded-[30px] max-w-lg w-full p-5 sm:p-6 flex flex-col gap-3 max-h-[86vh]">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="text-2xl">🏆</span>
@@ -811,13 +811,16 @@
             <button id="btn-claim-all-ach" class="hidden px-2.5 py-1 rounded-xl tama-btn tama-btn-exclusive text-[10px] font-display font-bold">
               🎁 Recoger todos
             </button>
-            <span id="ach-summary-count" class="px-2 py-0.5 rounded-full bg-[#FFE680] text-[#4A2618]">0 / 46 Logros</span>
+            <span id="ach-summary-count" class="px-2 py-0.5 rounded-full bg-[#FFE680] text-[#4A2618]">0 / 78 Logros</span>
           </div>
         </div>
         <div class="h-3 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
           <div id="ach-summary-bar" class="h-full bg-gradient-to-r from-[#FFCE54] via-[#FFB347] to-[#FF8A5B] rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
       </div>
+
+      <!-- Pestañas de categoría de logros -->
+      <div id="ach-category-tabs" class="flex items-center gap-1.5 overflow-x-auto cozy-scroll pb-1 shrink-0"></div>
 
       <!-- Lista scrolleable de logros -->
       <div id="achievements-list" class="flex-1 overflow-y-auto cozy-scroll pr-1 space-y-2.5"></div>
@@ -4784,7 +4787,7 @@
         id: 'skin_prism_legend',
         name: 'Purin Prisma Celestial',
         icon: '🌈',
-        desc: 'Skin Secreta Suprema: desbloqueada únicamente al completar TODOS los logros de SMORS CAFE. Peluche iridiscente con halo prismático y cristales flotantes.',
+        desc: 'Skin Secreta Suprema: desbloqueada al completar 70 logros de SMORS CAFE. Peluche iridiscente con halo prismático y cristales flotantes.',
         effectLabel: '💎 Aura Prismática Secreta 3D',
         cost: 0,
         currency: 'secret',
@@ -4806,39 +4809,115 @@
     // 30 Niveles de Progresión Global de Cafetería (+4% 🍮/s por nivel + recompensas en 🍮, 🌟, 💎 y 🎟️)
     const CAFE_LEVELS = [
       { level: 1, icon: '🥄', name: 'Bolita de Flan', xpReq: 0, scoreReq: 0, puddingReward: 0, goldReward: 0, diamondReward: 0, ticketReward: 0 },
-      { level: 2, icon: '🍮', name: 'Cucharita Dulce', xpReq: 180, scoreReq: 180, puddingReward: 150, goldReward: 1, diamondReward: 0, ticketReward: 0 },
-      { level: 3, icon: '🍓', name: 'Fresita Glaseada', xpReq: 420, scoreReq: 420, puddingReward: 280, goldReward: 1, diamondReward: 0, ticketReward: 0 },
-      { level: 4, icon: '🧁', name: 'Pastelito de Nata', xpReq: 780, scoreReq: 780, puddingReward: 450, goldReward: 1, diamondReward: 0, ticketReward: 0 },
-      { level: 5, icon: '🍯', name: 'Corazón de Caramelo', xpReq: 1300, scoreReq: 1300, puddingReward: 750, goldReward: 2, diamondReward: 0, ticketReward: 1 },
-      { level: 6, icon: '🎀', name: 'Lacito Coquette', xpReq: 2000, scoreReq: 2000, puddingReward: 1100, goldReward: 1, diamondReward: 0, ticketReward: 0 },
-      { level: 7, icon: '🧋', name: 'Burbujita de Boba', xpReq: 2900, scoreReq: 2900, puddingReward: 1500, goldReward: 2, diamondReward: 0, ticketReward: 0 },
-      { level: 8, icon: '☁️', name: 'Nubecita de Vainilla', xpReq: 4050, scoreReq: 4050, puddingReward: 2000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
-      { level: 9, icon: '🎤', name: 'Estrellita Pop', xpReq: 5500, scoreReq: 5500, puddingReward: 2600, goldReward: 2, diamondReward: 0, ticketReward: 0 },
-      { level: 10, icon: '🧸', name: 'Peluchito Dorado', xpReq: 7300, scoreReq: 7300, puddingReward: 3500, goldReward: 3, diamondReward: 1, ticketReward: 0 },
-      { level: 11, icon: '🌙', name: 'Lunaluz de Miel', xpReq: 9500, scoreReq: 9500, puddingReward: 4500, goldReward: 2, diamondReward: 0, ticketReward: 0 },
-      { level: 12, icon: '🍒', name: 'Cerecita Brillante', xpReq: 12200, scoreReq: 12200, puddingReward: 5800, goldReward: 2, diamondReward: 0, ticketReward: 1 },
-      { level: 13, icon: '🌸', name: 'Pétalo de Sakura', xpReq: 15500, scoreReq: 15500, puddingReward: 7200, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 14, icon: '🪐', name: 'Astropudin Cósmico', xpReq: 19500, scoreReq: 19500, puddingReward: 8800, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 15, icon: '👑', name: 'Principito del Flan', xpReq: 24500, scoreReq: 24500, puddingReward: 11000, goldReward: 4, diamondReward: 2, ticketReward: 0 },
-      { level: 16, icon: '🍪', name: 'Galletita de Mantequilla', xpReq: 30500, scoreReq: 30500, puddingReward: 13000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 17, icon: '🦋', name: 'Guardián del Jardín', xpReq: 38000, scoreReq: 38000, puddingReward: 15500, goldReward: 3, diamondReward: 0, ticketReward: 0 },
-      { level: 18, icon: '🌊', name: 'Marinero Caramelo', xpReq: 47000, scoreReq: 47000, puddingReward: 18000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 19, icon: '🥐', name: 'Bollito Dorado', xpReq: 58000, scoreReq: 58000, puddingReward: 21000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 20, icon: '🌠', name: 'Embajador Sanrio', xpReq: 71000, scoreReq: 71000, puddingReward: 25000, goldReward: 5, diamondReward: 3, ticketReward: 2 },
-      { level: 21, icon: '🎡', name: 'Anfitrión de la Feria', xpReq: 86000, scoreReq: 86000, puddingReward: 29000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 22, icon: '🍵', name: 'Maestro Matcha Flan', xpReq: 104000, scoreReq: 104000, puddingReward: 33000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 23, icon: '🌈', name: 'Prisma de Azúcar', xpReq: 125000, scoreReq: 125000, puddingReward: 38000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
-      { level: 24, icon: '🐚', name: 'Oráculo de Caramelo', xpReq: 150000, scoreReq: 150000, puddingReward: 43000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 25, icon: '💎', name: 'Soberano Caramelo', xpReq: 180000, scoreReq: 180000, puddingReward: 48000, goldReward: 6, diamondReward: 4, ticketReward: 0 },
+      { level: 2, icon: '🍮', name: 'Cucharita Dulce', xpReq: 550, scoreReq: 550, puddingReward: 150, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 3, icon: '🍓', name: 'Fresita Glaseada', xpReq: 1600, scoreReq: 1600, puddingReward: 280, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 4, icon: '🧁', name: 'Pastelito de Nata', xpReq: 3400, scoreReq: 3400, puddingReward: 450, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 5, icon: '🍯', name: 'Corazón de Caramelo', xpReq: 6000, scoreReq: 6000, puddingReward: 750, goldReward: 2, diamondReward: 0, ticketReward: 1 },
+      { level: 6, icon: '🎀', name: 'Lacito Coquette', xpReq: 9500, scoreReq: 9500, puddingReward: 1100, goldReward: 1, diamondReward: 0, ticketReward: 0 },
+      { level: 7, icon: '🧋', name: 'Burbujita de Boba', xpReq: 14000, scoreReq: 14000, puddingReward: 1500, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 8, icon: '☁️', name: 'Nubecita de Vainilla', xpReq: 19500, scoreReq: 19500, puddingReward: 2000, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 9, icon: '🎤', name: 'Estrellita Pop', xpReq: 26000, scoreReq: 26000, puddingReward: 2600, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 10, icon: '🧸', name: 'Peluchito Dorado', xpReq: 34000, scoreReq: 34000, puddingReward: 3500, goldReward: 3, diamondReward: 1, ticketReward: 0 },
+      { level: 11, icon: '🌙', name: 'Lunaluz de Miel', xpReq: 43000, scoreReq: 43000, puddingReward: 4500, goldReward: 2, diamondReward: 0, ticketReward: 0 },
+      { level: 12, icon: '🍒', name: 'Cerecita Brillante', xpReq: 53000, scoreReq: 53000, puddingReward: 5800, goldReward: 2, diamondReward: 0, ticketReward: 1 },
+      { level: 13, icon: '🌸', name: 'Pétalo de Sakura', xpReq: 64000, scoreReq: 64000, puddingReward: 7200, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 14, icon: '🪐', name: 'Astropudin Cósmico', xpReq: 76000, scoreReq: 76000, puddingReward: 8800, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 15, icon: '👑', name: 'Principito del Flan', xpReq: 89000, scoreReq: 89000, puddingReward: 11000, goldReward: 4, diamondReward: 2, ticketReward: 0 },
+      { level: 16, icon: '🍪', name: 'Galletita de Mantequilla', xpReq: 103000, scoreReq: 103000, puddingReward: 13000, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 17, icon: '🦋', name: 'Guardián del Jardín', xpReq: 117000, scoreReq: 117000, puddingReward: 15500, goldReward: 3, diamondReward: 0, ticketReward: 0 },
+      { level: 18, icon: '🌊', name: 'Marinero Caramelo', xpReq: 131000, scoreReq: 131000, puddingReward: 18000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 19, icon: '🥐', name: 'Bollito Dorado', xpReq: 145000, scoreReq: 145000, puddingReward: 21000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 20, icon: '🌠', name: 'Embajador Sanrio', xpReq: 158000, scoreReq: 158000, puddingReward: 25000, goldReward: 5, diamondReward: 3, ticketReward: 2 },
+      { level: 21, icon: '🎡', name: 'Anfitrión de la Feria', xpReq: 170000, scoreReq: 170000, puddingReward: 29000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 22, icon: '🍵', name: 'Maestro Matcha Flan', xpReq: 181000, scoreReq: 181000, puddingReward: 33000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 23, icon: '🌈', name: 'Prisma de Azúcar', xpReq: 191000, scoreReq: 191000, puddingReward: 38000, goldReward: 4, diamondReward: 0, ticketReward: 0 },
+      { level: 24, icon: '🐚', name: 'Oráculo de Caramelo', xpReq: 200000, scoreReq: 200000, puddingReward: 43000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 25, icon: '💎', name: 'Soberano Caramelo', xpReq: 208000, scoreReq: 208000, puddingReward: 48000, goldReward: 6, diamondReward: 4, ticketReward: 0 },
       { level: 26, icon: '🏛️', name: 'Mecenas del Gran Salón', xpReq: 215000, scoreReq: 215000, puddingReward: 54000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 27, icon: '☄️', name: 'Cometa de Canela', xpReq: 255000, scoreReq: 255000, puddingReward: 60000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 28, icon: '🦢', name: 'Duque del Suspiro', xpReq: 305000, scoreReq: 305000, puddingReward: 66000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
-      { level: 29, icon: '☀️', name: 'Solecito Eterno', xpReq: 365000, scoreReq: 365000, puddingReward: 74000, goldReward: 6, diamondReward: 0, ticketReward: 0 },
-      { level: 30, icon: '✨', name: 'Hada Suprema SMORS', xpReq: 440000, scoreReq: 440000, puddingReward: 85000, goldReward: 8, diamondReward: 5, ticketReward: 3 }
+      { level: 27, icon: '☄️', name: 'Cometa de Canela', xpReq: 222000, scoreReq: 222000, puddingReward: 60000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 28, icon: '🦢', name: 'Duque del Suspiro', xpReq: 228000, scoreReq: 228000, puddingReward: 66000, goldReward: 5, diamondReward: 0, ticketReward: 0 },
+      { level: 29, icon: '☀️', name: 'Solecito Eterno', xpReq: 234000, scoreReq: 234000, puddingReward: 74000, goldReward: 6, diamondReward: 0, ticketReward: 0 },
+      { level: 30, icon: '✨', name: 'Hada Suprema SMORS', xpReq: 240000, scoreReq: 240000, puddingReward: 85000, goldReward: 8, diamondReward: 5, ticketReward: 3 }
     ];
     const CAFE_RANKS = CAFE_LEVELS;
 
-    // 28 Títulos Equipables Desbloqueables
+    const VALID_UNLOCKABLE_DESTINATIONS = ['arcade', 'beach', 'museum', 'forest', 'park'];
+    const TRAVEL_DESTINATIONS = [
+      {
+        id: 'home',
+        name: 'Mi Cafetería (Casa)',
+        icon: '🏠',
+        tag: 'Hogar',
+        reqLevel: 1,
+        cost: 0,
+        currency: 'puddings',
+        desc: 'Regresa a tus estancias: Salón, Cocina, Comedor, Dormitorio, Baño y Jardín.',
+        accent: 'from-[#FFF9EB] to-[#FFF0CC] border-[#E8C587]'
+      },
+      {
+        id: 'arcade',
+        name: 'Centro Lúdico • Casino Purin',
+        icon: '🎰',
+        tag: 'Minijuegos',
+        reqLevel: 4,
+        cost: 4000,
+        currency: 'puddings',
+        outdoor: false,
+        desc: 'Máquinas Gachapon (🌟 y 💎), cabina Ritmo K-Pop 🎤, Bingo Dulce 🎱 y recreativas arcade 🕹️.',
+        accent: 'from-[#F5EEFF] to-[#FFE8F7] border-[#C084FC]'
+      },
+      {
+        id: 'beach',
+        name: 'Playa Caramelo',
+        icon: '🏖️',
+        tag: 'Pesca y Excavar',
+        reqLevel: 6,
+        cost: 14000,
+        currency: 'puddings',
+        outdoor: true,
+        desc: 'Pesca en el muelle 🎣 (50 especies día/noche y clima real), montículos de excavación ⛏️, filetes de pescado y conchas 🐚.',
+        accent: 'from-[#EFFBFF] to-[#FFF6D6] border-[#7DD3FC]'
+      },
+      {
+        id: 'museum',
+        name: 'Museo & Acuario 3D',
+        icon: '🏛️',
+        tag: '5 Salas',
+        reqLevel: 7,
+        cost: 18000,
+        currency: 'puddings',
+        requiresDest: 'beach',
+        outdoor: false,
+        desc: '5 salas interactivas: Hall, Acuario 🐠, Tesoros 🏺, Fósiles 🦴 e Invernadero 🦋 (200 piezas) con Primer Plano y hitos 🏆.',
+        accent: 'from-[#EFF6FF] to-[#FEF3C7] border-[#60A5FA]'
+      },
+      {
+        id: 'forest',
+        name: 'Bosque Sakura',
+        icon: '🌸',
+        tag: '50 Insectos',
+        reqLevel: 10,
+        cost: 28000,
+        currency: 'puddings',
+        outdoor: true,
+        desc: 'Prado mágico con 50 especies de insectos 🦋 en 4 minijuegos únicos, estanque zen y Bichopedia coleccionable 📖.',
+        accent: 'from-[#FFF1F7] to-[#ECFDF5] border-[#F472B6]'
+      },
+      {
+        id: 'park',
+        name: 'Parque de Atracciones',
+        icon: '🎡',
+        tag: 'Feria y Noria',
+        reqLevel: 14,
+        cost: 45000,
+        currency: 'puddings',
+        outdoor: true,
+        desc: 'Citas VIP en la Noria 💖, 3 puestos de feria (Globos 🎯, Pudin-Pop 🔨 y Canasta 🏀), premios y fuegos nocturnos 🎆.',
+        accent: 'from-[#FFF1F6] to-[#FEF3C7] border-[#F472B6]'
+      }
+    ];
+
+    // 29 Títulos Equipables Desbloqueables
     const PLAYER_TITLES_CATALOG = [
       { id: 'title_flan_novice', icon: '🥄', name: 'Aprendiz del Flan', desc: 'Disponible desde el Nivel 1.', isUnlocked: (s) => getCafeLevelOnly(s) >= 1 },
       { id: 'title_level_5', icon: '🍯', name: 'Corazón de Caramelo', desc: 'Alcanza el Nivel 5 de Cafetería.', isUnlocked: (s) => getCafeLevelOnly(s) >= 5 },
@@ -4863,49 +4942,53 @@
       { id: 'title_treasure_50', icon: '💠', name: 'Cazador de Reliquias', desc: 'Reúne los 50 tesoros únicos.', isUnlocked: (s) => (s.museum?.foundRelics?.length || 0) >= 50 },
       { id: 'title_chef_20', icon: '🍳', name: 'Chef de Pudines', desc: 'Sirve 20 pedidos en el Comedor.', isUnlocked: (s) => (s.cooking?.ordersServed || 0) >= 20 },
       { id: 'title_chef_100', icon: '👨‍🍳', name: 'Chef 5 Estrellas', desc: 'Sirve 100 pedidos en el Comedor.', isUnlocked: (s) => (s.cooking?.ordersServed || 0) >= 100 },
-      { id: 'title_garden_6', icon: '🌻', name: 'Alma Botánica', desc: 'Cosecha 6 cultivos distintos en el Huerto.', isUnlocked: (s) => (s.garden?.harvestedCrops?.length || 0) >= 6 },
+      { id: 'title_garden_6', icon: '🌻', name: 'Alma Botánica', desc: 'Cosecha los 5 cultivos distintos del Huerto.', isUnlocked: (s) => (s.garden?.harvestedCrops?.length || 0) >= GARDEN_CROPS_CATALOG.length },
       { id: 'title_fashion_25', icon: '👗', name: 'Icono de Moda', desc: 'Colecciona 25 prendas de ropa.', isUnlocked: (s) => (s.ownedClothes?.length || 0) >= 25 },
       { id: 'title_room_15', icon: '🏰', name: 'Arquitecto Cozy', desc: 'Desbloquea 15 muebles de la sala.', isUnlocked: (s) => (s.ownedRoom?.length || 0) >= 15 },
       { id: 'title_arcade_10', icon: '🕹️', name: 'As del Arcade', desc: 'Gana 10 partidas en los minijuegos Arcade.', isUnlocked: (s) => Object.values(s.minigameWins || {}).reduce((a, v) => a + (Number(v) || 0), 0) >= 10 },
-      { id: 'title_ach_30', icon: '🏆', name: 'Coleccionista Imparable', desc: 'Desbloquea 30 logros de la Cafetería.', isUnlocked: (s) => (s.unlockedAchievements?.length || 0) >= 30 }
+      { id: 'title_ach_30', icon: '🏆', name: 'Coleccionista Imparable', desc: 'Desbloquea 30 logros de la Cafetería.', isUnlocked: (s) => (s.unlockedAchievements?.length || 0) >= 30 },
+      { id: 'title_ach_60', icon: '👑', name: 'Maestro de Logros', desc: 'Desbloquea 60 logros de la Cafetería.', isUnlocked: (s) => (s.unlockedAchievements?.length || 0) >= 60 }
     ];
 
-    // Catálogo oficial de 46 Logros Recogibles en Castellano (Al recogerlos otorgan 🍮 y 🌟 Pudines Dorados)
+    const SECRET_SKIN_ACHIEVEMENTS_REQ = 70;
+
+    // Catálogo oficial de 78 Logros Recogibles en Castellano (Al recogerlos otorgan 🍮 y/o 🌟 Pudines Dorados)
     const ACHIEVEMENTS_CATALOG = [
-      { id: 'pet_10', icon: '💛', title: 'Primeros Mimos', desc: 'Acaricia a tu mascota 10 veces.', reward: 100, goldenReward: 1, target: 10, getProgress: (s) => s.totalPets },
-      { id: 'pet_100', icon: '🧈', title: 'Manos de Mantequilla', desc: 'Acaricia a tu mascota 100 veces.', reward: 450, goldenReward: 1, target: 100, getProgress: (s) => s.totalPets },
-      { id: 'pet_500', icon: '💞', title: 'Amor Incondicional', desc: 'Acaricia a tu mascota 500 veces.', reward: 2500, goldenReward: 2, target: 500, getProgress: (s) => s.totalPets },
-      { id: 'pet_1500', icon: '💗', title: 'Abrazos Infinitos', desc: 'Acaricia a tu mascota 1.500 veces.', reward: 12000, goldenReward: 2, target: 1500, getProgress: (s) => s.totalPets },
-      { id: 'pet_5000', icon: '💝', title: 'Alma Gemela de Purin', desc: 'Acaricia a tu mascota 5.000 veces.', reward: 35000, goldenReward: 3, target: 5000, getProgress: (s) => s.totalPets },
+      { id: 'pet_10', cat: 'pet', icon: '💛', title: 'Primeros Mimos', desc: 'Acaricia a tu mascota 10 veces.', reward: 100, goldenReward: 1, target: 10, getProgress: (s) => s.totalPets },
+      { id: 'pet_100', cat: 'pet', icon: '🧈', title: 'Manos de Mantequilla', desc: 'Acaricia a tu mascota 100 veces.', reward: 450, goldenReward: 1, target: 100, getProgress: (s) => s.totalPets },
+      { id: 'pet_500', cat: 'pet', icon: '💞', title: 'Amor Incondicional', desc: 'Acaricia a tu mascota 500 veces.', reward: 2500, goldenReward: 2, target: 500, getProgress: (s) => s.totalPets },
+      { id: 'pet_1500', cat: 'pet', icon: '💗', title: 'Abrazos Infinitos', desc: 'Acaricia a tu mascota 1.500 veces.', reward: 12000, goldenReward: 2, target: 1500, getProgress: (s) => s.totalPets },
+      { id: 'pet_5000', cat: 'pet', icon: '💝', title: 'Alma Gemela de Purin', desc: 'Acaricia a tu mascota 5.000 veces.', reward: 35000, goldenReward: 3, target: 5000, getProgress: (s) => s.totalPets },
 
-      { id: 'air_60s', icon: '🎈', title: '¡Sin Tocar el Suelo!', desc: 'Mantén a tu mascota en el aire sin tocar el suelo durante 1 minuto (60s) con toques seguidos.', reward: 6500, goldenReward: 5, target: 60, getProgress: (s) => Math.floor(s.maxAirTime || 0) },
+      { id: 'air_60s', cat: 'pet', icon: '🎈', title: '¡Sin Tocar el Suelo!', desc: 'Mantén a tu mascota en el aire sin tocar el suelo durante 1 minuto (60s) con toques seguidos.', reward: 6500, goldenReward: 5, target: 60, getProgress: (s) => Math.floor(s.maxAirTime || 0) },
 
-      { id: 'feed_5', icon: '🍮', title: 'Chef de Caramelo', desc: 'Dale 5 pudines para calmar su hambre.', reward: 150, goldenReward: 1, target: 5, getProgress: (s) => s.totalFeeds },
-      { id: 'feed_25', icon: '🍰', title: 'Banquete Real', desc: 'Dale 25 pudines deliciosos.', reward: 1000, goldenReward: 1, target: 25, getProgress: (s) => s.totalFeeds },
-      { id: 'feed_100', icon: '🎂', title: 'Buffet Infinito', desc: 'Dale 100 pudines deliciosos.', reward: 8500, goldenReward: 2, target: 100, getProgress: (s) => s.totalFeeds },
+      { id: 'feed_5', cat: 'pet', icon: '🍮', title: 'Chef de Caramelo', desc: 'Dale 5 pudines para calmar su hambre.', reward: 150, goldenReward: 1, target: 5, getProgress: (s) => s.totalFeeds },
+      { id: 'feed_25', cat: 'pet', icon: '🍰', title: 'Banquete Real', desc: 'Dale 25 pudines deliciosos.', reward: 1000, goldenReward: 1, target: 25, getProgress: (s) => s.totalFeeds },
+      { id: 'feed_100', cat: 'pet', icon: '🎂', title: 'Buffet Infinito', desc: 'Dale 100 pudines deliciosos.', reward: 8500, goldenReward: 2, target: 100, getProgress: (s) => s.totalFeeds },
 
-      { id: 'play_5', icon: '👟', title: 'Hora de Jugar', desc: 'Juega 5 veces con el zapatito.', reward: 180, goldenReward: 1, target: 5, getProgress: (s) => s.totalPlays },
-      { id: 'play_25', icon: '🎈', title: 'Campeón del Zapatito', desc: 'Juega 25 veces con el zapatito.', reward: 1200, goldenReward: 1, target: 25, getProgress: (s) => s.totalPlays },
-      { id: 'play_100', icon: '⚽', title: 'Atleta de la Cafetería', desc: 'Juega 100 veces con el zapatito.', reward: 9500, goldenReward: 2, target: 100, getProgress: (s) => s.totalPlays },
+      { id: 'play_5', cat: 'pet', icon: '👟', title: 'Hora de Jugar', desc: 'Juega 5 veces con el zapatito.', reward: 180, goldenReward: 1, target: 5, getProgress: (s) => s.totalPlays },
+      { id: 'play_25', cat: 'pet', icon: '🎈', title: 'Campeón del Zapatito', desc: 'Juega 25 veces con el zapatito.', reward: 1200, goldenReward: 1, target: 25, getProgress: (s) => s.totalPlays },
+      { id: 'play_100', cat: 'pet', icon: '⚽', title: 'Atleta de la Cafetería', desc: 'Juega 100 veces con el zapatito.', reward: 9500, goldenReward: 2, target: 100, getProgress: (s) => s.totalPlays },
 
-      { id: 'nap_3', icon: '🌙', title: 'Rey de la Siesta', desc: 'Haz que eche 3 siestas en su camita.', reward: 250, goldenReward: 1, target: 3, getProgress: (s) => s.totalNaps },
-      { id: 'nap_15', icon: '💤', title: 'Maestro de los Sueños', desc: 'Haz que eche 15 siestas en su camita.', reward: 3500, goldenReward: 2, target: 15, getProgress: (s) => s.totalNaps },
+      { id: 'nap_3', cat: 'pet', icon: '🌙', title: 'Rey de la Siesta', desc: 'Haz que eche 3 siestas en su camita.', reward: 250, goldenReward: 1, target: 3, getProgress: (s) => s.totalNaps },
+      { id: 'nap_15', cat: 'pet', icon: '💤', title: 'Maestro de los Sueños', desc: 'Haz que eche 15 siestas en su camita.', reward: 3500, goldenReward: 2, target: 15, getProgress: (s) => s.totalNaps },
 
-      { id: 'golden_3', icon: '✨', title: 'Cazador Dorado', desc: 'Atrapa 3 Pudines Dorados voladores.', reward: 900, goldenReward: 2, target: 3, getProgress: (s) => s.totalGolden },
-      { id: 'golden_15', icon: '🌟', title: 'Imán de Estrellas', desc: 'Atrapa 15 Pudines Dorados voladores.', reward: 7500, goldenReward: 3, target: 15, getProgress: (s) => s.totalGolden },
-      { id: 'golden_40', icon: '🌠', title: 'Leyenda Dorada', desc: 'Atrapa 40 Pudines Dorados voladores.', reward: 25000, goldenReward: 5, target: 40, getProgress: (s) => s.totalGolden },
+      { id: 'golden_3', cat: 'cafe', icon: '✨', title: 'Cazador Dorado', desc: 'Atrapa 3 Pudines Dorados voladores.', reward: 900, goldenReward: 2, target: 3, getProgress: (s) => s.totalGolden },
+      { id: 'golden_15', cat: 'cafe', icon: '🌟', title: 'Imán de Estrellas', desc: 'Atrapa 15 Pudines Dorados voladores.', reward: 7500, goldenReward: 3, target: 15, getProgress: (s) => s.totalGolden },
+      { id: 'golden_40', cat: 'cafe', icon: '🌠', title: 'Leyenda Dorada', desc: 'Atrapa 40 Pudines Dorados voladores.', reward: 25000, goldenReward: 5, target: 40, getProgress: (s) => s.totalGolden },
 
-      { id: 'room_3', icon: '🛋️', title: 'Decorador Cozy', desc: 'Desbloquea 3 objetos 3D de la sala.', reward: 750, goldenReward: 1, target: 3, getProgress: (s) => s.ownedRoom.length },
-      { id: 'room_all', icon: '🏡', title: 'Salón Clásico Completo', desc: 'Desbloquea 10 objetos 3D de la sala.', reward: 9500, goldenReward: 2, target: 10, getProgress: (s) => s.ownedRoom.length },
-      { id: 'room_15', icon: '🌸', title: 'Arquitecto Sanrio', desc: 'Desbloquea 15 objetos 3D de la sala.', reward: 22000, goldenReward: 3, target: 15, getProgress: (s) => s.ownedRoom.length },
-      { id: 'room_master', icon: '🏰', title: 'Mansión SMORS Total', desc: 'Desbloquea los 19 objetos 3D de la sala.', reward: 45000, goldenReward: 5, target: 19, getProgress: (s) => s.ownedRoom.length },
+      { id: 'room_3', cat: 'collection', icon: '🛋️', title: 'Decorador Cozy', desc: 'Desbloquea 3 objetos 3D de la sala.', reward: 750, goldenReward: 1, target: 3, getProgress: (s) => s.ownedRoom.length },
+      { id: 'room_all', cat: 'collection', icon: '🏡', title: 'Salón Clásico Completo', desc: 'Desbloquea 10 objetos 3D de la sala.', reward: 9500, goldenReward: 2, target: 10, getProgress: (s) => s.ownedRoom.length },
+      { id: 'room_15', cat: 'collection', icon: '🌸', title: 'Arquitecto Sanrio', desc: 'Desbloquea 15 objetos 3D de la sala.', reward: 22000, goldenReward: 3, target: 15, getProgress: (s) => s.ownedRoom.length },
+      { id: 'room_master', cat: 'collection', icon: '🏰', title: 'Mansión SMORS Total', desc: 'Desbloquea los 19 objetos 3D de la sala.', reward: 45000, goldenReward: 5, target: 19, getProgress: (s) => s.ownedRoom.length },
 
-      { id: 'hat_3', icon: '🎀', title: 'Moda Sanrio', desc: 'Consigue 3 accesorios de cabeza (incluyendo la boina).', reward: 600, goldenReward: 1, target: 3, getProgress: (s) => 1 + s.ownedClothes.filter(id => id.startsWith('head_')).length },
-      { id: 'hat_all', icon: '👑', title: 'Sombrerero Real', desc: 'Consigue 10 accesorios de cabeza distintos.', reward: 8000, goldenReward: 2, target: 10, getProgress: (s) => s.ownedClothes.filter(id => id.startsWith('head_')).length },
-      { id: 'hat_18', icon: '🎩', title: 'Colección Suprema de Sombreros', desc: 'Consigue 18 accesorios de cabeza distintos.', reward: 26000, goldenReward: 4, target: 18, getProgress: (s) => s.ownedClothes.filter(id => id.startsWith('head_')).length },
+      { id: 'hat_3', cat: 'collection', icon: '🎀', title: 'Moda Sanrio', desc: 'Consigue 3 accesorios de cabeza (incluyendo la boina).', reward: 600, goldenReward: 1, target: 3, getProgress: (s) => 1 + s.ownedClothes.filter(id => id.startsWith('head_')).length },
+      { id: 'hat_all', cat: 'collection', icon: '👑', title: 'Sombrerero Real', desc: 'Consigue 10 accesorios de cabeza distintos.', reward: 8000, goldenReward: 2, target: 10, getProgress: (s) => s.ownedClothes.filter(id => id.startsWith('head_')).length },
+      { id: 'hat_18', cat: 'collection', icon: '🎩', title: 'Colección Suprema de Sombreros', desc: 'Consigue 18 accesorios de cabeza distintos.', reward: 26000, goldenReward: 4, target: 18, getProgress: (s) => s.ownedClothes.filter(id => id.startsWith('head_')).length },
 
       {
         id: 'fashion_stylist',
+        cat: 'collection',
         icon: '✨',
         title: 'Estilista Novato',
         desc: 'Lleva 3 prendas comprables puestas a la vez (Cabeza, Arriba y Pies).',
@@ -4917,9 +5000,10 @@
           (s.equippedTop && s.equippedTop !== 'none' ? 1 : 0) +
           (s.equippedShoes && s.equippedShoes !== 'none' ? 1 : 0)
       },
-      { id: 'set_first', icon: '🌟', title: 'Conjunto Perfecto', desc: 'Completa y equípate un Traje combinado completo (3/3 piezas).', reward: 1400, goldenReward: 2, target: 1, getProgress: (s) => (getActiveOutfitSet(s) ? 1 : 0) },
+      { id: 'set_first', cat: 'collection', icon: '🌟', title: 'Conjunto Perfecto', desc: 'Completa y equípate un Traje combinado completo (3/3 piezas).', reward: 1400, goldenReward: 2, target: 1, getProgress: (s) => (getActiveOutfitSet(s) ? 1 : 0) },
       {
         id: 'set_kpop_debut',
+        cat: 'collection',
         icon: '🎤',
         title: '¡Debut K-Pop!',
         desc: 'Reúne las 3 piezas del Traje K-Pop Idol Debut.',
@@ -4930,6 +5014,7 @@
       },
       {
         id: 'set_five',
+        cat: 'collection',
         icon: '💫',
         title: 'Pasarela de Tokio y Seúl',
         desc: 'Reúne las piezas completas de 5 Trajes distintos.',
@@ -4944,6 +5029,7 @@
       },
       {
         id: 'set_ten',
+        cat: 'collection',
         icon: '👑',
         title: 'Diseñador de Alta Costura',
         desc: 'Reúne las piezas completas de 10 Trajes distintos.',
@@ -4957,13 +5043,14 @@
         ).length
       },
 
-      { id: 'fashion_10', icon: '👗', title: 'Fondo de Armario', desc: 'Compra 10 prendas de ropa distintas en el armario.', reward: 2400, goldenReward: 2, target: 10, getProgress: (s) => s.ownedClothes.length },
-      { id: 'fashion_25', icon: '🛍️', title: 'Icono de Moda', desc: 'Compra 25 prendas de ropa distintas en el armario.', reward: 11000, goldenReward: 3, target: 25, getProgress: (s) => s.ownedClothes.length },
-      { id: 'fashion_all', icon: '💎', title: 'Estrella de Pasarela', desc: 'Compra 40 prendas de ropa distintas en el armario.', reward: 24000, goldenReward: 4, target: 40, getProgress: (s) => s.ownedClothes.length },
-      { id: 'fashion_55', icon: '🌈', title: 'Armario Imperial Completo', desc: 'Colecciona las 64 prendas del armario.', reward: 52000, goldenReward: 5, target: 64, getProgress: (s) => s.ownedClothes.length },
+      { id: 'fashion_10', cat: 'collection', icon: '👗', title: 'Fondo de Armario', desc: 'Compra 10 prendas de ropa distintas en el armario.', reward: 2400, goldenReward: 2, target: 10, getProgress: (s) => s.ownedClothes.length },
+      { id: 'fashion_25', cat: 'collection', icon: '🛍️', title: 'Icono de Moda', desc: 'Compra 25 prendas de ropa distintas en el armario.', reward: 11000, goldenReward: 3, target: 25, getProgress: (s) => s.ownedClothes.length },
+      { id: 'fashion_all', cat: 'collection', icon: '💎', title: 'Estrella de Pasarela', desc: 'Compra 40 prendas de ropa distintas en el armario.', reward: 24000, goldenReward: 4, target: 40, getProgress: (s) => s.ownedClothes.length },
+      { id: 'fashion_55', cat: 'collection', icon: '🌈', title: 'Armario Imperial Completo', desc: 'Colecciona 64 prendas del armario.', reward: 52000, goldenReward: 5, target: 64, getProgress: (s) => s.ownedClothes.length },
 
       {
         id: 'golden_boutique',
+        cat: 'collection',
         icon: '🦊',
         title: 'Cliente VIP Dorado',
         desc: 'Desbloquea tu primer diseño exclusivo con Pudines Dorados (🌟).',
@@ -4977,20 +5064,60 @@
           return exClothes + exSkins + exRoom;
         }
       },
-      { id: 'skin_1', icon: '🎨', title: 'Cambio de Look', desc: 'Desbloquea tu primera skin para tu mascota.', reward: 900, goldenReward: 1, target: 1, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
-      { id: 'skin_all', icon: '🌈', title: 'Coleccionista de Skins', desc: 'Desbloquea 6 skins distintas.', reward: 14000, goldenReward: 3, target: 6, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
-      { id: 'skin_12', icon: '💎', title: 'Camaleón Legendario', desc: 'Desbloquea 12 skins distintas.', reward: 38000, goldenReward: 5, target: 12, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
+      { id: 'skin_1', cat: 'collection', icon: '🎨', title: 'Cambio de Look', desc: 'Desbloquea tu primera skin para tu mascota.', reward: 900, goldenReward: 1, target: 1, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
+      { id: 'skin_all', cat: 'collection', icon: '🌈', title: 'Coleccionista de Skins', desc: 'Desbloquea 6 skins distintas.', reward: 14000, goldenReward: 3, target: 6, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
+      { id: 'skin_12', cat: 'collection', icon: '💎', title: 'Camaleón Legendario', desc: 'Desbloquea 12 skins distintas.', reward: 38000, goldenReward: 5, target: 12, getProgress: (s) => Math.max(0, s.ownedSkins.filter(id => id !== 'skin_classic').length) },
 
-      { id: 'rank_5', icon: '🏅', title: 'Cafetería Famosa', desc: 'Alcanza el Nivel 5: Corazón de Caramelo.', reward: 2500, goldenReward: 2, target: 5, getProgress: (s) => getCafeLevelOnly(s) },
-      { id: 'rank_10', icon: '🧸', title: 'Nivel 10: Peluchito Dorado', desc: 'Alcanza el Nivel 10 de Cafetería.', reward: 12000, goldenReward: 3, target: 10, getProgress: (s) => getCafeLevelOnly(s) },
-      { id: 'rank_15', icon: '👑', title: 'Nivel 15: Principito del Flan', desc: 'Alcanza el Nivel 15 de Cafetería.', reward: 28000, goldenReward: 4, target: 15, getProgress: (s) => getCafeLevelOnly(s) },
-      { id: 'rank_18', icon: '✨', title: 'Veterano Nivel 18', desc: 'Alcanza el Nivel 18 de Cafetería (rumbo al Nv.30).', reward: 48000, goldenReward: 5, target: 18, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_5', cat: 'cafe', icon: '🏅', title: 'Cafetería Famosa', desc: 'Alcanza el Nivel 5: Corazón de Caramelo.', reward: 2500, goldenReward: 2, target: 5, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_10', cat: 'cafe', icon: '🧸', title: 'Nivel 10: Peluchito Dorado', desc: 'Alcanza el Nivel 10 de Cafetería.', reward: 12000, goldenReward: 3, target: 10, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_15', cat: 'cafe', icon: '👑', title: 'Nivel 15: Principito del Flan', desc: 'Alcanza el Nivel 15 de Cafetería.', reward: 28000, goldenReward: 4, target: 15, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_18', cat: 'cafe', icon: '✨', title: 'Veterano Nivel 18', desc: 'Alcanza el Nivel 18 de Cafetería (rumbo al Nv.30).', reward: 48000, goldenReward: 5, target: 18, getProgress: (s) => getCafeLevelOnly(s) },
 
-      { id: 'secret_back', icon: '⭐', title: 'El Secreto de Pompompurin', desc: 'Gira la cámara 360° para ver su famoso detalle trasero (*).', reward: 400, goldenReward: 2, target: 1, getProgress: (s) => (s.sawBackSecret ? 1 : 0) },
-      { id: 'pudding_10k', icon: '🏆', title: 'Maestro del Pudin', desc: 'Acumula 10k Puntos de Pudin en total.', reward: 1200, goldenReward: 1, target: 10000, getProgress: (s) => Math.floor(s.totalEarned) },
-      { id: 'pudding_250k', icon: '👑', title: 'Magnate del Caramelo', desc: 'Acumula 150k Puntos de Pudin en total.', reward: 8500, goldenReward: 2, target: 150000, getProgress: (s) => Math.floor(s.totalEarned) },
-      { id: 'pudding_50m', icon: '🏛️', title: 'Imperio del Caramelo', desc: 'Acumula 1M Puntos de Pudin en total.', reward: 35000, goldenReward: 4, target: 1000000, getProgress: (s) => Math.floor(s.totalEarned) },
-      { id: 'cloud_sync', icon: '☁️', title: 'Recuerdo en la Nube', desc: 'Sincroniza tu partida en la nube.', reward: 250, goldenReward: 1, target: 1, getProgress: (s) => (s.hasCloudSynced ? 1 : 0) }
+      { id: 'secret_back', cat: 'pet', icon: '⭐', title: 'El Secreto de Pompompurin', desc: 'Gira la cámara 360° para ver su famoso detalle trasero (*).', reward: 400, goldenReward: 2, target: 1, getProgress: (s) => (s.sawBackSecret ? 1 : 0) },
+      { id: 'pudding_10k', cat: 'cafe', icon: '🏆', title: 'Maestro del Pudin', desc: 'Acumula 10k Puntos de Pudin en total.', reward: 1200, goldenReward: 1, target: 10000, getProgress: (s) => Math.floor(s.totalEarned) },
+      { id: 'pudding_250k', cat: 'cafe', icon: '👑', title: 'Magnate del Caramelo', desc: 'Acumula 150k Puntos de Pudin en total.', reward: 8500, goldenReward: 2, target: 150000, getProgress: (s) => Math.floor(s.totalEarned) },
+      { id: 'pudding_50m', cat: 'cafe', icon: '🏛️', title: 'Imperio del Caramelo', desc: 'Acumula 1M Puntos de Pudin en total.', reward: 35000, goldenReward: 4, target: 1000000, getProgress: (s) => Math.floor(s.totalEarned) },
+      { id: 'cloud_sync', cat: 'cafe', icon: '☁️', title: 'Recuerdo en la Nube', desc: 'Sincroniza tu partida en la nube.', reward: 250, goldenReward: 1, target: 1, getProgress: (s) => (s.hasCloudSynced ? 1 : 0) },
+
+      // === NUEVOS LOGROS DE SISTEMAS (32 logros -> 78 en total) ===
+      { id: 'cook_first', cat: 'cafe', icon: '🍳', title: 'Primera Comanda', desc: 'Sirve tu primer pedido en el Comedor.', reward: 350, goldenReward: 0, target: 1, getProgress: (s) => s.cooking?.ordersServed || 0 },
+      { id: 'cook_25', cat: 'cafe', icon: '🍽️', title: 'Chef en Marcha', desc: 'Sirve 25 pedidos en el Comedor.', reward: 2500, goldenReward: 1, target: 25, getProgress: (s) => s.cooking?.ordersServed || 0 },
+      { id: 'cook_100', cat: 'cafe', icon: '👨‍🍳', title: 'Chef 5 Estrellas', desc: 'Sirve 100 pedidos en el Comedor.', reward: 15000, goldenReward: 2, target: 100, getProgress: (s) => s.cooking?.ordersServed || 0 },
+      { id: 'recipes_8', cat: 'cafe', icon: '📖', title: 'Recetario Dulce', desc: 'Desbloquea 8 recetas distintas en la Cocina.', reward: 2200, goldenReward: 1, target: 8, getProgress: (s) => s.cooking?.unlockedRecipes?.length || 1 },
+      { id: 'recipes_all', cat: 'cafe', icon: '📚', title: 'Gran Libro de Cocina', desc: 'Desbloquea las 17 recetas de la Cocina.', reward: 20000, goldenReward: 3, target: 17, getProgress: (s) => s.cooking?.unlockedRecipes?.length || 1 },
+
+      { id: 'house_rooms_3', cat: 'cafe', icon: '🏡', title: 'Hogar Creciente', desc: 'Desbloquea 3 estancias de tu Cafetería.', reward: 1800, goldenReward: 1, target: 3, getProgress: (s) => s.house?.unlockedRooms?.length || 1 },
+      { id: 'house_rooms_all', cat: 'cafe', icon: '🏰', title: 'Casa Completa SMORS', desc: 'Desbloquea las 6 estancias de tu hogar.', reward: 22000, goldenReward: 3, target: 6, getProgress: (s) => s.house?.unlockedRooms?.length || 1 },
+      { id: 'furn_15', cat: 'collection', icon: '🪑', title: 'Interiorista Cozy', desc: 'Colecciona 15 muebles 3D distintos en tu almacén.', reward: 4000, goldenReward: 1, target: 15, getProgress: (s) => Object.values(s.house?.furnitureInventory || {}).filter(q => Number(q) > 0).length },
+      { id: 'furn_40', cat: 'collection', icon: '🛋️', title: 'Maestro del Diseño 3D', desc: 'Colecciona 40 muebles 3D distintos en tu almacén.', reward: 18000, goldenReward: 3, target: 40, getProgress: (s) => Object.values(s.house?.furnitureInventory || {}).filter(q => Number(q) > 0).length },
+      { id: 'garden_crops_all', cat: 'cafe', icon: '🌱', title: 'Cosecha Completa', desc: 'Cosecha los 5 cultivos distintos del Huerto.', reward: 12000, goldenReward: 2, target: 5, getProgress: (s) => s.garden?.harvestedCrops?.length || 0 },
+
+      { id: 'fish_1', cat: 'world', icon: '🎣', title: 'Primera Captura', desc: 'Pesca tu primer pez en Playa Caramelo.', reward: 400, goldenReward: 0, target: 1, getProgress: (s) => Object.keys(s.beach?.caughtFish || {}).length },
+      { id: 'fish_15', cat: 'world', icon: '🐠', title: 'Pescador del Muelle', desc: 'Descubre 15 especies distintas de peces.', reward: 3500, goldenReward: 1, target: 15, getProgress: (s) => Object.keys(s.beach?.caughtFish || {}).length },
+      { id: 'fish_35', cat: 'world', icon: '🐬', title: 'Capitán Caramelo', desc: 'Descubre 35 especies distintas de peces.', reward: 14000, goldenReward: 2, target: 35, getProgress: (s) => Object.keys(s.beach?.caughtFish || {}).length },
+      { id: 'fish_50', cat: 'world', icon: '🐋', title: 'Pezopedia Completa', desc: 'Completa las 50 especies de Playa Caramelo.', reward: 32000, goldenReward: 3, target: 50, getProgress: (s) => Object.keys(s.beach?.caughtFish || {}).length },
+
+      { id: 'bug_1', cat: 'world', icon: '🦋', title: 'Primer Insecto', desc: 'Captura tu primer insecto en Bosque Sakura.', reward: 500, goldenReward: 0, target: 1, getProgress: (s) => Object.keys(s.forest?.caughtBugs || {}).length },
+      { id: 'bug_15', cat: 'world', icon: '🌿', title: 'Explorador Sakura', desc: 'Descubre 15 especies distintas de insectos.', reward: 4200, goldenReward: 1, target: 15, getProgress: (s) => Object.keys(s.forest?.caughtBugs || {}).length },
+      { id: 'bug_35', cat: 'world', icon: '🪲', title: 'Guardián del Prado', desc: 'Descubre 35 especies distintas de insectos.', reward: 16000, goldenReward: 2, target: 35, getProgress: (s) => Object.keys(s.forest?.caughtBugs || {}).length },
+      { id: 'bug_50', cat: 'world', icon: '🌸', title: 'Bichopedia Completa', desc: 'Completa las 50 especies de Bosque Sakura.', reward: 34000, goldenReward: 3, target: 50, getProgress: (s) => Object.keys(s.forest?.caughtBugs || {}).length },
+
+      { id: 'museum_15', cat: 'museum', icon: '🏛️', title: 'Amigo del Museo', desc: 'Dona 15 piezas al Museo & Acuario 3D.', reward: 2500, goldenReward: 1, target: 15, getProgress: (s) => countDonatedTotal(s) },
+      { id: 'museum_60', cat: 'museum', icon: '🔭', title: 'Conservador Estelar', desc: 'Dona 60 piezas al Museo & Acuario 3D.', reward: 12000, goldenReward: 2, target: 60, getProgress: (s) => countDonatedTotal(s) },
+      { id: 'museum_150', cat: 'museum', icon: '🏺', title: 'Gran Mecenas SMORS', desc: 'Dona 150 piezas al Museo & Acuario 3D.', reward: 35000, goldenReward: 3, target: 150, getProgress: (s) => countDonatedTotal(s) },
+      { id: 'fossils_3', cat: 'museum', icon: '🦴', title: 'Paleontólogo Novel', desc: 'Completa 3 esqueletos de fósiles en el Museo.', reward: 8500, goldenReward: 2, target: 3, getProgress: (s) => countCompletedFossilSets(s) },
+      { id: 'fossils_10', cat: 'museum', icon: '🦖', title: 'Maestro Jurásico', desc: 'Completa los 10 esqueletos de fósiles.', reward: 36000, goldenReward: 3, target: 10, getProgress: (s) => countCompletedFossilSets(s) },
+
+      { id: 'arcade_5', cat: 'world', icon: '🕹️', title: 'Jugador Habitual', desc: 'Gana 5 partidas en los minijuegos Arcade.', reward: 1400, goldenReward: 0, target: 5, getProgress: (s) => Object.values(s.minigameWins || {}).reduce((a, v) => a + (Number(v) || 0), 0) },
+      { id: 'arcade_20', cat: 'world', icon: '🎮', title: 'Leyenda del Arcade', desc: 'Gana 20 partidas en los minijuegos Arcade.', reward: 9500, goldenReward: 2, target: 20, getProgress: (s) => Object.values(s.minigameWins || {}).reduce((a, v) => a + (Number(v) || 0), 0) },
+      { id: 'gacha_10', cat: 'world', icon: '🔮', title: 'Coleccionista Gachapon', desc: 'Realiza 10 tiradas en las máquinas Gachapon.', reward: 4500, goldenReward: 1, target: 10, getProgress: (s) => s.gacha?.totalPulls || 0 },
+      { id: 'park_dates_5', cat: 'world', icon: '🎡', title: 'Noches de Noria', desc: 'Disfruta de 5 citas VIP en el Parque de Atracciones.', reward: 10000, goldenReward: 2, target: 5, getProgress: (s) => s.park?.totalDates || 0 },
+      { id: 'vip_max_1', cat: 'world', icon: '💖', title: 'Mejor Amigo VIP', desc: 'Lleva a 1 cliente VIP al nivel máximo de amistad.', reward: 12000, goldenReward: 2, target: 1, getProgress: (s) => countMaxFriendshipVips(s) },
+      { id: 'vip_max_4', cat: 'world', icon: '👑', title: 'Círculo Dorado VIP', desc: 'Lleva a 4 clientes VIP al nivel máximo de amistad.', reward: 32000, goldenReward: 3, target: 4, getProgress: (s) => countMaxFriendshipVips(s) },
+
+      { id: 'upgrades_max_5', cat: 'cafe', icon: '⚡', title: 'Cafetería Optimizada', desc: 'Lleva 5 mejoras de la Cafetería a su nivel máximo.', reward: 6500, goldenReward: 1, target: 5, getProgress: (s) => UPGRADES_CATALOG.filter(u => (s.upgrades?.[u.id] || 0) >= getUpgradeMaxLevel(u)).length },
+      { id: 'rank_25', cat: 'cafe', icon: '💎', title: 'Nivel 25: Soberano Caramelo', desc: 'Alcanza el Nivel 25 de Cafetería.', reward: 42000, goldenReward: 3, target: 25, getProgress: (s) => getCafeLevelOnly(s) },
+      { id: 'rank_30', cat: 'cafe', icon: '✨', title: 'Nivel 30: Hada Suprema SMORS', desc: 'Alcanza el Nivel máximo (Nv.30) de Cafetería.', reward: 65000, goldenReward: 4, target: 30, getProgress: (s) => getCafeLevelOnly(s) }
     ];
 
     const SPEECH_LINES = {
@@ -5177,7 +5304,8 @@
         },
         profile: {
           equippedTitleId: '',
-          economyVersion: 2
+          economyVersion: 2,
+          unlockedDestinations: []
         },
         daily: {
           streak: 0,
@@ -5328,10 +5456,26 @@
 
     function ensureProfileDefaults() {
       if (!state.profile || typeof state.profile !== 'object') {
-        state.profile = { equippedTitleId: '', economyVersion: 2 };
+        state.profile = { equippedTitleId: '', economyVersion: 2, unlockedDestinations: [] };
       }
       if (typeof state.profile.equippedTitleId !== 'string') state.profile.equippedTitleId = '';
       if (!state.profile.economyVersion) state.profile.economyVersion = 2;
+      if (!Array.isArray(state.profile.unlockedDestinations)) state.profile.unlockedDestinations = [];
+    }
+
+    function isTravelDestinationUnlocked(destId, s = state) {
+      if (!destId || destId === 'home') return true;
+      const arr = s?.profile?.unlockedDestinations;
+      return Array.isArray(arr) && arr.includes(destId);
+    }
+
+    function countMaxFriendshipVips(s = state) {
+      if (typeof VIP_CUSTOMERS_CATALOG === 'undefined' || typeof VIP_FRIENDSHIP_MILESTONES === 'undefined') return 0;
+      return VIP_CUSTOMERS_CATALOG.filter(v => {
+        const ms = VIP_FRIENDSHIP_MILESTONES[v.id] || [];
+        const maxXp = ms.length ? ms[ms.length - 1].xp : 270;
+        return (s?.friendship?.xp?.[v.id] || 0) >= maxXp;
+      }).length;
     }
 
     function countCompletedFossilSets(s = state) {
@@ -5355,33 +5499,44 @@
     function getCafeXP(s = state) {
       const upgLevels = Object.values(s.upgrades || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
       const unlockedRooms = Array.isArray(s.house?.unlockedRooms) ? Math.max(0, s.house.unlockedRooms.length - 1) : 0;
-      const earnedLog = Math.max(0, Math.log10(Math.max(15, Number(s.totalEarned) || 15)) - 1.18);
-      const cafe = Math.min(18000, Math.floor(earnedLog * 2600)) + upgLevels * 55 + unlockedRooms * 750;
+      const unlockedDests = Array.isArray(s.profile?.unlockedDestinations) ? s.profile.unlockedDestinations.length : 0;
+      const earnedXp = Math.min(9000, Math.floor(Math.sqrt(Math.max(0, (Number(s.totalEarned) || 0) - 15)) * 4.5));
+      const careXp = Math.min(2400,
+        (Number(s.totalPets) || 0) * 2 +
+        (Number(s.totalFeeds) || 0) * 15 +
+        (Number(s.totalPlays) || 0) * 15 +
+        (Number(s.totalNaps) || 0) * 25
+      );
+      const cafe = earnedXp + careXp + upgLevels * 120 + unlockedRooms * 800 + unlockedDests * 600;
 
       const donatedTotal = countDonatedTotal(s);
       const completedSets = countCompletedFossilSets(s);
-      const museum = donatedTotal * 450 + completedSets * 2400;
+      const museum = donatedTotal * 250 + completedSets * 1800;
 
       const totalMgWins = Object.values(s.minigameWins || {}).reduce((a, v) => a + (Number(v) || 0), 0);
       const activities =
-        (Number(s.cooking?.ordersServed) || 0) * 90 +
-        (Number(s.beach?.totalCatches) || 0) * 65 +
-        (Number(s.forest?.totalCatches) || 0) * 80 +
-        Object.keys(s.beach?.caughtFish || {}).length * 260 +
-        Object.keys(s.forest?.caughtBugs || {}).length * 280 +
-        (Array.isArray(s.garden?.harvestedCrops) ? s.garden.harvestedCrops.length : 0) * 240 +
-        totalMgWins * 180;
+        (Number(s.cooking?.ordersServed) || 0) * 120 +
+        (Number(s.beach?.totalCatches) || 0) * 40 +
+        (Number(s.forest?.totalCatches) || 0) * 50 +
+        Object.keys(s.beach?.caughtFish || {}).length * 220 +
+        Object.keys(s.forest?.caughtBugs || {}).length * 240 +
+        (Array.isArray(s.garden?.harvestedCrops) ? s.garden.harvestedCrops.length : 0) * 350 +
+        totalMgWins * 200;
 
-      const achievements = (Array.isArray(s.unlockedAchievements) ? s.unlockedAchievements.length : 0) * 600;
+      const achievements = (Array.isArray(s.unlockedAchievements) ? s.unlockedAchievements.length : 0) * 450;
       const unlockedRec = Array.isArray(s.cooking?.unlockedRecipes) ? Math.max(0, s.cooking.unlockedRecipes.length - 1) : 0;
+      const uniqueFurnOwned = Object.values(s.house?.furnitureInventory || {}).filter(q => Number(q) > 0).length;
       const collection =
-        (Array.isArray(s.ownedRoom) ? s.ownedRoom.length : 0) * 320 +
-        (Array.isArray(s.ownedClothes) ? s.ownedClothes.length : 0) * 240 +
-        Math.max(0, (Array.isArray(s.ownedSkins) ? s.ownedSkins.length : 1) - 1) * 600 +
-        unlockedRec * 240;
+        (Array.isArray(s.ownedRoom) ? s.ownedRoom.length : 0) * 250 +
+        Math.max(0, uniqueFurnOwned - 1) * 120 +
+        (Array.isArray(s.ownedClothes) ? s.ownedClothes.length : 0) * 160 +
+        Math.max(0, (Array.isArray(s.ownedSkins) ? s.ownedSkins.length : 1) - 1) * 450 +
+        unlockedRec * 220;
 
       const vipXpSum = Object.values(s.friendship?.xp || {}).reduce((a, v) => a + (Number(v) || 0), 0);
-      const vip = Math.floor(vipXpSum * 2.2) + (Number(s.park?.totalDates) || 0) * 400;
+      const decorCount = (Array.isArray(s.beach?.ownedDecor) ? s.beach.ownedDecor.length : 0) +
+                         (Array.isArray(s.park?.ownedDecor) ? s.park.ownedDecor.length : 0);
+      const vip = Math.floor(vipXpSum * 3) + (Number(s.park?.totalDates) || 0) * 400 + decorCount * 220;
 
       const total = cafe + museum + activities + achievements + collection + vip;
       return { total, breakdown: { cafe, museum, activities, achievements, collection, vip } };
@@ -5436,6 +5591,31 @@
       state.totalDiamondCurrencyEarned = (state.totalDiamondCurrencyEarned || 0) + n;
     }
 
+    function getLevelUnlockLabels(level) {
+      const labels = [];
+      if (typeof HOUSE_ROOMS_CATALOG !== 'undefined') {
+        HOUSE_ROOMS_CATALOG.forEach(r => {
+          if (r.reqLevel === level && r.id !== 'main') labels.push(`${r.icon} ${r.shortName}`);
+        });
+      }
+      if (typeof ROOM_EXPANSION_TIERS !== 'undefined') {
+        ROOM_EXPANSION_TIERS.forEach(t => {
+          if (t.reqLevel === level && t.level > 1) labels.push(`📐 Ampliación Nv.${t.level}`);
+        });
+      }
+      if (typeof DINING_TABLES_CONFIG !== 'undefined') {
+        DINING_TABLES_CONFIG.forEach(tb => {
+          if (tb.reqLevel === level && tb.index > 0) labels.push(`🪑 Mesa ${tb.index + 1}`);
+        });
+      }
+      if (typeof TRAVEL_DESTINATIONS !== 'undefined') {
+        TRAVEL_DESTINATIONS.forEach(d => {
+          if (d.reqLevel === level && d.id !== 'home') labels.push(`${d.icon} ${d.name.split('•')[0].trim()}`);
+        });
+      }
+      return labels;
+    }
+
     function checkRankUp(silent = false) {
       const rank = getCafeRank(state);
       const prevClaimed = Math.max(1, Math.floor(Number(state.claimedRankLevel) || 1));
@@ -5444,6 +5624,7 @@
         let totalGoldBonus = 0;
         let totalDiamondBonus = 0;
         let totalTicketsBonus = 0;
+        const newlyUnlocked = [];
         for (let lv = prevClaimed + 1; lv <= rank.level; lv++) {
           const rObj = CAFE_LEVELS.find(r => r.level === lv);
           if (rObj) {
@@ -5452,6 +5633,7 @@
             totalDiamondBonus += (rObj.diamondReward || 0);
             totalTicketsBonus += (rObj.ticketReward || 0);
           }
+          newlyUnlocked.push(...getLevelUnlockLabels(lv));
         }
         state.claimedRankLevel = rank.level;
         if (totalPuddingBonus > 0) addPuddings(totalPuddingBonus);
@@ -5471,10 +5653,11 @@
             totalDiamondBonus > 0 ? `+${totalDiamondBonus} 💎` : '',
             totalTicketsBonus > 0 ? `+${totalTicketsBonus} 🎟️` : ''
           ].filter(Boolean).join(' • ');
+          const unlockMsg = newlyUnlocked.length ? ` • 🔓 Nuevo: ${newlyUnlocked.join(', ')}` : '';
           showToast(
             rank.icon,
             `¡Subiste a Nivel ${rank.level}: ${rank.name}!`,
-            `+${(rank.level - 1) * 4}% 🍮/s permanente${extraRewards ? ` • ${extraRewards}` : ''}`,
+            `+${(rank.level - 1) * 4}% 🍮/s permanente${extraRewards ? ` • ${extraRewards}` : ''}${unlockMsg}`,
             true
           );
         }
@@ -11984,7 +12167,7 @@
     }
 
     // =========================================================================
-    // 9. SISTEMA COMPLETO DE 46 LOGROS RECOGIBLES (OTORGAN 🍮 + 🌟 PUDINES DORADOS)
+    // 9. SISTEMA COMPLETO DE 78 LOGROS RECOGIBLES (OTORGAN 🍮 Y 🌟 PUDINES DORADOS)
     // =========================================================================
     const elAchBadge = document.getElementById('ach-badge');
     const elAchModal = document.getElementById('achievements-modal');
@@ -11992,6 +12175,17 @@
     const elAchSummaryCount = document.getElementById('ach-summary-count');
     const elAchSummaryBar = document.getElementById('ach-summary-bar');
     const elBtnClaimAllAch = document.getElementById('btn-claim-all-ach');
+    const elAchCategoryTabs = document.getElementById('ach-category-tabs');
+    let activeAchCategory = 'all';
+
+    const ACH_CATEGORIES = [
+      { id: 'all', label: '✨ Todos' },
+      { id: 'pet', label: '💛 Mascota' },
+      { id: 'cafe', label: '🍳 Cafetería' },
+      { id: 'world', label: '🗺️ Mundo' },
+      { id: 'museum', label: '🏛️ Museo' },
+      { id: 'collection', label: '👗 Colección' }
+    ];
 
     function updateAchievementBadgeUI() {
       const unclaimed = getUnclaimedAchievementsCount();
@@ -12014,15 +12208,18 @@
 
       state.claimedAchievements.push(achId);
       addPuddings(ach.reward || 0);
-      const goldGain = Math.max(1, Number(ach.goldenReward) || 1);
-      addGoldenCurrency(goldGain);
+      const goldGain = Math.max(0, Math.floor(Number(ach.goldenReward) || 0));
+      if (goldGain > 0) addGoldenCurrency(goldGain);
 
       audio.playAchievement();
       triggerPurinJoyHop(1.0);
+      const rewardLine = goldGain > 0
+        ? `+${formatNum(ach.reward)} 🍮 y +${goldGain} Pudin${goldGain > 1 ? 'es' : ''} Dorado${goldGain > 1 ? 's' : ''} 🌟`
+        : `+${formatNum(ach.reward)} 🍮`;
       showToast(
         '🎁',
         `¡Recompensa recogida: ${ach.title}!`,
-        `+${formatNum(ach.reward)} 🍮 y +${goldGain} Pudin${goldGain > 1 ? 'es' : ''} Dorado${goldGain > 1 ? 's' : ''} 🌟`,
+        rewardLine,
         true
       );
       checkAchievements(false);
@@ -12043,16 +12240,19 @@
         if (!ach) return;
         state.claimedAchievements.push(id);
         totalPud += (ach.reward || 0);
-        totalGold += Math.max(1, Number(ach.goldenReward) || 1);
+        totalGold += Math.max(0, Math.floor(Number(ach.goldenReward) || 0));
       });
       if (totalPud > 0) addPuddings(totalPud);
       if (totalGold > 0) addGoldenCurrency(totalGold);
       audio.playRankUp();
       triggerPurinJoyHop(1.2);
+      const gainMsg = totalGold > 0
+        ? `Has ganado +${formatNum(totalPud)} 🍮 y +${totalGold} 🌟 Pudines Dorados.`
+        : `Has ganado +${formatNum(totalPud)} 🍮.`;
       showToast(
         '🎁',
         `¡${toClaim.length} logros recogidos!`,
-        `Has ganado +${formatNum(totalPud)} 🍮 y +${totalGold} 🌟 Pudines Dorados.`,
+        gainMsg,
         true
       );
       checkAchievements(false);
@@ -12074,20 +12274,21 @@
           anyNew = true;
 
           if (!silent) {
-            const g = Math.max(1, Number(ach.goldenReward) || 1);
+            const g = Math.max(0, Math.floor(Number(ach.goldenReward) || 0));
+            const rewHint = g > 0 ? `+${formatNum(ach.reward)} 🍮 y +${g} 🌟` : `+${formatNum(ach.reward)} 🍮`;
             audio.playAchievement();
             showToast(
               '🏆',
               `¡Logro completado! ${ach.title}`,
-              `Abre 🏆 Logros para recoger +${formatNum(ach.reward)} 🍮 y +${g} 🌟`,
+              `Abre 🏆 Logros para recoger ${rewHint}`,
               true
             );
           }
         }
       }
 
-      // Skin secreta suprema al completar TODOS los logros
-      if (state.unlockedAchievements.length >= ACHIEVEMENTS_CATALOG.length && !state.ownedSkins.includes('skin_prism_legend')) {
+      // Skin secreta suprema al completar 70 logros
+      if (state.unlockedAchievements.length >= SECRET_SKIN_ACHIEVEMENTS_REQ && !state.ownedSkins.includes('skin_prism_legend')) {
         state.ownedSkins.push('skin_prism_legend');
         anyNew = true;
         if (!silent) {
@@ -12096,7 +12297,7 @@
           showToast(
             '🌈',
             '¡SKIN SECRETA DESBLOQUEADA: Purin Prisma Celestial!',
-            'Has completado TODOS los logros. ¡Equípala gratis en Tienda → Skins!',
+            `Has completado ${SECRET_SKIN_ACHIEVEMENTS_REQ} logros. ¡Equípala gratis en Tienda → Skins!`,
             true
           );
         }
@@ -12119,10 +12320,38 @@
       elAchSummaryBar.style.width = `${pct}%`;
       updateAchievementBadgeUI();
 
+      if (elAchCategoryTabs) {
+        elAchCategoryTabs.innerHTML = '';
+        ACH_CATEGORIES.forEach(cat => {
+          const catList = cat.id === 'all' ? ACHIEVEMENTS_CATALOG : ACHIEVEMENTS_CATALOG.filter(a => a.cat === cat.id);
+          const catClaimable = catList.filter(a => state.unlockedAchievements.includes(a.id) && !state.claimedAchievements.includes(a.id)).length;
+          const isActive = activeAchCategory === cat.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.achCat = cat.id;
+          btn.className = `px-2.5 py-1 rounded-xl font-display font-bold text-[11px] shrink-0 border-2 transition flex items-center gap-1 ${
+            isActive
+              ? 'bg-[#4A2618] border-[#4A2618] text-[#FFFDF5] shadow-sm'
+              : 'bg-[#FFFDF7] hover:bg-[#FFF5DF] border-[#E8D0A7] text-[#6E3B23]'
+          }`;
+          btn.innerHTML = `<span>${cat.label}</span>${catClaimable > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-[#E59617] text-white text-[9px] font-extrabold">${catClaimable}</span>` : ''}`;
+          btn.addEventListener('click', () => {
+            activeAchCategory = cat.id;
+            audio.playUiClick();
+            renderAchievementsModal();
+          });
+          elAchCategoryTabs.appendChild(btn);
+        });
+      }
+
       elAchList.innerHTML = '';
 
+      const filtered = activeAchCategory === 'all'
+        ? ACHIEVEMENTS_CATALOG
+        : ACHIEVEMENTS_CATALOG.filter(a => a.cat === activeAchCategory);
+
       // Orden inteligente: primero los listos para recoger, luego pendientes, luego ya recogidos
-      const sorted = [...ACHIEVEMENTS_CATALOG].sort((a, b) => {
+      const sorted = [...filtered].sort((a, b) => {
         const aUnl = state.unlockedAchievements.includes(a.id);
         const aClm = state.claimedAchievements.includes(a.id);
         const bUnl = state.unlockedAchievements.includes(b.id);
@@ -12136,10 +12365,12 @@
         const unlocked = state.unlockedAchievements.includes(ach.id);
         const claimed = state.claimedAchievements.includes(ach.id);
         const claimable = unlocked && !claimed;
-        const goldRew = Math.max(1, Number(ach.goldenReward) || 1);
+        const goldRew = Math.max(0, Math.floor(Number(ach.goldenReward) || 0));
         const rawProg = ach.getProgress(state);
         const clampedProg = Math.min(ach.target, Math.max(0, rawProg));
         const barPct = unlocked ? 100 : Math.min(100, Math.round((clampedProg / ach.target) * 100));
+        const claimLabel = goldRew > 0 ? `🎁 Recoger (+${goldRew} 🌟)` : `🎁 Recoger (+${formatNum(ach.reward)} 🍮)`;
+        const previewBadge = goldRew > 0 ? `+${formatNum(ach.reward)} 🍮 • +${goldRew} 🌟` : `+${formatNum(ach.reward)} 🍮`;
 
         const card = document.createElement('div');
         card.className = claimable
@@ -12159,10 +12390,10 @@
               <span class="font-display font-bold text-sm text-[#4A2618] truncate">${ach.title}</span>
               ${
                 claimable
-                  ? `<button type="button" data-claim-ach="${ach.id}" class="cozy-btn shrink-0 px-3 py-1 rounded-xl bg-gradient-to-b from-[#FFD447] to-[#E59617] text-[#4A2618] text-[11px] font-extrabold shadow-sm border border-[#B5720C]">🎁 Recoger (+${goldRew} 🌟)</button>`
+                  ? `<button type="button" data-claim-ach="${ach.id}" class="cozy-btn shrink-0 px-3 py-1 rounded-xl bg-gradient-to-b from-[#FFD447] to-[#E59617] text-[#4A2618] text-[11px] font-extrabold shadow-sm border border-[#B5720C]">${claimLabel}</button>`
                   : (claimed
                     ? `<span class="shrink-0 px-2 py-0.5 rounded-full bg-[#D8F3D0] text-[#2B6E34] text-[10px] font-extrabold">✓ Recogido</span>`
-                    : `<span class="shrink-0 px-2 py-0.5 rounded-full bg-[#FFF0C2] text-[#7D4B16] text-[10px] font-extrabold">+${formatNum(ach.reward)} 🍮 • +${goldRew} 🌟</span>`)
+                    : `<span class="shrink-0 px-2 py-0.5 rounded-full bg-[#FFF0C2] text-[#7D4B16] text-[10px] font-extrabold">${previewBadge}</span>`)
               }
             </div>
             <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${ach.desc}</p>
@@ -12723,6 +12954,7 @@
       ensureHouseDefaults();
       const cur = getCurrentRoomId();
       const unlocked = state.house.unlockedRooms;
+      const curCafeLv = getCafeLevelOnly(state);
       elRoomPickerGrid.innerHTML = '';
 
       HOUSE_ROOMS_CATALOG.forEach((rm) => {
@@ -12759,6 +12991,12 @@
             switchHouseRoom(rm.id);
           });
         } else {
+          const reqLv = rm.reqLevel || 1;
+          const levelLocked = !state.debugInfinite && curCafeLv < reqLv;
+          const depLocked = rm.requiresRoom && !unlocked.includes(rm.requiresRoom);
+          const lockLabel = levelLocked
+            ? `Nv.${reqLv}`
+            : (depLocked ? 'Req. Cocina' : `${formatNum(rm.cost)} ${rm.currency === 'golden' ? '🌟' : '🍮'}`);
           btn.className = 'p-2.5 rounded-2xl border-2 border-dashed border-[#DFC7A0] bg-[#FAF2E2]/80 hover:bg-[#F5E8CE] text-[#9A7A56] text-left transition flex flex-col gap-1 opacity-85';
           btn.innerHTML = `
             <div class="flex items-center justify-between gap-1 w-full">
@@ -12766,7 +13004,7 @@
               <span class="text-xs">🔒</span>
             </div>
             <div class="font-display font-bold text-xs leading-tight truncate">${rm.shortName}</div>
-            <div class="text-[10px] font-semibold">Desbloquear</div>
+            <div class="text-[10px] font-semibold">${lockLabel}</div>
           `;
           btn.addEventListener('click', () => {
             closeRoomPickerModal();
@@ -13094,7 +13332,9 @@
         if (elEditorSheetChevron) elEditorSheetChevron.textContent = '🍽️ Disposición limitada: solo mesas de clientes';
         elEditorWarehouseStrip.className = 'flex items-center flex-wrap gap-2 pb-0.5 min-h-[44px]';
         const nextTbl = DINING_TABLES_CONFIG[state.house.diningTables];
-        const canBuyTbl = nextTbl && (state.debugInfinite || state.puddings >= nextTbl.cost);
+        const curCafeLv = getCafeLevelOnly(state);
+        const tblLevelLocked = nextTbl && !state.debugInfinite && curCafeLv < (nextTbl.reqLevel || 1);
+        const canBuyTbl = nextTbl && !tblLevelLocked && (state.debugInfinite || state.puddings >= nextTbl.cost);
         const isOpen = state.house.diningOpen !== false;
         const wrap = document.createElement('div');
         wrap.className = 'w-full flex items-center justify-between flex-wrap gap-2 bg-[#FFFDF7] border-2 border-[#EBD3AE] rounded-2xl px-3 py-2';
@@ -13106,7 +13346,9 @@
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" id="btn-editor-dining-toggle" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] border-2 transition ${isOpen ? 'bg-[#E6FAEA] border-[#6FCF7E] text-[#1F6B2A]' : 'bg-[#FFEAEA] border-[#F09A9A] text-[#9A2222]'}">${isOpen ? '🟢 Abierto' : '🔴 Cerrado'}</button>
             ${nextTbl
-              ? `<button type="button" id="btn-editor-buy-table" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] transition ${canBuyTbl ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">+ Mesa ${state.house.diningTables + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`
+              ? (tblLevelLocked
+                  ? `<span class="px-2.5 py-1.5 rounded-xl bg-[#F3E6D1] text-[#8A6238] border border-[#DFC7A4] font-display font-bold text-[11px]">🔒 Mesa ${state.house.diningTables + 1} (Nv.${nextTbl.reqLevel})</span>`
+                  : `<button type="button" id="btn-editor-buy-table" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] transition ${canBuyTbl ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">+ Mesa ${state.house.diningTables + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`)
               : `<span class="px-2.5 py-1.5 rounded-xl bg-[#FFE78A] text-[#5C310C] font-display font-bold text-[11px]">✨ Máx. mesas (4/4)</span>`
             }
           </div>`;
@@ -14409,7 +14651,10 @@
           },
           profile: {
             equippedTitleId: typeof state.profile?.equippedTitleId === 'string' ? state.profile.equippedTitleId : '',
-            economyVersion: 2
+            economyVersion: 2,
+            unlockedDestinations: Array.isArray(state.profile?.unlockedDestinations)
+              ? [...new Set(state.profile.unlockedDestinations.map(String).filter(id => VALID_UNLOCKABLE_DESTINATIONS.includes(id)))]
+              : []
           }
         },
         lastSavedAt: now
@@ -14977,7 +15222,10 @@
         })(),
         profile: {
           equippedTitleId: typeof rawExtras.profile?.equippedTitleId === 'string' ? rawExtras.profile.equippedTitleId : '',
-          economyVersion: 2
+          economyVersion: 2,
+          unlockedDestinations: Array.isArray(rawExtras.profile?.unlockedDestinations)
+            ? [...new Set(rawExtras.profile.unlockedDestinations.map(String).filter(id => VALID_UNLOCKABLE_DESTINATIONS.includes(id)))]
+            : []
         },
         daily: srcDaily ? {
           streak: Math.max(0, Math.floor(Number(srcDaily.streak) || 0)),
@@ -15035,6 +15283,46 @@
         debugInfinite: Boolean(srcDebug),
         lastSavedAt: loadedTs
       };
+
+      // Migración de destinos para partidas previas: respeta cualquier destino donde el jugador ya tuvo actividad
+      if (!Array.isArray(rawExtras.profile?.unlockedDestinations)) {
+        const gf = new Set();
+        const mgWinsTotal = Object.values(state.minigameWins || {}).reduce((a, v) => a + (Number(v) || 0), 0);
+        if ((state.gacha?.totalPulls || 0) > 0 || (state.gacha?.tickets || 0) > 0 || mgWinsTotal > 0) gf.add('arcade');
+        if (
+          (state.beach?.totalCatches || 0) > 0 ||
+          Object.keys(state.beach?.caughtFish || {}).length > 0 ||
+          (state.beach?.shells || 0) > 0 ||
+          (state.beach?.ownedDecor?.length || 0) > 0 ||
+          (state.museum?.foundRelics?.length || 0) > 0 ||
+          (state.museum?.foundFossils?.length || 0) > 0
+        ) gf.add('beach');
+        if (
+          countDonatedTotal(state) > 0 ||
+          (state.museum?.claimedMilestones?.length || 0) > 0 ||
+          (state.museum?.foundRelics?.length || 0) > 0 ||
+          (state.museum?.foundFossils?.length || 0) > 0
+        ) {
+          gf.add('museum');
+          gf.add('beach');
+        }
+        if ((state.forest?.totalCatches || 0) > 0 || Object.keys(state.forest?.caughtBugs || {}).length > 0 || (state.museum?.donatedBugs?.length || 0) > 0) {
+          gf.add('forest');
+        }
+        if (
+          (state.park?.totalDates || 0) > 0 ||
+          (state.park?.tickets || 0) > 0 ||
+          (state.park?.ownedDecor?.length || 0) > 0 ||
+          Object.keys(state.friendship?.xp || {}).length > 0 ||
+          Boolean(state.park?.vipWish)
+        ) gf.add('park');
+        for (const d of TRAVEL_DESTINATIONS) {
+          if (d.id !== 'home' && state.claimedRankLevel >= (d.reqLevel || 1)) {
+            gf.add(d.id);
+          }
+        }
+        state.profile.unlockedDestinations = [...gf];
+      }
 
       const loadedEconVer = Math.max(0, Math.floor(Number(rawExtras.profile?.economyVersion) || 0));
       if (loadedEconVer < 2) {
@@ -15631,6 +15919,7 @@
         }
 
         if (currentRoomFilter === 'rooms') {
+          const curCafeLv = getCafeLevelOnly(state);
           // 1. Ampliación de la estancia actual
           const curRoomDef = HOUSE_ROOMS_CATALOG.find(r => r.id === curRoomId) || HOUSE_ROOMS_CATALOG[0];
           const curTier = getRoomExpansionTier(curRoomId);
@@ -15639,6 +15928,8 @@
           expCard.className = 'border-2 rounded-2xl p-3 bg-gradient-to-br from-[#FFF9E6] via-[#FFFDF7] to-[#F3EEFF] border-[#D9B45A] shadow-sm flex flex-col gap-2';
           if (nextTier) {
             const isGold = nextTier.currency === 'golden';
+            const tierReqLv = nextTier.reqLevel || 1;
+            const tierLvLocked = !state.debugInfinite && curCafeLv < tierReqLv;
             const affordExp = canAffordItem(nextTier);
             expCard.innerHTML = `
               <div class="flex items-center justify-between gap-2">
@@ -15646,11 +15937,14 @@
                   <div class="font-display font-bold text-sm text-[#4A2618]">📐 Ampliar ${curRoomDef.icon} ${curRoomDef.name}</div>
                   <p class="text-[11px] font-bold text-[#8D5B3C]">Tamaño actual: <b>Nv.${curTier.level} (${curTier.name})</b> → Siguiente: <b>Nv.${nextTier.level} (${nextTier.name})</b> (+más espacio para muebles).</p>
                 </div>
-                <button data-expand-room="${curRoomId}" data-cost="${nextTier.cost}" data-currency="${nextTier.currency}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
-                  affordExp
-                    ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')
-                    : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
-                }">${formatNum(nextTier.cost)} ${isGold ? '🌟' : '🍮'}</button>
+                ${tierLvLocked
+                  ? `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] border border-[#DFC7A4] font-display font-bold text-[10px] text-center">🔒 Nv.${tierReqLv}<br><span class="text-[9px]">${formatNum(nextTier.cost)} ${isGold ? '🌟' : '🍮'}</span></span>`
+                  : `<button data-expand-room="${curRoomId}" data-cost="${nextTier.cost}" data-currency="${nextTier.currency}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
+                      affordExp
+                        ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')
+                        : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+                    }">${formatNum(nextTier.cost)} ${isGold ? '🌟' : '🍮'}</button>`
+                }
               </div>
             `;
           } else {
@@ -15673,6 +15967,9 @@
             const isGold = rm.currency === 'golden';
             const afford = canAffordItem(rm);
             const rmTier = getRoomExpansionTier(rm.id);
+            const reqLv = rm.reqLevel || 1;
+            const levelLocked = !unlocked && !state.debugInfinite && curCafeLv < reqLv;
+            const depLocked = !unlocked && rm.requiresRoom && !state.house.unlockedRooms.includes(rm.requiresRoom);
             const card = document.createElement('div');
             card.className = `border-2 rounded-2xl p-3 flex items-center gap-3 shadow-sm ${
               active
@@ -15684,7 +15981,7 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center flex-wrap gap-1">
                   <span class="font-display font-bold text-sm text-[#4A2618]">${rm.name}</span>
-                  ${unlocked ? `<span class="px-1.5 py-0.5 rounded-md bg-[#E6F4FF] text-[#1D538F] text-[9px] font-extrabold">Nv.${rmTier.level} ${rmTier.name}</span>` : ''}
+                  ${unlocked ? `<span class="px-1.5 py-0.5 rounded-md bg-[#E6F4FF] text-[#1D538F] text-[9px] font-extrabold">Nv.${rmTier.level} ${rmTier.name}</span>` : `<span class="px-1.5 py-0.5 rounded-md bg-[#F3E6D1] text-[#7A5228] text-[9px] font-extrabold">Nv.${reqLv}+</span>`}
                   ${isGold && !unlocked ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 VIP</span>` : ''}
                 </div>
                 <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${rm.desc}</p>
@@ -15694,20 +15991,23 @@
                   ? `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#FFE57F] text-[#4A2618] border border-[#DFB03B] font-display font-bold text-xs">Aquí ✨</span>`
                   : unlocked
                     ? `<button data-visit-room="${rm.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">Ir →</button>`
-                    : (rm.requiresRoom && !state.house.unlockedRooms.includes(rm.requiresRoom))
-                      ? `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] font-display font-bold text-[10px] text-center">🔒 Requiere<br>🍳 Cocina</span>`
-                      : `<button data-buy-house-room="${rm.id}" data-cost="${rm.cost}" data-currency="${rm.currency}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
-                          afford
-                            ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')
-                            : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
-                        }">${formatNum(rm.cost)} ${isGold ? '🌟' : '🍮'}</button>`
+                    : levelLocked
+                      ? `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] border border-[#DFC7A4] font-display font-bold text-[10px] text-center">🔒 Nv.${reqLv}<br><span class="text-[9px]">${formatNum(rm.cost)} ${isGold ? '🌟' : '🍮'}</span></span>`
+                      : depLocked
+                        ? `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] font-display font-bold text-[10px] text-center">🔒 Requiere<br>🍳 Cocina</span>`
+                        : `<button data-buy-house-room="${rm.id}" data-cost="${rm.cost}" data-currency="${rm.currency}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
+                            afford
+                              ? (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')
+                              : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+                          }">${formatNum(rm.cost)} ${isGold ? '🌟' : '🍮'}</button>`
               }
             `;
             elShopList.appendChild(card);
           });
           if (state.house.unlockedRooms.includes('dining')) {
             const nextTbl = DINING_TABLES_CONFIG[state.house.diningTables];
-            const canBuyTbl = nextTbl && (state.debugInfinite || state.puddings >= nextTbl.cost);
+            const tblLvLocked = nextTbl && !state.debugInfinite && curCafeLv < (nextTbl.reqLevel || 1);
+            const canBuyTbl = nextTbl && !tblLvLocked && (state.debugInfinite || state.puddings >= nextTbl.cost);
             const isOpen = state.house.diningOpen !== false;
             const dCard = document.createElement('div');
             dCard.className = 'rounded-2xl border-2 border-[#E8C07A] bg-[#FFF9E8] p-3 flex items-center justify-between flex-wrap gap-2';
@@ -15719,7 +16019,9 @@
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" data-toggle-dining="1" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-xs border-2 ${isOpen ? 'bg-[#E6FAEA] border-[#6FCF7E] text-[#1F6B2A]' : 'bg-[#FFEAEA] border-[#F09A9A] text-[#9A2222]'}">${isOpen ? '🟢 Abierto' : '🔴 Cerrado'}</button>
                 ${nextTbl
-                  ? `<button type="button" data-buy-dining-table="1" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-xs ${canBuyTbl ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">+ Mesa ${state.house.diningTables + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`
+                  ? (tblLvLocked
+                      ? `<span class="px-2.5 py-1.5 rounded-xl bg-[#F3E6D1] text-[#8A6238] border border-[#DFC7A4] font-display font-bold text-[11px]">🔒 Mesa ${state.house.diningTables + 1} (Nv.${nextTbl.reqLevel})</span>`
+                      : `<button type="button" data-buy-dining-table="1" class="px-2.5 py-1.5 rounded-xl font-display font-bold text-xs ${canBuyTbl ? 'tama-btn tama-btn-gold text-[#4A2618]' : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">+ Mesa ${state.house.diningTables + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`)
                   : `<span class="px-2 py-1.5 rounded-xl bg-[#FFE78A] text-[#5C310C] font-display font-bold text-[11px]">✨ Máx. 4/4</span>`
                 }
               </div>`;
@@ -15851,6 +16153,7 @@
         renderOutfitPreviewStrip();
 
         if (currentWardrobeFilter === 'sets') {
+          const arcadeReady = state.debugInfinite || isTravelDestinationUnlocked('arcade');
           const mgPassiveInfo = getMinigamePassiveBonusInfo();
           const totalMgSets = OUTFIT_SETS.filter(s => s.reqMinigame).length;
           const passivePctText = (mgPassiveInfo.totalPassiveMult * 100).toFixed(1).replace('.', ',').replace(',0', '');
@@ -15917,7 +16220,7 @@
                     pOwned
                       ? `<span class="text-[10px] font-extrabold text-[#2F7538] shrink-0">✓ Tuya</span>`
                       : pLocked
-                        ? `<button data-open-minigame="${piece.reqMinigame}" class="shrink-0 px-2 py-1 rounded-lg bg-[#EDE7FF] hover:bg-[#DDD2FF] text-[#4C3285] font-display font-bold text-[10px]">🔒 🎮 ${mgWins}/${piece.reqWins || 3}</button>`
+                        ? `<button data-open-minigame="${piece.reqMinigame}" class="shrink-0 px-2 py-1 rounded-lg bg-[#EDE7FF] hover:bg-[#DDD2FF] text-[#4C3285] font-display font-bold text-[10px]">${arcadeReady ? `🔒 🎮 ${mgWins}/${piece.reqWins || 3}` : '🔒 Nv.4 🎰'}</button>`
                         : `<button data-buy-cloth="${piece.id}" data-cost="${piece.cost}" data-currency="${piece.currency || 'puddings'}" class="shop-buy-btn shrink-0 px-2 py-1 rounded-lg font-display font-bold text-[10px] transition ${
                             afford
                               ? activeCls
@@ -15952,7 +16255,7 @@
                     : allOwned
                       ? `<button data-equip-set="${set.id}" class="tama-btn tama-btn-gold shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px]">Vestir 3/3</button>`
                       : mgLocked
-                        ? `<button data-open-minigame="${set.reqMinigame}" class="shrink-0 px-2 py-1 rounded-xl bg-[#EDE7FF] text-[#4C3285] font-display font-bold text-[10px]">🎮 Jugar</button>`
+                        ? `<button data-open-minigame="${set.reqMinigame}" class="shrink-0 px-2 py-1 rounded-xl bg-[#EDE7FF] text-[#4C3285] font-display font-bold text-[10px]">${arcadeReady ? '🎮 Jugar' : '🔒 Nv.4 🎰'}</button>`
                         : `<span class="shrink-0 px-2 py-1 rounded-xl bg-[#F3E6D1] text-[#6E3B23] font-display font-bold text-[10px]">${ownedCount}/3</span>`
                 }
               </div>
@@ -15963,6 +16266,7 @@
           return;
         }
 
+        const arcadeReadyCloth = state.debugInfinite || isTravelDestinationUnlocked('arcade');
         const filtered = CLOTHES_CATALOG.filter(c =>
           ((!c.vipRewardOnly && !c.gachaRewardOnly) || state.ownedClothes.includes(c.id)) &&
           (currentWardrobeFilter === 'all' || c.slot === currentWardrobeFilter)
@@ -15996,7 +16300,7 @@
           } else if (owned) {
             btnHtml = `<button data-equip-cloth="${item.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">Equipar</button>`;
           } else if (mgLocked) {
-            btnHtml = `<button data-open-minigame="${item.reqMinigame}" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EDE7FF] hover:bg-[#DDD2FF] text-[#4C3285] border border-[#C9B8F8] font-display font-bold text-[11px] transition">🔒 🎮 ${mgWins}/${item.reqWins || 3}</button>`;
+            btnHtml = `<button data-open-minigame="${item.reqMinigame}" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EDE7FF] hover:bg-[#DDD2FF] text-[#4C3285] border border-[#C9B8F8] font-display font-bold text-[11px] transition">${arcadeReadyCloth ? `🔒 🎮 ${mgWins}/${item.reqWins || 3}` : '🔒 Nv.4 🎰'}</button>`;
           } else {
             btnHtml = `<button data-buy-cloth="${item.id}" data-cost="${item.cost}" data-currency="${item.currency || 'puddings'}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
               canAfford
@@ -16042,7 +16346,7 @@
 
           if (isSecret && !owned) {
             const unlockedCount = state.unlockedAchievements.length;
-            const totalAch = ACHIEVEMENTS_CATALOG.length;
+            const reqAch = SECRET_SKIN_ACHIEVEMENTS_REQ;
             const card = document.createElement('div');
             card.className = 'border-2 rounded-2xl p-3 flex items-center gap-3 shadow-sm bg-gradient-to-r from-[#F4EEFF] via-[#EEF8FF] to-[#FFF4FA] border-[#C4B0F8]';
             card.innerHTML = `
@@ -16054,10 +16358,10 @@
                   <span class="font-display font-bold text-sm text-[#432B75]">??? • Skin Secreta</span>
                   <span class="px-1.5 py-0.5 rounded-md bg-[#E7DCFF] text-[#4D2E8C] text-[9px] font-extrabold">🏆 Secreta</span>
                 </div>
-                <p class="text-[11px] font-bold text-[#6B5496] leading-snug mt-0.5">Completa TODOS los logros de la cafetería para desbloquear esta skin legendaria.</p>
-                <div class="text-[10px] font-extrabold text-[#5A3F94] mt-0.5">Progreso de logros: ${unlockedCount} / ${totalAch}</div>
+                <p class="text-[11px] font-bold text-[#6B5496] leading-snug mt-0.5">Completa ${reqAch} logros de la cafetería para desbloquear esta skin legendaria.</p>
+                <div class="text-[10px] font-extrabold text-[#5A3F94] mt-0.5">Progreso de logros: ${Math.min(unlockedCount, reqAch)} / ${reqAch}</div>
               </div>
-              <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#EAE2FA] text-[#5B3E94] border border-[#CDBDF5] font-display font-bold text-[11px]">${unlockedCount}/${totalAch} 🏆</span>
+              <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#EAE2FA] text-[#5B3E94] border border-[#CDBDF5] font-display font-bold text-[11px]">${Math.min(unlockedCount, reqAch)}/${reqAch} 🏆</span>
             `;
             elShopList.appendChild(card);
             return;
@@ -16178,11 +16482,18 @@
         renderShop();
       } else if (btn.dataset.buyHouseRoom) {
         const rm = HOUSE_ROOMS_CATALOG.find(r => r.id === btn.dataset.buyHouseRoom);
-        if (!rm || state.house.unlockedRooms.includes(rm.id) || !canAffordItem(rm)) return;
+        if (!rm || state.house.unlockedRooms.includes(rm.id)) return;
+        const reqLv = rm.reqLevel || 1;
+        if (!state.debugInfinite && getCafeLevelOnly(state) < reqLv) {
+          audio.playError();
+          showToast('🔒', `Sala bloqueada (Nv.${reqLv})`, `Alcanza el Nivel ${reqLv} de Cafetería para desbloquear ${rm.name}.`);
+          return;
+        }
         if (rm.requiresRoom && !state.house.unlockedRooms.includes(rm.requiresRoom)) {
           showToast('🔒', 'Sala bloqueada', 'Primero debes desbloquear la Cocina Dulce 🍳.');
           return;
         }
+        if (!canAffordItem(rm)) return;
         if (!state.debugInfinite) {
           if (rm.currency === 'golden') state.goldenCurrency -= rm.cost;
           else state.puddings -= rm.cost;
@@ -16192,6 +16503,7 @@
         triggerPurinJoyHop(1.2);
         switchHouseRoom(rm.id, true);
         showToast(rm.icon, `¡Nueva estancia desbloqueada: ${rm.name}!`, 'Ya puedes decorarla con muebles y temas propios ✨', true);
+        checkAchievements();
         renderShop();
         saveGame();
         updateHUD();
@@ -16202,7 +16514,14 @@
         const rmId = btn.dataset.expandRoom;
         const curTier = getRoomExpansionTier(rmId);
         const nextTier = ROOM_EXPANSION_TIERS.find(t => t.level === curTier.level + 1);
-        if (!nextTier || !canAffordItem(nextTier)) return;
+        if (!nextTier) return;
+        const reqLv = nextTier.reqLevel || 1;
+        if (!state.debugInfinite && getCafeLevelOnly(state) < reqLv) {
+          audio.playError();
+          showToast('🔒', `Ampliación bloqueada (Nv.${reqLv})`, `Alcanza el Nivel ${reqLv} de Cafetería para ampliar a ${nextTier.name}.`);
+          return;
+        }
+        if (!canAffordItem(nextTier)) return;
         if (!state.debugInfinite) {
           if (nextTier.currency === 'golden') state.goldenCurrency -= nextTier.cost;
           else state.puddings -= nextTier.cost;
@@ -16214,6 +16533,7 @@
         audio.playRankUp();
         triggerPurinJoyHop(1.15);
         showToast('📐', `¡Sala ampliada a ${nextTier.name} (Nv.${nextTier.level})!`, 'Ahora tienes mucho más espacio para construir zonas ✨', true);
+        checkAchievements();
         renderShop();
         saveGame();
         updateHUD();
@@ -16237,6 +16557,7 @@
         if (item.currency === 'golden' || item.currency === 'diamond') audio.playGolden(); else audio.playBuy();
         triggerPurinJoyHop(1.0);
         showToast(item.icon, `¡${item.name} comprado y colocado!`, `Usa 🛋️ Editor para moverlo, girarlo o guardarlo en el almacén.`);
+        checkAchievements();
         renderShop();
         saveGame();
         updateHUD();
@@ -17793,6 +18114,11 @@
 
     function openMinigamesModal(directGameId = null) {
       audio.init();
+      if (!state.debugInfinite && !isTravelDestinationUnlocked('arcade')) {
+        audio.playError();
+        showToast('🔒', 'Centro Lúdico bloqueado', 'Alcanza el Nivel 4 y desbloquea el 🎰 Centro Lúdico desde el Mapa 🗺️ para jugar minijuegos.');
+        return;
+      }
       audio.playUiClick();
       elMgModal.classList.remove('hidden');
       if (directGameId) startMinigame(directGameId);
@@ -17877,7 +18203,7 @@
       const dateStr = state.daily.missionDate || getLocalDateKey(0);
       let hash = 0;
       for (let i = 0; i < dateStr.length; i++) hash = (hash * 31 + dateStr.charCodeAt(i)) >>> 0;
-      const pool = [...DAILY_MISSIONS_POOL];
+      const pool = DAILY_MISSIONS_POOL.filter(m => m.id !== 'minigame_1' || isTravelDestinationUnlocked('arcade'));
       const chosen = [];
       for (let i = 0; i < 3 && pool.length > 0; i++) {
         const idx = (hash + i * 7) % pool.length;
@@ -19484,62 +19810,6 @@
     const elGachaBodyBase = document.getElementById('gacha-body-base');
     const elGachaTrayCapsule = document.getElementById('gacha-tray-capsule');
 
-    const TRAVEL_DESTINATIONS = [
-      {
-        id: 'home',
-        name: 'Mi Cafetería (Casa)',
-        icon: '🏠',
-        tag: 'Hogar',
-        desc: 'Regresa a tus estancias: Salón, Cocina, Comedor, Dormitorio, Baño y Jardín.',
-        accent: 'from-[#FFF9EB] to-[#FFF0CC] border-[#E8C587]'
-      },
-      {
-        id: 'arcade',
-        name: 'Centro Lúdico • Casino Purin',
-        icon: '🎰',
-        tag: '¡Abierto!',
-        outdoor: false,
-        desc: 'Máquinas Gachapon (🌟 y 💎), cabina Ritmo K-Pop 🎤, Bingo Dulce 🎱 y recreativas arcade 🕹️.',
-        accent: 'from-[#F5EEFF] to-[#FFE8F7] border-[#C084FC]'
-      },
-      {
-        id: 'beach',
-        name: 'Playa Caramelo',
-        icon: '🏖️',
-        tag: '¡Abierto!',
-        outdoor: true,
-        desc: 'Pesca en el muelle 🎣 (50 especies día/noche y clima real), montículos de excavación ⛏️, filetes de pescado y conchas 🐚.',
-        accent: 'from-[#EFFBFF] to-[#FFF6D6] border-[#7DD3FC]'
-      },
-      {
-        id: 'park',
-        name: 'Parque de Atracciones',
-        icon: '🎡',
-        tag: '¡Abierto!',
-        outdoor: true,
-        desc: 'Citas VIP en la Noria 💖, 3 puestos de feria (Globos 🎯, Pudin-Pop 🔨 y Canasta 🏀), premios y fuegos nocturnos 🎆.',
-        accent: 'from-[#FFF1F6] to-[#FEF3C7] border-[#F472B6]'
-      },
-      {
-        id: 'museum',
-        name: 'Museo & Acuario 3D',
-        icon: '🏛️',
-        tag: '5 Salas',
-        outdoor: false,
-        desc: '5 salas interactivas: Hall, Acuario 🐠, Tesoros 🏺, Fósiles 🦴 e Invernadero 🦋 (200 piezas) con Primer Plano y hitos 🏆.',
-        accent: 'from-[#EFF6FF] to-[#FEF3C7] border-[#60A5FA]'
-      },
-      {
-        id: 'forest',
-        name: 'Bosque Sakura',
-        icon: '🌸',
-        tag: '¡Nuevo!',
-        outdoor: true,
-        desc: 'Prado mágico con 50 especies de insectos 🦋 en 4 minijuegos únicos, estanque zen y Bichopedia coleccionable 📖.',
-        accent: 'from-[#FFF1F7] to-[#ECFDF5] border-[#F472B6]'
-      }
-    ];
-
     const GACHA_RARITY_META = {
       common: { label: 'Común', bg: 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]', pill: 'bg-[#E2E8F0] text-[#334155]', dupTickets: 1, capsule: '⚪' },
       rare: { label: 'Raro', bg: 'bg-[#EFF6FF] border-[#93C5FD] text-[#1D4ED8]', pill: 'bg-[#DBEAFE] text-[#1D4ED8]', dupTickets: 2, capsule: '🔵' },
@@ -19835,28 +20105,91 @@
       if (elTravelModal) elTravelModal.classList.add('hidden');
     }
 
+    function unlockTravelDestination(destId) {
+      ensureProfileDefaults();
+      const dest = TRAVEL_DESTINATIONS.find(d => d.id === destId);
+      if (!dest || dest.id === 'home' || isTravelDestinationUnlocked(dest.id)) return false;
+      const reqLv = dest.reqLevel || 1;
+      const curLv = getCafeLevelOnly(state);
+      if (!state.debugInfinite && curLv < reqLv) {
+        audio.playError();
+        showToast('🔒', `Destino bloqueado (Nv.${reqLv})`, `Alcanza el Nivel ${reqLv} de Cafetería para desbloquear ${dest.name}.`);
+        return false;
+      }
+      if (!state.debugInfinite && dest.requiresDest && !isTravelDestinationUnlocked(dest.requiresDest)) {
+        const reqD = TRAVEL_DESTINATIONS.find(d => d.id === dest.requiresDest);
+        audio.playError();
+        showToast('🔒', 'Destino bloqueado', `Primero desbloquea ${reqD ? `${reqD.icon} ${reqD.name}` : dest.requiresDest}.`);
+        return false;
+      }
+      const isGold = dest.currency === 'golden';
+      if (!canAffordItem(dest)) {
+        audio.playError();
+        showToast(isGold ? '🌟' : '🍮', `Faltan ${isGold ? 'estrellas' : 'pudines'}`, `Necesitas ${formatNum(dest.cost)} ${isGold ? '🌟' : '🍮'} para desbloquear ${dest.name}.`);
+        return false;
+      }
+      if (!state.debugInfinite && (dest.cost || 0) > 0) {
+        if (isGold) state.goldenCurrency -= dest.cost;
+        else state.puddings -= dest.cost;
+      }
+      state.profile.unlockedDestinations.push(dest.id);
+      audio.playRankUp();
+      triggerPurinJoyHop(1.25);
+      showToast(dest.icon, `¡Nuevo destino desbloqueado: ${dest.name}!`, 'Ya puedes viajar aquí siempre que quieras desde el Mapa 🗺️.', true);
+      checkAchievements();
+      updateHUD();
+      renderTravelModal();
+      saveGame();
+      return true;
+    }
+
     function renderTravelModal() {
       if (!elTravelList) return;
+      ensureProfileDefaults();
+      const curLv = getCafeLevelOnly(state);
       elTravelList.innerHTML = '';
       TRAVEL_DESTINATIONS.forEach(dest => {
-        const isCurrent = (dest.id === 'home' && !activeTravelId) || (dest.id === activeTravelId);
+        const isHome = dest.id === 'home';
+        const isUnlocked = isHome || isTravelDestinationUnlocked(dest.id);
+        const isCurrent = (isHome && !activeTravelId) || (dest.id === activeTravelId);
+        const reqLv = dest.reqLevel || 1;
+        const lvLocked = !isUnlocked && !state.debugInfinite && curLv < reqLv;
+        const reqDestObj = dest.requiresDest ? TRAVEL_DESTINATIONS.find(d => d.id === dest.requiresDest) : null;
+        const depLocked = !isUnlocked && !state.debugInfinite && dest.requiresDest && !isTravelDestinationUnlocked(dest.requiresDest);
+        const isGold = dest.currency === 'golden';
+        const afford = canAffordItem(dest);
+
         const card = document.createElement('div');
-        card.className = `rounded-2xl p-3 border-2 bg-gradient-to-r ${dest.accent} flex items-center gap-3 shadow-sm ${dest.comingSoon ? 'opacity-70' : ''}`;
+        card.className = `rounded-2xl p-3 border-2 bg-gradient-to-r ${dest.accent} flex items-center gap-3 shadow-sm ${(!isUnlocked && (lvLocked || depLocked)) ? 'opacity-80' : ''}`;
+        let actionHtml = '';
+        if (dest.comingSoon) {
+          actionHtml = `<span class="px-2.5 py-1.5 rounded-xl bg-white/70 text-[#64748B] font-display font-bold text-[10px] shrink-0">🔒 Pronto</span>`;
+        } else if (isCurrent) {
+          actionHtml = `<span class="px-2.5 py-1.5 rounded-xl bg-[#4A2618]/15 text-[#4A2618] font-display font-bold text-[11px] shrink-0">Actual</span>`;
+        } else if (isUnlocked) {
+          actionHtml = `<button type="button" data-travel-dest="${dest.id}" class="tama-btn tama-btn-gold px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618] shrink-0">Ir →</button>`;
+        } else if (lvLocked) {
+          actionHtml = `<span class="px-2.5 py-1.5 rounded-xl bg-[#F3E6D1] text-[#8A6238] border border-[#DFC7A4] font-display font-bold text-[10px] text-center shrink-0">🔒 Nv.${reqLv}<br><span class="text-[9px]">${formatNum(dest.cost)} ${isGold ? '🌟' : '🍮'}</span></span>`;
+        } else if (depLocked) {
+          actionHtml = `<span class="px-2.5 py-1.5 rounded-xl bg-[#F3E6D1] text-[#8A6238] border border-[#DFC7A4] font-display font-bold text-[10px] text-center shrink-0">🔒 Requiere<br>${reqDestObj ? `${reqDestObj.icon} ${reqDestObj.name.split(' ')[0]}` : dest.requiresDest}</span>`;
+        } else {
+          actionHtml = `<button type="button" data-unlock-dest="${dest.id}" class="px-3 py-2 rounded-xl font-display font-bold text-xs shrink-0 transition ${
+            afford
+              ? (isGold ? 'tama-btn tama-btn-exclusive text-[#4A2618]' : 'tama-btn tama-btn-gold text-[#4A2618]')
+              : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
+          }">🔓 ${formatNum(dest.cost)} ${isGold ? '🌟' : '🍮'}</button>`;
+        }
+
         card.innerHTML = `
           <div class="w-12 h-12 rounded-2xl bg-white/85 border border-black/10 flex items-center justify-center text-2xl shrink-0">${dest.icon}</div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1.5">
               <span class="font-display font-extrabold text-sm text-[#4A2618]">${dest.name}</span>
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${isCurrent ? 'bg-[#4A2618] text-white' : (dest.comingSoon ? 'bg-white/80 text-[#64748B]' : 'bg-[#7C3AED] text-white')}">${isCurrent ? '📍 Aquí' : dest.tag}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${isCurrent ? 'bg-[#4A2618] text-white' : (isUnlocked ? 'bg-[#7C3AED] text-white' : 'bg-white/85 text-[#7A5228]')}">${isCurrent ? '📍 Aquí' : (isUnlocked ? dest.tag : `Nv.${reqLv}+`)}</span>
             </div>
             <p class="text-[11px] font-bold text-[#6E4730] leading-snug mt-0.5">${dest.desc}</p>
           </div>
-          ${dest.comingSoon
-            ? `<span class="px-2.5 py-1.5 rounded-xl bg-white/70 text-[#64748B] font-display font-bold text-[10px] shrink-0">🔒 Pronto</span>`
-            : (isCurrent
-                ? `<span class="px-2.5 py-1.5 rounded-xl bg-[#4A2618]/15 text-[#4A2618] font-display font-bold text-[11px] shrink-0">Actual</span>`
-                : `<button type="button" data-travel-dest="${dest.id}" class="tama-btn tama-btn-gold px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618] shrink-0">Ir →</button>`)
-          }
+          ${actionHtml}
         `;
         elTravelList.appendChild(card);
       });
@@ -19864,6 +20197,11 @@
         btn.addEventListener('click', () => {
           closeTravelModal();
           travelToDestination(btn.dataset.travelDest);
+        });
+      });
+      elTravelList.querySelectorAll('button[data-unlock-dest]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          unlockTravelDestination(btn.dataset.unlockDest);
         });
       });
     }
@@ -19877,6 +20215,12 @@
 
     function travelToDestination(destId) {
       audio.init();
+      if (destId !== 'home' && !state.debugInfinite && !isTravelDestinationUnlocked(destId)) {
+        const dest = TRAVEL_DESTINATIONS.find(d => d.id === destId);
+        audio.playError();
+        showToast('🔒', `${dest ? `${dest.icon} ${dest.name}` : 'Destino'} bloqueado`, `Alcanza el Nivel ${dest?.reqLevel || 1} y desbloquéalo desde el Mapa 🗺️.`);
+        return;
+      }
       if (arrangeMode) setArrangeMode(false);
       if (state.isNapping) toggleNap(false);
 
@@ -20130,8 +20474,8 @@
       if (m.id === 'gold') state.gacha.goldPity = pity;
       else state.gacha.diamondPity = pity;
 
-      // Posibles premios de consumibles especiales (sin pudines normales)
-      if (rarity === 'common' && Math.random() < 0.55) {
+      // Posibles premios de consumibles especiales (solo semillas si ya se desbloqueó el Jardín)
+      if (rarity === 'common' && state.house?.unlockedRooms?.includes('garden') && Math.random() < 0.55) {
         ensureGardenDefaults();
         const unlocked = state.garden.unlockedSeeds.length ? state.garden.unlockedSeeds : ['crop_strawberry'];
         const pickCropId = unlocked[Math.floor(Math.random() * unlocked.length)];
@@ -20286,6 +20630,7 @@
         }
 
         gachaRolling = false;
+        checkAchievements();
         renderGachaponModal();
         updateHUD();
         saveGame();
@@ -22150,6 +22495,7 @@
             audio.playRankUp();
             triggerPurinJoyHop(1.3);
             startParkDateCinematic(vip);
+            checkAchievements();
             renderParkDateModal();
             renderParkStatusBar();
             updateHUD();
@@ -23976,7 +24322,7 @@
             renderMuseumStatusBar();
             updateMuseumCloseUpLabel();
             if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
-            checkRankUp();
+            checkAchievements();
             updateHUD();
             saveGame();
             showToast('🐠✨', `¡${f.name} donado al Acuario!`, `+${formatNum(rew.puddings)} 🍮${rew.gold > 0 ? ` • +${rew.gold} 🌟` : ''}.`);
@@ -24034,7 +24380,7 @@
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             updateMuseumCloseUpLabel();
-            checkRankUp();
+            checkAchievements();
             updateHUD();
             saveGame();
             showToast('👑✨', `¡${r.name} expuesto en Tesoros!`, '+1 🌟 Estrella Dorada.');
@@ -24096,7 +24442,7 @@
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             updateMuseumCloseUpLabel();
-            checkRankUp();
+            checkAchievements();
             updateHUD();
             saveGame();
             showToast(nowDone ? '🦕🏆' : '🦕✨', nowDone ? `¡Esqueleto ${set.name} COMPLETADO!` : '¡Pieza fósil ensamblada!', nowDone ? '¡Has completado las 5 piezas del esqueleto! +3 🌟 (+2 🌟 bono)' : '+1 🌟 Estrella Dorada.');
@@ -24179,7 +24525,7 @@
             renderMuseumStatusBar();
             updateMuseumCloseUpLabel();
             if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
-            checkRankUp();
+            checkAchievements();
             updateHUD();
             saveGame();
             showToast('🦋✨', `¡${b.name} donado al Invernadero!`, `+${formatNum(rew.puddings)} 🍮${rew.gold > 0 ? ` • +${rew.gold} 🌟` : ''}.`);
@@ -24320,7 +24666,7 @@
               renderMuseumModal();
               renderMuseumGalleryPanel();
               renderMuseumStatusBar();
-              checkRankUp();
+              checkAchievements();
               updateHUD();
               saveGame();
               showToast('🐠✨', `¡${n} peces donados al Acuario!`, `+${formatNum(totalPud)} 🍮${totalGold > 0 ? ` • +${totalGold} 🌟` : ''}`);
@@ -24341,7 +24687,7 @@
             renderMuseumModal();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
-            checkRankUp();
+            checkAchievements();
             updateHUD();
             saveGame();
             showToast('🐠✨', `¡${fObj ? fObj.name : 'Pez'} donado al Acuario!`, `+${formatNum(rew.puddings)} 🍮${rew.gold > 0 ? ` • +${rew.gold} 🌟` : ''}.`);
@@ -24399,7 +24745,7 @@
               renderMuseumModal();
               renderMuseumGalleryPanel();
               renderMuseumStatusBar();
-              checkRankUp();
+              checkAchievements();
               updateHUD();
               saveGame();
               showToast('👑✨', `¡${n} tesoros donados al Museo!`, `+${n} 🌟 Estrellas Doradas.`);
@@ -24417,7 +24763,7 @@
             renderMuseumModal();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
-            checkRankUp();
+            checkAchievements();
             updateHUD();
             saveGame();
             showToast('👑✨', '¡Tesoro expuesto en la Sala de Tesoros!', '+1 🌟 Estrella Dorada.');
@@ -24495,7 +24841,7 @@
               renderMuseumModal();
               renderMuseumGalleryPanel();
               renderMuseumStatusBar();
-              checkRankUp();
+              checkAchievements();
               updateHUD();
               saveGame();
               showToast('🦕✨', `¡${n} piezas fósiles ensambladas!`, `+${totalGold} 🌟${completedNowCount ? ` (incluye +${completedNowCount * 2} 🌟 por completar ${completedNowCount} esqueleto(s) 🏆)` : ''}`);
@@ -24519,7 +24865,7 @@
             renderMuseumModal();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
-            checkRankUp();
+            checkAchievements();
             updateHUD();
             saveGame();
             showToast(setDone ? '🦕🏆' : '🦕✨', setDone && setObj ? `¡Esqueleto ${setObj.name} COMPLETADO!` : '¡Fósil ensamblado en el Museo!', setDone ? '+3 🌟 (+2 🌟 bono por esqueleto completo).' : '+1 🌟 Estrella Dorada.');
@@ -24578,7 +24924,7 @@
             renderMuseumModal();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
-            checkRankUp();
+            checkAchievements();
             updateHUD();
             saveGame();
             showToast('🦋✨', `¡${n} insectos donados al Invernadero!`, `+${formatNum(totalPud)} 🍮${totalGold > 0 ? ` • +${totalGold} 🌟` : ''}`);
@@ -24598,7 +24944,7 @@
             renderMuseumModal();
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
-            checkRankUp();
+            checkAchievements();
             updateHUD();
             saveGame();
             showToast('🦋✨', `¡${bObj ? bObj.name : 'Insecto'} donado al Invernadero!`, `+${formatNum(rew.puddings)} 🍮${rew.gold > 0 ? ` • +${rew.gold} 🌟` : ''}.`);
@@ -25022,9 +25368,9 @@
           <div class="rounded-2xl p-3 bg-white border-2 border-[#FDE68A] flex flex-col gap-1.5">
             <div class="font-display font-extrabold text-xs text-[#78350F]">📊 Desglose de Experiencia Global</div>
             <div class="grid grid-cols-2 gap-1.5 text-[10px] font-bold text-[#57534E]">
-              <div class="px-2 py-1 rounded-xl bg-[#FFFDF7] border border-[#FDE68A]">🍮 Cafetería y Mejoras: <b>${(bd.cafe || 0).toLocaleString('es-ES')}</b></div>
-              <div class="px-2 py-1 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD]">🏛️ Museo (200p): <b>${(bd.museum || 0).toLocaleString('es-ES')}</b></div>
-              <div class="px-2 py-1 rounded-xl bg-[#FFF1F6] border border-[#FBCFE8]">🍳 Cocina, Pesca y Bichos: <b>${(bd.activities || 0).toLocaleString('es-ES')}</b></div>
+              <div class="px-2 py-1 rounded-xl bg-[#FFFDF7] border border-[#FDE68A]">🍮 Cafetería, Cuidados y Salas: <b>${(bd.cafe || 0).toLocaleString('es-ES')}</b></div>
+              <div class="px-2 py-1 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD]">🏛️ Museo y Fósiles: <b>${(bd.museum || 0).toLocaleString('es-ES')}</b></div>
+              <div class="px-2 py-1 rounded-xl bg-[#FFF1F6] border border-[#FBCFE8]">🍳 Cocina, Pesca, Bichos y Huerto: <b>${(bd.activities || 0).toLocaleString('es-ES')}</b></div>
               <div class="px-2 py-1 rounded-xl bg-[#FAF5FF] border border-[#DDD6FE]">🏆 Logros, Colección y VIP: <b>${((bd.achievements || 0) + (bd.collection || 0) + (bd.vip || 0)).toLocaleString('es-ES')}</b></div>
             </div>
           </div>
@@ -25033,12 +25379,14 @@
             ${CAFE_LEVELS.map(lv => {
               const reached = rank.level >= lv.level;
               const isCur = rank.level === lv.level;
+              const uLabels = getLevelUnlockLabels(lv.level);
               return `
                 <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${isCur ? 'bg-[#FEF3C7] border-[#D97706]' : (reached ? 'bg-[#F0FDF4] border-[#86EFAC]' : 'bg-white border-[#E2E8F0]')}">
                   <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-xl shrink-0">${lv.icon}</div>
                   <div class="flex-1 min-w-0">
                     <div class="font-display font-bold text-xs text-[#4A2618] truncate">Nv.${lv.level} • ${lv.name}</div>
                     <div class="text-[10px] font-bold text-[#64748B]">${lv.xpReq.toLocaleString('es-ES')} XP • +${(lv.level - 1) * 4}% 🍮/s${lv.goldReward ? ` • +${lv.goldReward} 🌟` : ''}${lv.diamondReward ? ` • +${lv.diamondReward} 💎` : ''}</div>
+                    ${uLabels.length ? `<div class="flex flex-wrap gap-1 mt-1">${uLabels.map(lbl => `<span class="px-1.5 py-0.2 rounded-md ${reached ? 'bg-[#DCFCE7] text-[#166534] border border-[#86EFAC]' : 'bg-[#F5EEFF] text-[#5B21B6] border border-[#DDD6FE]'} text-[9px] font-extrabold">🔓 ${lbl}</span>`).join('')}</div>` : ''}
                   </div>
                   <span class="text-xs font-extrabold shrink-0 ${reached ? 'text-[#166534]' : 'text-[#94A3B8]'}">${reached ? '✓' : '🔒'}</span>
                 </div>
@@ -25474,7 +25822,7 @@
         audio.playRankUp();
         triggerPurinJoyHop(1.25);
         renderForestStatusBar();
-        checkRankUp();
+        checkAchievements();
         updateHUD();
         saveGame();
       }
@@ -26222,6 +26570,7 @@
       syncGardenVisual();
       renderRoomSwitcherBar();
       if (elKitchenModal && !elKitchenModal.classList.contains('hidden')) renderKitchenModal();
+      checkAchievements();
       saveGame();
       return true;
     }
@@ -26479,13 +26828,17 @@
       const waitingCnt = getWaitingCafeOrders().length;
       const eatingCnt = cafeOrders.filter(o => o.status === 'eating').length;
       const nextTbl = DINING_TABLES_CONFIG[tblCount];
-      const canBuyTbl = nextTbl && (state.debugInfinite || state.puddings >= nextTbl.cost);
+      const curCafeLv = getCafeLevelOnly(state);
+      const tblLvLocked = nextTbl && !state.debugInfinite && curCafeLv < (nextTbl.reqLevel || 1);
+      const canBuyTbl = nextTbl && !tblLvLocked && (state.debugInfinite || state.puddings >= nextTbl.cost);
 
       elDiningStatusBar.innerHTML = `
         <button type="button" id="btn-bar-dining-toggle" class="px-2.5 py-1 rounded-full font-display font-bold text-[11px] border-2 transition ${isOpen ? 'bg-[#E6FAEA] border-[#6FCF7E] text-[#1F6B2A]' : 'bg-[#FFEAEA] border-[#F09A9A] text-[#9A2222]'}">${isOpen ? '🟢 Comedor Abierto' : '🔴 Comedor Cerrado'}</button>
         <span class="text-[11px] font-extrabold text-[#5C3419]">🪑 ${tblCount}/${MAX_DINING_TABLES} mesas • 👥 ${cafeOrders.length}/${tblCount}${eatingCnt > 0 ? ` (😋 ${eatingCnt})` : ''}</span>
         ${nextTbl
-          ? `<button type="button" id="btn-bar-buy-table" class="px-2 py-1 rounded-full font-display font-bold text-[10px] transition ${canBuyTbl ? 'bg-[#FFE58A] hover:bg-[#FFD85C] text-[#4A2618] border border-[#D99B16]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+ Mesa ${tblCount + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`
+          ? (tblLvLocked
+              ? `<span class="px-2 py-1 rounded-full bg-[#F3E6D1] text-[#8A6238] border border-[#DFC7A4] font-display font-bold text-[10px]">🔒 Mesa ${tblCount + 1} (Nv.${nextTbl.reqLevel})</span>`
+              : `<button type="button" id="btn-bar-buy-table" class="px-2 py-1 rounded-full font-display font-bold text-[10px] transition ${canBuyTbl ? 'bg-[#FFE58A] hover:bg-[#FFD85C] text-[#4A2618] border border-[#D99B16]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+ Mesa ${tblCount + 1} (${formatNum(nextTbl.cost)} 🍮)</button>`)
           : `<span class="px-2 py-0.5 rounded-full bg-[#FFE78A] text-[#5C310C] text-[10px] font-extrabold">✨ Máx. mesas</span>`
         }
         ${waitingCnt > 0 ? `<button type="button" id="btn-bar-open-orders" class="px-2.5 py-1 rounded-full bg-[#FF5A5F] hover:bg-[#E54349] text-white font-display font-bold text-[10px] shadow-sm">🛎️ Pedidos (${waitingCnt})</button>` : ''}
@@ -26522,6 +26875,12 @@
       ensureHouseDefaults();
       const nextTbl = DINING_TABLES_CONFIG[state.house.diningTables];
       if (!nextTbl) return false;
+      const reqLv = nextTbl.reqLevel || 1;
+      if (!state.debugInfinite && getCafeLevelOnly(state) < reqLv) {
+        audio.playError();
+        showToast('🔒', `Mesa bloqueada (Nv.${reqLv})`, `Alcanza el Nivel ${reqLv} de Cafetería para instalar la ${nextTbl.name}.`);
+        return false;
+      }
       if (!state.debugInfinite && state.puddings < nextTbl.cost) {
         showToast('🍮', 'Faltan pudines', `Necesitas ${formatNum(nextTbl.cost)} 🍮 para comprar la ${nextTbl.name}.`);
         return false;
@@ -26531,6 +26890,7 @@
       audio.playBuy();
       triggerPurinJoyHop(1.0);
       showToast('🪑', `¡${nextTbl.name} instalada!`, `Ahora puedes atender hasta ${state.house.diningTables} clientes simultáneos.`);
+      checkAchievements();
       syncDiningRoomVisual();
       renderDiningStatusBar();
       if (arrangeMode) renderEditorUI();
@@ -26543,6 +26903,7 @@
     function spawnCafeOrder(forceVip = false) {
       ensureHouseDefaults();
       ensureCookingDefaults();
+      ensureGardenDefaults();
       if (!state.house.unlockedRooms.includes('kitchen') || !state.house.unlockedRooms.includes('dining')) return null;
       if (state.house.diningOpen === false) return null;
       const maxTables = state.house.diningTables || 1;
@@ -26555,10 +26916,37 @@
       }
       if (!freeTables.length) return null;
 
+      // Reservar ingredientes ya comprometidos en pedidos en espera para evitar pedir más de los disponibles
+      const availIngredients = {};
+      Object.keys(state.garden?.ingredients || {}).forEach(k => {
+        availIngredients[k] = Math.max(0, Math.floor(Number(state.garden.ingredients[k]) || 0));
+      });
+      cafeOrders.forEach(o => {
+        if (o.status !== 'waiting') return;
+        (o.items || []).forEach(it => {
+          if (it.served) return;
+          const r = RECIPES_CATALOG.find(x => x.id === it.recipeId);
+          getRecipeIngredientReqs(r).forEach(req => {
+            availIngredients[req.cropId] = Math.max(0, (availIngredients[req.cropId] || 0) - (req.qty || 1));
+          });
+        });
+      });
+
+      const canMakeWithPool = (rec, pool) => {
+        const reqs = getRecipeIngredientReqs(rec);
+        if (!reqs.length || state.debugInfinite) return true;
+        return reqs.every(req => (pool[req.cropId] || 0) >= (req.qty || 1));
+      };
+      const reserveFromPool = (rec, pool) => {
+        if (state.debugInfinite) return;
+        getRecipeIngredientReqs(rec).forEach(req => {
+          pool[req.cropId] = Math.max(0, (pool[req.cropId] || 0) - (req.qty || 1));
+        });
+      };
+
       const unlockedIds = state.cooking.unlockedRecipes.filter(id => {
         const r = RECIPES_CATALOG.find(x => x.id === id);
-        if (!r) return false;
-        return hasRecipeIngredients(r);
+        return r && canMakeWithPool(r, availIngredients);
       });
       if (!unlockedIds.length) return null;
 
@@ -26604,11 +26992,22 @@
         : 1;
 
       const items = [];
-      const shuffled = [...unlockedIds].sort(() => Math.random() - 0.5);
+      const orderIngPool = { ...availIngredients };
       for (let k = 0; k < dishCount; k++) {
-        const rId = k < shuffled.length ? shuffled[k] : unlockedIds[Math.floor(Math.random() * unlockedIds.length)];
-        items.push({ recipeId: rId, served: false });
+        const viableNow = unlockedIds.filter(id => {
+          const r = RECIPES_CATALOG.find(x => x.id === id);
+          return r && canMakeWithPool(r, orderIngPool);
+        });
+        if (!viableNow.length) break;
+        const distinctViable = viableNow.filter(id => !items.some(it => it.recipeId === id));
+        const pickPool = distinctViable.length ? distinctViable : viableNow;
+        const pickedId = pickPool[Math.floor(Math.random() * pickPool.length)];
+        const pickedRec = RECIPES_CATALOG.find(x => x.id === pickedId);
+        if (!pickedRec) continue;
+        items.push({ recipeId: pickedId, served: false });
+        reserveFromPool(pickedRec, orderIngPool);
       }
+      if (!items.length) return null;
 
       const avgDiff = items.reduce((acc, it) => {
         const r = RECIPES_CATALOG.find(x => x.id === it.recipeId);
@@ -26870,6 +27269,34 @@
       saveGame();
     }
 
+    function getRecipeSourceLock(recipe) {
+      if (!recipe || state.debugInfinite) return null;
+      ensureHouseDefaults();
+      if (!state.house.unlockedRooms.includes('kitchen')) {
+        return {
+          label: '🔒 Requiere<br>🍳 Cocina',
+          toastTitle: 'Cocina bloqueada',
+          toastDesc: 'Desbloquea la 🍳 Cocina Dulce (Nv.3) en Tienda → Estancias para comprar y cocinar recetas.'
+        };
+      }
+      const reqs = getRecipeIngredientReqs(recipe);
+      if (reqs.some(req => req.cropId === 'fish_fillet') && !isTravelDestinationUnlocked('beach')) {
+        return {
+          label: '🔒 Requiere<br>🏖️ Playa',
+          toastTitle: 'Playa bloqueada',
+          toastDesc: 'Desbloquea 🏖️ Playa Caramelo (Nv.6) en el Mapa para pescar y obtener filetes.'
+        };
+      }
+      if (reqs.some(req => req.cropId && req.cropId !== 'fish_fillet') && !state.house.unlockedRooms.includes('garden')) {
+        return {
+          label: '🔒 Requiere<br>🌸 Jardín',
+          toastTitle: 'Huerto bloqueado',
+          toastDesc: 'Desbloquea el 🌸 Jardín (Nv.11) en Tienda → Estancias para cultivar ingredientes del huerto.'
+        };
+      }
+      return null;
+    }
+
     function renderKitchenModal() {
       ensureHouseDefaults();
       ensureCookingDefaults();
@@ -26992,6 +27419,7 @@
       ensureGardenDefaults();
       const filletStats = getFilletableFishStats();
       const curFillets = state.garden.ingredients.fish_fillet || 0;
+      const beachOpen = isTravelDestinationUnlocked('beach');
       const filletCard = document.createElement('div');
       filletCard.className = 'rounded-2xl border-2 border-[#7DD3FC] bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] p-2.5 flex items-center justify-between gap-2';
       filletCard.innerHTML = `
@@ -27003,7 +27431,9 @@
           <div class="text-[10px] font-bold text-[#0369A1] leading-snug mt-0.5">
             ${filletStats.fishCount > 0
               ? `Tienes <b>${filletStats.fishCount}</b> pez${filletStats.fishCount > 1 ? 'ces' : ''} normales/raros listos para filetear (+${filletStats.filletYield} 🐟). No afecta a la Enciclopedia ni al Museo.`
-              : 'Pesca peces comunes o raros en 🏖️ Playa Caramelo para convertirlos en 🐟 Filetes para recetas marineras.'}
+              : (!beachOpen
+                  ? 'Desbloquea 🏖️ Playa Caramelo (Nv.6) en el Mapa para pescar peces y convertirlos en 🐟 Filetes.'
+                  : 'Pesca peces comunes o raros en 🏖️ Playa Caramelo para convertirlos en 🐟 Filetes para recetas marineras.')}
           </div>
         </div>
         <button type="button" id="btn-kitchen-fillet-fish" class="shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] transition ${
@@ -27021,7 +27451,8 @@
         const isGardenRec = Boolean(r.fromGarden);
         const ingReqs = getRecipeIngredientReqs(r);
         const cropDef = isGardenRec ? GARDEN_CROPS_CATALOG.find(c => c.id === r.ingredientCropId) : null;
-        const canUnlock = !isGardenRec && (state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= r.unlockCost) : (state.puddings >= r.unlockCost)));
+        const srcLock = !unlocked && !isGardenRec ? getRecipeSourceLock(r) : null;
+        const canUnlock = !isGardenRec && !srcLock && (state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= r.unlockCost) : (state.puddings >= r.unlockCost)));
         const canCookCost = ingReqs.length
           ? hasRecipeIngredients(r)
           : (state.debugInfinite || (state.puddings >= r.cookCost));
@@ -27044,6 +27475,8 @@
         let btnHtml = '';
         if (!unlocked && isGardenRec) {
           btnHtml = `<button type="button" data-go-garden="1" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#E9F9EA] hover:bg-[#D4F3D6] border-2 border-[#86CF8E] text-[#1F5E29] font-display font-bold text-[10px] text-center transition">🌱 Cosecha<br>${cropDef ? `${cropDef.icon} ${cropDef.name.split(' ')[0]}` : 'Jardín'}</button>`;
+        } else if (!unlocked && srcLock) {
+          btnHtml = `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] border border-[#DFC7A4] font-display font-bold text-[10px] text-center">${srcLock.label}<br><span class="text-[9px] opacity-85">${formatNum(r.unlockCost)} ${isGoldUnlock ? '🌟' : '🍮'}</span></span>`;
         } else if (!unlocked) {
           btnHtml = `<button type="button" data-unlock-recipe="${r.id}" class="shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
             canUnlock
@@ -27817,6 +28250,12 @@
         if (btn.dataset.unlockRecipe) {
           const r = RECIPES_CATALOG.find(x => x.id === btn.dataset.unlockRecipe);
           if (!r || state.cooking.unlockedRecipes.includes(r.id)) return;
+          const srcLock = getRecipeSourceLock(r);
+          if (srcLock) {
+            audio.playError();
+            showToast('🔒', srcLock.toastTitle, srcLock.toastDesc);
+            return;
+          }
           const isGold = r.unlockCurrency === 'golden';
           const canPay = state.debugInfinite || (isGold ? ((state.goldenCurrency || 0) >= r.unlockCost) : (state.puddings >= r.unlockCost));
           if (!canPay) return;
@@ -27827,6 +28266,7 @@
           state.cooking.unlockedRecipes.push(r.id);
           if (isGold) audio.playGolden(); else audio.playBuy();
           showToast(r.icon, `¡Receta "${r.name}" desbloqueada!`, 'Al cocinarla irás directo a la Cocina Dulce 🍳.');
+          checkAchievements();
           renderKitchenModal();
           updateHUD();
           saveGame();

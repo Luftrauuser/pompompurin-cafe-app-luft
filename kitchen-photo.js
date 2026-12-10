@@ -938,10 +938,10 @@ export function drawPhotoOverlayOnCanvas(ctx, W, H, frameId, petName, activeStic
 export const MAX_DINING_TABLES = 4;
 
 export const DINING_TABLES_CONFIG = [
-  { index: 0, name: 'Mesa 1 (Incluida)', cost: 0, currency: 'puddings', x: -1.85, z: -1.35, rotY: 0.35, clothColor: 0xffe4ec },
-  { index: 1, name: 'Mesa 2 de Café', cost: 18000, currency: 'puddings', x: 1.85, z: -1.35, rotY: -0.35, clothColor: 0xfff0c2 },
-  { index: 2, name: 'Mesa 3 Pastel', cost: 52000, currency: 'puddings', x: -1.85, z: 1.45, rotY: 0.25, clothColor: 0xdff5e3 },
-  { index: 3, name: 'Mesa 4 VIP', cost: 120000, currency: 'puddings', x: 1.85, z: 1.45, rotY: -0.25, clothColor: 0xe6e0ff }
+  { index: 0, name: 'Mesa 1 (Incluida)', reqLevel: 1, cost: 0, currency: 'puddings', x: -1.85, z: -1.35, rotY: 0.35, clothColor: 0xffe4ec },
+  { index: 1, name: 'Mesa 2 de Café', reqLevel: 8, cost: 18000, currency: 'puddings', x: 1.85, z: -1.35, rotY: -0.35, clothColor: 0xfff0c2 },
+  { index: 2, name: 'Mesa 3 Pastel', reqLevel: 13, cost: 52000, currency: 'puddings', x: -1.85, z: 1.45, rotY: 0.25, clothColor: 0xdff5e3 },
+  { index: 3, name: 'Mesa 4 VIP', reqLevel: 18, cost: 120000, currency: 'puddings', x: 1.85, z: 1.45, rotY: -0.25, clothColor: 0xe6e0ff }
 ];
 
 export const CAFE_CUSTOMERS_CATALOG = [

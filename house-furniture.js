@@ -9,6 +9,7 @@ export const HOUSE_ROOMS_CATALOG = [
     shortName: 'Salón',
     icon: '🏠',
     desc: 'La estancia principal de SMORS CAFE donde empezó todo.',
+    reqLevel: 1,
     cost: 0,
     currency: 'puddings',
     defaultWall: 'wall_cream',
@@ -21,6 +22,7 @@ export const HOUSE_ROOMS_CATALOG = [
     shortName: 'Cocina',
     icon: '🍳',
     desc: 'Espacio ideal para montar fogones, nevera, encimeras y preparar recetas.',
+    reqLevel: 3,
     cost: 12000,
     currency: 'puddings',
     defaultWall: 'wall_matcha',
@@ -33,6 +35,7 @@ export const HOUSE_ROOMS_CATALOG = [
     shortName: 'Comedor',
     icon: '🍽️',
     desc: 'Sala anexa a la Cocina para recibir clientes y servir pedidos. Incluye 1 mesa (ampliable hasta 4 mesas).',
+    reqLevel: 5,
     cost: 22000,
     currency: 'puddings',
     requiresRoom: 'kitchen',
@@ -47,6 +50,7 @@ export const HOUSE_ROOMS_CATALOG = [
     shortName: 'Dormitorio',
     icon: '🛏️',
     desc: 'Tu habitación acogedora para colocar la cama de Purin, tocador y armario.',
+    reqLevel: 8,
     cost: 42000,
     currency: 'puddings',
     defaultWall: 'wall_sky',
@@ -59,6 +63,7 @@ export const HOUSE_ROOMS_CATALOG = [
     shortName: 'Baño',
     icon: '🛁',
     desc: 'Relajante cuarto de baño para bañera de espuma, lavabo y toallas.',
+    reqLevel: 12,
     cost: 75000,
     currency: 'puddings',
     defaultWall: 'wall_strawberry',
@@ -72,7 +77,8 @@ export const HOUSE_ROOMS_CATALOG = [
     outdoor: true,
     icon: '🌸',
     desc: 'Jardín al aire libre para cultivar el huerto, flores, arcos y tardes de té.',
-    cost: 18,
+    reqLevel: 11,
+    cost: 15,
     currency: 'golden',
     defaultWall: 'wall_sky',
     defaultFloor: 'floor_tatami',
@@ -81,9 +87,9 @@ export const HOUSE_ROOMS_CATALOG = [
 ];
 
 export const ROOM_EXPANSION_TIERS = [
-  { level: 1, name: 'Estándar', radius: 5.20, dragRadius: 4.45, cost: 0, currency: 'puddings' },
-  { level: 2, name: 'Amplia', radius: 6.45, dragRadius: 5.65, cost: 28000, currency: 'puddings' },
-  { level: 3, name: 'Mansión', radius: 7.75, dragRadius: 6.85, cost: 14, currency: 'golden' }
+  { level: 1, name: 'Estándar', reqLevel: 1, radius: 5.20, dragRadius: 4.45, cost: 0, currency: 'puddings' },
+  { level: 2, name: 'Amplia', reqLevel: 9, radius: 6.45, dragRadius: 5.65, cost: 28000, currency: 'puddings' },
+  { level: 3, name: 'Mansión', reqLevel: 16, radius: 7.75, dragRadius: 6.85, cost: 14, currency: 'golden' }
 ];
 
 // Catálogo de muebles 3D construibles (únicos vs repetibles según tipo)
