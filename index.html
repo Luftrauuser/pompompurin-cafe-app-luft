@@ -903,7 +903,7 @@
         <div class="flex justify-between"><span>Caricias dadas:</span><span id="stat-total-pets" class="text-[#4A2618]">0 💛</span></div>
         <div class="flex justify-between"><span>Puntos por toque:</span><span id="stat-pet-power" class="text-[#4A2618]">1 🍮</span></div>
         <div class="flex justify-between"><span>Prendas / Skins:</span><span id="stat-wardrobe-count" class="text-[#4A2618]">0/64 👗 • 1/15 🎨</span></div>
-        <div class="flex justify-between"><span>Logros completados:</span><span id="stat-ach-count" class="text-[#4A2618]">0 / 46 🏆</span></div>
+        <div class="flex justify-between"><span>Logros completados:</span><span id="stat-ach-count" class="text-[#4A2618]">0 / 78 🏆</span></div>
       </div>
 
       <!-- Código secreto -->
@@ -939,8 +939,11 @@
         </div>
       </div>
 
-      <!-- Reinicio Seguro con Doble Confirmación (Local + Nube) -->
+      <!-- Tutorial inicial y Reinicio Seguro -->
       <div class="pt-1 flex flex-col gap-2">
+        <button id="btn-open-tutorial" type="button" class="tama-btn bg-[#FFF4DC] hover:bg-[#FCE8BE] text-[#4A2618] border-[#E5C17A] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
+          📖 Repasar tutorial inicial
+        </button>
         <button id="btn-reset-step1" class="w-full py-2 rounded-2xl bg-[#FFE5E5] hover:bg-[#FFD4D4] text-[#A83838] border border-[#F2B8B8] font-display font-semibold text-xs transition">
           🗑️ Reiniciar partida (Local y Nube)
         </button>
@@ -974,18 +977,133 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL DE NOMBRE INICIAL ==================== -->
-  <div id="name-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="cozy-panel rounded-[32px] max-w-sm w-full p-6 text-center flex flex-col items-center gap-3.5">
-      <div class="text-5xl animate-gentle-bounce">🍮✨</div>
-      <h3 class="font-display text-2xl font-bold text-[#4A2618]">¡Bienvenido a SMORS CAFE!</h3>
-      <p class="text-xs font-bold text-[#8D5B3C]">
-        Ponle un nombre personalizado a tu Pompompurin (podrás cambiarlo cuando quieras en Ajustes):
-      </p>
-      <input id="welcome-name-input" type="text" maxlength="20" value="Pompompurin" placeholder="Nombre de tu mascota..." class="w-full rounded-2xl bg-[#FFFDF8] border-2 border-[#E2C28E] px-4 py-2.5 text-center font-display font-bold text-base text-[#4A2618] focus:outline-none focus:border-[#C89926]" />
-      <button id="btn-confirm-welcome-name" class="tama-btn tama-btn-gold w-full py-3 rounded-2xl font-display font-bold text-base">
-        ¡Empezar aventura! 💛
-      </button>
+  <!-- ==================== MODAL DE BIENVENIDA, NOMBRE Y TUTORIAL INICIAL ==================== -->
+  <div id="name-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel rounded-[32px] max-w-md w-full p-5 sm:p-6 flex flex-col gap-3.5 max-h-[90vh] overflow-y-auto cozy-scroll">
+      <div class="flex items-center justify-between gap-2">
+        <span id="onboard-step-label" class="px-2.5 py-0.5 rounded-full bg-[#FFF0CC] border border-[#E5C17A] text-[10px] font-extrabold text-[#78350F] uppercase tracking-wide">Paso 1 de 4</span>
+        <div id="onboard-dots" class="flex items-center gap-1.5"></div>
+      </div>
+
+      <!-- Paso 1: Bienvenida y Nombre -->
+      <div id="onboard-step-1" class="text-center flex flex-col items-center gap-3">
+        <div class="text-5xl animate-gentle-bounce">🍮✨</div>
+        <h3 class="font-display text-2xl font-bold text-[#4A2618]">¡Bienvenido a SMORS CAFE!</h3>
+        <p class="text-xs font-bold text-[#8D5B3C] leading-relaxed">
+          Estás a punto de abrir tu cafetería 3D cozy junto a tu perrito pudin. Para empezar, ponle un nombre (podrás cambiarlo cuando quieras en ⚙️ Ajustes):
+        </p>
+        <input id="welcome-name-input" type="text" maxlength="18" value="Pompompurin" placeholder="Nombre de tu mascota..." class="w-full rounded-2xl bg-[#FFFDF8] border-2 border-[#E2C28E] px-4 py-2.5 text-center font-display font-bold text-base text-[#4A2618] focus:outline-none focus:border-[#C89926]" />
+        <button id="btn-confirm-welcome-name" type="button" class="tama-btn tama-btn-gold w-full py-3 rounded-2xl font-display font-bold text-sm sm:text-base">
+          Guardar nombre y ver tutorial ➜
+        </button>
+        <button id="btn-skip-onboarding-step1" type="button" class="text-xs font-extrabold text-[#8D5B3C] hover:text-[#4A2618] underline decoration-dotted pt-0.5">
+          Saltar tutorial y empezar ya
+        </button>
+      </div>
+
+      <!-- Paso 2: Cuidar a tu mascota y monedas -->
+      <div id="onboard-step-2" class="hidden flex flex-col gap-2.5 text-left">
+        <div class="text-center">
+          <div class="text-3xl">🐾💛</div>
+          <h3 class="font-display text-xl font-bold text-[#4A2618]">Cómo cuidar a <span data-onboard-pet-name>Pompompurin</span></h3>
+        </div>
+        <div class="rounded-2xl p-3 bg-[#FFFDF7] border-2 border-[#F5DFB8] flex items-start gap-2.5">
+          <span class="text-2xl shrink-0">🤚</span>
+          <div class="text-xs font-bold text-[#5C3A21] leading-snug">
+            <div class="font-display font-extrabold text-[#4A2618]">Acaricia en 3D</div>
+            Toca directamente a <span data-onboard-pet-name>tu mascota</span> o pulsa <b>Acariciar</b> abajo para ganar 🍮 Pudines y llenar la barra de <b>Fiebre x2.5</b>.
+          </div>
+        </div>
+        <div class="rounded-2xl p-3 bg-[#FFFDF7] border-2 border-[#F5DFB8] flex items-start gap-2.5">
+          <span class="text-2xl shrink-0">🍮</span>
+          <div class="text-xs font-bold text-[#5C3A21] leading-snug">
+            <div class="font-display font-extrabold text-[#4A2618]">Panza, Alegría y Energía</div>
+            Usa <b>Comer</b>, <b>Jugar</b> y <b>Siesta</b> en la barra inferior: cuanto más feliz esté, mayor será tu multiplicador de 🍮/s.
+          </div>
+        </div>
+        <div class="rounded-2xl p-3 bg-[#FFF8E6] border-2 border-[#F2C76E] flex items-start gap-2.5">
+          <span class="text-2xl shrink-0">🌟</span>
+          <div class="text-xs font-bold text-[#5C3A21] leading-snug">
+            <div class="font-display font-extrabold text-[#78350F]">Monedas del juego</div>
+            <b>🍮 Pudines</b> (tienda y mejoras), <b>🌟 Estrellas</b> (pudines dorados, logros y retos) y <b>💎 Diamantes</b> (racha y 3/3 misiones diarias).
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 3: Tienda, Misiones y Niveles -->
+      <div id="onboard-step-3" class="hidden flex flex-col gap-2.5 text-left">
+        <div class="text-center">
+          <div class="text-3xl">🛍️🏆</div>
+          <h3 class="font-display text-xl font-bold text-[#4A2618]">Tienda, Misiones y Nivel</h3>
+        </div>
+        <div class="rounded-2xl p-3 bg-[#FFFDF7] border-2 border-[#F5DFB8] flex items-start gap-2.5">
+          <span class="text-2xl shrink-0">🛍️</span>
+          <div class="text-xs font-bold text-[#5C3A21] leading-snug">
+            <div class="font-display font-extrabold text-[#4A2618]">Tienda (barra inferior)</div>
+            Compra <b>Mejoras</b> para subir tus 🍮/s pasivos, viste a <span data-onboard-pet-name>tu mascota</span> y compra muebles 3D y nuevas estancias.
+          </div>
+        </div>
+        <div class="rounded-2xl p-3 bg-[#EFF9FF] border-2 border-[#9AD2F8] flex items-start gap-2.5">
+          <span class="text-2xl shrink-0">📅</span>
+          <div class="text-xs font-bold text-[#19447A] leading-snug">
+            <div class="font-display font-extrabold">Misiones Diarias y 🏆 Logros (arriba)</div>
+            Recoge tu racha de 7 días y completa los 3 retos del día para ganar <b>+3 🌟</b> y <b>+1 💎</b> extra. Hay 78 logros coleccionables.
+          </div>
+        </div>
+        <div class="rounded-2xl p-3 bg-[#FFF9EB] border-2 border-[#F59E0B] flex items-start gap-2.5">
+          <span class="text-2xl shrink-0">⭐</span>
+          <div class="text-xs font-bold text-[#6E3B23] leading-snug">
+            <div class="font-display font-extrabold text-[#78350F]">Nivel de Cafetería (Nv.1 arriba izquierda)</div>
+            Casi todo lo que hagas suma <b>XP</b>. Toca tu insignia de nivel arriba izquierda cuando quieras ver tu desglose o equipar títulos.
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 4: Hoja de ruta inicial -->
+      <div id="onboard-step-4" class="hidden flex flex-col gap-2.5 text-left">
+        <div class="text-center">
+          <div class="text-3xl">🗺️🔓</div>
+          <h3 class="font-display text-xl font-bold text-[#4A2618]">Tu Hoja de Ruta Inicial</h3>
+        </div>
+        <div class="space-y-1.5 text-xs font-bold text-[#4A2618]">
+          <div class="rounded-xl p-2.5 bg-[#FFFDF7] border border-[#EBD3AE] flex items-center justify-between gap-2">
+            <span>🍳 <b>Nv.3: Cocina Dulce</b></span>
+            <span class="text-[10px] text-[#8D5B3C]">🛍️ Tienda → Estancias</span>
+          </div>
+          <div class="rounded-xl p-2.5 bg-[#F5EEFF] border border-[#D8B4FE] flex items-center justify-between gap-2">
+            <span>🎰 <b>Nv.4: Centro Lúdico</b></span>
+            <span class="text-[10px] text-[#6B21A8]">☰ Más → 🗺️ Mapa</span>
+          </div>
+          <div class="rounded-xl p-2.5 bg-[#FFFDF7] border border-[#EBD3AE] flex items-center justify-between gap-2">
+            <span>🍽️ <b>Nv.5: Comedor Cafetería</b></span>
+            <span class="text-[10px] text-[#8D5B3C]">🛍️ Tienda → Estancias</span>
+          </div>
+          <div class="rounded-xl p-2.5 bg-[#EFFBFF] border border-[#7DD3FC] flex items-center justify-between gap-2">
+            <span>🏖️ <b>Nv.6+: Playa, Museo, Bosque, Huerto, Spa y Feria</b></span>
+            <span class="text-[10px] text-[#0369A1]">Poco a poco</span>
+          </div>
+        </div>
+        <div class="rounded-2xl p-3 bg-gradient-to-r from-[#FFF5D6] to-[#FEF3C7] border-2 border-[#F59E0B] text-xs font-bold text-[#78350F] leading-snug">
+          💡 <b>Guía automática al subir de nivel:</b> cada vez que subas de nivel te mostraremos qué has desbloqueado, cómo llegar y un mini-tutorial para aprovecharlo al instante.
+        </div>
+      </div>
+
+      <!-- Footer navegación Pasos 2-4 -->
+      <div id="onboard-nav-footer" class="hidden pt-1 flex items-center justify-between gap-2">
+        <button id="btn-onboard-prev" type="button" class="px-3 py-2 rounded-2xl bg-[#F3E2C6] hover:bg-[#E8CFA8] text-[#4A2618] font-display font-bold text-xs shrink-0">← Atrás</button>
+        <button id="btn-onboard-skip" type="button" class="px-2.5 py-2 rounded-xl text-xs font-extrabold text-[#8D5B3C] hover:text-[#4A2618]">Saltar</button>
+        <button id="btn-onboard-next" type="button" class="tama-btn tama-btn-gold px-4 py-2 rounded-2xl font-display font-bold text-xs shrink-0">Siguiente ➜</button>
+        <button id="btn-finish-onboarding" type="button" class="hidden tama-btn tama-btn-gold px-4 py-2 rounded-2xl font-display font-bold text-xs shrink-0">¡Empezar aventura! 💛</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CELEBRACIÓN SUBIDA DE NIVEL & TUTORIALES ==================== -->
+  <div id="levelup-modal" class="hidden fixed inset-0 z-[60] bg-[#3B2314]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pointer-events-auto">
+    <div class="cozy-panel rounded-[32px] max-w-md w-full p-5 sm:p-6 border-2 border-[#F59E0B] bg-gradient-to-b from-[#FFFDF7] via-[#FFF9EB] to-[#FEF3C7] shadow-2xl flex flex-col gap-3 max-h-[90vh] overflow-y-auto cozy-scroll relative">
+      <button id="btn-close-levelup" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#F3E2C6] hover:bg-[#E8CFA8] text-[#4A2618] font-bold flex items-center justify-center">✕</button>
+      <div id="levelup-modal-body" class="flex flex-col gap-2.5"></div>
+      <button id="btn-levelup-ok" type="button" class="tama-btn tama-btn-gold w-full py-2.5 rounded-2xl font-display font-extrabold text-sm text-[#4A2618]">¡Genial, a jugar! ✨</button>
     </div>
   </div>
 
@@ -5295,7 +5413,6 @@
         },
         weatherPrefs: {
           mode: 'real',
-          manualType: 'sunny',
           city: '',
           lat: null,
           lon: null,
@@ -5617,6 +5734,462 @@
       return labels;
     }
 
+    const LEVEL_UNLOCK_GUIDES = [
+      {
+        id: 'unlock_kitchen',
+        level: 3,
+        icon: '🍳',
+        title: 'Cocina Dulce',
+        costText: '12k 🍮',
+        access: 'Pulsa 🛍️ Tienda (barra inferior) → pestaña 🏠 Estancias → Cocina Dulce.',
+        tips: [
+          'Prepara recetas en minijuegos de cocina por pasos (empiezas con Flan Clásico a 0 🍮).',
+          'Dar de comer recetas cocinadas a tu mascota otorga un buff temporal de +🍮/s.',
+          'Desbloquea nuevas misiones diarias de cocina.'
+        ],
+        ctaLabel: '🛍️ Ir a Tienda → Estancias',
+        ctaAction: 'shop_rooms'
+      },
+      {
+        id: 'unlock_arcade',
+        level: 4,
+        icon: '🎰',
+        title: 'Centro Lúdico • Casino Purin',
+        costText: '4k 🍮',
+        access: 'Abre ☰ Más (arriba derecha) → 🗺️ Mapa → Centro Lúdico.',
+        tips: [
+          'Juega gratis a los 4 minijuegos Arcade (Atrapa Pudines, Ritmo K-Pop, Memoria y Bingo) para ganar 🍮, 🌟 y piezas de trajes.',
+          'Prueba las máquinas Gachapon (🌟 y 💎) para coleccionar muebles, ropa y recompensas.',
+          'Activa la misión diaria de minijuego.'
+        ],
+        ctaLabel: '🗺️ Abrir Mapa',
+        ctaAction: 'travel_map'
+      },
+      {
+        id: 'unlock_dining',
+        level: 5,
+        icon: '🍽️',
+        title: 'Comedor Cafetería + Título Corazón de Caramelo',
+        costText: '22k 🍮',
+        access: 'Ve a 🛍️ Tienda → 🏠 Estancias → Comedor Cafetería y pulsa 🟢 Abrir Comedor en la barra superior.',
+        tips: [
+          'Atiende pedidos de clientes con tus recetas desbloqueadas (nunca pedirán ingredientes que no tengas).',
+          'Sirve a clientes VIP de Sanrio para subir su 💖 Amistad y conseguir +1 💎 por comanda completa.',
+          'También obtienes el título equipable «🍯 Corazón de Caramelo» (pulsa tu nivel arriba izquierda → Títulos).'
+        ],
+        ctaLabel: '🛍️ Ir a Tienda → Estancias',
+        ctaAction: 'shop_rooms'
+      },
+      {
+        id: 'unlock_beach',
+        level: 6,
+        icon: '🏖️',
+        title: 'Playa Caramelo',
+        costText: '14k 🍮',
+        access: 'Abre ☰ Más → 🗺️ Mapa → Playa Caramelo.',
+        tips: [
+          'Pesca hasta 50 especies distintas en 🎣 Pesca (varían según día/noche y clima real) y consigue filetes para nuevas recetas.',
+          'Pica los montículos de arena ⛏️ para descubrir tesoros y fósiles y recoge 🐚 conchas para cebos o decoración.',
+          'Añade nuevas misiones diarias de pesca y conchas.'
+        ],
+        ctaLabel: '🗺️ Abrir Mapa',
+        ctaAction: 'travel_map'
+      },
+      {
+        id: 'unlock_museum',
+        level: 7,
+        icon: '🏛️',
+        title: 'Museo & Acuario 3D',
+        costText: '18k 🍮 (Req. 🏖️ Playa)',
+        access: 'Abre ☰ Más → 🗺️ Mapa → Museo & Acuario 3D (tras desbloquear Playa Caramelo).',
+        tips: [
+          'Dona peces, tesoros, fósiles e insectos en 📦 Donar para ganar 🍮, 🌟 e hitos de colección.',
+          'Recorre las 5 salas en 3D y usa 👁️ Primer Plano para admirar cada pieza de cerca.',
+          'Completa las 5 piezas de un fósil para montar su esqueleto (+2 🌟 extra).'
+        ],
+        ctaLabel: '🗺️ Abrir Mapa',
+        ctaAction: 'travel_map'
+      },
+      {
+        id: 'unlock_bedroom',
+        level: 8,
+        icon: '🛏️',
+        title: 'Dormitorio Nube',
+        costText: '42k 🍮',
+        access: 'Pulsa 🛍️ Tienda → 🏠 Estancias → Dormitorio Nube.',
+        tips: [
+          'Estancia tranquila privada para colocar camas y muebles cozy.',
+          'Usa 🛠️ Decorar para organizar tu mobiliario 3D libremente.'
+        ],
+        ctaLabel: '🛍️ Ir a Tienda → Estancias',
+        ctaAction: 'shop_rooms'
+      },
+      {
+        id: 'unlock_table2',
+        level: 8,
+        icon: '🪑',
+        title: 'Mesa 2 del Comedor',
+        costText: '18k 🍮',
+        access: 'Entra en tu 🍽️ Comedor → pulsa 🪑 +Mesa 2 en la barra superior (o desde 🛠️ Decorar).',
+        tips: [
+          'Permite atender hasta 2 clientes a la vez en el Comedor.',
+          'Multiplica tus propinas, rachas de servicio y puntos de XP.'
+        ],
+        ctaLabel: '🍽️ Ir al Comedor',
+        ctaAction: 'dining_room'
+      },
+      {
+        id: 'unlock_exp2',
+        level: 9,
+        icon: '📐',
+        title: 'Ampliación de Estancias Nv.2 (Amplia)',
+        costText: '28k 🍮',
+        access: 'Ve a 🛍️ Tienda → 🏠 Estancias → Ampliar Estancias (o desde 🛠️ Decorar).',
+        tips: [
+          'Agranda el suelo y las paredes de la estancia que elijas al tamaño Amplia.',
+          'Consigue más espacio 3D para exhibir todos tus muebles y sets.'
+        ],
+        ctaLabel: '🛍️ Ir a Tienda → Estancias',
+        ctaAction: 'shop_rooms'
+      },
+      {
+        id: 'unlock_forest',
+        level: 10,
+        icon: '🌸',
+        title: 'Bosque Sakura + Título Peluchito Dorado',
+        costText: '28k 🍮',
+        access: 'Abre ☰ Más → 🗺️ Mapa → Bosque Sakura.',
+        tips: [
+          'Caza 50 especies de insectos en 4 minijuegos únicos (aparecen hasta 3 a la vez en flores, arbustos, árboles y aire).',
+          'Vende insectos de tu bolsa para conseguir 🍮/🌟 o dónalos al Invernadero del Museo.',
+          'Desbloquea también la misión diaria Safari Sakura y el título «🧸 Peluchito Dorado».'
+        ],
+        ctaLabel: '🗺️ Abrir Mapa',
+        ctaAction: 'travel_map'
+      },
+      {
+        id: 'unlock_garden',
+        level: 11,
+        icon: '🌱',
+        title: 'Jardín & Huerto 3D',
+        costText: '15 🌟',
+        access: 'Pulsa 🛍️ Tienda → 🏠 Estancias → Jardín.',
+        tips: [
+          'Compra semillas y más macetas en 🛍️ Semillas y Macetas y toca cada maceta 3D para plantar, regar o cosechar.',
+          '¡Cuando llueva en el mundo real tus macetas se riegan solas gratis! Al cosechar desbloqueas recetas exclusivas del Huerto.',
+          'Además aparecen montículos ⛏️ para excavar y un bono del Gachapon que suelta semillas.'
+        ],
+        ctaLabel: '🛍️ Ir a Tienda → Estancias',
+        ctaAction: 'shop_rooms'
+      },
+      {
+        id: 'unlock_bath',
+        level: 12,
+        icon: '🛁',
+        title: 'Baño de Burbujas (Spa)',
+        costText: '75k 🍮',
+        access: 'Pulsa 🛍️ Tienda → 🏠 Estancias → Baño de Burbujas.',
+        tips: [
+          'Pulsa 🫧 Dar Baño de Burbujas y completa las 4 fases: enjabonar, aclarar, secar y explotar burbujas.',
+          'Recupera +40% 💖 Alegría y +32% ⚡ Energía y activa un brillo temporal de +35% a +60% 🍮/s durante 150s.',
+          'Activa también la misión diaria Día de Spa.'
+        ],
+        ctaLabel: '🛍️ Ir a Tienda → Estancias',
+        ctaAction: 'shop_rooms'
+      },
+      {
+        id: 'unlock_table3',
+        level: 13,
+        icon: '🪑',
+        title: 'Mesa 3 Pastel del Comedor',
+        costText: '52k 🍮',
+        access: 'Entra en tu 🍽️ Comedor → pulsa 🪑 +Mesa 3 en la barra superior.',
+        tips: [
+          'Atiende hasta 3 clientes simultáneamente en el Comedor.',
+          'Ideal para combinar comandas rápidas con la Mesa VIP.'
+        ],
+        ctaLabel: '🍽️ Ir al Comedor',
+        ctaAction: 'dining_room'
+      },
+      {
+        id: 'unlock_park',
+        level: 14,
+        icon: '🎡',
+        title: 'Parque de Atracciones',
+        costText: '45k 🍮',
+        access: 'Abre ☰ Más → 🗺️ Mapa → Parque de Atracciones.',
+        tips: [
+          'Juega en los 3 puestos de feria (Globos 🎯, Pudin-Pop 🔨 y Canasta 🏀) para ganar 🎟️ Tickets y premios.',
+          'Sube a la 🎡 Noria para tener citas VIP de amistad y pedir un deseo por 10 🌟 (50% prob. de VIP concreto mañana).',
+          'Por la noche (desde las 20:00 h) disfruta hasta 3 🎆 fuegos artificiales con recompensa.'
+        ],
+        ctaLabel: '🗺️ Abrir Mapa',
+        ctaAction: 'travel_map'
+      },
+      {
+        id: 'unlock_title15',
+        level: 15,
+        icon: '👑',
+        title: 'Título «Principito del Flan»',
+        costText: 'Gratis al subir',
+        access: 'Pulsa tu insignia de nivel arriba izquierda → pestaña 🏷️ Títulos.',
+        tips: [
+          'Has alcanzado el ecuador de la progresión con un gran bono permanente de producción y monedas.',
+          'Equípate este título en tu barra superior para lucirlo.'
+        ],
+        ctaLabel: '🏷️ Ver Títulos',
+        ctaAction: 'titles'
+      },
+      {
+        id: 'unlock_exp3',
+        level: 16,
+        icon: '📐',
+        title: 'Ampliación de Estancias Nv.3 (Mansión)',
+        costText: '14 🌟',
+        access: 'Ve a 🛍️ Tienda → 🏠 Estancias → Ampliar Estancias en cualquier sala ya ampliada a Nv.2.',
+        tips: [
+          'Expande tus habitaciones al tamaño máximo Mansión.',
+          'Espacio total para colocar colecciones enteras de muebles 3D.'
+        ],
+        ctaLabel: '🛍️ Ir a Tienda → Estancias',
+        ctaAction: 'shop_rooms'
+      },
+      {
+        id: 'unlock_table4',
+        level: 18,
+        icon: '🪑',
+        title: 'Mesa 4 VIP del Comedor',
+        costText: '120k 🍮',
+        access: 'Entra en tu 🍽️ Comedor → pulsa 🪑 +Mesa 4 en la barra superior.',
+        tips: [
+          'Capacidad máxima de 4 mesas simultáneas para el Comedor.',
+          'Dispara tus ganancias, rachas y XP por servicio.'
+        ],
+        ctaLabel: '🍽️ Ir al Comedor',
+        ctaAction: 'dining_room'
+      },
+      {
+        id: 'unlock_title20',
+        level: 20,
+        icon: '🌠',
+        title: 'Título «Embajador Sanrio»',
+        costText: 'Gratis al subir',
+        access: 'Pulsa tu insignia de nivel arriba izquierda → pestaña 🏷️ Títulos.',
+        tips: [
+          'Gran hito de maestría con recompensa de 🌟, 💎 y 🎟️ Fichas Gachapon.',
+          'Sigue completando colección del Museo, logros y amistad VIP rumbo al Nv.30.'
+        ],
+        ctaLabel: '🏷️ Ver Títulos',
+        ctaAction: 'titles'
+      },
+      {
+        id: 'unlock_title25',
+        level: 25,
+        icon: '💎',
+        title: 'Título «Soberano Caramelo»',
+        costText: 'Gratis al subir',
+        access: 'Pulsa tu insignia de nivel arriba izquierda → pestaña 🏷️ Títulos.',
+        tips: [
+          'Estás en la recta final hacia el rango máximo (Nv.30).',
+          'Equípate tu título dorado-diamante y desbloquea los logros finales.'
+        ],
+        ctaLabel: '🏷️ Ver Títulos',
+        ctaAction: 'titles'
+      },
+      {
+        id: 'unlock_title30',
+        level: 30,
+        icon: '✨',
+        title: 'Rango Máximo: «Hada Suprema SMORS»',
+        costText: 'Gratis al subir',
+        access: 'Pulsa tu insignia de nivel arriba izquierda → pestaña 🏷️ Títulos.',
+        tips: [
+          '¡Has alcanzado el máximo nivel (Nv.30) de SMORS CAFE!',
+          'Disfruta tu bono permanente máximo y completa el Museo Total y los 78 logros.'
+        ],
+        ctaLabel: '🏷️ Ver Títulos',
+        ctaAction: 'titles'
+      }
+    ];
+
+    function getLevelUnlockGuides(level) {
+      return LEVEL_UNLOCK_GUIDES.filter(g => g.level === level);
+    }
+
+    function getNextUnlockPreview(currentLevel) {
+      return LEVEL_UNLOCK_GUIDES.find(g => g.level > currentLevel) || null;
+    }
+
+    let pendingLevelUpPayload = null;
+
+    function isBlockingModalOpenForLevelUp() {
+      const blockingIds = [
+        'name-modal',
+        'offline-modal',
+        'cooking-minigame-modal',
+        'fishing-modal',
+        'bug-minigame-modal',
+        'excavation-modal',
+        'bath-minigame-modal',
+        'minigames-modal',
+        'park-fair-modal',
+        'travel-modal',
+        'daily-modal',
+        'achievements-modal',
+        'kitchen-modal',
+        'garden-modal',
+        'museum-modal',
+        'jukebox-modal',
+        'settings-modal',
+        'level-titles-modal',
+        'weather-modal',
+        'friendship-modal',
+        'beach-shop-modal',
+        'park-date-modal',
+        'park-shop-modal',
+        'forest-dex-modal',
+        'gachapon-modal'
+      ];
+      return blockingIds.some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
+
+    function closeLevelUpModal() {
+      const modal = document.getElementById('levelup-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleLevelUpAction(actionId) {
+      closeLevelUpModal();
+      if (actionId === 'shop_rooms') {
+        if (typeof setShopOpen === 'function') setShopOpen(true);
+        document.querySelector('button.shop-tab[data-tab="room"]')?.click();
+        document.querySelector('button.rfilter-btn[data-rfilter="rooms"]')?.click();
+      } else if (actionId === 'travel_map') {
+        if (typeof openTravelModal === 'function') openTravelModal();
+      } else if (actionId === 'dining_room') {
+        if (state.house?.unlockedRooms?.includes('dining') && typeof switchHouseRoom === 'function') {
+          if (typeof activeTravelId !== 'undefined' && activeTravelId && typeof travelToDestination === 'function') {
+            travelToDestination('home');
+          }
+          switchHouseRoom('dining');
+        } else {
+          if (typeof setShopOpen === 'function') setShopOpen(true);
+          document.querySelector('button.shop-tab[data-tab="room"]')?.click();
+          document.querySelector('button.rfilter-btn[data-rfilter="rooms"]')?.click();
+        }
+      } else if (actionId === 'titles') {
+        if (typeof openLevelTitlesModal === 'function') openLevelTitlesModal('titles');
+      }
+    }
+
+    function openLevelUpModal(payload, opts = {}) {
+      const modal = document.getElementById('levelup-modal');
+      const body = document.getElementById('levelup-modal-body');
+      if (!modal || !body || !payload || !payload.rank) return;
+      const reviewOnly = Boolean(opts.reviewOnly);
+      const rank = payload.rank;
+      const guides = Array.isArray(payload.guides) ? payload.guides : getLevelUnlockGuides(rank.level);
+      const rew = payload.rewards || {};
+      const rewardPills = [];
+      if (!reviewOnly) {
+        if (rew.puddings > 0) rewardPills.push(`<span class="px-2 py-0.5 rounded-full bg-[#FFF4D6] border border-[#F2C76E] text-[#6B3B00] font-extrabold text-[11px]">+${formatNum(rew.puddings)} 🍮</span>`);
+        if (rew.gold > 0) rewardPills.push(`<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] border border-[#F59E0B] text-[#78350F] font-extrabold text-[11px]">+${rew.gold} 🌟</span>`);
+        if (rew.diamond > 0) rewardPills.push(`<span class="px-2 py-0.5 rounded-full bg-[#E0F2FE] border border-[#38BDF8] text-[#0C4A6E] font-extrabold text-[11px]">+${rew.diamond} 💎</span>`);
+        if (rew.tickets > 0) rewardPills.push(`<span class="px-2 py-0.5 rounded-full bg-[#FCE7F3] border border-[#F472B6] text-[#831843] font-extrabold text-[11px]">+${rew.tickets} 🎟️</span>`);
+      }
+
+      const guidesHtml = guides.map(g => `
+        <div class="rounded-2xl p-3 bg-white border-2 border-[#FDE68A] shadow-sm flex flex-col gap-2 text-left">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center text-xl shrink-0">${g.icon}</span>
+              <div class="font-display font-extrabold text-sm text-[#4A2618] leading-tight">${g.title}</div>
+            </div>
+            ${g.costText ? `<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] border border-[#F59E0B] text-[10px] font-extrabold text-[#78350F] shrink-0">${g.costText}</span>` : ''}
+          </div>
+          <div class="rounded-xl p-2 bg-[#FFF8EB] border border-[#F3DFB8] text-[11px] font-bold text-[#6E3B23] leading-snug">
+            <span class="font-extrabold text-[#B45309]">📍 Cómo acceder:</span> ${g.access}
+          </div>
+          <div class="flex flex-col gap-1 text-[11px] font-bold text-[#5C3A21] leading-snug">
+            <div class="font-extrabold text-[#4A2618]">📘 Mini-tutorial:</div>
+            <ul class="list-disc pl-4 space-y-0.5">
+              ${g.tips.map(tip => `<li>${tip}</li>`).join('')}
+            </ul>
+          </div>
+          ${g.ctaLabel && g.ctaAction ? `<button type="button" data-lu-action="${g.ctaAction}" class="tama-btn tama-btn-gold w-full py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">${g.ctaLabel}</button>` : ''}
+        </div>
+      `).join('');
+
+      const nextPrev = !guides.length ? getNextUnlockPreview(rank.level) : null;
+      const fallbackHtml = !guides.length ? `
+        <div class="rounded-2xl p-3 bg-white border-2 border-[#E2E8F0] flex flex-col gap-2 text-left">
+          <div class="font-display font-extrabold text-xs text-[#4A2618]">✨ Progreso de Cafetería</div>
+          <p class="text-[11px] font-bold text-[#6E3B23] leading-snug">
+            Has desbloqueado un nuevo rango con bono permanente de producción <b>+${(rank.level - 1) * 4}% 🍮/s</b>.
+          </p>
+          ${nextPrev ? `
+            <div class="rounded-xl p-2.5 bg-gradient-to-r from-[#F5EEFF] to-[#EEF2FF] border border-[#DDD6FE] text-[11px] font-bold text-[#4C1D95] leading-snug">
+              <div class="font-extrabold">🔜 Próximo desbloqueo en Nivel ${nextPrev.level}: ${nextPrev.icon} ${nextPrev.title}</div>
+              <div class="text-[10px] text-[#6D28D9] mt-0.5">Consejo: completa misiones diarias, logra hitos, mejora muebles o explora nuevas salas para ganar XP rápido.</div>
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div class="text-center flex flex-col items-center gap-1.5">
+          <div class="text-4xl animate-gentle-bounce">${rank.icon}</div>
+          <div class="px-2.5 py-0.5 rounded-full ${reviewOnly ? 'bg-[#FEF3C7] text-[#78350F] border border-[#F59E0B]' : 'bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-white'} font-display font-extrabold text-[10px] tracking-wide uppercase">
+            ${reviewOnly ? `📖 Guía de Nivel ${rank.level}` : `🎉 ¡SUBISTE A NIVEL ${rank.level}!`}
+          </div>
+          <h3 class="font-display text-xl font-extrabold text-[#4A2618] leading-tight">${rank.name}</h3>
+          <div class="text-[11px] font-extrabold text-[#8D5B3C]">Bono permanente: <span class="text-[#2B6E34]">+${(rank.level - 1) * 4}% 🍮/s</span></div>
+          ${rewardPills.length ? `<div class="flex flex-wrap items-center justify-center gap-1.5 mt-0.5">${rewardPills.join('')}</div>` : ''}
+        </div>
+        ${guides.length ? `<div class="text-xs font-extrabold text-[#78350F] text-center">${guides.length === 1 ? '🔓 Nuevo desbloqueo y guía:' : `🔓 ${guides.length} nuevos desbloqueos y guías:`}</div>` : ''}
+        ${guidesHtml}
+        ${fallbackHtml}
+      `;
+
+      body.querySelectorAll('button[data-lu-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          audio.init();
+          audio.playUiClick();
+          handleLevelUpAction(btn.dataset.luAction);
+        });
+      });
+
+      const okBtn = document.getElementById('btn-levelup-ok');
+      if (okBtn) okBtn.textContent = reviewOnly ? 'Cerrar ✓' : '¡Genial, a jugar! ✨';
+      modal.classList.remove('hidden');
+    }
+
+    function maybeShowPendingLevelUpModal() {
+      if (!pendingLevelUpPayload || isBlockingModalOpenForLevelUp()) return;
+      const modal = document.getElementById('levelup-modal');
+      if (modal && !modal.classList.contains('hidden')) return;
+      const p = pendingLevelUpPayload;
+      pendingLevelUpPayload = null;
+      openLevelUpModal(p, { reviewOnly: false });
+    }
+
+    document.getElementById('btn-close-levelup')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      closeLevelUpModal();
+    });
+    document.getElementById('btn-levelup-ok')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      closeLevelUpModal();
+    });
+    document.getElementById('levelup-modal')?.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'levelup-modal') closeLevelUpModal();
+    });
+
     function checkRankUp(silent = false) {
       const rank = getCafeRank(state);
       const prevClaimed = Math.max(1, Math.floor(Number(state.claimedRankLevel) || 1));
@@ -5626,6 +6199,8 @@
         let totalDiamondBonus = 0;
         let totalTicketsBonus = 0;
         const newlyUnlocked = [];
+        const newGuides = [];
+        const seenGuideIds = new Set();
         for (let lv = prevClaimed + 1; lv <= rank.level; lv++) {
           const rObj = CAFE_LEVELS.find(r => r.level === lv);
           if (rObj) {
@@ -5635,6 +6210,12 @@
             totalTicketsBonus += (rObj.ticketReward || 0);
           }
           newlyUnlocked.push(...getLevelUnlockLabels(lv));
+          getLevelUnlockGuides(lv).forEach(g => {
+            if (!seenGuideIds.has(g.id)) {
+              seenGuideIds.add(g.id);
+              newGuides.push(g);
+            }
+          });
         }
         state.claimedRankLevel = rank.level;
         if (totalPuddingBonus > 0) addPuddings(totalPuddingBonus);
@@ -5661,6 +6242,35 @@
             `+${(rank.level - 1) * 4}% 🍮/s permanente${extraRewards ? ` • ${extraRewards}` : ''}${unlockMsg}`,
             true
           );
+
+          const prevQ = pendingLevelUpPayload;
+          const mergedGuides = prevQ ? [...prevQ.guides] : [];
+          const mIds = new Set(mergedGuides.map(g => g.id));
+          newGuides.forEach(g => {
+            if (!mIds.has(g.id)) {
+              mIds.add(g.id);
+              mergedGuides.push(g);
+            }
+          });
+          const payload = {
+            prevLevel: prevQ ? Math.min(prevQ.prevLevel, prevClaimed) : prevClaimed,
+            newLevel: rank.level,
+            rank,
+            guides: mergedGuides,
+            rewards: {
+              puddings: (prevQ?.rewards?.puddings || 0) + totalPuddingBonus,
+              gold: (prevQ?.rewards?.gold || 0) + totalGoldBonus,
+              diamond: (prevQ?.rewards?.diamond || 0) + totalDiamondBonus,
+              tickets: (prevQ?.rewards?.tickets || 0) + totalTicketsBonus
+            }
+          };
+
+          if (isBlockingModalOpenForLevelUp()) {
+            pendingLevelUpPayload = payload;
+          } else {
+            pendingLevelUpPayload = null;
+            openLevelUpModal(payload, { reviewOnly: false });
+          }
         }
       }
     }
@@ -12305,10 +12915,12 @@
       }
 
       if (anyNew) {
+        checkRankUp(silent);
         updateAchievementBadgeUI();
         if (!elAchModal.classList.contains('hidden')) renderAchievementsModal();
         if (shopOpen) renderShop();
         if (!silent) saveGame(true, false);
+        else saveLocalCache();
       }
     }
 
@@ -14643,8 +15255,7 @@
             nextBugSpawnAt: Math.max(0, Math.floor(Number(state.forest?.nextBugSpawnAt) || 0))
           },
           weatherPrefs: {
-            mode: state.weatherPrefs?.mode === 'manual' ? 'manual' : 'real',
-            manualType: typeof state.weatherPrefs?.manualType === 'string' ? state.weatherPrefs.manualType : 'sunny',
+            mode: 'real',
             city: typeof state.weatherPrefs?.city === 'string' ? state.weatherPrefs.city : '',
             lat: (typeof state.weatherPrefs?.lat === 'number' && isFinite(state.weatherPrefs.lat)) ? state.weatherPrefs.lat : null,
             lon: (typeof state.weatherPrefs?.lon === 'number' && isFinite(state.weatherPrefs.lon)) ? state.weatherPrefs.lon : null,
@@ -15213,8 +15824,7 @@
         weatherPrefs: (() => {
           const rw = (rawExtras.weatherPrefs && typeof rawExtras.weatherPrefs === 'object') ? rawExtras.weatherPrefs : {};
           return {
-            mode: rw.mode === 'manual' ? 'manual' : 'real',
-            manualType: (typeof rw.manualType === 'string' && WEATHER_TYPES[rw.manualType]) ? rw.manualType : 'sunny',
+            mode: 'real',
             city: typeof rw.city === 'string' ? rw.city : '',
             lat: (typeof rw.lat === 'number' && isFinite(rw.lat)) ? rw.lat : null,
             lon: (typeof rw.lon === 'number' && isFinite(rw.lon)) ? rw.lon : null,
@@ -15352,6 +15962,7 @@
       if (typeof renderRoomSwitcherBar === 'function') renderRoomSwitcherBar();
       hasPetOnce = (state.totalPets || 0) >= 1;
       if (typeof syncPetHintVisibility === 'function') syncPetHintVisibility();
+      checkAchievements(true);
       checkRankUp(true);
       updateAchievementBadgeUI();
       if (typeof updateDailyBadgeUI === 'function') updateDailyBadgeUI();
@@ -17070,23 +17681,115 @@
       }
     });
 
-    // === MODAL DE NOMBRE PERSONALIZADO AL INICIO Y EN AJUSTES ===
+    // === MODAL DE BIENVENIDA, NOMBRE PERSONALIZADO Y TUTORIAL INICIAL (4 PASOS) ===
     const elNameModal = document.getElementById('name-modal');
     const elWelcomeNameInput = document.getElementById('welcome-name-input');
     const elInputPetName = document.getElementById('input-pet-name');
+    let onboardingStep = 1;
+    let onboardingReviewOnly = false;
 
-    function applyPetName(rawName, fromWelcome = false) {
+    function syncOnboardingPetNameSpans() {
+      const display = (typeof getPetName === 'function' ? getPetName() : '') || state.petName || 'Pompompurin';
+      document.querySelectorAll('[data-onboard-pet-name]').forEach(el => {
+        el.textContent = display;
+      });
+    }
+
+    function renderOnboardingStep() {
+      if (!elNameModal) return;
+      const minStep = onboardingReviewOnly ? 2 : 1;
+      onboardingStep = Math.max(minStep, Math.min(4, onboardingStep));
+      syncOnboardingPetNameSpans();
+
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`onboard-step-${i}`);
+        if (panel) panel.classList.toggle('hidden', i !== onboardingStep);
+      }
+
+      const stepLabelEl = document.getElementById('onboard-step-label');
+      if (stepLabelEl) {
+        if (onboardingReviewOnly) {
+          stepLabelEl.textContent = `Guía Rápida (${onboardingStep - 1}/3)`;
+        } else {
+          stepLabelEl.textContent = `Paso ${onboardingStep} de 4`;
+        }
+      }
+
+      const dotsWrap = document.getElementById('onboard-dots');
+      if (dotsWrap) {
+        const totalDots = onboardingReviewOnly ? 3 : 4;
+        const activeIdx = onboardingReviewOnly ? (onboardingStep - 1) : onboardingStep;
+        dotsWrap.innerHTML = Array.from({ length: totalDots }, (_, idx) => {
+          const on = (idx + 1) === activeIdx;
+          return `<span class="h-2 rounded-full transition-all ${on ? 'w-5 bg-[#D97706]' : 'w-2 bg-[#E6C79A]'}"></span>`;
+        }).join('');
+      }
+
+      const navFooter = document.getElementById('onboard-nav-footer');
+      if (navFooter) navFooter.classList.toggle('hidden', onboardingStep === 1);
+
+      const btnPrev = document.getElementById('btn-onboard-prev');
+      const btnNext = document.getElementById('btn-onboard-next');
+      const btnFinish = document.getElementById('btn-finish-onboarding');
+      const btnSkip = document.getElementById('btn-onboard-skip');
+
+      if (btnPrev) btnPrev.classList.toggle('hidden', onboardingStep <= minStep);
+      if (btnNext) btnNext.classList.toggle('hidden', onboardingStep >= 4);
+      if (btnFinish) {
+        btnFinish.classList.toggle('hidden', onboardingStep !== 4);
+        btnFinish.textContent = onboardingReviewOnly
+          ? '¡Entendido! 💛'
+          : `¡Empezar aventura con ${getPetName()}! 💛`;
+      }
+      if (btnSkip) {
+        btnSkip.textContent = onboardingReviewOnly ? 'Cerrar' : 'Saltar';
+      }
+    }
+
+    function openWelcomeOnboarding(startStep = 1, opts = {}) {
+      if (!elNameModal) return;
+      onboardingReviewOnly = Boolean(opts.reviewOnly);
+      onboardingStep = startStep;
+      if (startStep === 1 && elWelcomeNameInput) {
+        elWelcomeNameInput.value = state.petName ? state.petName : 'Pompompurin';
+      }
+      renderOnboardingStep();
+      elNameModal.classList.remove('hidden');
+      if (startStep === 1 && elWelcomeNameInput) {
+        setTimeout(() => { try { elWelcomeNameInput.focus(); elWelcomeNameInput.select(); } catch {} }, 60);
+      }
+    }
+
+    function finishOnboarding() {
+      if (elNameModal) elNameModal.classList.add('hidden');
+      if (!onboardingReviewOnly) {
+        audio.init();
+        audio.playRankUp();
+        triggerPurinJoyHop(1.15);
+        showPurinSpeech('pet', `¡Hola! ¡Me encanta llamarme ${getPetName()}! Vamos a cuidar nuestra cafetería 💛🍮`);
+        saveGame(true, false);
+      }
+      if (typeof maybeShowPendingLevelUpModal === 'function') {
+        maybeShowPendingLevelUpModal();
+      }
+    }
+
+    function applyPetName(rawName, fromWelcome = false, advanceToTutorial = false) {
       const clean = String(rawName || '').trim().slice(0, 18) || 'Pompompurin';
       state.petName = clean;
       if (elInputPetName) elInputPetName.value = clean;
       updateHUD();
+      syncOnboardingPetNameSpans();
       saveGame(true, false);
       if (fromWelcome) {
-        elNameModal.classList.add('hidden');
         audio.init();
-        audio.playRankUp();
-        triggerPurinJoyHop(1.1);
-        showPurinSpeech('pet', `¡Hola! ¡Me encanta llamarme ${clean}! 💛🍮`);
+        if (advanceToTutorial) {
+          audio.playBuy();
+          onboardingStep = 2;
+          renderOnboardingStep();
+        } else {
+          finishOnboarding();
+        }
       } else {
         audio.playBuy();
         showToast('🐾', `¡Nombre actualizado a ${clean}!`, 'Se guardará en tu partida.');
@@ -17094,17 +17797,52 @@
       }
     }
 
-    document.getElementById('btn-confirm-welcome-name').addEventListener('click', () => {
-      applyPetName(elWelcomeNameInput.value, true);
+    document.getElementById('btn-confirm-welcome-name')?.addEventListener('click', () => {
+      applyPetName(elWelcomeNameInput?.value, true, true);
     });
-    elWelcomeNameInput.addEventListener('keydown', (e) => {
+    document.getElementById('btn-skip-onboarding-step1')?.addEventListener('click', () => {
+      applyPetName(elWelcomeNameInput?.value, true, false);
+    });
+    elWelcomeNameInput?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        applyPetName(elWelcomeNameInput.value, true);
+        applyPetName(elWelcomeNameInput.value, true, true);
       }
     });
-    document.getElementById('btn-save-pet-name').addEventListener('click', () => {
-      applyPetName(elInputPetName.value, false);
+    document.getElementById('btn-onboard-prev')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      const minStep = onboardingReviewOnly ? 2 : 1;
+      if (onboardingStep > minStep) {
+        onboardingStep -= 1;
+        renderOnboardingStep();
+      }
+    });
+    document.getElementById('btn-onboard-next')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      if (onboardingStep < 4) {
+        onboardingStep += 1;
+        renderOnboardingStep();
+      }
+    });
+    document.getElementById('btn-onboard-skip')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      finishOnboarding();
+    });
+    document.getElementById('btn-finish-onboarding')?.addEventListener('click', () => {
+      finishOnboarding();
+    });
+    document.getElementById('btn-open-tutorial')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      const sm = document.getElementById('settings-modal');
+      if (sm) sm.classList.add('hidden');
+      openWelcomeOnboarding(2, { reviewOnly: true });
+    });
+    document.getElementById('btn-save-pet-name')?.addEventListener('click', () => {
+      applyPetName(elInputPetName?.value, false, false);
     });
 
     // === CÓDIGO DE TRUCO DEBUG (PUDINES NORMALES Y DORADOS ILIMITADOS) ===
@@ -25144,10 +25882,10 @@
 
     function ensureWeatherDefaults() {
       if (!state.weatherPrefs || typeof state.weatherPrefs !== 'object') {
-        state.weatherPrefs = { mode: 'real', manualType: 'sunny', city: '', lat: null, lon: null, shootingStarDay: '', shootingStarsToday: 0 };
+        state.weatherPrefs = { mode: 'real', city: '', lat: null, lon: null, shootingStarDay: '', shootingStarsToday: 0 };
       }
-      if (state.weatherPrefs.mode !== 'real' && state.weatherPrefs.mode !== 'manual') state.weatherPrefs.mode = 'real';
-      if (!WEATHER_TYPES[state.weatherPrefs.manualType]) state.weatherPrefs.manualType = 'sunny';
+      state.weatherPrefs.mode = 'real';
+      if ('manualType' in state.weatherPrefs) delete state.weatherPrefs.manualType;
       if (typeof state.weatherPrefs.city !== 'string') state.weatherPrefs.city = '';
       if (typeof state.weatherPrefs.shootingStarDay !== 'string') state.weatherPrefs.shootingStarDay = '';
       state.weatherPrefs.shootingStarsToday = Math.max(0, Math.min(3, Math.floor(Number(state.weatherPrefs.shootingStarsToday) || 0)));
@@ -25155,9 +25893,6 @@
 
     function getActiveWeatherId() {
       ensureWeatherDefaults();
-      if (state.weatherPrefs.mode === 'manual' && WEATHER_TYPES[state.weatherPrefs.manualType]) {
-        return state.weatherPrefs.manualType;
-      }
       return WEATHER_TYPES[liveWeather.id] ? liveWeather.id : getFallbackDynamicWeather(isRealTimeNight());
     }
 
@@ -25166,7 +25901,7 @@
       const meta = WEATHER_TYPES[wId] || WEATHER_TYPES.sunny;
       if (elWeatherHudIcon) elWeatherHudIcon.textContent = meta.icon;
       if (elWeatherHudText) {
-        const tempTxt = (state.weatherPrefs?.mode === 'real' && typeof liveWeather.tempC === 'number') ? ` ${liveWeather.tempC}°C` : '';
+        const tempTxt = typeof liveWeather.tempC === 'number' ? ` ${liveWeather.tempC}°C` : '';
         elWeatherHudText.textContent = `${meta.name}${tempTxt}`;
       }
     }
@@ -25197,10 +25932,6 @@
 
     async function refreshRealWeather(forceGeo = false) {
       ensureWeatherDefaults();
-      if (state.weatherPrefs.mode === 'manual') {
-        updateWeatherHUD();
-        return;
-      }
       try {
         let lat = state.weatherPrefs.lat;
         let lon = state.weatherPrefs.lon;
@@ -25270,18 +26001,17 @@
       ensureWeatherDefaults();
       const wId = getActiveWeatherId();
       const meta = WEATHER_TYPES[wId] || WEATHER_TYPES.sunny;
-      const isReal = state.weatherPrefs.mode === 'real';
       const cityLabel = state.weatherPrefs.city || liveWeather.city || 'Detección automática';
-      const srcBadge = isReal
-        ? (liveWeather.source === 'open-meteo' ? `🌍 Open-Meteo • ${cityLabel}` : `🕒 Ciclo automático (${cityLabel})`)
-        : '🎛️ Clima Simulado Manual';
+      const srcBadge = liveWeather.source === 'open-meteo'
+        ? `🌍 Open-Meteo • ${cityLabel}`
+        : `🕒 Ciclo automático (${cityLabel})`;
 
       elWeatherBody.innerHTML = `
         <div class="rounded-2xl p-3 bg-gradient-to-r from-[#EFF6FF] to-[#DBEAFE] border-2 border-[#93C5FD] flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-3xl shadow-sm shrink-0">${meta.icon}</div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="font-display font-extrabold text-sm text-[#1E3A8A]">${meta.name}${isReal && typeof liveWeather.tempC === 'number' ? ` • ${liveWeather.tempC}°C` : ''}</span>
+              <span class="font-display font-extrabold text-sm text-[#1E3A8A]">${meta.name}${typeof liveWeather.tempC === 'number' ? ` • ${liveWeather.tempC}°C` : ''}</span>
               <span class="px-2 py-0.5 rounded-full bg-white text-[10px] font-extrabold text-[#2563EB]">${srcBadge}</span>
             </div>
             <div class="text-[11px] font-bold text-[#334155] mt-0.5">${meta.desc}</div>
@@ -25290,58 +26020,20 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" id="btn-w-mode-real" class="py-2 px-3 rounded-2xl font-display font-extrabold text-xs border-2 transition ${isReal ? 'bg-[#0284C7] border-[#0284C7] text-white shadow-sm' : 'bg-white border-[#BFDBFE] text-[#1E3A8A]'}">🌍 Clima Real</button>
-          <button type="button" id="btn-w-mode-manual" class="py-2 px-3 rounded-2xl font-display font-extrabold text-xs border-2 transition ${!isReal ? 'bg-[#7C3AED] border-[#7C3AED] text-white shadow-sm' : 'bg-white border-[#DDD6FE] text-[#5B21B6]'}">🎛️ Simular Clima</button>
+        <div class="rounded-2xl p-3 bg-white border-2 border-[#BFDBFE] flex flex-col gap-2">
+          <div class="text-[11px] font-extrabold text-[#1E3A8A]">📍 Elige tu ciudad o usa ubicación real</div>
+          <div class="flex gap-1.5">
+            <input id="weather-city-input" type="text" placeholder="Ej: Madrid, Tokio, México..." value="${cityLabel === 'Detección automática' ? '' : cityLabel}" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border-2 border-[#BFDBFE] text-xs font-bold text-[#1E293B] focus:outline-none focus:border-[#3B82F6]" />
+            <button type="button" id="btn-w-city-search" class="px-3 py-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-display font-bold text-xs shrink-0">Buscar</button>
+          </div>
+          <div id="weather-city-results" class="flex flex-col gap-1"></div>
+          <div class="flex gap-1.5">
+            <button type="button" id="btn-w-use-gps" class="flex-1 py-1.5 px-2.5 rounded-xl bg-[#F0F9FF] hover:bg-[#E0F2FE] border border-[#7DD3FC] text-[#0369A1] font-display font-bold text-[11px]">📍 Usar mi GPS</button>
+            <button type="button" id="btn-w-refresh-now" class="flex-1 py-1.5 px-2.5 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#78350F] font-display font-bold text-[11px]">🔄 Actualizar ahora</button>
+          </div>
+          <p class="text-[10px] font-bold text-[#475569] leading-snug">🌍 El clima se sincroniza automáticamente con el tiempo real de tu ciudad (sin simulación manual).</p>
         </div>
-
-        ${isReal ? `
-          <div class="rounded-2xl p-3 bg-white border-2 border-[#BFDBFE] flex flex-col gap-2">
-            <div class="text-[11px] font-extrabold text-[#1E3A8A]">📍 Elige tu ciudad o usa ubicación real</div>
-            <div class="flex gap-1.5">
-              <input id="weather-city-input" type="text" placeholder="Ej: Madrid, Tokio, México..." value="${cityLabel === 'Detección automática' ? '' : cityLabel}" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border-2 border-[#BFDBFE] text-xs font-bold text-[#1E293B] focus:outline-none focus:border-[#3B82F6]" />
-              <button type="button" id="btn-w-city-search" class="px-3 py-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-display font-bold text-xs shrink-0">Buscar</button>
-            </div>
-            <div id="weather-city-results" class="flex flex-col gap-1"></div>
-            <div class="flex gap-1.5">
-              <button type="button" id="btn-w-use-gps" class="flex-1 py-1.5 px-2.5 rounded-xl bg-[#F0F9FF] hover:bg-[#E0F2FE] border border-[#7DD3FC] text-[#0369A1] font-display font-bold text-[11px]">📍 Usar mi GPS</button>
-              <button type="button" id="btn-w-refresh-now" class="flex-1 py-1.5 px-2.5 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-[#78350F] font-display font-bold text-[11px]">🔄 Actualizar ahora</button>
-            </div>
-          </div>
-        ` : `
-          <div class="rounded-2xl p-3 bg-white border-2 border-[#DDD6FE] flex flex-col gap-2">
-            <div class="text-[11px] font-extrabold text-[#5B21B6]">🎛️ Elige un clima de prueba para exteriores</div>
-            <div class="grid grid-cols-2 gap-1.5">
-              ${Object.values(WEATHER_TYPES).map(wt => {
-                const on = state.weatherPrefs.manualType === wt.id;
-                return `<button type="button" data-pick-manual-weather="${wt.id}" class="p-2 rounded-xl border-2 text-left flex items-center gap-2 transition ${on ? 'bg-[#F5F3FF] border-[#7C3AED] shadow-sm' : 'bg-[#FAFAFA] border-[#E2E8F0] hover:bg-[#F8FAFC]'}">
-                  <span class="text-lg shrink-0">${wt.icon}</span>
-                  <div class="min-w-0">
-                    <div class="font-display font-bold text-[11px] text-[#1E293B] truncate">${wt.name}</div>
-                  </div>
-                </button>`;
-              }).join('')}
-            </div>
-          </div>
-        `}
       `;
-
-      document.getElementById('btn-w-mode-real')?.addEventListener('click', () => {
-        audio.playUiClick();
-        state.weatherPrefs.mode = 'real';
-        saveGame();
-        updateWeatherHUD();
-        renderWeatherModal();
-        refreshRealWeather(false);
-      });
-      document.getElementById('btn-w-mode-manual')?.addEventListener('click', () => {
-        audio.playUiClick();
-        state.weatherPrefs.mode = 'manual';
-        saveGame();
-        updateWeatherHUD();
-        renderWeatherModal();
-        maybeRainWaterGarden();
-      });
 
       const inp = document.getElementById('weather-city-input');
       const bSearch = document.getElementById('btn-w-city-search');
@@ -25400,18 +26092,6 @@
       document.getElementById('btn-w-refresh-now')?.addEventListener('click', () => {
         audio.playUiClick();
         refreshRealWeather(false);
-      });
-
-      elWeatherBody.querySelectorAll('button[data-pick-manual-weather]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const wIdPick = btn.dataset.pickManualWeather;
-          state.weatherPrefs.manualType = wIdPick;
-          audio.playUiClick();
-          saveGame();
-          updateWeatherHUD();
-          renderWeatherModal();
-          maybeRainWaterGarden();
-        });
       });
     }
 
@@ -25493,6 +26173,7 @@
               const reached = rank.level >= lv.level;
               const isCur = rank.level === lv.level;
               const uLabels = getLevelUnlockLabels(lv.level);
+              const guides = typeof getLevelUnlockGuides === 'function' ? getLevelUnlockGuides(lv.level) : [];
               return `
                 <div class="rounded-2xl p-2 border-2 flex items-center gap-2.5 ${isCur ? 'bg-[#FEF3C7] border-[#D97706]' : (reached ? 'bg-[#F0FDF4] border-[#86EFAC]' : 'bg-white border-[#E2E8F0]')}">
                   <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-xl shrink-0">${lv.icon}</div>
@@ -25501,12 +26182,25 @@
                     <div class="text-[10px] font-bold text-[#64748B]">${lv.xpReq.toLocaleString('es-ES')} XP • +${(lv.level - 1) * 4}% 🍮/s${lv.goldReward ? ` • +${lv.goldReward} 🌟` : ''}${lv.diamondReward ? ` • +${lv.diamondReward} 💎` : ''}</div>
                     ${uLabels.length ? `<div class="flex flex-wrap gap-1 mt-1">${uLabels.map(lbl => `<span class="px-1.5 py-0.2 rounded-md ${reached ? 'bg-[#DCFCE7] text-[#166534] border border-[#86EFAC]' : 'bg-[#F5EEFF] text-[#5B21B6] border border-[#DDD6FE]'} text-[9px] font-extrabold">🔓 ${lbl}</span>`).join('')}</div>` : ''}
                   </div>
-                  <span class="text-xs font-extrabold shrink-0 ${reached ? 'text-[#166534]' : 'text-[#94A3B8]'}">${reached ? '✓' : '🔒'}</span>
+                  ${reached && guides.length
+                    ? `<button type="button" data-open-lv-guide="${lv.level}" class="px-2 py-1 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] font-display font-bold text-[10px] text-[#78350F] shrink-0 active:scale-95">📖 Guía</button>`
+                    : `<span class="text-xs font-extrabold shrink-0 ${reached ? 'text-[#166534]' : 'text-[#94A3B8]'}">${reached ? '✓' : '🔒'}</span>`}
                 </div>
               `;
             }).join('')}
           </div>
         `;
+        elLevelTitlesBody.querySelectorAll('button[data-open-lv-guide]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetLv = Number(btn.dataset.openLvGuide);
+            const rObj = CAFE_LEVELS.find(x => x.level === targetLv);
+            const guides = typeof getLevelUnlockGuides === 'function' ? getLevelUnlockGuides(targetLv) : [];
+            if (!rObj || !guides.length || typeof openLevelUpModal !== 'function') return;
+            audio.playUiClick();
+            closeLevelTitlesModal();
+            openLevelUpModal({ newLevel: targetLv, rank: rObj, guides, rewards: null }, { reviewOnly: true });
+          });
+        });
       } else {
         const curEquipped = state.profile.equippedTitleId || '';
         const unlockedCount = PLAYER_TITLES_CATALOG.filter(t => t.isUnlocked(state)).length;
@@ -28917,8 +29611,8 @@
           ? `Progreso reiniciado en local y en Firebase ("${activeSaveCode}").`
           : 'Progreso reiniciado localmente (se subirá a Firebase al conectar).'
       );
-      elWelcomeNameInput.value = '';
-      elNameModal.classList.remove('hidden');
+      pendingLevelUpPayload = null;
+      openWelcomeOnboarding(1);
     });
 
     // Modal de Bienvenida Offline
@@ -28936,6 +29630,7 @@
       document.getElementById('offline-modal').classList.add('hidden');
       const greetCat = state.tummy < 35 ? 'hungry' : (state.energy < 30 ? 'sleepy' : 'miss');
       setTimeout(() => showPurinSpeech(greetCat), 220);
+      if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
     });
 
     // Silencio inmediato en segundo plano + deterioro realista al volver
@@ -29115,11 +29810,12 @@
         updateHUD();
       }
 
-      // Comprobación periódica de logros acumulativos
+      // Comprobación periódica de logros acumulativos y cola de subida de nivel
       achTickTimer += dt;
       if (achTickTimer >= 1.5) {
         achTickTimer = 0;
         checkAchievements();
+        if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
       }
 
       // Guardado automático en la nube cada 15s
@@ -29878,7 +30574,7 @@
       // 3. Conectar con Firebase Firestore, comparar lastSavedAt y calcular pudines offline
       initCloudSave(startupLocalData, startupLocalPuddings, true).finally(() => {
         if (!state.petName || !state.petName.trim()) {
-          elNameModal.classList.remove('hidden');
+          openWelcomeOnboarding(1);
         }
       });
     }
