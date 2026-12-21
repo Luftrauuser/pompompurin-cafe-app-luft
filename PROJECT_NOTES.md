@@ -1,0 +1,82 @@
+# PROJECT_NOTES — SMORS CAFE (Pompom Edition)
+
+> Archivo de contexto compacto para iniciar conversaciones nuevas con el mínimo consumo de tokens.
+> **Último commit de código:** `af65295` (`main`) • **Caché PWA:** `smors-cafe-v69` ([sw.js](sw.js))
+
+## 1. Resumen y Stack
+- **Juego:** PWA 3D *cozy* en español (Pompompurin Café).
+- **Tecnología:** HTML + CSS + ES modules (sin bundler) • Three.js • Tailwind CDN • Firebase Firestore • GitHub Pages (`Luftrauuser/pompompurin-cafe-app-luft`).
+- **Idioma:** Toda la UI, textos y respuestas al usuario van en **español**.
+
+## 2. Reglas Inviolables (Constraints)
+1. **Firestore ≤ 44 claves de nivel superior:** NO añadir claves nuevas en la raíz de `serializeStateForSave()` (`index.html:15013`). Todo dato nuevo va dentro de `extras.*` (p. ej. `extras.profile.*`, `extras.daily.*`, `extras.weatherPrefs.*`).
+2. **Economía Cozy V2 (`🍮` Pudines):**
+   - Las 16 mejoras de `UPGRADES_CATALOG` están capadas (`maxLevel: 5` en 15 mejoras; `maxLevel: 6` en `golden_magnet`).
+   - Escala fija de catálogo: `40 – 165.000 🍮` (único paso `> 250k`: `galactic_cafe` Nv.4→5 = `317.150 🍮`).
+   - `getBasePPS()`: `0,10 → 118,55 🍮/s` (hasta `~1.480 🍮/s` estable en endgame; tope burst con fiebre/buffs/siesta mucho mayor).
+   - Mantener migración legacy (`economyVersion: 2`, `compressLegacyPuddings`).
+3. **Equilibrio `🌟` Estrellas y `💎` Diamantes:**
+   - Respetar `goldenReward: 0` en logros introductorios (nunca usar `Math.max(1, ...)`).
+   - Misiones diarias: `1 🌟` por misión + bono `+1 💎` al completar `3/3`.
+   - Estrellas fugaces: máximo `3/día`, se tocan directamente en el cielo 3D.
+4. **Sin simulador de clima:** Solo clima del mundo real (Open-Meteo por ciudad/GPS + ciclo local automático de respaldo). No reintroducir `manualType` ni modo manual.
+5. **Cero soft-blocks:**
+   - `spawnCafeOrder()` solo elige recetas de `state.cooking.unlockedRecipes` y descuenta ingredientes reservados en pedidos `waiting` (y entre platos de una comanda VIP).
+   - `getRecipeSourceLock()` impide comprar recetas de Cocina (`Nv.3`), Playa (`Nv.6`, filetes) o Jardín (`Nv.11`, cultivos) hasta desbloquear su fuente; las recetas del Huerto se desbloquean al cosechar ese cultivo.
+   - `rollSingleGacha()` no suelta semillas hasta desbloquear Jardín (`Nv.11`).
+   - Misiones diarias filtran con `isAvailable(s)` y fijan `state.daily.missionIds` intradía para no cambiar si desbloqueas una zona a mitad del día.
+   - Subidas de nivel en vivo (`#levelup-modal`): pausa de seguridad `1,2 s` (`LEVELUP_SAFE_LOCK_MS = 1200`), no cierran tocando el fondo, y se encolan si hay otro modal a pantalla completa abierto (`isBlockingModalOpenForLevelUp`).
+6. **Retrocompatibilidad de partidas previas:** Preservar estancias compradas, logros reclamados, skin secreta (`skin_prism_legend`) y *grandfathering* de destinos por actividad previa o `claimedRankLevel`.
+7. **PWA y repo limpio:** Subir `CACHE_NAME` en `sw.js` cada vez que cambie código del juego (`smors-cafe-v69` → `v70`, etc.). Nunca dejar scripts de prueba o temporales dentro del repositorio git.
+
+## 3. Mapa de Archivos del Repositorio
+| Archivo | Contenido principal |
+|---|---|
+| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v69'`) y lista `ASSETS`. |
+| `house-furniture.js` (~2,3k líneas) | `HOUSE_ROOMS_CATALOG` (6 estancias: `main` Nv.1, `kitchen` Nv.3 `12k`, `dining` Nv.5 `22k`, `bedroom` Nv.8 `42k`, `garden` Nv.11 `15🌟`, `bathroom` Nv.12 `75k`), `ROOM_EXPANSION_TIERS` (Nv.1/9/16), `BUILDER_FURNITURE_CATALOG` (117 muebles 3D; 47 de pago en `🍮` reequilibrados `≤ 80k 🍮/PPS`, suma 1× = `318.750 🍮`). |
+| `kitchen-photo.js` (~2,0k líneas) | `RECIPES_CATALOG` (17 recetas), `evaluateCookingQuality()` (`masterpiece`/`great`/`good`/`burnt`), `calculateCafeOrderReward()` (`masterpiece` y `perfect` = `1.85×`, `+1 🌟` si `diff ≥ 4`, bono `+550 🍮` por ingrediente extra y `+1.200 🍮` con `crop_starfruit`), `DINING_TABLES_CONFIG` (Nv.1/8/13/18), `GARDEN_PLOTS_CONFIG` (6 macetas), `GARDEN_CROPS_CATALOG` (5 cultivos), `VIP_FRIENDSHIP_MILESTONES`, `getVipFriendshipXpForQuality()` (`20/14/9/3`), catálogos del Modo Foto. |
+| `fish-models.js` | 50 especies de peces (`catchPuddings` base `160/400/1050/2800`) y modelos 3D. |
+| `bug-models.js` | 50 especies de insectos (`sellPuddings` base `220/550/1400/3800`) y modelos 3D. |
+| `bug-minigames.js` | 4 minijuegos de captura por categoría de insecto, escalando dificultad según rareza. |
+| `museum-models.js` | 50 tesoros + 50 fósiles (10 esqueletos de 5 piezas) + hitos de museo. |
+| `excavation-minigame.js` | Excavación con ondas Radar (`5 🌟`), Super Martillo 3×3 de 3 usos sin grietas (`5 🌟`) y `gem_pudding` (`1.200 🍮`). |
+| `weather-system.js` | API Open-Meteo (búsqueda de ciudad + IP/GPS + ciclo local de respaldo) y efectos 3D (lluvia, nieve, pétalos, tormenta, cielo estrellado). |
+| `midi-tracks.js` | Pistas musicales MIDI custom (volumen/ganancia aumentados). |
+| `index.html` (~30,6k líneas) | Aplicación principal, UI, lógica 3D, economía, guardado y todos los modales. |
+
+### Mapa rápido de líneas en `index.html`
+- **Modales HTML:** `#achievements-modal` (`~L793`), `#settings-modal` (`~L831`, incluye `#btn-open-tutorial`), `#name-modal` (`~L981`), `#levelup-modal` (`~L1102`), `#weather-modal` (`~L1440`), `#daily-modal` (`~L1646`).
+- **Catálogos:** `UPGRADES_CATALOG` (`L2840`), `ROOM_ITEMS_CATALOG` (`L3031`), `WALLPAPER_CATALOG`/`FLOOR_CATALOG`/`WINDOW_CATALOG` (`~L3221–3250`, suelos ordenados `floor_terrazzo` 22k → `floor_tatami` 38k), `CLOTHES_CATALOG` (`L3297`), `SKINS_CATALOG` (`L4601`), `CAFE_LEVELS` (`L4928`, 30 niveles `0 → 240.000 XP`), `TRAVEL_DESTINATIONS` (`L4963`: `arcade` Nv.4 `4k`, `beach` Nv.6 `14k`, `museum` Nv.7 `18k` + Playa, `forest` Nv.10 `28k`, `park` Nv.14 `45k`), `PLAYER_TITLES_CATALOG` (`L5039`, 29 títulos), `ACHIEVEMENTS_CATALOG` (`L5074`, 78 logros, skin secreta a los `70`).
+- **Estado y Progresión:** `createDefaultState` (`L5313`), `LEVEL_UNLOCK_GUIDES` y controlador `#levelup-modal` (`L5737–6265`), `serializeStateForSave` (`L15013`), `applyLoadedData` (`L15598`, incluye `checkAchievements(true)` + `checkRankUp(true)` silenciosos y migración de `weatherPrefs` a `'real'`).
+- **Sistemas:** Onboarding 4 pasos (`L17755`), 4 Minijuegos Arcade (`L17968`), Misiones Diarias 18 retos (`L18957`), Amistad VIP (`L19401`, regalo `6k 🍮`/día/VIP), Baño Spa (`L19665`), Viajes y Gachapon (`L20699`), Playa y Pesca (`L21577`, cebos `2,2k`/`6,5k 🍮`), Parque/Noria/Deseo VIP `10 🌟` 50%/Feria/Fuegos (`L22762`, pase `4,5k 🍮`/día), Museo 5 salas y Primer Plano sin Pompompurin + Excavación (`L24097`), Clima Real (`L25936`), Niveles/Títulos (`L26173`), Bosque Sakura (`L26336`, spawn espaciado máx. 3 bichos), Huerto/Comedor/Cocina (`~L26970+`, `completeCafeOrderService` `~L28127`).
+
+## 4. Funcionalidades Ya Completadas
+- **Audio:** volumen/ganancia aumentados en las canciones custom (`midi-tracks.js`).
+- **Niveles y títulos:** 30 niveles (`0 → 240.000 XP`), desglose XP (`getCafeXP`), 29 títulos equipables (`title_garden_6` ajustado a 5 cultivos + `title_ach_60`).
+- **Clima real sin simulador:** Open-Meteo + ciclo automático, estrellas fugaces clicables en el cielo (`3/día`), riego gratis del Huerto con lluvia real.
+- **Bosque Sakura:** 50 insectos, 4 minijuegos escalados por rareza, spawn limitado y espaciado (sin grillo marcado con estrellas).
+- **Museo 3D:** 5 salas (Hall, Acuario, Tesoros, Fósiles en 10 esqueletos, Invernadero de Bichos = 200 piezas), vista Primer Plano sin Pompompurin manteniendo fichas y seguimiento del ítem seleccionado, descripción de fósiles bloqueada hasta `5/5`, excavación con Radar (`5 🌟`) y Super Martillo 3×3 (`5 🌟`).
+- **Parque / VIPs:** odds iguales de VIPs + deseo en la Noria por `10 🌟` (50% prob., selección a ciegas si no lo conoces).
+- **Economía (`🌟` y `🍮` Cozy V2):** reequilibrio completo, 42 muebles 3D nuevos, 22 precios de muebles reajustados (`≤ 80k 🍮/PPS`), arreglo del bug `masterpiece` vs `perfect` y bono de recetas multi-ingrediente/starfruit.
+- **Logros y Misiones Diarias:** 78 logros con 6 pestañas de filtro y skin secreta a los `70`; 18 misiones diarias (7 base + 11 de nuevas mecánicas) con etiquetas de zona y estabilidad intradía.
+- **Tutoriales y Onboarding:** bienvenida + nombre + mini-tutorial de 4 pasos (repasable desde Ajustes), modal automático de desbloqueos y tutorial en cada subida de nivel con pausa de seguridad de `1,2 s`, bloqueo de cierre por clic fuera y botones `📖 Guía` en el listado de niveles.
+
+## 5. Pendientes / Ideas de Futuras Expansiones
+- [ ] 📋 **Tablón de Encargos de VIPs + Minijuego «Hora Punta» en el Comedor** (combinando cocina, pesca, bichos y huerto).
+- [ ] 🔭 **Colina del Observatorio** (nuevo destino nocturno con telescopio 3D y constelaciones).
+- [ ] 🐾 **Compañeros con habilidades pasivas en viajes** (Muffin, Scone, Macaron, Bagel...).
+- [ ] 🛍️ **Mercado ambulante diario** (ofertas rotativas en `🍮` y `🐚`, cebos raros, comprador del día).
+- [ ] 🎃🎄 **Eventos estacionales y Cumpleaños de Pompompurin (16 de abril)**.
+- [ ] **Extras de calidad de vida:** 🖼️ Álbum de Fotos en cuadros 3D, 📊 Panel de Progreso Global (0–100%), 🌱 Expansión del Huerto y recetas de temporada.
+- [ ] **Mantenibilidad (opcional):** extraer secciones de `index.html` a módulos `.js` más pequeños para reducir consumo de tokens y facilitar ediciones.
+
+## 6. Nota sobre Pendientes de Limpieza Menor
+- `berry_pud` (`2.200 🍮` ×3) y `star_pud` (`6.500 🍮` ×2) tienen ROI negativo en `🍮` a propósito (sumideros hacia `🐚`/`🌟`/`💎`/Museo).
+- Valores hardcoded menores: regalo VIP `6000` (`~L19500`, `~L19647`) y pase feria `4500` (`~L23970`, `~L24005`).
+- En `index.html` hay un `if (false)` residual en `buyBuilder` y `head_fisher_hat`/`top_fisher_vest`/`shoes_fisher_boots` están al final de `CLOTHES_CATALOG`.
+
+## 7. Guía Rápida de Verificación y Ahorro de Tokens
+- **Sintaxis rápida (siempre):**
+  - `node --check house-furniture.js kitchen-photo.js fish-models.js bug-models.js bug-minigames.js museum-models.js excavation-minigame.js weather-system.js sw.js`
+  - Para `index.html`, extraer `<script type="module">` a un archivo temporal **fuera del repo** y ejecutar `node --check`.
+- **Ahorro de tokens:** usar `rg -n` y lecturas por rangos cortos en `index.html`; reservar Playwright para cambios grandes de UI o flujos completos.
