@@ -3233,8 +3233,8 @@
       { id: 'floor_oak', name: 'Roble Miel Clásico', icon: '🪵', desc: 'Tarima cálida de roble natural recién barnizada.', cost: 0, currency: 'puddings', c1: '#DFAD76', c2: '#CF995E', line: '#B98149', pattern: 'planks' },
       { id: 'floor_checker', name: 'Damero Cafetería Retro', icon: '🏁', desc: 'Baldosas crema y caramelo estilo pastelería clásica.', cost: 1800, currency: 'puddings', c1: '#FFF3DC', c2: '#D9A77A', line: '#C49062', pattern: 'checker' },
       { id: 'floor_pinkwood', name: 'Madera Cerezo Pastel', icon: '🌸', desc: 'Tablones suaves rosados con veta satinada.', cost: 8500, currency: 'puddings', c1: '#F4C6D2', c2: '#E7B1C0', line: '#D193A5', pattern: 'planks' },
-      { id: 'floor_tatami', name: 'Tatami Japonés Zen', icon: '🎋', desc: 'Esteras de tatami tradicional con ribete verde bosque.', cost: 38000, currency: 'puddings', c1: '#DCE3B3', c2: '#CED7A0', line: '#566E45', pattern: 'tatami' },
       { id: 'floor_terrazzo', name: 'Terrazo Pastel Kawaii', icon: '🎨', desc: 'Piedra crema pulida con destellos pastel rosa, menta y caramelo.', cost: 22000, currency: 'puddings', c1: '#FDF6EA', c2: '#F6E8D5', line: '#D9B99B', pattern: 'terrazzo' },
+      { id: 'floor_tatami', name: 'Tatami Japonés Zen', icon: '🎋', desc: 'Esteras de tatami tradicional con ribete verde bosque.', cost: 38000, currency: 'puddings', c1: '#DCE3B3', c2: '#CED7A0', line: '#566E45', pattern: 'tatami' },
       { id: 'floor_marble', name: 'Mármol Blanco y Oro VIP', icon: '✨', desc: 'Exclusivo 🌟: baldosas de mármol brillante con vetas doradas.', cost: 16, currency: 'golden', c1: '#FFFDF8', c2: '#F6EFE0', line: '#E2BA58', pattern: 'marble' },
       { id: 'floor_starry_carpet', name: 'Alfombra Galaxia Real VIP', icon: '🌌', desc: 'Exclusivo 🌟: moqueta azul zafiro bordada con estrellas y ribete dorado.', cost: 18, currency: 'golden', c1: '#1E295E', c2: '#2C3A7A', line: '#FACC15', pattern: 'starry_carpet' }
     ];
@@ -28129,9 +28129,9 @@
         addVipFriendshipXp(order.customer.id, gainedFriendXp);
       }
 
-      if (isVip || quality.id === 'perfect' || quality.id === 'great') audio.playGolden();
+      if (isVip || quality.id === 'masterpiece' || quality.id === 'perfect' || quality.id === 'great') audio.playGolden();
       else audio.playBuy();
-      triggerPurinJoyHop(isVip || quality.id === 'perfect' ? 1.4 : 1.0);
+      triggerPurinJoyHop(isVip || quality.id === 'masterpiece' || quality.id === 'perfect' ? 1.4 : 1.0);
 
       const extrasTxt = [
         `+${formatNum(totalPuddings)} 🍮`,

@@ -969,8 +969,14 @@ export function calculateCafeOrderReward(recipe, quality, streak = 0, isVip = fa
   const diff = Math.max(1, Math.min(5, recipe?.difficulty || 1));
   const isGardenOrCraft = Boolean(recipe?.ingredientCropId || (recipe?.ingredientsReq && recipe.ingredientsReq.length > 0));
   const cookCost = Math.max(0, Number(recipe?.cookCost) || 0);
-  const basePuddings = Math.round(350 + diff * 420 + (isGardenOrCraft ? diff * 380 : cookCost * 1.55));
+  const reqQtyTotal = Array.isArray(recipe?.ingredientsReq)
+    ? recipe.ingredientsReq.reduce((acc, r) => acc + (Number(r.qty) || 1), 0)
+    : (recipe?.ingredientCropId ? Math.max(1, Number(recipe?.ingredientQty) || 1) : 0);
+  const usesStarfruit = Array.isArray(recipe?.ingredientsReq) && recipe.ingredientsReq.some(r => r.cropId === 'crop_starfruit');
+  const multiIngBonus = (reqQtyTotal > 1 ? (reqQtyTotal - 1) * 550 : 0) + (usesStarfruit ? 1200 : 0);
+  const basePuddings = Math.round(350 + diff * 420 + (isGardenOrCraft ? diff * 380 + multiIngBonus : cookCost * 1.55));
   const qualityMultMap = {
+    masterpiece: 1.85,
     perfect: 1.85,
     great: 1.4,
     good: 1.0,
@@ -986,7 +992,7 @@ export function calculateCafeOrderReward(recipe, quality, streak = 0, isVip = fa
   // El diamante VIP (1 💎 máximo al día) se entrega al completar la comanda VIP siempre que no salga fatal ('burnt')
   const diamonds = 0;
   let golden = 0;
-  if (qId === 'perfect' && diff >= 4) golden = 1;
+  if ((qId === 'masterpiece' || qId === 'perfect') && diff >= 4) golden = 1;
 
   return { puddings, diamonds, golden, qualityMult: qMult, streakBonus, vipMult };
 }
@@ -1729,7 +1735,7 @@ export function createGardenPlotMesh(THREE, plotState, cropDef, progress = 0) {
 // =========================================================================
 
 export function getVipFriendshipXpForQuality(qualityId) {
-  if (qualityId === 'perfect') return 20;
+  if (qualityId === 'masterpiece' || qualityId === 'perfect') return 20;
   if (qualityId === 'great') return 14;
   if (qualityId === 'good') return 9;
   return 3;
