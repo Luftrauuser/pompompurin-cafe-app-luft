@@ -1,7 +1,7 @@
 # PROJECT_NOTES — SMORS CAFE (Pompom Edition)
 
 > Archivo de contexto compacto para iniciar conversaciones nuevas con el mínimo consumo de tokens.
-> **Último commit de código:** `af65295` (`main`) • **Caché PWA:** `smors-cafe-v69` ([sw.js](sw.js))
+> **Último commit de código:** `af65295` (`main`) • **Caché PWA:** `smors-cafe-v70` ([sw.js](sw.js))
 
 ## 1. Resumen y Stack
 - **Juego:** PWA 3D *cozy* en español (Pompompurin Café).
@@ -32,7 +32,8 @@
 ## 3. Mapa de Archivos del Repositorio
 | Archivo | Contenido principal |
 |---|---|
-| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v69'`) y lista `ASSETS`. |
+| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v70'`) y lista `ASSETS`. |
+| `intro-cinematic.js` | Cinemática inicial híbrida (*El Amanecer de SMORS CAFE*): prólogo ilustrado (sobre + carta), plano secuencia 3D con entrada de Purin, cartel interactivo `CERRADO/ABIERTO`, partículas HiDPI y botón `Saltar`. Repasable desde Ajustes (`#btn-replay-intro`). |
 | `house-furniture.js` (~2,3k líneas) | `HOUSE_ROOMS_CATALOG` (6 estancias: `main` Nv.1, `kitchen` Nv.3 `12k`, `dining` Nv.5 `22k`, `bedroom` Nv.8 `42k`, `garden` Nv.11 `15🌟`, `bathroom` Nv.12 `75k`), `ROOM_EXPANSION_TIERS` (Nv.1/9/16), `BUILDER_FURNITURE_CATALOG` (117 muebles 3D; 47 de pago en `🍮` reequilibrados `≤ 80k 🍮/PPS`, suma 1× = `318.750 🍮`). |
 | `kitchen-photo.js` (~2,0k líneas) | `RECIPES_CATALOG` (17 recetas), `evaluateCookingQuality()` (`masterpiece`/`great`/`good`/`burnt`), `calculateCafeOrderReward()` (`masterpiece` y `perfect` = `1.85×`, `+1 🌟` si `diff ≥ 4`, bono `+550 🍮` por ingrediente extra y `+1.200 🍮` con `crop_starfruit`), `DINING_TABLES_CONFIG` (Nv.1/8/13/18), `GARDEN_PLOTS_CONFIG` (6 macetas), `GARDEN_CROPS_CATALOG` (5 cultivos), `VIP_FRIENDSHIP_MILESTONES`, `getVipFriendshipXpForQuality()` (`20/14/9/3`), catálogos del Modo Foto. |
 | `fish-models.js` | 50 especies de peces (`catchPuddings` base `160/400/1050/2800`) y modelos 3D. |

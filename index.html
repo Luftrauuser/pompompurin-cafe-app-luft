@@ -939,8 +939,11 @@
         </div>
       </div>
 
-      <!-- Tutorial inicial y Reinicio Seguro -->
+      <!-- Tutorial inicial, Cinemática y Reinicio Seguro -->
       <div class="pt-1 flex flex-col gap-2">
+        <button id="btn-replay-intro" type="button" class="tama-btn bg-[#FFF0D6] hover:bg-[#FCE2B4] text-[#4A2618] border-[#E5B869] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
+          🎬 Ver cinemática inicial
+        </button>
         <button id="btn-open-tutorial" type="button" class="tama-btn bg-[#FFF4DC] hover:bg-[#FCE8BE] text-[#4A2618] border-[#E5C17A] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
           📖 Repasar tutorial inicial
         </button>
@@ -1951,6 +1954,7 @@
     import { BUG_CATEGORIES, BUG_SPECIES_CATALOG, createBugMesh } from './bug-models.js';
     import { createBugCaptureMinigame } from './bug-minigames.js';
     import { WEATHER_TYPES, fetchRealWorldWeather, searchCityOpenMeteo, detectApproxLocation, getFallbackDynamicWeather, createWeather3DController } from './weather-system.js';
+    import { createIntroCinematicController } from './intro-cinematic.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -6024,6 +6028,7 @@
 
     function isBlockingModalOpenForLevelUp() {
       const blockingIds = [
+        'intro-cinematic-overlay',
         'name-modal',
         'offline-modal',
         'cooking-minigame-modal',
@@ -17916,6 +17921,79 @@
       applyPetName(elInputPetName?.value, false, false);
     });
 
+    // === CINEMÁTICA INICIAL HÍBRIDA ("El Amanecer de SMORS CAFE") ===
+    let savedHudHiddenState = null;
+    function setHudVisibleForCinematic(visible) {
+      const targets = [
+        document.querySelector('header'),
+        document.querySelector('nav'),
+        document.getElementById('room-switcher-bar'),
+        document.getElementById('pet-hint'),
+        document.getElementById('golden-banner'),
+        document.getElementById('speech-bubble')
+      ].filter(Boolean);
+
+      if (!visible) {
+        if (!savedHudHiddenState) {
+          savedHudHiddenState = new Map();
+          targets.forEach(el => {
+            savedHudHiddenState.set(el, el.classList.contains('hidden'));
+            el.classList.add('hidden');
+          });
+        }
+      } else if (savedHudHiddenState) {
+        savedHudHiddenState.forEach((wasHidden, el) => {
+          if (!wasHidden) el.classList.remove('hidden');
+        });
+        savedHudHiddenState = null;
+      }
+    }
+
+    const introCine = createIntroCinematicController({
+      THREE,
+      camera,
+      controls,
+      purinRoot,
+      purinAnim,
+      audio,
+      triggerPurinJoyHop,
+      showPurinSpeech,
+      setHudVisible: setHudVisibleForCinematic,
+      onBeforeStart: () => {
+        if (typeof stopSpeechTyping === 'function') stopSpeechTyping();
+        if (elNameModal) elNameModal.classList.add('hidden');
+        const sm = document.getElementById('settings-modal');
+        if (sm) sm.classList.add('hidden');
+      },
+      onAfterEnd: () => {
+        if (typeof maybeShowPendingLevelUpModal === 'function') {
+          // Para partida nueva se mostrará tras terminar openWelcomeOnboarding
+        }
+      }
+    });
+
+    function startIntroCinematic({ mode = 'newGame' } = {}) {
+      introCine.start({
+        mode,
+        onComplete: () => {
+          if (mode === 'newGame') {
+            openWelcomeOnboarding(1);
+          } else if (mode === 'replay') {
+            showPurinSpeech('pet', '¡Qué recuerdos del primer día en SMORS CAFE! 💛🍮');
+            if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
+          }
+        }
+      });
+    }
+
+    document.getElementById('btn-replay-intro')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      const sm = document.getElementById('settings-modal');
+      if (sm) sm.classList.add('hidden');
+      startIntroCinematic({ mode: 'replay' });
+    });
+
     // === CÓDIGO DE TRUCO DEBUG (PUDINES NORMALES Y DORADOS ILIMITADOS) ===
     const elCheatInput = document.getElementById('input-cheat-code');
     const elDebugStatusLabel = document.getElementById('debug-status-label');
@@ -29683,7 +29761,7 @@
           : 'Progreso reiniciado localmente (se subirá a Firebase al conectar).'
       );
       pendingLevelUpPayload = null;
-      openWelcomeOnboarding(1);
+      startIntroCinematic({ mode: 'newGame' });
     });
 
     // Modal de Bienvenida Offline
@@ -29842,36 +29920,39 @@
 
       addPuddings(getEffectivePPS() * dt);
 
-      state.tummy = Math.max(5, state.tummy - 0.085 * dt);
-      if (state.isNapping) {
-        // Recuperación de energía lenta y realista durante la siesta
-        const energySpeed = 1.15 + (state.upgrades.pillow || 0) * 0.22;
-        state.energy = Math.min(100, state.energy + energySpeed * dt);
-        state.mood = Math.min(100, state.mood + 0.12 * dt);
-      } else {
-        // Despierto: la energía baja suavemente y el ánimo desciende si tiene hambre
-        state.energy = Math.max(5, state.energy - 0.055 * dt);
-        const driftTarget = state.tummy > 45 ? 48 : 22;
-        if (state.mood > driftTarget) {
-          const moodDecay = state.tummy < 30 ? 0.14 : 0.075;
-          state.mood = Math.max(driftTarget, state.mood - moodDecay * dt);
-        }
-      }
-
-      // Avisos espontáneos con voz según necesidades (hambre, sueño o aburrimiento)
-      purinAnim.idleTalkCooldown -= dt;
-      if (purinAnim.idleTalkCooldown <= 0 && !purinAnim.isTalking && purinAnim.speechTimer <= 0) {
-        if (!state.isNapping && state.tummy < 30) {
-          showPurinSpeech('hungry');
-          purinAnim.idleTalkCooldown = 34 + Math.random() * 18;
-        } else if (!state.isNapping && state.energy < 28) {
-          showPurinSpeech('sleepy');
-          purinAnim.idleTalkCooldown = 34 + Math.random() * 18;
-        } else if (!state.isNapping && state.mood < 35) {
-          showPurinSpeech('bored');
-          purinAnim.idleTalkCooldown = 34 + Math.random() * 18;
+      const introCineActive = typeof introCine !== 'undefined' && introCine && introCine.isActive();
+      if (!introCineActive) {
+        state.tummy = Math.max(5, state.tummy - 0.085 * dt);
+        if (state.isNapping) {
+          // Recuperación de energía lenta y realista durante la siesta
+          const energySpeed = 1.15 + (state.upgrades.pillow || 0) * 0.22;
+          state.energy = Math.min(100, state.energy + energySpeed * dt);
+          state.mood = Math.min(100, state.mood + 0.12 * dt);
         } else {
-          purinAnim.idleTalkCooldown = 14;
+          // Despierto: la energía baja suavemente y el ánimo desciende si tiene hambre
+          state.energy = Math.max(5, state.energy - 0.055 * dt);
+          const driftTarget = state.tummy > 45 ? 48 : 22;
+          if (state.mood > driftTarget) {
+            const moodDecay = state.tummy < 30 ? 0.14 : 0.075;
+            state.mood = Math.max(driftTarget, state.mood - moodDecay * dt);
+          }
+        }
+
+        // Avisos espontáneos con voz según necesidades (hambre, sueño o aburrimiento)
+        purinAnim.idleTalkCooldown -= dt;
+        if (purinAnim.idleTalkCooldown <= 0 && !purinAnim.isTalking && purinAnim.speechTimer <= 0) {
+          if (!state.isNapping && state.tummy < 30) {
+            showPurinSpeech('hungry');
+            purinAnim.idleTalkCooldown = 34 + Math.random() * 18;
+          } else if (!state.isNapping && state.energy < 28) {
+            showPurinSpeech('sleepy');
+            purinAnim.idleTalkCooldown = 34 + Math.random() * 18;
+          } else if (!state.isNapping && state.mood < 35) {
+            showPurinSpeech('bored');
+            purinAnim.idleTalkCooldown = 34 + Math.random() * 18;
+          } else {
+            purinAnim.idleTalkCooldown = 14;
+          }
         }
       }
 
@@ -29925,7 +30006,7 @@
         rainAutoWaterAcc = 15;
       }
 
-      if (!state.sawBackSecret && purinRoot.visible) {
+      if (!introCineActive && !state.sawBackSecret && purinRoot.visible) {
         tmpCamVec.set(camera.position.x - purinRoot.position.x, 0, camera.position.z - purinRoot.position.z).normalize();
         tmpBackVec.set(-Math.sin(purinRoot.rotation.y), 0, -Math.cos(purinRoot.rotation.y)).normalize();
         if (tmpCamVec.dot(tmpBackVec) > 0.72) {
@@ -30031,7 +30112,10 @@
       const isTired = !state.isNapping && !isHungry && state.energy < 28;
       const isBored = !state.isNapping && !isHungry && !isTired && state.mood < 35;
 
-      if (state.isNapping) {
+      const introActive = typeof introCine !== 'undefined' && introCine && introCine.isActive();
+      if (introActive) {
+        // La cinemática controla purinAnim.targetPos y purinAnim.targetRotY
+      } else if (state.isNapping) {
         const activeBed = getActiveBedInstance();
         if (activeBed && activeBed.room === getCurrentRoomId()) {
           const bedY = activeBed.itemId === 'bed_classic' ? 0.26 : 0.48;
@@ -30577,8 +30661,10 @@
       motes.rotation.y += dt * 0.04;
       motes.position.y = Math.sin(elapsed * 0.7) * 0.08;
 
-      // Transición suave de cámara (Vista Aérea <-> Vista 3D normal)
-      if (cameraTransition.active) {
+      // Transición suave de cámara (Vista Aérea <-> Vista 3D normal) o cinemática inicial
+      if (typeof introCine !== 'undefined' && introCine && introCine.isActive()) {
+        introCine.update3D(dt, elapsed);
+      } else if (cameraTransition.active) {
         cameraTransition.t = Math.min(1, cameraTransition.t + dt / Math.max(0.05, cameraTransition.duration));
         const ease = 1 - Math.pow(1 - cameraTransition.t, 3);
         camera.position.lerpVectors(cameraTransition.startPos, cameraTransition.endPos, ease);
@@ -30645,7 +30731,7 @@
       // 3. Conectar con Firebase Firestore, comparar lastSavedAt y calcular pudines offline
       initCloudSave(startupLocalData, startupLocalPuddings, true).finally(() => {
         if (!state.petName || !state.petName.trim()) {
-          openWelcomeOnboarding(1);
+          startIntroCinematic({ mode: 'newGame' });
         }
       });
     }
