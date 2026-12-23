@@ -948,8 +948,11 @@
           <button id="btn-replay-hogwarts" type="button" class="tama-btn bg-[#E9ECFA] hover:bg-[#D8DEF7] text-[#242B52] border-[#9AA7DA] py-2 rounded-2xl font-display font-semibold text-xs transition">
             🛶 Cinemática: Lago Negro
           </button>
-          <button id="btn-replay-haikyuu" type="button" class="tama-btn col-span-2 bg-[#FFF1E0] hover:bg-[#FFE0BC] text-[#4A2511] border-[#F0A44A] py-2 rounded-2xl font-display font-semibold text-xs transition">
-            🏐 Cinemática: Gimnasio Haikyuu
+          <button id="btn-replay-haikyuu" type="button" class="tama-btn bg-[#FFF1E0] hover:bg-[#FFE0BC] text-[#4A2511] border-[#F0A44A] py-2 rounded-2xl font-display font-semibold text-xs transition">
+            🏐 Gimnasio Haikyuu
+          </button>
+          <button id="btn-replay-apothecary" type="button" class="tama-btn bg-[#FCEAE6] hover:bg-[#F7D5CE] text-[#5B1E24] border-[#DC8F84] py-2 rounded-2xl font-display font-semibold text-xs transition">
+            🌸 Palacio Interior
           </button>
         </div>
         <button id="btn-open-tutorial" type="button" class="tama-btn bg-[#FFF4DC] hover:bg-[#FCE8BE] text-[#4A2618] border-[#E5C17A] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
@@ -1965,6 +1968,7 @@
     import { Tokyo3Cinematic } from './Tokyo3Cinematic.js';
     import { HogwartsLakeCinematic } from './HogwartsLakeCinematic.js';
     import { HaikyuuGymCinematic } from './HaikyuuGymCinematic.js';
+    import { ApothecaryPalaceCinematic } from './ApothecaryPalaceCinematic.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -18025,6 +18029,16 @@
         allowOnBoot: true,
         completeSpeech: '¡Menudo remate legendario en el gimnasio! 🏐🔥',
         create: (opts) => new HaikyuuGymCinematic(opts)
+      },
+      {
+        id: 'apothecary_inner_palace',
+        name: 'Palacio Interior (SMORS CAFE)',
+        audioUrl: './musica/The%20Apothecary%20Diaries%20Opening%20Hana%20ni%20Natte%20by%20-%20Crunchyroll.mp3',
+        isFirstTimeDefault: false,
+        allowOnNewGame: false,
+        allowOnBoot: true,
+        completeSpeech: '¡Qué paseo tan poético entre pétalos en el Palacio Interior! 🌸🏮',
+        create: (opts) => new ApothecaryPalaceCinematic(opts)
       }
     ];
 
@@ -18177,6 +18191,14 @@
       const sm = document.getElementById('settings-modal');
       if (sm) sm.classList.add('hidden');
       startIntroCinematic({ mode: 'replay', cinematicId: 'haikyuu_volleyball_gym' });
+    });
+
+    document.getElementById('btn-replay-apothecary')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      const sm = document.getElementById('settings-modal');
+      if (sm) sm.classList.add('hidden');
+      startIntroCinematic({ mode: 'replay', cinematicId: 'apothecary_inner_palace' });
     });
 
     // === CÓDIGO DE TRUCO DEBUG (PUDINES NORMALES Y DORADOS ILIMITADOS) ===

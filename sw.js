@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smors-cafe-v77';
+const CACHE_NAME = 'smors-cafe-v78';
 const ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,11 @@ const ASSETS = [
   './haikyuu-characters.js',
   './haikyuu-camera-timeline.js',
   './haikyuu-audio-ui.js',
+  './ApothecaryPalaceCinematic.js',
+  './apothecary-palace-particles.js',
+  './apothecary-characters.js',
+  './apothecary-camera-timeline.js',
+  './apothecary-audio-ui.js',
   './house-furniture.js',
   './kitchen-photo.js',
   './fish-models.js',
