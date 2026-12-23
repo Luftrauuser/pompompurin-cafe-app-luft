@@ -286,7 +286,6 @@ export function createCameraTimeline() {
     const skyBlueFactor = smoothstep(ACT3_END, 82.0, t);
 
     const openFade = 1.0 - smoothstep(0.0, 1.2, t);
-    const endFade = smoothstep(82.2, CINEMATIC_DURATION, t);
     const cutFade = Math.max(
       blinkEnvelope(t, ACT1_END, BLINK_HALF_WIDTH, 0.82),
       blinkEnvelope(t, ACT2_END, BLINK_HALF_WIDTH, 0.82),
@@ -295,9 +294,9 @@ export function createCameraTimeline() {
       blinkEnvelope(t, ACT3_CUT3, BLINK_HALF_WIDTH, 0.82),
       blinkEnvelope(t, ACT3_END, BLINK_HALF_WIDTH, 1.0),
     );
-    const fadeBlack = clamp01(Math.max(openFade, cutFade, endFade));
+    const fadeBlack = clamp01(Math.max(openFade, cutFade));
 
-    const titleOpacity = smoothstep(77.5, 79.0, t) * (1.0 - smoothstep(81.3, 82.5, t));
+    const titleOpacity = smoothstep(76.5, 78.0, t) * (1.0 - smoothstep(80.8, 82.2, t));
 
     return {
       act,
@@ -306,8 +305,8 @@ export function createCameraTimeline() {
       skyBlueFactor,
       fadeBlack,
       titleOpacity,
-      chapterLabel: CHAPTER_LABELS[act],
-      subtitle: getSubtitle(t),
+      chapterLabel: '',
+      subtitle: '',
       progress01: clamp01(t / CINEMATIC_DURATION),
     };
   }

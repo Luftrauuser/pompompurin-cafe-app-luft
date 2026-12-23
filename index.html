@@ -1970,6 +1970,7 @@
       sfxVolume: 0.85,
       musicVolume: 0.75,
       isBackgrounded: false,
+      cinematicSuppressMusic: false,
       currentTrack: 'music_lofi',
       bgmTimer: null,
       bgmStep: 0,
@@ -2005,7 +2006,8 @@
         this.musicVolume = Math.max(0, Math.min(1, Number(vol) || 0));
         this.saveVolumePrefs();
         if (this.musicBus && this.ctx) {
-          this.musicBus.gain.setTargetAtTime(0.45 * this.musicVolume, this.ctx.currentTime, 0.03);
+          const targetGain = this.cinematicSuppressMusic ? 0.0001 : 0.45 * this.musicVolume;
+          this.musicBus.gain.setTargetAtTime(targetGain, this.ctx.currentTime, 0.03);
         }
       },
 
@@ -2040,7 +2042,7 @@
             musicComp.connect(comp);
 
             this.musicBus = ctx.createGain();
-            this.musicBus.gain.value = 0.45 * this.musicVolume;
+            this.musicBus.gain.value = this.cinematicSuppressMusic ? 0.0001 : 0.45 * this.musicVolume;
             this.musicBus.connect(musicComp);
 
             // Eco cálido filtrado (simula sala acogedora de madera)
@@ -2076,8 +2078,34 @@
         if (this.ctx && this.ctx.state === 'suspended') {
           this.ctx.resume().catch(() => {});
         }
-        if (this.ctx && !this.musicMuted && !this.bgmTimer) {
+        if (this.ctx && !this.musicMuted && !this.bgmTimer && !this.cinematicSuppressMusic) {
           this.startMusic();
+        }
+      },
+
+      // Silenciar inmediatamente la gramola/BGM del juego durante cinemáticas
+      setCinematicMusicSuppressed(flag) {
+        this.cinematicSuppressMusic = Boolean(flag);
+        if (this.cinematicSuppressMusic) {
+          this.stopMusic();
+          if (this.musicBus && this.ctx) {
+            try {
+              const now = this.ctx.currentTime;
+              this.musicBus.gain.cancelScheduledValues(now);
+              this.musicBus.gain.setTargetAtTime(0.0001, now, 0.015);
+            } catch {}
+          }
+        } else {
+          if (this.musicBus && this.ctx) {
+            try {
+              const now = this.ctx.currentTime;
+              this.musicBus.gain.cancelScheduledValues(now);
+              this.musicBus.gain.setTargetAtTime(0.45 * this.musicVolume, now, 0.04);
+            } catch {}
+          }
+          if (this.ctx && !this.musicMuted && !this.isBackgrounded && !this.bgmTimer) {
+            this.startMusic();
+          }
         }
       },
 
@@ -2094,11 +2122,11 @@
         this.isBackgrounded = false;
         if (this.ctx && this.ctx.state === 'suspended') {
           this.ctx.resume().then(() => {
-            if (!this.musicMuted && !this.bgmTimer && !this.isBackgrounded) {
+            if (!this.musicMuted && !this.bgmTimer && !this.isBackgrounded && !this.cinematicSuppressMusic) {
               this.startMusic();
             }
           }).catch(() => {});
-        } else if (this.ctx && !this.musicMuted && !this.bgmTimer) {
+        } else if (this.ctx && !this.musicMuted && !this.bgmTimer && !this.cinematicSuppressMusic) {
           this.startMusic();
         }
       },
@@ -2108,7 +2136,7 @@
         this.bgmStep = 0;
         if (this.bgmTimer) {
           this.stopMusic();
-          if (!this.musicMuted && !this.isBackgrounded) this.startMusic();
+          if (!this.musicMuted && !this.isBackgrounded && !this.cinematicSuppressMusic) this.startMusic();
         }
       },
 
@@ -2116,13 +2144,13 @@
         this.musicMuted = Boolean(flag);
         if (this.musicMuted) {
           this.stopMusic();
-        } else if (this.ctx && !this.isBackgrounded) {
+        } else if (this.ctx && !this.isBackgrounded && !this.cinematicSuppressMusic) {
           this.startMusic();
         }
       },
 
       startMusic() {
-        if (this.bgmTimer || this.musicMuted || this.isBackgrounded) return;
+        if (this.bgmTimer || this.musicMuted || this.isBackgrounded || this.cinematicSuppressMusic) return;
 
         // Reproductor MIDI exacto con lookahead de Web Audio (fiel nota a nota a los archivos de musica/)
         const midiTrack = MIDI_TRACKS[this.currentTrack];
@@ -2133,7 +2161,7 @@
           const evs = midiTrack.events;
 
           const pumpMidi = () => {
-            if (this.musicMuted || this.isBackgrounded || !this.ctx || this.ctx.state !== 'running') return;
+            if (this.musicMuted || this.isBackgrounded || this.cinematicSuppressMusic || !this.ctx || this.ctx.state !== 'running') return;
             if (typeof document !== 'undefined' && document.hidden) {
               this.pauseForBackground();
               return;
@@ -5503,6 +5531,7 @@
     let shopOpen = false;
     let hasPetOnce = false;
     let pendingOfflineEarned = 0;
+    let pendingOfflineModalOpen = false;
     let feverTimeLeft = 0; // Segundos activos de Fiebre de Caramelo (x2.5 🍮, NO da 🌟)
 
     function getPetName(s = state) {
@@ -15588,7 +15617,11 @@
       updateHUD();
       saveLocalCache();
       setTimeout(() => {
-        document.getElementById('offline-modal').classList.remove('hidden');
+        if (typeof isAnyIntroCinematicActive === 'function' && isAnyIntroCinematicActive()) {
+          pendingOfflineModalOpen = true;
+        } else {
+          document.getElementById('offline-modal').classList.remove('hidden');
+        }
       }, 450);
     }
 
@@ -17949,49 +17982,136 @@
       }
     }
 
+    // === CATÁLOGO EXTENSIBLE DE CINEMÁTICAS INICIALES ===
+    // Añade aquí nuevas entradas en el futuro para rotar en cada arranque de la App.
+    const OPENING_CINEMATICS_CATALOG = [
+      {
+        id: 'tokyo3_wakes_up',
+        name: 'Tokyo-III Despierta (SMORS CAFE)',
+        audioUrl: './musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3',
+        isFirstTimeDefault: true,
+        create: (opts) => new Tokyo3Cinematic(opts)
+      }
+    ];
+
     let savedCineControlsEnabled = true;
     let savedCineControlsTarget = new THREE.Vector3(0, 0.95, 0);
     let savedCineBgmWasPlaying = false;
+    let activeIntroCine = null;
+    let activeIntroCineRunId = 0;
     let activeIntroCineMode = 'newGame';
+    let lastBootCinematicId = '';
 
-    const introCine = new Tokyo3Cinematic({
-      defaultAudioUrl: './musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3',
-      onBeforeStart: () => {
-        if (typeof stopSpeechTyping === 'function') stopSpeechTyping();
-        if (elNameModal) elNameModal.classList.add('hidden');
-        const sm = document.getElementById('settings-modal');
-        if (sm) sm.classList.add('hidden');
-        setHudVisibleForCinematic(false);
-        savedCineControlsEnabled = controls.enabled;
-        savedCineControlsTarget.copy(controls.target);
-        controls.enabled = false;
-        savedCineBgmWasPlaying = Boolean(audio && audio.bgmTimer && !audio.musicMuted);
-        if (audio && typeof audio.stopMusic === 'function') audio.stopMusic();
-      },
-      onAfterEnd: () => {
-        controls.target.copy(savedCineControlsTarget);
-        controls.enabled = savedCineControlsEnabled;
-        controls.update();
-        setHudVisibleForCinematic(true);
-        if (savedCineBgmWasPlaying && audio && !audio.musicMuted && !audio.isBackgrounded) {
-          audio.startMusic?.();
-        }
-        savedCineBgmWasPlaying = false;
-      },
-      onComplete: () => {
-        if (activeIntroCineMode === 'newGame') {
-          openWelcomeOnboarding(1);
-        } else if (activeIntroCineMode === 'replay') {
-          showPurinSpeech('pet', '¡Qué amanecer tan épico en SMORS CAFE! 💛🍮');
-          if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
-        }
+    function isAnyIntroCinematicActive() {
+      return Boolean(activeIntroCine && typeof activeIntroCine.isActive === 'function' && activeIntroCine.isActive());
+    }
+
+    function pickOpeningCinematicEntry(mode = 'newGame', requestedId = null) {
+      if (requestedId) {
+        const match = OPENING_CINEMATICS_CATALOG.find(item => item.id === requestedId);
+        if (match) return match;
       }
-    });
-    introCine.init(scene, camera, renderer);
+      if (mode === 'newGame') {
+        return OPENING_CINEMATICS_CATALOG.find(item => item.isFirstTimeDefault) || OPENING_CINEMATICS_CATALOG[0];
+      }
+      if (OPENING_CINEMATICS_CATALOG.length <= 1) {
+        return OPENING_CINEMATICS_CATALOG[0];
+      }
+      const pool = OPENING_CINEMATICS_CATALOG.filter(item => item.id !== lastBootCinematicId);
+      const list = pool.length ? pool : OPENING_CINEMATICS_CATALOG;
+      return list[Math.floor(Math.random() * list.length)];
+    }
 
-    function startIntroCinematic({ mode = 'newGame' } = {}) {
+    function startIntroCinematic({ mode = 'newGame', cinematicId = null } = {}) {
+      const entry = pickOpeningCinematicEntry(mode, cinematicId);
+      if (!entry) return;
+
+      const prevCine = activeIntroCine;
+      activeIntroCineRunId += 1;
+      const runId = activeIntroCineRunId;
       activeIntroCineMode = mode;
-      introCine.play('./musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3');
+
+      if (prevCine && typeof prevCine.isActive === 'function' && prevCine.isActive()) {
+        try { prevCine.stop(true); } catch {}
+      }
+
+      if (mode === 'bootOpening') {
+        lastBootCinematicId = entry.id;
+      }
+
+      const cine = entry.create({
+        defaultAudioUrl: entry.audioUrl,
+        onBeforeStart: () => {
+          if (runId !== activeIntroCineRunId) return;
+          if (typeof stopSpeechTyping === 'function') stopSpeechTyping();
+          if (elNameModal) elNameModal.classList.add('hidden');
+          const sm = document.getElementById('settings-modal');
+          if (sm) sm.classList.add('hidden');
+          setHudVisibleForCinematic(false);
+          savedCineControlsEnabled = controls.enabled;
+          savedCineControlsTarget.copy(controls.target);
+          controls.enabled = false;
+          savedCineBgmWasPlaying = Boolean(audio && audio.bgmTimer && !audio.musicMuted);
+          if (audio && typeof audio.setCinematicMusicSuppressed === 'function') {
+            audio.setCinematicMusicSuppressed(true);
+          } else if (audio && typeof audio.stopMusic === 'function') {
+            audio.stopMusic();
+          }
+        },
+        onAfterEnd: () => {
+          if (runId !== activeIntroCineRunId) return;
+          activeIntroCine = null;
+          controls.target.copy(savedCineControlsTarget);
+          controls.enabled = savedCineControlsEnabled;
+          controls.update();
+          setHudVisibleForCinematic(true);
+          if (audio && typeof audio.setCinematicMusicSuppressed === 'function') {
+            audio.setCinematicMusicSuppressed(false);
+          }
+          if (mode === 'bootOpening') {
+            try { audio?.init?.(); } catch {}
+          } else if (savedCineBgmWasPlaying && audio && !audio.musicMuted && !audio.isBackgrounded && !audio.bgmTimer) {
+            audio.startMusic?.();
+          }
+          savedCineBgmWasPlaying = false;
+        },
+        onOpenCafe: () => {
+          if (runId !== activeIntroCineRunId) return;
+          try {
+            audio.init?.();
+            audio.playRankUp?.();
+            setTimeout(() => audio.playGolden?.(), 180);
+          } catch {}
+        },
+        onComplete: ({ skipped = false } = {}) => {
+          if (runId !== activeIntroCineRunId) return;
+          if (activeIntroCineMode === 'newGame') {
+            pendingOfflineModalOpen = false;
+            openWelcomeOnboarding(1);
+          } else if (activeIntroCineMode === 'bootOpening') {
+            if (pendingOfflineModalOpen) {
+              pendingOfflineModalOpen = false;
+              const om = document.getElementById('offline-modal');
+              if (om) om.classList.remove('hidden');
+            } else {
+              if (!skipped) {
+                showPurinSpeech('pet', '¡Qué amanecer tan épico en SMORS CAFE! 💛🍮');
+              }
+              if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
+            }
+          } else if (activeIntroCineMode === 'replay') {
+            showPurinSpeech('pet', '¡Qué amanecer tan épico en SMORS CAFE! 💛🍮');
+            if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
+          }
+        }
+      });
+
+      cine.init(scene, camera, renderer);
+      activeIntroCine = cine;
+      cine.play(entry.audioUrl, {
+        tapAnywhereToSkip: mode === 'bootOpening',
+        silentAutoplayFallback: mode === 'bootOpening'
+      });
     }
 
     document.getElementById('btn-replay-intro')?.addEventListener('click', () => {
@@ -29912,8 +30032,8 @@
       const dt = Math.min(clock.getDelta(), 0.1);
       elapsed += dt;
 
-      if (typeof introCine !== 'undefined' && introCine && introCine.isActive()) {
-        introCine.update(dt);
+      if (typeof activeIntroCine !== 'undefined' && activeIntroCine && activeIntroCine.isActive()) {
+        activeIntroCine.update(dt);
         renderer.render(scene, camera);
         return;
       }
@@ -29934,7 +30054,7 @@
 
       addPuddings(getEffectivePPS() * dt);
 
-      const introCineActive = typeof introCine !== 'undefined' && introCine && introCine.isActive();
+      const introCineActive = isAnyIntroCinematicActive();
       if (!introCineActive) {
         state.tummy = Math.max(5, state.tummy - 0.085 * dt);
         if (state.isNapping) {
@@ -30126,7 +30246,7 @@
       const isTired = !state.isNapping && !isHungry && state.energy < 28;
       const isBored = !state.isNapping && !isHungry && !isTired && state.mood < 35;
 
-      const introActive = typeof introCine !== 'undefined' && introCine && introCine.isActive();
+      const introActive = isAnyIntroCinematicActive();
       if (introActive) {
         // La cinemática controla purinAnim.targetPos y purinAnim.targetRotY
       } else if (state.isNapping) {
@@ -30740,10 +30860,20 @@
       refreshRealWeather(false);
       setInterval(() => refreshRealWeather(false), 25 * 60 * 1000);
 
+      let bootCinematicLaunched = false;
+      if (startupLocalData && state.petName && state.petName.trim()) {
+        bootCinematicLaunched = true;
+        startIntroCinematic({ mode: 'bootOpening' });
+      }
+
       // 3. Conectar con Firebase Firestore, comparar lastSavedAt y calcular pudines offline
       initCloudSave(startupLocalData, startupLocalPuddings, true).finally(() => {
-        if (!state.petName || !state.petName.trim()) {
-          startIntroCinematic({ mode: 'newGame' });
+        if (!bootCinematicLaunched) {
+          if (!state.petName || !state.petName.trim()) {
+            startIntroCinematic({ mode: 'newGame' });
+          } else {
+            startIntroCinematic({ mode: 'bootOpening' });
+          }
         }
       });
     }

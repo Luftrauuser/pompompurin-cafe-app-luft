@@ -35,6 +35,7 @@ function yawToward(fromX, fromZ, toX, toZ) {
 export class Tokyo3Cinematic {
   constructor(options = {}) {
     this.onComplete = typeof options.onComplete === 'function' ? options.onComplete : () => {};
+    this.onOpenCafe = typeof options.onOpenCafe === 'function' ? options.onOpenCafe : null;
     this.onBeforeStart = typeof options.onBeforeStart === 'function' ? options.onBeforeStart : null;
     this.onAfterEnd = typeof options.onAfterEnd === 'function' ? options.onAfterEnd : null;
     this.defaultAudioUrl = options.defaultAudioUrl || DEFAULT_AUDIO_URL;
@@ -45,6 +46,9 @@ export class Tokyo3Cinematic {
 
     this._active = false;
     this._finishing = false;
+    this._phase = 'playing'; // 'playing' | 'awaitingOpen' | 'celebrating'
+    this._finaleTime = 0;
+    this._celebrateTime = 0;
     this._toonMap = null;
     this._env = null;
     this._chars = null;
@@ -60,6 +64,17 @@ export class Tokyo3Cinematic {
     this._savedCamPos = new THREE.Vector3();
     this._savedCamQuat = new THREE.Quaternion();
     this._savedCamFov = 39;
+
+    // Vectores de cámara para el final interactivo
+    this._finaleStartPos = new THREE.Vector3();
+    this._finaleStartLook = new THREE.Vector3();
+    this._finaleStartFov = 48;
+    this._finaleGoalPos = new THREE.Vector3(0.0, 3.1, 14.2);
+    this._finaleGoalLook = new THREE.Vector3(0.0, 1.4, 0.0);
+    this._celebrateGoalPos = new THREE.Vector3(0.0, 2.7, 9.8);
+    this._celebrateGoalLook = new THREE.Vector3(0.0, 1.6, -1.0);
+    this._tmpPos = new THREE.Vector3();
+    this._tmpLook = new THREE.Vector3();
 
     // Niebla atmosférica propia de la cinemática
     this._cineFog = null;
@@ -80,7 +95,7 @@ export class Tokyo3Cinematic {
     return this;
   }
 
-  play(audioUrl = this.defaultAudioUrl) {
+  play(audioUrl = this.defaultAudioUrl, playOptions = {}) {
     if (!this.scene || !this.camera) {
       throw new Error('Tokyo3Cinematic.init(scene, camera, renderer) debe llamarse antes de play().');
     }
@@ -88,8 +103,16 @@ export class Tokyo3Cinematic {
       this.stop(true);
     }
 
+    const {
+      tapAnywhereToSkip = false,
+      silentAutoplayFallback = false
+    } = playOptions || {};
+
     this._active = true;
     this._finishing = false;
+    this._phase = 'playing';
+    this._finaleTime = 0;
+    this._celebrateTime = 0;
     this._lastTime = 0;
 
     if (this.onBeforeStart) {
@@ -152,8 +175,10 @@ export class Tokyo3Cinematic {
     // 3. Arrancar audio + UI sincronizada
     this._audioUI = createAudioUIController({
       duration: CINEMATIC_DURATION,
+      tapAnywhereToSkip,
+      silentAutoplayFallback,
       onSkip: () => this.skip(),
-      onEnded: () => this.stop(false)
+      onEnded: () => this._enterAwaitingOpen()
     });
 
     // Posicionar frame inicial (t = 0) antes del primer render
@@ -275,22 +300,132 @@ export class Tokyo3Cinematic {
     this.scene.fog = this._cineFog;
   }
 
+  _enterAwaitingOpen() {
+    if (!this._active || this._phase !== 'playing') return;
+    this._phase = 'awaitingOpen';
+    this._finaleTime = 0;
+
+    if (this.camera) {
+      this._finaleStartPos.copy(this.camera.position);
+      this._finaleStartFov = this.camera.fov;
+      // Approximate the current look target at the sky crest so the glide is seamless
+      this._finaleStartLook.set(0.0, 18.0, -10.0);
+    }
+
+    if (this._audioUI) {
+      this._audioUI.showOpenCafePrompt(() => this._handleUserOpenCafe());
+    }
+  }
+
+  _handleUserOpenCafe() {
+    if (!this._active || this._phase !== 'awaitingOpen') return;
+    this._phase = 'celebrating';
+    this._celebrateTime = 0;
+
+    if (this.camera) {
+      this._finaleStartPos.copy(this.camera.position);
+      this._finaleStartFov = this.camera.fov;
+      this._finaleStartLook.copy(this._finaleGoalLook);
+    }
+
+    if (this._audioUI) {
+      this._audioUI.triggerOpenCelebration();
+    }
+    if (this.onOpenCafe) {
+      try { this.onOpenCafe(); } catch {}
+    }
+  }
+
   update(deltaTime = 0.016) {
     if (!this._active || !this._audioUI || !this._timeline || !this._env) return;
 
     const dt = Math.min(0.1, Math.max(0, Number(deltaTime) || 0.016));
-    const t = Math.max(0, Math.min(CINEMATIC_DURATION, this._audioUI.getTime(dt)));
-    this._lastTime = t;
 
-    const meta = this._timeline.evaluate(t);
-    this._updateAtmosphere(meta);
-    this._positionCharacters(t, meta);
-    this._env.update(t, dt, meta);
-    this._timeline.applyToCamera(t, this.camera);
-    this._audioUI.setOverlayState(meta);
+    if (this._phase === 'playing') {
+      const t = Math.max(0, Math.min(CINEMATIC_DURATION, this._audioUI.getTime(dt)));
+      this._lastTime = t;
 
-    if (t >= CINEMATIC_DURATION - 0.02) {
-      this.stop(false);
+      const meta = this._timeline.evaluate(t);
+      this._updateAtmosphere(meta);
+      this._positionCharacters(t, meta);
+      this._env.update(t, dt, meta);
+      this._timeline.applyToCamera(t, this.camera);
+      this._audioUI.setOverlayState(meta);
+
+      if (t >= CINEMATIC_DURATION - 0.05) {
+        this._enterAwaitingOpen();
+      }
+      return;
+    }
+
+    const finaleMeta = {
+      act: 4,
+      showInterior: true,
+      sunProgress: 1.0,
+      skyBlueFactor: 1.0,
+      fadeBlack: 0,
+      titleOpacity: 0,
+      chapterLabel: '',
+      subtitle: '',
+      progress01: 1.0,
+    };
+
+    if (this._phase === 'awaitingOpen') {
+      this._finaleTime += dt;
+      const animT = CINEMATIC_DURATION + this._finaleTime;
+      this._updateAtmosphere(finaleMeta);
+      this._positionCharacters(animT, finaleMeta);
+      this._env.update(animT, dt, finaleMeta);
+
+      // Smooth 1.8s glide from the sky zoom-out to a bright hero view of the storefront
+      const u = clamp01(this._finaleTime / 1.8);
+      const ease = 1 - Math.pow(1 - u, 3);
+      const swayX = Math.sin(this._finaleTime * 0.7) * 0.35 * ease;
+      const swayY = Math.cos(this._finaleTime * 0.55) * 0.14 * ease;
+
+      this._tmpPos.lerpVectors(this._finaleStartPos, this._finaleGoalPos, ease);
+      this._tmpPos.x += swayX;
+      this._tmpPos.y += swayY;
+      this._tmpLook.lerpVectors(this._finaleStartLook, this._finaleGoalLook, ease);
+
+      const fov = lerp(this._finaleStartFov, 44, ease);
+      if (Math.abs(this.camera.fov - fov) > 0.02) {
+        this.camera.fov = fov;
+        this.camera.updateProjectionMatrix();
+      }
+      this.camera.position.copy(this._tmpPos);
+      this.camera.lookAt(this._tmpLook);
+      return;
+    }
+
+    if (this._phase === 'celebrating') {
+      this._celebrateTime += dt;
+      const animT = CINEMATIC_DURATION + this._finaleTime + this._celebrateTime;
+      this._updateAtmosphere(finaleMeta);
+      this._positionCharacters(animT, finaleMeta);
+      this._env.update(animT, dt, finaleMeta);
+
+      const u = clamp01(this._celebrateTime / 2.15);
+      const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+
+      this._tmpPos.lerpVectors(this._finaleStartPos, this._celebrateGoalPos, ease);
+      this._tmpLook.lerpVectors(this._finaleStartLook, this._celebrateGoalLook, ease);
+      const fov = lerp(this._finaleStartFov, 41, ease);
+      if (Math.abs(this.camera.fov - fov) > 0.02) {
+        this.camera.fov = fov;
+        this.camera.updateProjectionMatrix();
+      }
+      this.camera.position.copy(this._tmpPos);
+      this.camera.lookAt(this._tmpLook);
+
+      if (this._celebrateTime >= 1.65) {
+        const fade = clamp01((this._celebrateTime - 1.65) / 0.5);
+        this._audioUI.setEndFade(fade);
+      }
+
+      if (this._celebrateTime >= 2.15) {
+        this.stop(false);
+      }
     }
   }
 
