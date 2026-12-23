@@ -941,9 +941,14 @@
 
       <!-- Tutorial inicial, Cinemática y Reinicio Seguro -->
       <div class="pt-1 flex flex-col gap-2">
-        <button id="btn-replay-intro" type="button" class="tama-btn bg-[#FFF0D6] hover:bg-[#FCE2B4] text-[#4A2618] border-[#E5B869] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
-          🎬 Ver cinemática inicial
-        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-replay-intro" type="button" class="tama-btn bg-[#FFF0D6] hover:bg-[#FCE2B4] text-[#4A2618] border-[#E5B869] py-2 rounded-2xl font-display font-semibold text-xs transition">
+            🎬 Cinemática: Tokyo-III
+          </button>
+          <button id="btn-replay-hogwarts" type="button" class="tama-btn bg-[#E9ECFA] hover:bg-[#D8DEF7] text-[#242B52] border-[#9AA7DA] py-2 rounded-2xl font-display font-semibold text-xs transition">
+            🛶 Cinemática: Lago Negro
+          </button>
+        </div>
         <button id="btn-open-tutorial" type="button" class="tama-btn bg-[#FFF4DC] hover:bg-[#FCE8BE] text-[#4A2618] border-[#E5C17A] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
           📖 Repasar tutorial inicial
         </button>
@@ -1955,6 +1960,7 @@
     import { createBugCaptureMinigame } from './bug-minigames.js';
     import { WEATHER_TYPES, fetchRealWorldWeather, searchCityOpenMeteo, detectApproxLocation, getFallbackDynamicWeather, createWeather3DController } from './weather-system.js';
     import { Tokyo3Cinematic } from './Tokyo3Cinematic.js';
+    import { HogwartsLakeCinematic } from './HogwartsLakeCinematic.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -17984,13 +17990,27 @@
 
     // === CATÁLOGO EXTENSIBLE DE CINEMÁTICAS INICIALES ===
     // Añade aquí nuevas entradas en el futuro para rotar en cada arranque de la App.
+    const LAST_BOOT_CINE_STORAGE_KEY = 'smors_cafe_last_boot_cine';
     const OPENING_CINEMATICS_CATALOG = [
       {
         id: 'tokyo3_wakes_up',
         name: 'Tokyo-III Despierta (SMORS CAFE)',
         audioUrl: './musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3',
         isFirstTimeDefault: true,
+        allowOnNewGame: true,
+        allowOnBoot: true,
+        completeSpeech: '¡Qué amanecer tan épico en SMORS CAFE! 💛🍮',
         create: (opts) => new Tokyo3Cinematic(opts)
+      },
+      {
+        id: 'hogwarts_black_lake',
+        name: 'Cruce del Lago Negro (SMORS CAFE)',
+        audioUrl: './musica/Hedwigs_Theme.mp3',
+        isFirstTimeDefault: false,
+        allowOnNewGame: false,
+        allowOnBoot: true,
+        completeSpeech: '¡Qué travesía tan mágica por el Lago Negro! ✨🛶',
+        create: (opts) => new HogwartsLakeCinematic(opts)
       }
     ];
 
@@ -18001,6 +18021,9 @@
     let activeIntroCineRunId = 0;
     let activeIntroCineMode = 'newGame';
     let lastBootCinematicId = '';
+    try {
+      lastBootCinematicId = localStorage.getItem(LAST_BOOT_CINE_STORAGE_KEY) || '';
+    } catch {}
 
     function isAnyIntroCinematicActive() {
       return Boolean(activeIntroCine && typeof activeIntroCine.isActive === 'function' && activeIntroCine.isActive());
@@ -18012,13 +18035,15 @@
         if (match) return match;
       }
       if (mode === 'newGame') {
-        return OPENING_CINEMATICS_CATALOG.find(item => item.isFirstTimeDefault) || OPENING_CINEMATICS_CATALOG[0];
+        const newGamePool = OPENING_CINEMATICS_CATALOG.filter(item => item.allowOnNewGame !== false);
+        return newGamePool.find(item => item.isFirstTimeDefault) || newGamePool[0] || OPENING_CINEMATICS_CATALOG[0];
       }
-      if (OPENING_CINEMATICS_CATALOG.length <= 1) {
-        return OPENING_CINEMATICS_CATALOG[0];
+      const bootPool = OPENING_CINEMATICS_CATALOG.filter(item => item.allowOnBoot !== false);
+      if (bootPool.length <= 1) {
+        return bootPool[0] || OPENING_CINEMATICS_CATALOG[0];
       }
-      const pool = OPENING_CINEMATICS_CATALOG.filter(item => item.id !== lastBootCinematicId);
-      const list = pool.length ? pool : OPENING_CINEMATICS_CATALOG;
+      const nonRepeating = bootPool.filter(item => item.id !== lastBootCinematicId);
+      const list = nonRepeating.length ? nonRepeating : bootPool;
       return list[Math.floor(Math.random() * list.length)];
     }
 
@@ -18037,6 +18062,7 @@
 
       if (mode === 'bootOpening') {
         lastBootCinematicId = entry.id;
+        try { localStorage.setItem(LAST_BOOT_CINE_STORAGE_KEY, entry.id); } catch {}
       }
 
       const cine = entry.create({
@@ -18085,6 +18111,7 @@
         },
         onComplete: ({ skipped = false } = {}) => {
           if (runId !== activeIntroCineRunId) return;
+          const finishLine = entry.completeSpeech || '¡Qué cinemática tan especial en SMORS CAFE! 💛🍮';
           if (activeIntroCineMode === 'newGame') {
             pendingOfflineModalOpen = false;
             openWelcomeOnboarding(1);
@@ -18095,12 +18122,12 @@
               if (om) om.classList.remove('hidden');
             } else {
               if (!skipped) {
-                showPurinSpeech('pet', '¡Qué amanecer tan épico en SMORS CAFE! 💛🍮');
+                showPurinSpeech('pet', finishLine);
               }
               if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
             }
           } else if (activeIntroCineMode === 'replay') {
-            showPurinSpeech('pet', '¡Qué amanecer tan épico en SMORS CAFE! 💛🍮');
+            showPurinSpeech('pet', finishLine);
             if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
           }
         }
@@ -18119,7 +18146,15 @@
       audio.playUiClick();
       const sm = document.getElementById('settings-modal');
       if (sm) sm.classList.add('hidden');
-      startIntroCinematic({ mode: 'replay' });
+      startIntroCinematic({ mode: 'replay', cinematicId: 'tokyo3_wakes_up' });
+    });
+
+    document.getElementById('btn-replay-hogwarts')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      const sm = document.getElementById('settings-modal');
+      if (sm) sm.classList.add('hidden');
+      startIntroCinematic({ mode: 'replay', cinematicId: 'hogwarts_black_lake' });
     });
 
     // === CÓDIGO DE TRUCO DEBUG (PUDINES NORMALES Y DORADOS ILIMITADOS) ===

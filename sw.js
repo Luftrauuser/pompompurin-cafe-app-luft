@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smors-cafe-v75';
+const CACHE_NAME = 'smors-cafe-v76';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,11 @@ const ASSETS = [
   './tokyo3-characters.js',
   './tokyo3-camera-timeline.js',
   './tokyo3-audio-ui.js',
+  './HogwartsLakeCinematic.js',
+  './hogwarts-env-water.js',
+  './hogwarts-characters.js',
+  './hogwarts-camera-timeline.js',
+  './hogwarts-audio-ui.js',
   './house-furniture.js',
   './kitchen-photo.js',
   './fish-models.js',
