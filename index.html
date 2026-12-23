@@ -1954,7 +1954,7 @@
     import { BUG_CATEGORIES, BUG_SPECIES_CATALOG, createBugMesh } from './bug-models.js';
     import { createBugCaptureMinigame } from './bug-minigames.js';
     import { WEATHER_TYPES, fetchRealWorldWeather, searchCityOpenMeteo, detectApproxLocation, getFallbackDynamicWeather, createWeather3DController } from './weather-system.js';
-    import { createIntroCinematicController } from './intro-cinematic.js';
+    import { Tokyo3Cinematic } from './Tokyo3Cinematic.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -6028,7 +6028,7 @@
 
     function isBlockingModalOpenForLevelUp() {
       const blockingIds = [
-        'intro-cinematic-overlay',
+        'tokyo3-cinematic-overlay',
         'name-modal',
         'offline-modal',
         'cooking-minigame-modal',
@@ -17949,41 +17949,49 @@
       }
     }
 
-    const introCine = createIntroCinematicController({
-      THREE,
-      camera,
-      controls,
-      purinRoot,
-      purinAnim,
-      audio,
-      triggerPurinJoyHop,
-      showPurinSpeech,
-      setHudVisible: setHudVisibleForCinematic,
+    let savedCineControlsEnabled = true;
+    let savedCineControlsTarget = new THREE.Vector3(0, 0.95, 0);
+    let savedCineBgmWasPlaying = false;
+    let activeIntroCineMode = 'newGame';
+
+    const introCine = new Tokyo3Cinematic({
+      defaultAudioUrl: './musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3',
       onBeforeStart: () => {
         if (typeof stopSpeechTyping === 'function') stopSpeechTyping();
         if (elNameModal) elNameModal.classList.add('hidden');
         const sm = document.getElementById('settings-modal');
         if (sm) sm.classList.add('hidden');
+        setHudVisibleForCinematic(false);
+        savedCineControlsEnabled = controls.enabled;
+        savedCineControlsTarget.copy(controls.target);
+        controls.enabled = false;
+        savedCineBgmWasPlaying = Boolean(audio && audio.bgmTimer && !audio.musicMuted);
+        if (audio && typeof audio.stopMusic === 'function') audio.stopMusic();
       },
       onAfterEnd: () => {
-        if (typeof maybeShowPendingLevelUpModal === 'function') {
-          // Para partida nueva se mostrará tras terminar openWelcomeOnboarding
+        controls.target.copy(savedCineControlsTarget);
+        controls.enabled = savedCineControlsEnabled;
+        controls.update();
+        setHudVisibleForCinematic(true);
+        if (savedCineBgmWasPlaying && audio && !audio.musicMuted && !audio.isBackgrounded) {
+          audio.startMusic?.();
+        }
+        savedCineBgmWasPlaying = false;
+      },
+      onComplete: () => {
+        if (activeIntroCineMode === 'newGame') {
+          openWelcomeOnboarding(1);
+        } else if (activeIntroCineMode === 'replay') {
+          showPurinSpeech('pet', '¡Qué amanecer tan épico en SMORS CAFE! 💛🍮');
+          if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
         }
       }
     });
+    introCine.init(scene, camera, renderer);
 
     function startIntroCinematic({ mode = 'newGame' } = {}) {
-      introCine.start({
-        mode,
-        onComplete: () => {
-          if (mode === 'newGame') {
-            openWelcomeOnboarding(1);
-          } else if (mode === 'replay') {
-            showPurinSpeech('pet', '¡Qué recuerdos del primer día en SMORS CAFE! 💛🍮');
-            if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
-          }
-        }
-      });
+      activeIntroCineMode = mode;
+      introCine.play('./musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3');
     }
 
     document.getElementById('btn-replay-intro')?.addEventListener('click', () => {
@@ -29904,6 +29912,12 @@
       const dt = Math.min(clock.getDelta(), 0.1);
       elapsed += dt;
 
+      if (typeof introCine !== 'undefined' && introCine && introCine.isActive()) {
+        introCine.update(dt);
+        renderer.render(scene, camera);
+        return;
+      }
+
       // 1. Fiebre de Caramelo (x2.5 🍮), producción pasiva y evolución realista de necesidades
       if (feverTimeLeft > 0) {
         feverTimeLeft = Math.max(0, feverTimeLeft - dt);
@@ -30661,10 +30675,8 @@
       motes.rotation.y += dt * 0.04;
       motes.position.y = Math.sin(elapsed * 0.7) * 0.08;
 
-      // Transición suave de cámara (Vista Aérea <-> Vista 3D normal) o cinemática inicial
-      if (typeof introCine !== 'undefined' && introCine && introCine.isActive()) {
-        introCine.update3D(dt, elapsed);
-      } else if (cameraTransition.active) {
+      // Transición suave de cámara (Vista Aérea <-> Vista 3D normal)
+      if (cameraTransition.active) {
         cameraTransition.t = Math.min(1, cameraTransition.t + dt / Math.max(0.05, cameraTransition.duration));
         const ease = 1 - Math.pow(1 - cameraTransition.t, 3);
         camera.position.lerpVectors(cameraTransition.startPos, cameraTransition.endPos, ease);
