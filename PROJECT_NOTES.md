@@ -1,7 +1,7 @@
 # PROJECT_NOTES — SMORS CAFE (Pompom Edition)
 
 > Archivo de contexto compacto para iniciar conversaciones nuevas con el mínimo consumo de tokens.
-> **Último commit de código:** `6343c52` (`main`) • **Caché PWA:** `smors-cafe-v76` ([sw.js](sw.js))
+> **Último commit de código:** `3defe09` (`main`) • **Caché PWA:** `smors-cafe-v77` ([sw.js](sw.js))
 
 ## 1. Resumen y Stack
 - **Juego:** PWA 3D *cozy* en español (Pompompurin Café).
@@ -32,7 +32,7 @@
 ## 3. Mapa de Archivos del Repositorio
 | Archivo | Contenido principal |
 |---|---|
-| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v76'`) y lista `ASSETS`. |
+| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v77'`) y lista `ASSETS`. |
 | `Tokyo3Cinematic.js` | Cinemática inicial modular de 83 s inspirada 1:1 en *Tokyo-III Wakes up* (Evangelion 2.22), sincronizada a `musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3`, rematada con el cartel interactivo `CERRADO → ¡ABIERTO!` de **SMORS CAFE**. Integrada en `OPENING_CINEMATICS_CATALOG` (`index.html`): se reproduce en `newGame` (`allowOnNewGame: true`), en cada arranque (`bootOpening`, rotando con `localStorage` `smors_cafe_last_boot_cine`) y desde Ajustes (`#btn-replay-intro`). Durante cualquier cinemática `audio.setCinematicMusicSuppressed(true)` silencia la gramola/BGM del juego. |
 | `tokyo3-env-city.js` | Ciudad Tokyo-3 cel-shaded (48 rascacielos acorazados emergiendo con `cubic-out`, viaducto, tren elevado, estación `TOKYO-III`, cielo shader, sakura) + interior luminoso de **SMORS CAFE**. |
 | `tokyo3-characters.js` | Modelos 3D procedurales `MeshToonMaterial` + ciclos `walk`/`float`/`idle`/`sit`/`wave` para Pompompurin, Cinnamoroll, Badtz-Maru, Keroppi, Piplup y El Caballerito (Hollow Knight) + pudines. |
@@ -43,6 +43,11 @@
 | `hogwarts-characters.js` | Botes de madera con remos y farol oscilante + rigs toon de Pompompurin (farol mágico y bufanda), Piplup, Keroppi, Badtz-Maru, El Caballerito (capa y cuernos) y Cinnamoroll (vuelo de lechuza). |
 | `hogwarts-camera-timeline.js` | Timeline determinista de 58 s (`CatmullRomCurve3`) con vuelo rasante, planos centrados en ambos botes (escritorio y móvil), seguimiento aéreo de Cinnamoroll y ascenso revelando el castillo bajo cielo estrellado. |
 | `hogwarts-audio-ui.js` | Reproductor `HTMLAudioElement` aislado (`#hogwarts-cinematic-overlay`), sin cartel de capítulos, subtítulos inferiores sin solapamiento, fade de volumen al final, `tapAnywhereToSkip` y `silentAutoplayFallback`. |
+| `HaikyuuGymCinematic.js` | Cinemática deportiva modular de 42 s inspirada en un remate épico de voleibol (*Haikyuu!!*, `musica/Haikyuu (Season 1) Opening 1 -Imagination- - Shin Chan TV Anime.mp3`). Solo elegible en arranque (`bootOpening`) y Ajustes (`#btn-replay-haikyuu`), **`allowOnNewGame: false`**. |
+| `haikyuu-court-lighting.js` | Gimnasio con parqué pulido, red tensa, gradas, banquillo, marcador `SMORS 24 - 23`, rayos de sol diagonales con motas de polvo, balón, onda de choque del remate y cielo luminoso final. |
+| `haikyuu-characters.js` | Rigs toon con equipaciones deportivas y animaciones `set`/`run`/`spike`/`block`/`referee`/`bench` para Pompompurin (#10), Badtz-Maru (#9), Piplup (#4), Keroppi (#7), Cinnamoroll (árbitro) y El Caballerito (banquillo). |
+| `haikyuu-camera-timeline.js` | Timeline determinista de 42 s con slow-mo en el salto, camera shake controlado en el impacto (`t = 32,2 s`), cortes centrados en escritorio/móvil y flash hacia cielo azul-dorado. |
+| `haikyuu-audio-ui.js` | Reproductor `HTMLAudioElement` aislado (`#haikyuu-cinematic-overlay`), sin cartel de capítulos, flash blanco-dorado `#hq-flash-veil`, subtítulos sin solapamiento, `tapAnywhereToSkip` y `silentAutoplayFallback`. |
 | `house-furniture.js` (~2,3k líneas) | `HOUSE_ROOMS_CATALOG` (6 estancias: `main` Nv.1, `kitchen` Nv.3 `12k`, `dining` Nv.5 `22k`, `bedroom` Nv.8 `42k`, `garden` Nv.11 `15🌟`, `bathroom` Nv.12 `75k`), `ROOM_EXPANSION_TIERS` (Nv.1/9/16), `BUILDER_FURNITURE_CATALOG` (117 muebles 3D; 47 de pago en `🍮` reequilibrados `≤ 80k 🍮/PPS`, suma 1× = `318.750 🍮`). |
 | `kitchen-photo.js` (~2,0k líneas) | `RECIPES_CATALOG` (17 recetas), `evaluateCookingQuality()` (`masterpiece`/`great`/`good`/`burnt`), `calculateCafeOrderReward()` (`masterpiece` y `perfect` = `1.85×`, `+1 🌟` si `diff ≥ 4`, bono `+550 🍮` por ingrediente extra y `+1.200 🍮` con `crop_starfruit`), `DINING_TABLES_CONFIG` (Nv.1/8/13/18), `GARDEN_PLOTS_CONFIG` (6 macetas), `GARDEN_CROPS_CATALOG` (5 cultivos), `VIP_FRIENDSHIP_MILESTONES`, `getVipFriendshipXpForQuality()` (`20/14/9/3`), catálogos del Modo Foto. |
 | `fish-models.js` | 50 especies de peces (`catchPuddings` base `160/400/1050/2800`) y modelos 3D. |

@@ -948,6 +948,9 @@
           <button id="btn-replay-hogwarts" type="button" class="tama-btn bg-[#E9ECFA] hover:bg-[#D8DEF7] text-[#242B52] border-[#9AA7DA] py-2 rounded-2xl font-display font-semibold text-xs transition">
             🛶 Cinemática: Lago Negro
           </button>
+          <button id="btn-replay-haikyuu" type="button" class="tama-btn col-span-2 bg-[#FFF1E0] hover:bg-[#FFE0BC] text-[#4A2511] border-[#F0A44A] py-2 rounded-2xl font-display font-semibold text-xs transition">
+            🏐 Cinemática: Gimnasio Haikyuu
+          </button>
         </div>
         <button id="btn-open-tutorial" type="button" class="tama-btn bg-[#FFF4DC] hover:bg-[#FCE8BE] text-[#4A2618] border-[#E5C17A] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
           📖 Repasar tutorial inicial
@@ -1961,6 +1964,7 @@
     import { WEATHER_TYPES, fetchRealWorldWeather, searchCityOpenMeteo, detectApproxLocation, getFallbackDynamicWeather, createWeather3DController } from './weather-system.js';
     import { Tokyo3Cinematic } from './Tokyo3Cinematic.js';
     import { HogwartsLakeCinematic } from './HogwartsLakeCinematic.js';
+    import { HaikyuuGymCinematic } from './HaikyuuGymCinematic.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -18011,6 +18015,16 @@
         allowOnBoot: true,
         completeSpeech: '¡Qué travesía tan mágica por el Lago Negro! ✨🛶',
         create: (opts) => new HogwartsLakeCinematic(opts)
+      },
+      {
+        id: 'haikyuu_volleyball_gym',
+        name: 'Gimnasio Haikyuu (SMORS CAFE)',
+        audioUrl: './musica/Haikyuu%20(Season%201)%20Opening%201%20-Imagination-%20-%20Shin%20Chan%20TV%20Anime.mp3',
+        isFirstTimeDefault: false,
+        allowOnNewGame: false,
+        allowOnBoot: true,
+        completeSpeech: '¡Menudo remate legendario en el gimnasio! 🏐🔥',
+        create: (opts) => new HaikyuuGymCinematic(opts)
       }
     ];
 
@@ -18155,6 +18169,14 @@
       const sm = document.getElementById('settings-modal');
       if (sm) sm.classList.add('hidden');
       startIntroCinematic({ mode: 'replay', cinematicId: 'hogwarts_black_lake' });
+    });
+
+    document.getElementById('btn-replay-haikyuu')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      const sm = document.getElementById('settings-modal');
+      if (sm) sm.classList.add('hidden');
+      startIntroCinematic({ mode: 'replay', cinematicId: 'haikyuu_volleyball_gym' });
     });
 
     // === CÓDIGO DE TRUCO DEBUG (PUDINES NORMALES Y DORADOS ILIMITADOS) ===
