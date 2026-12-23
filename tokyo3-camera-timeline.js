@@ -14,6 +14,7 @@ export const CINEMATIC_DURATION = 83.0;
 
 const ACT1_SPLIT = 13.0;
 const ACT1_END = 25.0;
+const ACT2_TRAIN_CUT = 31.5;
 const ACT2_SPLIT = 37.5;
 const ACT2_END = 50.0;
 const ACT3_CUT1 = 55.0;
@@ -182,18 +183,24 @@ export function createCameraTimeline() {
     if (t < ACT2_END) {
       const act2Progress = (t - ACT1_END) / (ACT2_END - ACT1_END); // linear 0..1 over 25–50s
 
-      if (t < ACT2_SPLIT) {
-        // 25.0 – 37.5s: Behind-left forward tracking shot showing Pompompurin AND the elevated pastel train ahead.
-        const u = clamp01((t - ACT1_END) / (ACT2_SPLIT - ACT1_END));
+      if (t < ACT2_TRAIN_CUT) {
+        // 25.0 – 31.5s: Hero front 3/4 tracking shot keeping Pompompurin centered on desktop & mobile.
+        const u = clamp01((t - ACT1_END) / (ACT2_TRAIN_CUT - ACT1_END));
         const purinZ = lerp(26.0, -6.0, act2Progress);
-        const subtleTiltUp = Math.sin(u * Math.PI) * 0.65;
+        pos.set(lerp(7.35, 7.1, u), lerp(1.38, 1.28, u), purinZ - 3.6);
+        target.set(6.6, 0.88, purinZ);
+        return 38.0;
+      }
 
-        pos.set(2.8, 2.75, purinZ + 6.4);
-        target.set(5.2, 2.55 + subtleTiltUp, purinZ - 9.0);
+      if (t < ACT2_SPLIT) {
+        // 31.5 – 37.5s: Dedicated viaduct hero shot as the pastel train crosses the golden boulevard.
+        const u = clamp01((t - ACT2_TRAIN_CUT) / (ACT2_SPLIT - ACT2_TRAIN_CUT));
+        pos.set(lerp(3.2, -1.2, u), lerp(2.8, 4.4, u), lerp(14.5, 8.0, u));
+        target.set(lerp(-4.0, 10.0, u), lerp(8.8, 9.4, u), -18.0);
         return 42.0;
       }
 
-      // 37.5 – 50.0s: Soaring anime aerial track following Cinnamoroll.
+      // 37.5 – 50.0s: Soaring anime aerial track following Cinnamoroll (centered for desktop & mobile).
       const u = clamp01((t - ACT2_SPLIT) / (ACT2_END - ACT2_SPLIT));
       const cX = Math.sin(t * 0.55) * 9.5;
       const cY = 14.5 + Math.sin(t * 1.3) * 2.0;
@@ -201,16 +208,16 @@ export function createCameraTimeline() {
       const curveDown = smoothstep(47.0, 50.0, t);
 
       pos.set(
-        cX + 5.2 - curveDown * 1.2,
-        cY + 1.8 - curveDown * 2.2,
-        cZ + 8.5 - curveDown * 1.0,
+        cX + 4.4 - curveDown * 1.0,
+        cY + 1.4 - curveDown * 1.6,
+        cZ + 7.6 - curveDown * 0.8,
       );
       target.set(
-        cX * 0.94,
-        cY + 0.1 - curveDown * 0.5,
-        cZ - 1.5,
+        cX,
+        cY + 0.05 - curveDown * 0.4,
+        cZ,
       );
-      return lerp(41.0, 38.0, easeInOutSine(u));
+      return lerp(40.0, 38.0, easeInOutSine(u));
     }
 
     // -----------------------------------------------------------------------
@@ -288,6 +295,7 @@ export function createCameraTimeline() {
     const openFade = 1.0 - smoothstep(0.0, 1.2, t);
     const cutFade = Math.max(
       blinkEnvelope(t, ACT1_END, BLINK_HALF_WIDTH, 0.82),
+      blinkEnvelope(t, ACT2_TRAIN_CUT, BLINK_HALF_WIDTH, 0.82),
       blinkEnvelope(t, ACT2_END, BLINK_HALF_WIDTH, 0.82),
       blinkEnvelope(t, ACT3_CUT1, BLINK_HALF_WIDTH, 0.82),
       blinkEnvelope(t, ACT3_CUT2, BLINK_HALF_WIDTH, 0.82),
@@ -306,7 +314,7 @@ export function createCameraTimeline() {
       fadeBlack,
       titleOpacity,
       chapterLabel: '',
-      subtitle: '',
+      subtitle: getSubtitle(t),
       progress01: clamp01(t / CINEMATIC_DURATION),
     };
   }

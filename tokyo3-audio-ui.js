@@ -216,6 +216,48 @@ function injectStyles() {
       100% { background-position: -40% 50%; }
     }
 
+    /* Bottom-center elegant italic serif subtitle with feathered dark scrim */
+    #${OVERLAY_ID} .t3-subtitle-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--t3-bar-h) + max(14px, env(safe-area-inset-bottom, 0px)));
+      transform: translate(-50%, 6px);
+      z-index: 63;
+      pointer-events: none;
+      width: min(92vw, 820px);
+      padding: 16px 34px;
+      box-sizing: border-box;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(17, 10, 6, 0.72) 0%,
+        rgba(17, 10, 6, 0.44) 56%,
+        rgba(17, 10, 6, 0) 82%
+      );
+      will-change: opacity, transform;
+    }
+
+    #${OVERLAY_ID} .t3-subtitle-wrap.has-text {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    #${OVERLAY_ID} .t3-subtitle-text {
+      font-family: var(--t3-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.04rem, 2.25vw, 1.5rem);
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      color: var(--t3-ivory);
+      text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.85),
+        0 1px 2px rgba(0, 0, 0, 0.92);
+      margin: 0;
+    }
+
     /* Interactive "Abrir la cafetería" finale overlay */
     #t3-confetti-canvas {
       position: fixed;
@@ -638,6 +680,10 @@ function injectStyles() {
         width: 210px;
         height: 74px;
       }
+
+      #${OVERLAY_ID} .t3-subtitle-wrap {
+        padding: 12px 18px;
+      }
     }
 
     #${OVERLAY_ID}.t3-tap-skip-active {
@@ -645,10 +691,14 @@ function injectStyles() {
       cursor: pointer;
     }
 
+    #${OVERLAY_ID}.t3-tap-skip-active .t3-subtitle-wrap {
+      bottom: calc(var(--t3-bar-h) + max(52px, calc(env(safe-area-inset-bottom, 0px) + 46px)));
+    }
+
     #t3-tap-skip-hint {
       position: fixed;
       left: 50%;
-      bottom: calc(var(--t3-bar-h) + max(14px, env(safe-area-inset-bottom, 0px)));
+      bottom: calc(var(--t3-bar-h) + max(10px, env(safe-area-inset-bottom, 0px)));
       transform: translateX(-50%);
       z-index: 63;
       pointer-events: none;
@@ -685,6 +735,7 @@ function injectStyles() {
         background-position: 50% 50%;
       }
       #${OVERLAY_ID},
+      #${OVERLAY_ID} .t3-subtitle-wrap,
       #t3-open-finale,
       #t3-start-prompt,
       #t3-start-prompt .t3-prompt-card,
@@ -721,6 +772,7 @@ export function createAudioUIController(options = {}) {
   // Cached DOM state to avoid redundant 60fps writes
   const stateCache = {
     progress01: -1,
+    subtitle: '',
     fadeBlack: -1,
     titleOpacity: -1,
   };
@@ -737,6 +789,8 @@ export function createAudioUIController(options = {}) {
   // DOM references
   let overlay = null;
   let progressFill = null;
+  let subtitleWrap = null;
+  let subtitleText = null;
   let fadeVeil = null;
   let titleCrest = null;
   let startPrompt = null;
@@ -887,6 +941,7 @@ export function createAudioUIController(options = {}) {
 
   function resetVisualState() {
     stateCache.progress01 = -1;
+    stateCache.subtitle = '';
     stateCache.fadeBlack = -1;
     stateCache.titleOpacity = -1;
     awaitingOpen = false;
@@ -895,6 +950,10 @@ export function createAudioUIController(options = {}) {
     stopConfetti();
 
     if (progressFill) progressFill.style.transform = 'scaleX(0)';
+    if (subtitleWrap && subtitleText) {
+      subtitleText.textContent = '';
+      subtitleWrap.classList.remove('has-text');
+    }
     if (fadeVeil) fadeVeil.style.opacity = '0';
     if (titleCrest) {
       titleCrest.style.opacity = '0';
@@ -1097,6 +1156,10 @@ export function createAudioUIController(options = {}) {
         <p class="t3-title-tagline">Un nuevo amanecer juntos</p>
       </div>
 
+      <div class="t3-subtitle-wrap" aria-live="polite">
+        <p class="t3-subtitle-text"></p>
+      </div>
+
       <div id="t3-tap-skip-hint" aria-hidden="true">Toca en cualquier lugar para jugar</div>
 
       <canvas id="t3-confetti-canvas" aria-hidden="true"></canvas>
@@ -1143,6 +1206,8 @@ export function createAudioUIController(options = {}) {
     `;
 
     progressFill = overlay.querySelector('.t3-progress-fill');
+    subtitleWrap = overlay.querySelector('.t3-subtitle-wrap');
+    subtitleText = overlay.querySelector('.t3-subtitle-text');
     fadeVeil = overlay.querySelector('#t3-fade-veil');
     titleCrest = overlay.querySelector('#t3-title-crest');
     startPrompt = overlay.querySelector('#t3-start-prompt');
@@ -1272,6 +1337,17 @@ export function createAudioUIController(options = {}) {
       }
     }
 
+    if (meta.subtitle !== undefined) {
+      const sub = typeof meta.subtitle === 'string' ? meta.subtitle.trim() : '';
+      if (sub !== stateCache.subtitle) {
+        stateCache.subtitle = sub;
+        if (subtitleWrap && subtitleText) {
+          subtitleText.textContent = sub;
+          subtitleWrap.classList.toggle('has-text', sub.length > 0);
+        }
+      }
+    }
+
     if (meta.fadeBlack !== undefined) {
       const fade = clamp01(meta.fadeBlack);
       if (fade !== stateCache.fadeBlack) {
@@ -1300,6 +1376,12 @@ export function createAudioUIController(options = {}) {
     onOpenCallback = typeof cb === 'function' ? cb : null;
     openFired = false;
     awaitingOpen = true;
+
+    stateCache.subtitle = '';
+    if (subtitleWrap && subtitleText) {
+      subtitleText.textContent = '';
+      subtitleWrap.classList.remove('has-text');
+    }
 
     if (titleCrest) {
       titleCrest.style.opacity = '0';
@@ -1434,6 +1516,8 @@ export function createAudioUIController(options = {}) {
 
     overlay = null;
     progressFill = null;
+    subtitleWrap = null;
+    subtitleText = null;
     fadeVeil = null;
     titleCrest = null;
     startPrompt = null;

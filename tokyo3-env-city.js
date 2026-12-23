@@ -2275,7 +2275,7 @@ export function createTokyo3Environment(toonMap) {
       } else if (t <= 50) {
         trainGroup.visible = true;
         const uTrain = (t - 25) / 25;
-        trainGroup.position.x = lerp(-85, 85, uTrain);
+        trainGroup.position.x = lerp(-62, 108, uTrain);
       } else {
         // Continues gently looping across the background during 50–70s+
         const loopT = (t - 50) % 28;
