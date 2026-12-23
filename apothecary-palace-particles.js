@@ -816,6 +816,7 @@ export function createApothecaryPalaceEnvironment(toonMap) {
     uTime: { value: 0 },
     uSunDir: { value: SUNSET_DIR.clone() },
     uSunsetBoost: { value: 1.0 },
+    uSunsetDepth: { value: 0.0 },
   };
 
   const skyMat = trackMat(
@@ -836,6 +837,7 @@ export function createApothecaryPalaceEnvironment(toonMap) {
         uniform float uTime;
         uniform vec3 uSunDir;
         uniform float uSunsetBoost;
+        uniform float uSunsetDepth;
         varying vec3 vWorldDir;
 
         float hash21(vec2 p) {
@@ -870,14 +872,16 @@ export function createApothecaryPalaceEnvironment(toonMap) {
           vec3 dir = normalize(vWorldDir);
           float h = clamp(dir.y, -0.35, 1.0);
           float up = clamp(dir.y, 0.0, 1.0);
+          float d = clamp(uSunsetDepth, 0.0, 1.0);
 
           // Apothecary Diaries twilight plum -> dusty rose -> glowing vermilion-amber
-          vec3 colZenith = vec3(0.168, 0.118, 0.282);   // #2b1e48
-          vec3 colUpper  = vec3(0.376, 0.184, 0.345);   // plum-magenta bridge
-          vec3 colRose   = vec3(0.722, 0.290, 0.384);   // #b84a62
-          vec3 colAmber  = vec3(0.969, 0.604, 0.322);   // #f79a52
-          vec3 colGold   = vec3(1.000, 0.812, 0.478);   // #ffcf7a
-          vec3 colGround = vec3(0.210, 0.115, 0.185);
+          // Smoothly deepens toward rich twilight plum / crimson-vermilion / molten gold
+          vec3 colZenith = mix(vec3(0.168, 0.118, 0.282), vec3(0.082, 0.052, 0.185), d);
+          vec3 colUpper  = mix(vec3(0.376, 0.184, 0.345), vec3(0.310, 0.095, 0.265), d);
+          vec3 colRose   = mix(vec3(0.722, 0.290, 0.384), vec3(0.780, 0.175, 0.235), d);
+          vec3 colAmber  = mix(vec3(0.969, 0.604, 0.322), vec3(0.985, 0.420, 0.175), d);
+          vec3 colGold   = mix(vec3(1.000, 0.812, 0.478), vec3(1.000, 0.675, 0.280), d);
+          vec3 colGround = mix(vec3(0.210, 0.115, 0.185), vec3(0.135, 0.062, 0.125), d);
 
           vec3 sky = mix(colGold, colAmber, smoothstep(0.0, 0.14, up));
           sky = mix(sky, colRose, smoothstep(0.10, 0.32, up));
@@ -886,10 +890,12 @@ export function createApothecaryPalaceEnvironment(toonMap) {
 
           // Subtle cel-sunset atmospheric glow near sun azimuth
           float sunDot = max(dot(dir, normalize(uSunDir)), 0.0);
-          float wideGlow = pow(max(sunDot, 0.0001), 4.0) * 0.42 * uSunsetBoost;
-          float midGlow = pow(max(sunDot, 0.0001), 18.0) * 0.62 * uSunsetBoost;
-          sky += vec3(1.0, 0.62, 0.32) * wideGlow * smoothstep(-0.08, 0.22, dir.y);
-          sky += vec3(1.0, 0.80, 0.48) * midGlow;
+          float wideGlow = pow(max(sunDot, 0.0001), 4.0) * 0.42 * uSunsetBoost * (1.0 + 0.32 * d);
+          float midGlow = pow(max(sunDot, 0.0001), 18.0) * 0.62 * uSunsetBoost * (1.0 + 0.28 * d);
+          vec3 wideTint = mix(vec3(1.0, 0.62, 0.32), vec3(1.0, 0.38, 0.18), d);
+          vec3 midTint = mix(vec3(1.0, 0.80, 0.48), vec3(1.0, 0.64, 0.26), d);
+          sky += wideTint * wideGlow * smoothstep(-0.08, 0.22, dir.y);
+          sky += midTint * midGlow;
 
           // Wispy anime sunset cloud ribbons
           if (dir.y > 0.015) {
@@ -900,10 +906,16 @@ export function createApothecaryPalaceEnvironment(toonMap) {
             float n2 = fbm(cUv * 2.8 - vec2(uTime * 0.004, 3.7));
             float ribbon = smoothstep(0.47, 0.72, n1 * 0.72 + n2 * 0.28);
             float altMask = smoothstep(0.02, 0.10, dir.y) * (1.0 - smoothstep(0.48, 0.86, dir.y));
-            float cloudAlpha = ribbon * altMask * 0.62;
+            float cloudAlpha = ribbon * altMask * (0.62 + 0.10 * d);
 
-            vec3 cloudShadow = mix(vec3(0.42, 0.18, 0.30), vec3(0.74, 0.32, 0.36), smoothstep(0.06, 0.32, sunDot));
-            vec3 cloudRim = mix(vec3(1.00, 0.66, 0.40), vec3(1.00, 0.88, 0.58), pow(max(sunDot, 0.0001), 3.0));
+            vec3 cloudShadowBase = mix(vec3(0.42, 0.18, 0.30), vec3(0.74, 0.32, 0.36), smoothstep(0.06, 0.32, sunDot));
+            vec3 cloudShadowDeep = mix(vec3(0.28, 0.08, 0.20), vec3(0.68, 0.16, 0.20), smoothstep(0.06, 0.32, sunDot));
+            vec3 cloudShadow = mix(cloudShadowBase, cloudShadowDeep, d);
+
+            vec3 cloudRimBase = mix(vec3(1.00, 0.66, 0.40), vec3(1.00, 0.88, 0.58), pow(max(sunDot, 0.0001), 3.0));
+            vec3 cloudRimDeep = mix(vec3(1.00, 0.46, 0.22), vec3(1.00, 0.78, 0.34), pow(max(sunDot, 0.0001), 3.0));
+            vec3 cloudRim = mix(cloudRimBase, cloudRimDeep, d);
+
             float rimMask = smoothstep(0.45, 0.75, n2 + sunDot * 0.25);
             vec3 cloudCol = mix(cloudShadow, cloudRim, rimMask);
             sky = mix(sky, cloudCol, cloudAlpha);
@@ -912,14 +924,16 @@ export function createApothecaryPalaceEnvironment(toonMap) {
           // Glowing sunset disc at (12, 18, -110)
           float disc = smoothstep(0.9966, 0.9980, sunDot);
           float innerDisc = smoothstep(0.9980, 0.9990, sunDot);
-          vec3 discCol = mix(vec3(1.0, 0.72, 0.36), vec3(1.0, 0.94, 0.74), innerDisc);
+          vec3 discOuter = mix(vec3(1.0, 0.72, 0.36), vec3(1.0, 0.48, 0.20), d);
+          vec3 discInner = mix(vec3(1.0, 0.94, 0.74), vec3(1.0, 0.86, 0.48), d);
+          vec3 discCol = mix(discOuter, discInner, innerDisc);
           sky = mix(sky, discCol * 1.18, disc);
 
-          // Delicate dusk stars near zenith
+          // Delicate dusk stars near zenith (brighten softly as twilight deepens)
           float starField = hash21(floor(dir.xz / max(dir.y, 0.15) * 95.0));
           float starTwinkle = 0.65 + 0.35 * sin(uTime * 1.9 + starField * 40.0);
-          float starMask = smoothstep(0.9945, 0.9992, starField) * smoothstep(0.36, 0.76, up);
-          sky += vec3(1.0, 0.90, 0.78) * starMask * starTwinkle * 0.7;
+          float starMask = smoothstep(0.9945, 0.9992, starField) * smoothstep(mix(0.36, 0.22, d), 0.76, up);
+          sky += vec3(1.0, 0.90, 0.78) * starMask * starTwinkle * (0.7 + 0.55 * d);
 
           // Fade below horizon smoothly
           sky = mix(colGround, sky, smoothstep(-0.18, 0.02, h));
@@ -1026,7 +1040,8 @@ export function createApothecaryPalaceEnvironment(toonMap) {
   addCurb(pondD + curbThick, POND_MAX_X + curbThick * 0.5, pondCZ, false);
 
   // Subtle decorative stone bridge-end bollards / carved corner stone lanterns (tōrō)
-  const buildStoneLantern = (x, z, y = 0) => {
+  const stoneLanternEntries = [];
+  const buildStoneLantern = (x, z, y = 0, phase = 0) => {
     const g = new THREE.Group();
     g.position.set(x, y, z);
     const base = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.24, 0.30, 0.22, 6)), matStoneCurb);
@@ -1035,22 +1050,33 @@ export function createApothecaryPalaceEnvironment(toonMap) {
     shaft.position.y = 0.52;
     const firebox = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.28, 0.24, 0.28)), matStoneCurb);
     firebox.position.y = 0.94;
-    const flame = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.16, 0.14, 0.16)), matWindowGlow);
+    const flameMat = trackMat(matWindowGlow.clone());
+    const flame = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.16, 0.14, 0.16)), flameMat);
     flame.position.y = 0.94;
     const roof = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.42, 0.22, 6)), matStoneCurb);
     roof.position.y = 1.18;
     const finial = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.06, 8, 8)), matStoneLight);
     finial.position.y = 1.32;
-    const glow = new THREE.Sprite(matHaloSprite);
+    const glowMat = trackMat(matHaloSprite.clone());
+    const glow = new THREE.Sprite(glowMat);
     glow.position.y = 0.94;
     glow.scale.set(0.95, 0.95, 1);
     g.add(base, shaft, firebox, flame, roof, finial, glow);
     terraceGroup.add(g);
+
+    stoneLanternEntries.push({
+      flameMat,
+      glowMat,
+      glow,
+      baseScale: 0.95,
+      order: clamp01((x + 12.0) / 24.5),
+      phase,
+    });
   };
-  buildStoneLantern(-10.6, -0.6, 0.0);
-  buildStoneLantern(-10.6, 8.8, 0.0);
-  buildStoneLantern(11.6, 1.3, 0.0);
-  buildStoneLantern(11.6, 5.7, 0.0);
+  buildStoneLantern(-10.6, -0.6, 0.0, 0.7);
+  buildStoneLantern(-10.6, 8.8, 0.0, 2.1);
+  buildStoneLantern(11.6, 1.3, 0.0, 3.8);
+  buildStoneLantern(11.6, 5.7, 0.0, 5.2);
 
   // ==========================================================================
   // 3. Dry Stone Viewing Terrace Peninsula (Keroppi & Piplup!)
@@ -1377,6 +1403,8 @@ export function createApothecaryPalaceEnvironment(toonMap) {
 
   const lanternSwayTargets = [];
   const lanternHaloSprites = [];
+  const silkLanternEntries = [];
+  const floorPoolEntries = [];
 
   const lanternBodyGeo = trackGeo(new THREE.SphereGeometry(0.26, 16, 12));
   lanternBodyGeo.scale(1.0, 1.24, 1.0);
@@ -1384,7 +1412,7 @@ export function createApothecaryPalaceEnvironment(toonMap) {
   const tasselTopGeo = trackGeo(new THREE.SphereGeometry(0.05, 8, 8));
   const tasselTailGeo = trackGeo(new THREE.ConeGeometry(0.055, 0.34, 8));
 
-  function buildSilkLantern({ x, y, z, scale = 1.0, cordLen = 0.68, moody = false, phase = 0 }) {
+  function buildSilkLantern({ x, y, z, scale = 1.0, cordLen = 0.68, moody = false, phase = 0, frontIndex = -1 }) {
     const pivot = new THREE.Group();
     pivot.position.set(x, y + 0.34 * scale + cordLen, z);
 
@@ -1399,7 +1427,15 @@ export function createApothecaryPalaceEnvironment(toonMap) {
     lantern.position.y = -cordLen - 0.34 * scale;
     lantern.scale.setScalar(scale);
 
-    const body = new THREE.Mesh(lanternBodyGeo, moody ? matAlcoveSilk : matLanternSilk);
+    const silkTex = moody ? alcoveSilkTex : lanternSilkTex;
+    const silkMat = toonMat({
+      map: silkTex,
+      color: 0xffffff,
+      emissive: moody ? 0xff4b26 : 0xffb24c,
+      emissiveMap: silkTex,
+      emissiveIntensity: moody ? 1.15 : 1.05,
+    });
+    const body = new THREE.Mesh(lanternBodyGeo, silkMat);
     const topCap = new THREE.Mesh(lanternCapGeo, matGold);
     topCap.position.y = 0.30;
     const botCap = new THREE.Mesh(lanternCapGeo, matGold);
@@ -1417,13 +1453,17 @@ export function createApothecaryPalaceEnvironment(toonMap) {
     tTail.rotation.x = Math.PI;
     tasselPivot.add(tBead, tTail);
 
-    const halo = new THREE.Sprite(moody ? matAlcoveHalo : matHaloSprite);
-    halo.scale.set(moody ? 2.8 : 2.1, moody ? 2.8 : 2.1, 1);
+    const haloMat = trackMat((moody ? matAlcoveHalo : matHaloSprite).clone());
+    const baseHaloScale = moody ? 2.8 : 2.1;
+    const halo = new THREE.Sprite(haloMat);
+    halo.scale.set(baseHaloScale, baseHaloScale, 1);
     lanternHaloSprites.push(halo);
 
     lantern.add(body, topCap, botCap, botRim, tasselPivot, halo);
     pivot.add(lantern);
     lanternsGroup.add(pivot);
+
+    const order = clamp01((x + 12.0) / 24.5);
 
     lanternSwayTargets.push({
       pivot,
@@ -1431,23 +1471,41 @@ export function createApothecaryPalaceEnvironment(toonMap) {
       phase,
       amp: moody ? 0.024 : 0.036,
     });
+
+    const entry = {
+      silkMat,
+      haloMat,
+      halo,
+      baseHaloScale,
+      moody,
+      order,
+      phase,
+      frontIndex,
+      localPower: 1.0,
+    };
+    silkLanternEntries.push(entry);
+    return entry;
   }
 
   // 6 front eave hanging silk lanterns at z = -1.95, y = 3.85
+  const frontLanternEntries = [];
   for (let i = 0; i < FRONT_LANTERN_XS.length; i++) {
-    buildSilkLantern({
-      x: FRONT_LANTERN_XS[i],
-      y: 3.85,
-      z: -1.95,
-      scale: 1.0,
-      cordLen: 0.44,
-      moody: false,
-      phase: i * 1.13 + 0.4,
-    });
+    frontLanternEntries.push(
+      buildSilkLantern({
+        x: FRONT_LANTERN_XS[i],
+        y: 3.85,
+        z: -1.95,
+        scale: 1.0,
+        cordLen: 0.44,
+        moody: false,
+        phase: i * 1.13 + 0.4,
+        frontIndex: i,
+      })
+    );
   }
 
   // Low moody alcove lantern directly above Hollow Knight (-7.6, 2.75, -4.4)
-  buildSilkLantern({
+  const alcoveLanternEntry = buildSilkLantern({
     x: ALCOVE_LANTERN_POS.x,
     y: ALCOVE_LANTERN_POS.y,
     z: ALCOVE_LANTERN_POS.z,
@@ -1455,20 +1513,34 @@ export function createApothecaryPalaceEnvironment(toonMap) {
     cordLen: 1.54,
     moody: true,
     phase: 2.3,
+    frontIndex: -1,
   });
 
   // Soft golden light pool on the dark lacquered deck directly under the alcove lantern
-  const alcoveFloorPool = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(3.8, 3.0)), matFloorPool);
+  const alcovePoolMat = trackMat(matFloorPool.clone());
+  const alcoveFloorPool = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(3.8, 3.0)), alcovePoolMat);
   alcoveFloorPool.rotation.x = -Math.PI / 2;
   alcoveFloorPool.position.set(-7.6, CORRIDOR_FLOOR_Y + 0.008, -4.48);
   lanternsGroup.add(alcoveFloorPool);
+  floorPoolEntries.push({
+    mat: alcovePoolMat,
+    baseOpacity: 0.68,
+    entry: alcoveLanternEntry,
+  });
 
   // Subtle warm sheen pools beneath front eaves
-  for (const lx of FRONT_LANTERN_XS) {
-    const p = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(2.6, 2.1)), matFloorPool);
+  for (let i = 0; i < FRONT_LANTERN_XS.length; i++) {
+    const lx = FRONT_LANTERN_XS[i];
+    const poolMat = trackMat(matFloorPool.clone());
+    const p = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(2.6, 2.1)), poolMat);
     p.rotation.x = -Math.PI / 2;
     p.position.set(lx, CORRIDOR_FLOOR_Y + 0.006, -2.25);
     lanternsGroup.add(p);
+    floorPoolEntries.push({
+      mat: poolMat,
+      baseOpacity: 0.56,
+      entry: frontLanternEntries[i],
+    });
   }
 
   // ==========================================================================
@@ -1607,7 +1679,9 @@ export function createApothecaryPalaceEnvironment(toonMap) {
     uTime: { value: 0 },
     uSunDir: { value: SUNSET_DIR.clone() },
     uLanternXs: { value: [...FRONT_LANTERN_XS] },
+    uLanternPowers: { value: [1, 1, 1, 1, 1, 1] },
     uLanternGlow: { value: 1.0 },
+    uSunsetDepth: { value: 0.0 },
   };
 
   const waterMat = trackMat(
@@ -1632,13 +1706,16 @@ export function createApothecaryPalaceEnvironment(toonMap) {
         uniform float uTime;
         uniform vec3 uSunDir;
         uniform float uLanternXs[6];
+        uniform float uLanternPowers[6];
         uniform float uLanternGlow;
+        uniform float uSunsetDepth;
         varying vec3 vWorldPos;
         varying vec2 vUv;
 
         void main() {
           vec3 p = vWorldPos;
           vec3 viewDir = normalize(cameraPosition - p);
+          float d = clamp(uSunsetDepth, 0.0, 1.0);
 
           // Layered gentle water ripples -> perturbed normal
           float w1 = sin(p.x * 2.1 + uTime * 1.35 + sin(p.z * 1.5 - uTime * 0.6));
@@ -1649,15 +1726,15 @@ export function createApothecaryPalaceEnvironment(toonMap) {
           vec3 refl = reflect(-viewDir, n);
           float rY = clamp(refl.y, 0.0, 1.0);
 
-          // Reflect the plum-rose-amber sunset sky
-          vec3 skyZen = vec3(0.16, 0.11, 0.27);
-          vec3 skyRose = vec3(0.68, 0.27, 0.36);
-          vec3 skyAmber = vec3(0.95, 0.56, 0.30);
+          // Reflect the deepening plum-vermilion-gold sunset sky
+          vec3 skyZen = mix(vec3(0.16, 0.11, 0.27), vec3(0.08, 0.05, 0.18), d);
+          vec3 skyRose = mix(vec3(0.68, 0.27, 0.36), vec3(0.76, 0.16, 0.22), d);
+          vec3 skyAmber = mix(vec3(0.95, 0.56, 0.30), vec3(0.98, 0.40, 0.16), d);
           vec3 skyCol = mix(skyAmber, skyRose, smoothstep(0.02, 0.28, rY));
           skyCol = mix(skyCol, skyZen, smoothstep(0.22, 0.68, rY));
 
           // Deep cel-jade indigo pond base
-          vec3 deepCol = vec3(0.08, 0.14, 0.20);
+          vec3 deepCol = mix(vec3(0.08, 0.14, 0.20), vec3(0.06, 0.09, 0.16), d);
           float ndotv = max(dot(n, viewDir), 0.0);
           float fresnel = 0.22 + 0.78 * pow(max(1.0 - ndotv, 0.0001), 2.8);
           vec3 col = mix(deepCol, skyCol, clamp(fresnel * 0.92, 0.0, 0.95));
@@ -1666,7 +1743,8 @@ export function createApothecaryPalaceEnvironment(toonMap) {
           float sunSpec = max(dot(refl, normalize(uSunDir)), 0.0);
           float sunTrail = pow(max(sunSpec, 0.0001), 28.0) * 1.15
                          + pow(max(sunSpec, 0.0001), 6.0) * 0.22;
-          col += vec3(1.0, 0.78, 0.44) * sunTrail;
+          vec3 trailCol = mix(vec3(1.0, 0.78, 0.44), vec3(1.0, 0.56, 0.22), d);
+          col += trailCol * sunTrail * (1.0 + 0.24 * d);
 
           // Warm golden lantern glints reflected across the pond from the front eaves
           float glintSum = 0.0;
@@ -1675,7 +1753,7 @@ export function createApothecaryPalaceEnvironment(toonMap) {
             float dz = p.z - (-1.45);
             float streak = exp(-(dx * dx) * 1.25) * exp(-abs(dz) * 0.34);
             float rippleMod = 0.62 + 0.38 * sin(p.z * 7.2 - uTime * 2.4 + float(i) * 1.7 + w1 * 1.4);
-            glintSum += streak * rippleMod;
+            glintSum += streak * rippleMod * uLanternPowers[i];
           }
           // Extra warm shimmer under the arched bridge at (9.2, 3.5)
           float bdx = p.x - 9.2;
@@ -2163,10 +2241,10 @@ export function createApothecaryPalaceEnvironment(toonMap) {
   petalMesh.frustumCulled = false;
 
   const petalPalette = [
-    new THREE.Color(0xffbc9e), // peach
-    new THREE.Color(0xff9fb2), // blush
-    new THREE.Color(0xf26f68), // vermilion
-    new THREE.Color(0xfff0df), // warm ivory
+    new THREE.Color(0xffb8cc), // soft sakura pink
+    new THREE.Color(0xffd8e4), // pale blush pink
+    new THREE.Color(0xffffff), // pure white blossom
+    new THREE.Color(0xffe6dc), // warm cream-blush white
   ];
   const pRng = createRng(8842);
   const petalState = new Array(PETAL_COUNT);
@@ -2202,6 +2280,143 @@ export function createApothecaryPalaceEnvironment(toonMap) {
   root.add(petalMesh);
 
   // ==========================================================================
+  // 12b. Warm Golden Chorus Sparkle Glints (140 upward-drifting glints)
+  // ==========================================================================
+  const SPARKLE_COUNT = 140;
+  const sparklePositions = new Float32Array(SPARKLE_COUNT * 3);
+  const sparkleColors = new Float32Array(SPARKLE_COUNT * 3);
+  const sparklePhases = new Float32Array(SPARKLE_COUNT);
+  const sparkleSpeeds = new Float32Array(SPARKLE_COUNT);
+  const sparkleSizes = new Float32Array(SPARKLE_COUNT);
+  const sparkleHeights = new Float32Array(SPARKLE_COUNT);
+
+  const sparklePalette = [
+    new THREE.Color(0xffe49e), // warm gold
+    new THREE.Color(0xffcf6e), // rich lantern gold
+    new THREE.Color(0xfff0e6), // blush-white glint
+    new THREE.Color(0xffd2de), // soft sakura-gold shimmer
+  ];
+  const sRng = createRng(9102);
+
+  for (let i = 0; i < SPARKLE_COUNT; i++) {
+    const zone = i % 3;
+    let sx, sy, sz, spanY;
+    if (zone === 0) {
+      // Across lotus pond
+      sx = -10.5 + sRng() * 22.0;
+      sy = 0.05 + sRng() * 6.5;
+      sz = -1.2 + sRng() * 10.4;
+      spanY = 6.8;
+    } else if (zone === 1) {
+      // Along crimson corridor eaves
+      sx = -16.5 + sRng() * 33.0;
+      sy = 1.6 + sRng() * 6.2;
+      sz = -5.2 + sRng() * 4.4;
+      spanY = 6.5;
+    } else {
+      // Floating above curved jade rooftops
+      sx = -22.0 + sRng() * 44.0;
+      sy = 4.2 + sRng() * 9.5;
+      sz = -18.5 + sRng() * 12.5;
+      spanY = 9.5;
+    }
+    sparklePositions[i * 3 + 0] = sx;
+    sparklePositions[i * 3 + 1] = sy;
+    sparklePositions[i * 3 + 2] = sz;
+
+    const col = sparklePalette[i % sparklePalette.length];
+    sparkleColors[i * 3 + 0] = col.r;
+    sparkleColors[i * 3 + 1] = col.g;
+    sparkleColors[i * 3 + 2] = col.b;
+
+    sparklePhases[i] = sRng() * Math.PI * 2;
+    sparkleSpeeds[i] = 0.36 + sRng() * 0.58;
+    sparkleSizes[i] = 16.0 + sRng() * 24.0;
+    sparkleHeights[i] = spanY;
+  }
+
+  const sparkleGeo = trackGeo(new THREE.BufferGeometry());
+  sparkleGeo.setAttribute('position', new THREE.BufferAttribute(sparklePositions, 3));
+  sparkleGeo.setAttribute('aColor', new THREE.BufferAttribute(sparkleColors, 3));
+  sparkleGeo.setAttribute('aPhase', new THREE.BufferAttribute(sparklePhases, 1));
+  sparkleGeo.setAttribute('aSpeed', new THREE.BufferAttribute(sparkleSpeeds, 1));
+  sparkleGeo.setAttribute('aSize', new THREE.BufferAttribute(sparkleSizes, 1));
+  sparkleGeo.setAttribute('aSpanY', new THREE.BufferAttribute(sparkleHeights, 1));
+
+  const sparkleUniforms = {
+    uTime: { value: 0 },
+    uIntensity: { value: 0 },
+  };
+
+  const sparkleMat = trackMat(
+    new THREE.ShaderMaterial({
+      uniforms: sparkleUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: /* glsl */ `
+        uniform float uTime;
+        attribute vec3 aColor;
+        attribute float aPhase;
+        attribute float aSpeed;
+        attribute float aSize;
+        attribute float aSpanY;
+        varying vec3 vColor;
+        varying float vTwinkle;
+
+        void main() {
+          vec3 p = position;
+          float drift = mod(uTime * aSpeed + aPhase * 1.4, aSpanY);
+          float life = drift / aSpanY;
+          p.y += drift - aSpanY * 0.32;
+          p.x += sin(uTime * 0.85 + aPhase * 1.7 + p.y * 0.45) * 0.45;
+          p.z += cos(uTime * 0.68 + aPhase * 1.3 + p.x * 0.25) * 0.35;
+
+          float lifeFade = sin(life * 3.14159265);
+          float pulse = 0.52 + 0.48 * sin(uTime * 3.4 + aPhase * 4.7);
+          vTwinkle = lifeFade * pulse;
+          vColor = aColor;
+
+          vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+          gl_PointSize = aSize * (0.65 + 0.55 * pulse) * (18.0 / max(-mvPosition.z, 3.0));
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform float uIntensity;
+        varying vec3 vColor;
+        varying float vTwinkle;
+
+        void main() {
+          vec2 uv = gl_PointCoord * 2.0 - 1.0;
+          float dist = length(uv);
+          if (dist > 1.0) discard;
+
+          // Soft radial glow + crisp anime 4-point star glint
+          float core = exp(-dist * dist * 8.5);
+          float halo = pow(max(1.0 - dist, 0.0), 2.4) * 0.55;
+          float rayX = exp(-abs(uv.y) * 14.0) * max(1.0 - abs(uv.x), 0.0);
+          float rayY = exp(-abs(uv.x) * 14.0) * max(1.0 - abs(uv.y), 0.0);
+          float star = (rayX + rayY) * 0.72;
+
+          float alpha = clamp((core + halo + star) * vTwinkle * uIntensity, 0.0, 1.0);
+          vec3 col = vColor * (0.95 + core * 0.65);
+
+          gl_FragColor = vec4(col, alpha);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }
+      `,
+    })
+  );
+
+  const sparklePoints = new THREE.Points(sparkleGeo, sparkleMat);
+  sparklePoints.name = 'ChorusSparkleGlints';
+  sparklePoints.frustumCulled = false;
+  sparklePoints.visible = false;
+  root.add(sparklePoints);
+
+  // ==========================================================================
   // 13. Lighting (inside root)
   // ==========================================================================
   const sunLight = new THREE.DirectionalLight(0xffb878, 1.75);
@@ -2234,6 +2449,22 @@ export function createApothecaryPalaceEnvironment(toonMap) {
   // Allocation-Free Scratch Objects for update(t, dt, meta)
   // ==========================================================================
   const scratchObj = new THREE.Object3D();
+  const SUN_COLOR_BASE = new THREE.Color(0xffb878);
+  const SUN_COLOR_DEEP = new THREE.Color(0xff7238);
+  const HEMI_SKY_BASE = new THREE.Color(0xf2a08a);
+  const HEMI_SKY_DEEP = new THREE.Color(0xd66876);
+  const HEMI_GND_BASE = new THREE.Color(0x3b2434);
+  const HEMI_GND_DEEP = new THREE.Color(0x281426);
+  const BOUNCE_COLOR_BASE = new THREE.Color(0xffb266);
+  const BOUNCE_COLOR_DEEP = new THREE.Color(0xff803a);
+  const SUN_HALO_BASE = new THREE.Color(0xffc878);
+  const SUN_HALO_DEEP = new THREE.Color(0xff7e3a);
+  const STONE_FLAME_DIM = new THREE.Color(0x4b2f24);
+  const STONE_FLAME_LIT = new THREE.Color(0xffd27d);
+  const SILK_COL_DIM = new THREE.Color(0x633b34);
+  const SILK_COL_LIT = new THREE.Color(0xffffff);
+  const SILK_ALCOVE_DIM = new THREE.Color(0x582624);
+  const SILK_ALCOVE_LIT = new THREE.Color(0xffeae4);
   let lastT = null;
 
   // Populate initial petal instance matrices immediately
@@ -2267,31 +2498,124 @@ export function createApothecaryPalaceEnvironment(toonMap) {
       meta && typeof meta.lanternGlow === 'number' && Number.isFinite(meta.lanternGlow)
         ? Math.max(0.2, meta.lanternGlow)
         : 1.0;
+    const lanternPower =
+      meta && typeof meta.lanternPower === 'number' && Number.isFinite(meta.lanternPower)
+        ? Math.max(0, meta.lanternPower)
+        : 1.0;
     const sunsetBoost =
       meta && typeof meta.sunsetBoost === 'number' && Number.isFinite(meta.sunsetBoost)
         ? Math.max(0.4, meta.sunsetBoost)
         : 1.0;
+    const sunsetDepth =
+      meta && typeof meta.sunsetDepth === 'number' && Number.isFinite(meta.sunsetDepth)
+        ? clamp01(meta.sunsetDepth)
+        : 0.0;
+    const windStrength =
+      meta && typeof meta.windStrength === 'number' && Number.isFinite(meta.windStrength)
+        ? Math.max(0.05, meta.windStrength)
+        : 1.0;
+    const chorusSparkle =
+      meta && typeof meta.chorusSparkle === 'number' && Number.isFinite(meta.chorusSparkle)
+        ? clamp01(meta.chorusSparkle)
+        : 0.0;
 
-    // Update sky & water shaders
+    // Update sky & water sunset progression
     skyUniforms.uTime.value = time;
     skyUniforms.uSunsetBoost.value = sunsetBoost;
+    skyUniforms.uSunsetDepth.value = sunsetDepth;
     waterUniforms.uTime.value = time;
     waterUniforms.uLanternGlow.value = lanternGlow;
+    waterUniforms.uSunsetDepth.value = sunsetDepth;
 
-    // Gentle lantern sway & warm candle breathing
-    const breeze = 0.7 + 0.5 * clamp01(petalIntensity * 0.65);
+    // Deepen directional sunset light, hemisphere fill, sun halo, and corridor bounce
+    sunLight.color.copy(SUN_COLOR_BASE).lerp(SUN_COLOR_DEEP, sunsetDepth);
+    sunLight.intensity = (1.75 + 0.30 * sunsetDepth) * (0.85 + 0.15 * clamp01(sunsetBoost * 0.85));
+    hemiLight.color.copy(HEMI_SKY_BASE).lerp(HEMI_SKY_DEEP, sunsetDepth);
+    hemiLight.groundColor.copy(HEMI_GND_BASE).lerp(HEMI_GND_DEEP, sunsetDepth);
+    corridorBounceLight.color.copy(BOUNCE_COLOR_BASE).lerp(BOUNCE_COLOR_DEEP, sunsetDepth);
+    sunHalo.material.color.copy(SUN_HALO_BASE).lerp(SUN_HALO_DEEP, sunsetDepth);
+    sunHalo.material.opacity = 0.42 + 0.18 * sunsetDepth;
+
+    // Staggered lantern ignition along corridor length (0.15 -> 1.0 over 0-15s)
+    const ign = clamp01((lanternPower - 0.15) / 0.85);
+    const baseFloor = lanternPower < 0.15 ? lanternPower : 0.15;
+    const boostMult = lanternPower > 1.0 ? lanternPower : 1.0;
+
+    const breeze = Math.min(2.3, 0.45 + 0.62 * windStrength);
     for (let i = 0; i < lanternSwayTargets.length; i++) {
       const lt = lanternSwayTargets[i];
       lt.pivot.rotation.z = Math.sin(time * 0.95 + lt.phase) * lt.amp * breeze;
       lt.pivot.rotation.x = Math.cos(time * 0.72 + lt.phase * 1.3) * lt.amp * 0.55 * breeze;
       lt.tasselPivot.rotation.z = Math.sin(time * 1.55 + lt.phase + 0.8) * lt.amp * 2.2 * breeze;
     }
+
+    const lanternPowerArr = waterUniforms.uLanternPowers.value;
+    let corridorPowerSum = 0.0;
+    let corridorCount = 0;
+
+    for (let i = 0; i < silkLanternEntries.length; i++) {
+      const le = silkLanternEntries[i];
+      const start = le.order * 0.70;
+      const rawP = clamp01((ign - start) / 0.30);
+      const smoothP = rawP * rawP * (3.0 - 2.0 * rawP);
+      const igniteSpark = Math.sin(smoothP * Math.PI) * 0.10 * Math.sin(time * 16.0 + le.phase);
+      const localLit = Math.max(0, (baseFloor + (1.0 - baseFloor) * smoothP) * boostMult + igniteSpark);
+      const breath = 0.95 + 0.05 * Math.sin(time * 4.1 + le.phase) + 0.025 * Math.sin(time * 9.3 + le.phase * 1.7);
+      const litWithGlow = localLit * lanternGlow * breath;
+      le.localPower = localLit;
+
+      const visT = clamp01((localLit - 0.12) / 0.88);
+      if (le.moody) {
+        le.silkMat.color.copy(SILK_ALCOVE_DIM).lerp(SILK_ALCOVE_LIT, visT);
+        le.silkMat.emissiveIntensity = 0.08 + 1.18 * litWithGlow;
+        le.haloMat.opacity = Math.min(1.0, 0.84 * litWithGlow);
+      } else {
+        le.silkMat.color.copy(SILK_COL_DIM).lerp(SILK_COL_LIT, visT);
+        le.silkMat.emissiveIntensity = 0.06 + 1.04 * litWithGlow;
+        le.haloMat.opacity = Math.min(1.0, 0.64 * litWithGlow);
+      }
+      const haloScale = le.baseHaloScale * (0.36 + 0.64 * clamp01(localLit)) * (0.97 + 0.03 * breath);
+      le.halo.scale.set(haloScale, haloScale, 1);
+
+      if (le.frontIndex >= 0) {
+        lanternPowerArr[le.frontIndex] = localLit;
+        corridorPowerSum += localLit;
+        corridorCount++;
+      }
+    }
+
+    // Floor light pools follow their paired lantern sequentially
+    for (let i = 0; i < floorPoolEntries.length; i++) {
+      const fp = floorPoolEntries[i];
+      const f = 0.96 + 0.04 * Math.sin(time * 3.8 + fp.entry.phase);
+      fp.mat.opacity = Math.min(1.0, fp.baseOpacity * fp.entry.localPower * lanternGlow * f);
+    }
+
+    // Pond stone tōrō lanterns ignite along the same spatial corridor sweep
+    for (let i = 0; i < stoneLanternEntries.length; i++) {
+      const st = stoneLanternEntries[i];
+      const start = st.order * 0.70;
+      const rawP = clamp01((ign - start) / 0.30);
+      const smoothP = rawP * rawP * (3.0 - 2.0 * rawP);
+      const localLit = Math.max(0, (baseFloor + (1.0 - baseFloor) * smoothP) * boostMult);
+      const breath = 0.94 + 0.06 * Math.sin(time * 4.7 + st.phase);
+      const visT = clamp01((localLit - 0.12) / 0.88);
+      st.flameMat.color.copy(STONE_FLAME_DIM).lerp(STONE_FLAME_LIT, visT);
+      st.glowMat.opacity = Math.min(1.0, 0.62 * localLit * lanternGlow * breath);
+      const gs = st.baseScale * (0.32 + 0.68 * clamp01(localLit));
+      st.glow.scale.set(gs, gs, 1);
+    }
+
     const flicker = 0.95 + 0.05 * Math.sin(time * 4.3) + 0.025 * Math.sin(time * 9.7);
-    alcoveLight.intensity = 2.6 * lanternGlow * flicker;
-    corridorBounceLight.intensity = 1.4 * lanternGlow * (0.97 + 0.03 * Math.sin(time * 2.1));
-    matHaloSprite.opacity = 0.64 * lanternGlow * (0.96 + 0.04 * Math.sin(time * 3.1));
-    matAlcoveHalo.opacity = 0.84 * lanternGlow * flicker;
-    alcoveFloorPool.material.opacity = 0.68 * lanternGlow * flicker;
+    const avgCorridorLit = corridorCount > 0 ? corridorPowerSum / corridorCount : lanternPower;
+    alcoveLight.intensity = 2.6 * alcoveLanternEntry.localPower * lanternGlow * flicker;
+    corridorBounceLight.intensity =
+      1.4 * avgCorridorLit * lanternGlow * (1.0 + 0.18 * sunsetDepth) * (0.97 + 0.03 * Math.sin(time * 2.1));
+
+    // Warm golden chorus sparkle glints (50-72s estribillo)
+    sparkleUniforms.uTime.value = time;
+    sparkleUniforms.uIntensity.value = chorusSparkle;
+    sparklePoints.visible = chorusSparkle > 0.001;
 
     // Gently bobbing lotus pads & blossoms
     for (let i = 0; i < floatingPads.length; i++) {
@@ -2318,22 +2642,30 @@ export function createApothecaryPalaceEnvironment(toonMap) {
       k.finR.rotation.y = -0.65 - swimWag * 0.18;
     }
 
-    // Update 420 instanced falling blossom petals (allocation-free)
-    const speedScale = 0.45 + petalIntensity * 0.65;
+    // Update 420 instanced falling pink & white blossom petals (allocation-free)
+    const speedScale = 0.42 + petalIntensity * 0.58;
+    const windCurl = 0.45 + windStrength * 0.85;
+    const spinScale = 0.55 + windStrength * 0.75;
+    const gustLift = windStrength > 1.2 ? (windStrength - 1.2) * 0.24 : 0.0;
     const visScale = petalIntensity <= 0.01 ? 0.0 : clamp01(0.55 + petalIntensity * 0.45);
     const activeCount = Math.min(PETAL_COUNT, Math.max(0, Math.round(PETAL_COUNT * clamp01(petalIntensity * 0.92))));
 
     for (let i = 0; i < PETAL_COUNT; i++) {
       const ps = petalState[i];
-      ps.y -= ps.fallSpeed * speedScale * delta;
-      ps.x += (ps.driftX * speedScale + Math.sin(time * 1.15 + ps.phase) * ps.swayAmp) * delta;
-      ps.z += (ps.driftZ + Math.cos(time * 0.88 + ps.phase) * ps.swayAmp * 0.45) * delta;
-      ps.rx += ps.vrx * delta;
-      ps.ry += ps.vry * delta;
-      ps.rz += ps.vrz * delta;
+      const curlA = Math.sin(time * (1.1 + 0.35 * windStrength) + ps.phase + ps.y * 0.42);
+      const curlB = Math.cos(time * (0.85 + 0.28 * windStrength) + ps.phase * 1.3 + ps.x * 0.21);
+      const gustWave = Math.sin(time * 1.9 + ps.z * 0.28 + ps.phase);
+
+      ps.y -= (ps.fallSpeed * speedScale - gustLift * (0.35 + 0.65 * gustWave)) * delta;
+      ps.x += (ps.driftX * windStrength + curlA * ps.swayAmp * windCurl) * delta;
+      ps.z += (ps.driftZ * (0.7 + 0.5 * windStrength) + curlB * ps.swayAmp * 0.52 * windCurl) * delta;
+      ps.rx += ps.vrx * spinScale * delta;
+      ps.ry += ps.vry * spinScale * delta;
+      ps.rz += ps.vrz * spinScale * delta;
 
       // Seamless loop wrapping across corridor, pond, and rooftop horizon
       if (ps.y < P_MIN_Y) ps.y += P_SPAN_Y;
+      else if (ps.y > P_MIN_Y + P_SPAN_Y) ps.y -= P_SPAN_Y;
       if (ps.x < P_MIN_X) ps.x += P_SPAN_X;
       else if (ps.x > P_MIN_X + P_SPAN_X) ps.x -= P_SPAN_X;
       if (ps.z < P_MIN_Z) ps.z += P_SPAN_Z;

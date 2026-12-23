@@ -14,10 +14,15 @@ import * as THREE from 'three';
 //   (-2.8, 0, +6.6)          : Wooden team bench (seat top y = 0.42)
 //   z = +8.2..+11.0          : Stepped wooden bleachers
 //   (0.0, 0, -5.65)          : Referee stand (Cinnamoroll above at (0,3.15,-5.1))
-//   (-0.85, 3.35, +0.55)     : Spike impact point (t = 32.2s)
+//   (-0.85, 3.35, +0.55)     : Spike impact point (t = 64.0s)
 // ============================================================================
 
 const SPIKE_IMPACT_POS = new THREE.Vector3(-0.85, 3.35, 0.55);
+const SPIKE_IMPACT_TIME = 64.0;
+const SPIKE_GLOW_START = 63.6;
+const APPROACH_START = 44.0;
+const APPROACH_END = 48.0;
+const BALL_FLOOR_IMPACT_TIME = 70.5;
 const GYM_WIDTH = 29;   // x: -14.5 .. +14.5
 const GYM_DEPTH = 23;   // z: -11.5 .. +11.5
 const GYM_WALL_H = 11.5;
@@ -877,11 +882,13 @@ export function createHaikyuuGymEnvironment(toonMap) {
     roughness: 0.85,
     metalness: 0.05,
   }));
+  const netGeo = trackGeo(new THREE.PlaneGeometry(9.2, 1.03, 24, 6));
+  const netRestPos = new Float32Array(netGeo.attributes.position.array);
   const netPlane = new THREE.Mesh(
-    trackGeo(new THREE.PlaneGeometry(9.2, 1.03)),
+    netGeo,
     netMeshMat
   );
-  netPlane.rotation.y = Math.PI / 2; // Align along Z-axis at x = 0
+  netPlane.rotation.y = Math.PI / 2; // Align along Z-axis at x = 0 (local +Z -> world +X)
   netPlane.position.set(0, 1.935, 0); // Spans y = 1.42..2.45
   netPlane.castShadow = true;
   netGroup.add(netPlane);
@@ -1072,6 +1079,7 @@ export function createHaikyuuGymEnvironment(toonMap) {
   const windowGlowMat = trackMat(new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
+      uIntensity: { value: 1.0 },
     },
     vertexShader: /* glsl */ `
       varying vec2 vUv;
@@ -1082,6 +1090,7 @@ export function createHaikyuuGymEnvironment(toonMap) {
     `,
     fragmentShader: /* glsl */ `
       uniform float uTime;
+      uniform float uIntensity;
       varying vec2 vUv;
       void main() {
         vec3 colBot = vec3(1.0, 0.90, 0.62);
@@ -1093,7 +1102,7 @@ export function createHaikyuuGymEnvironment(toonMap) {
         // Subtle sunlit glass bloom core
         float centerGlow = smoothstep(0.95, 0.15, abs(vUv.y - 0.35));
         c += vec3(0.28, 0.22, 0.08) * centerGlow;
-        gl_FragColor = vec4(c * 1.18 * pulse, 1.0);
+        gl_FragColor = vec4(c * 1.18 * pulse * uIntensity, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
@@ -1128,17 +1137,20 @@ export function createHaikyuuGymEnvironment(toonMap) {
   }
 
   // Soft outer rim light mullions between windows for warm sunlit edges
+  const windowGlowBarMats = [];
   for (let i = 0; i < 6; i++) {
     const wx = -8.5 + i * 3.4;
+    const barMat = trackMat(new THREE.MeshBasicMaterial({
+      color: 0xffe4a0,
+      transparent: true,
+      opacity: 0.16,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }));
+    windowGlowBarMats.push(barMat);
     const glowBar = new THREE.Mesh(
       trackGeo(new THREE.PlaneGeometry(2.7, 3.4)),
-      trackMat(new THREE.MeshBasicMaterial({
-        color: 0xffe4a0,
-        transparent: true,
-        opacity: 0.16,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      }))
+      barMat
     );
     glowBar.position.set(wx, 8.0, -11.24);
     archGroup.add(glowBar);
@@ -1248,9 +1260,22 @@ export function createHaikyuuGymEnvironment(toonMap) {
     roughness: 0.45,
     metalness: 0.65,
   }));
-  const lampBulbMat = trackMat(new THREE.MeshBasicMaterial({
-    color: 0xfff0c2,
-  }));
+  const lampCordGeo = trackGeo(new THREE.CylinderGeometry(0.02, 0.02, 0.9, 6));
+  const lampShadeGeo = trackGeo(new THREE.ConeGeometry(0.36, 0.28, 12, 1, true));
+  const lampBulbGeo = trackGeo(new THREE.SphereGeometry(0.16, 10, 8));
+  const lampGlowGeo = trackGeo(new THREE.SphereGeometry(0.46, 10, 8));
+  const lampOnSchedule = {
+    '-8,-5.2': 0.9,
+    '8,-5.2': 2.3,
+    '0,-5.2': 3.8,
+    '-8,0.8': 5.3,
+    '8,0.8': 6.8,
+    '0,0.8': 8.3,
+    '-8,6.2': 9.8,
+    '8,6.2': 11.2,
+    '0,6.2': 12.6,
+  };
+  const gymLamps = [];
 
   for (const tx of [-12, -8, -4, 0, 4, 8, 12]) {
     const trussGroup = new THREE.Group();
@@ -1294,20 +1319,38 @@ export function createHaikyuuGymEnvironment(toonMap) {
       }
     }
 
-    // Hanging industrial gym lamps on alternating trusses
+    // Hanging industrial gym lamps on alternating trusses (progressive click-on)
     if (tx === -8 || tx === 0 || tx === 8) {
       for (const lz of [-5.2, 0.8, 6.2]) {
-        const cord = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.02, 0.02, 0.9, 6)), steelDarkMat);
+        const cord = new THREE.Mesh(lampCordGeo, steelDarkMat);
         cord.position.set(0, GYM_WALL_H - 0.72, lz);
         trussGroup.add(cord);
 
-        const shade = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.36, 0.28, 12, 1, true)), lampShadeMat);
+        const shade = new THREE.Mesh(lampShadeGeo, lampShadeMat);
         shade.position.set(0, GYM_WALL_H - 1.18, lz);
         trussGroup.add(shade);
 
-        const bulb = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.16, 10, 8)), lampBulbMat);
+        const bulbMat = trackMat(new THREE.MeshBasicMaterial({
+          color: 0x525866,
+        }));
+        const bulb = new THREE.Mesh(lampBulbGeo, bulbMat);
         bulb.position.set(0, GYM_WALL_H - 1.24, lz);
         trussGroup.add(bulb);
+
+        const glowMat = trackMat(new THREE.MeshBasicMaterial({
+          color: 0xffe49e,
+          transparent: true,
+          opacity: 0.02,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }));
+        const glow = new THREE.Mesh(lampGlowGeo, glowMat);
+        glow.position.set(0, GYM_WALL_H - 1.30, lz);
+        trussGroup.add(glow);
+
+        const key = `${tx},${lz}`;
+        const onTime = lampOnSchedule[key] !== undefined ? lampOnSchedule[key] : 4.0;
+        gymLamps.push({ bulbMat, glowMat, onTime });
       }
     }
 
@@ -1653,7 +1696,7 @@ export function createHaikyuuGymEnvironment(toonMap) {
   );
   ballMesh.add(ballOutline);
 
-  // Translucent golden glow halo & speed-streak tail (intensifies at t >= 32.0)
+  // Translucent golden glow halo & speed-streak tail (intensifies at t >= 63.6)
   const haloMat = trackMat(new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -1853,6 +1896,7 @@ export function createHaikyuuGymEnvironment(toonMap) {
     blending: THREE.AdditiveBlending,
     uniforms: {
       uTime: { value: 0 },
+      uIntensity: { value: 1.0 },
     },
     vertexShader: /* glsl */ `
       attribute float aPhase;
@@ -1874,6 +1918,7 @@ export function createHaikyuuGymEnvironment(toonMap) {
       }
     `,
     fragmentShader: /* glsl */ `
+      uniform float uIntensity;
       varying vec3 vColor;
       varying float vTwinkle;
       void main() {
@@ -1881,7 +1926,7 @@ export function createHaikyuuGymEnvironment(toonMap) {
         float d = length(c);
         if (d > 0.5) discard;
         float soft = pow(max(1.0 - d * 2.0, 0.0), 2.0);
-        gl_FragColor = vec4(vColor * 1.25, soft * 0.72 * vTwinkle);
+        gl_FragColor = vec4(vColor * 1.25, soft * 0.72 * vTwinkle * uIntensity);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
@@ -1891,6 +1936,107 @@ export function createHaikyuuGymEnvironment(toonMap) {
   const dustPoints = new THREE.Points(dustGeo, dustMat);
   dustPoints.name = 'SunlitDustMotes';
   gymGroup.add(dustPoints);
+
+  // ==========================================================================
+  // 11b. FOOTSTEP CHALK/DUST PUFF PARTICLES (44.0-48.0s run & 70.5s burst)
+  // ==========================================================================
+  const DUST_APPROACH_COUNT = 48; // 8 strides x 6 soft puffs
+  const DUST_BURST_COUNT = 44;    // Floor impact dust burst at (+7.8, 0.24, +0.8)
+  const DUST_TOTAL_COUNT = DUST_APPROACH_COUNT + DUST_BURST_COUNT;
+
+  const fdRng = createRng(4480705);
+  const fdSpawnTime = new Float32Array(DUST_TOTAL_COUNT);
+  const fdBaseX = new Float32Array(DUST_TOTAL_COUNT);
+  const fdBaseY = new Float32Array(DUST_TOTAL_COUNT);
+  const fdBaseZ = new Float32Array(DUST_TOTAL_COUNT);
+  const fdVelX = new Float32Array(DUST_TOTAL_COUNT);
+  const fdVelY = new Float32Array(DUST_TOTAL_COUNT);
+  const fdVelZ = new Float32Array(DUST_TOTAL_COUNT);
+  const fdBaseSize = new Float32Array(DUST_TOTAL_COUNT);
+
+  const fdLivePos = new Float32Array(DUST_TOTAL_COUNT * 3);
+  const fdLiveSize = new Float32Array(DUST_TOTAL_COUNT);
+  const fdLiveAlpha = new Float32Array(DUST_TOTAL_COUNT);
+
+  // Approach run footsteps: x: -5.6 -> -2.2, z: 1.8 -> 0.9 across 44.0 -> 48.0s
+  for (let s = 0; s < 8; s++) {
+    const stepT = APPROACH_START + s * 0.5;
+    const uStep = clamp01((stepT - APPROACH_START) / (APPROACH_END - APPROACH_START));
+    const fx = -5.6 + (-2.2 - -5.6) * uStep;
+    const fz = 1.8 + (0.9 - 1.8) * uStep + (s % 2 === 0 ? -0.15 : 0.15);
+    for (let k = 0; k < 6; k++) {
+      const i = s * 6 + k;
+      const ang = fdRng() * Math.PI * 2;
+      const spd = 0.22 + fdRng() * 0.52;
+      fdSpawnTime[i] = stepT + fdRng() * 0.06;
+      fdBaseX[i] = fx + (fdRng() - 0.5) * 0.18;
+      fdBaseY[i] = 0.06 + fdRng() * 0.07;
+      fdBaseZ[i] = fz + (fdRng() - 0.5) * 0.18;
+      // Drift slightly backward away from Pompompurin's forward dash
+      fdVelX[i] = Math.cos(ang) * spd - 0.32;
+      fdVelY[i] = 0.18 + fdRng() * 0.34;
+      fdVelZ[i] = Math.sin(ang) * spd + 0.08;
+      fdBaseSize[i] = 16.0 + fdRng() * 16.0;
+    }
+  }
+
+  // Crisp floor impact dust burst at (+7.8, 0.24, +0.8) around t = 70.5s
+  for (let k = 0; k < DUST_BURST_COUNT; k++) {
+    const i = DUST_APPROACH_COUNT + k;
+    const ang = (k / DUST_BURST_COUNT) * Math.PI * 2 + (fdRng() - 0.5) * 0.25;
+    const ring = k < 32;
+    const spd = ring ? (0.95 + fdRng() * 1.15) : (0.18 + fdRng() * 0.55);
+    fdSpawnTime[i] = fdRng() * 0.06; // relative delay from BALL_FLOOR_IMPACT_TIME
+    fdBaseX[i] = 7.8 + Math.cos(ang) * (ring ? 0.18 : 0.08);
+    fdBaseY[i] = ring ? (0.10 + fdRng() * 0.12) : (0.20 + fdRng() * 0.08);
+    fdBaseZ[i] = 0.8 + Math.sin(ang) * (ring ? 0.18 : 0.08);
+    fdVelX[i] = Math.cos(ang) * spd;
+    fdVelY[i] = ring ? (0.12 + fdRng() * 0.22) : (0.24 + fdRng() * 0.22);
+    fdVelZ[i] = Math.sin(ang) * spd;
+    fdBaseSize[i] = ring ? (20.0 + fdRng() * 18.0) : (26.0 + fdRng() * 18.0);
+  }
+
+  const footstepDustGeo = trackGeo(new THREE.BufferGeometry());
+  footstepDustGeo.setAttribute('position', new THREE.BufferAttribute(fdLivePos, 3));
+  footstepDustGeo.setAttribute('aSize', new THREE.BufferAttribute(fdLiveSize, 1));
+  footstepDustGeo.setAttribute('aAlpha', new THREE.BufferAttribute(fdLiveAlpha, 1));
+
+  const footstepDustMat = trackMat(new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    vertexShader: /* glsl */ `
+      attribute float aSize;
+      attribute float aAlpha;
+      varying float vAlpha;
+      void main() {
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mvPos;
+        gl_PointSize = clamp(aSize * (16.0 / max(-mvPos.z, 1.5)), 2.0, 64.0);
+        vAlpha = aAlpha;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      varying float vAlpha;
+      void main() {
+        if (vAlpha <= 0.002) discard;
+        vec2 p = gl_PointCoord - 0.5;
+        float d = length(p);
+        if (d > 0.5) discard;
+        float puff = smoothstep(0.5, 0.08, d);
+        float core = smoothstep(0.32, 0.0, d);
+        vec3 col = mix(vec3(0.95, 0.86, 0.68), vec3(1.0, 0.98, 0.92), core);
+        gl_FragColor = vec4(col, puff * puff * vAlpha);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `,
+  }));
+
+  const footstepDustPoints = new THREE.Points(footstepDustGeo, footstepDustMat);
+  footstepDustPoints.name = 'FootstepAndImpactDustPuffs';
+  footstepDustPoints.frustumCulled = false;
+  footstepDustPoints.visible = false;
+  gymGroup.add(footstepDustPoints);
 
   // ==========================================================================
   // 12. GOLDEN IMPACT SHOCKWAVE RING (impactRing) at (-0.85, 3.35, +0.55)
@@ -2219,6 +2365,96 @@ export function createHaikyuuGymEnvironment(toonMap) {
   const skyHemi = new THREE.HemisphereLight(0xcfe8ff, 0xffe4a0, 1.15);
   skyRevealGroup.add(skyHemi);
 
+  // Stylized bright illuminated clerestory gym window frame silhouette along bottom edge
+  // Positioned at z = -38 with sill top around y = 3.55 so center stays wide open for SMORS CAFE logo
+  const clerestoryFrameGroup = new THREE.Group();
+  clerestoryFrameGroup.name = 'SkyRevealClerestoryFrame';
+  clerestoryFrameGroup.position.set(0, 0, -38.0);
+
+  const frameSilMat = trackMat(new THREE.MeshBasicMaterial({ color: 0x222e46 }));
+  const frameRimMat = trackMat(new THREE.MeshBasicMaterial({ color: 0xffe9ad }));
+  const frameInnerMullMat = trackMat(new THREE.MeshBasicMaterial({ color: 0x2c3a56 }));
+
+  // Lower interior spandrel apron extending below frustum so no floating gap appears
+  const apron = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(132.0, 14.8, 0.9)), frameSilMat);
+  apron.position.set(0, -4.6, 0);
+  clerestoryFrameGroup.add(apron);
+
+  // Prominent backlit sill beam + crisp golden sunlit bevel lip along top edge
+  const sillBar = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(132.0, 0.72, 1.35)), frameSilMat);
+  sillBar.position.set(0, 3.16, 0.15);
+  clerestoryFrameGroup.add(sillBar);
+
+  const sillSunLip = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(132.0, 0.18, 1.45)), frameRimMat);
+  sillSunLip.position.set(0, 3.56, 0.18);
+  clerestoryFrameGroup.add(sillSunLip);
+
+  // Low horizontal steel transom bar just above sill (keeps middle 100% open)
+  const lowTransom = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(132.0, 0.28, 0.55)), frameInnerMullMat);
+  lowTransom.position.set(0, 4.72, 0.08);
+  clerestoryFrameGroup.add(lowTransom);
+
+  const transomRim = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(132.0, 0.09, 0.6)), frameRimMat);
+  transomRim.position.set(0, 4.89, 0.12);
+  clerestoryFrameGroup.add(transomRim);
+
+  // Evenly spaced low vertical mullions framing the bottom window bank
+  const mullionGeoLow = trackGeo(new THREE.BoxGeometry(0.42, 1.55, 0.55));
+  for (let mx = -56; mx <= 56; mx += 8) {
+    const m = new THREE.Mesh(mullionGeoLow, frameInnerMullMat);
+    m.position.set(mx, 4.02, 0.08);
+    clerestoryFrameGroup.add(m);
+  }
+
+  // Far-outer framing side pillars only (clear center [-32, +32] completely open)
+  const jambGeo = trackGeo(new THREE.BoxGeometry(1.15, 42.0, 1.2));
+  const jambRimGeo = trackGeo(new THREE.BoxGeometry(0.2, 42.0, 1.25));
+  for (const side of [-1, 1]) {
+    const px = side * 36.0;
+    const jamb = new THREE.Mesh(jambGeo, frameSilMat);
+    jamb.position.set(px, 24.0, 0.05);
+    clerestoryFrameGroup.add(jamb);
+
+    const innerRim = new THREE.Mesh(jambRimGeo, frameRimMat);
+    innerRim.position.set(px - side * 0.62, 24.0, 0.08);
+    clerestoryFrameGroup.add(innerRim);
+  }
+
+  // Soft golden-azure sunlit rim glow washing upward off the clerestory sill edge
+  const skySillGlowMat = trackMat(new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+    },
+    vertexShader: /* glsl */ `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uTime;
+      varying vec2 vUv;
+      void main() {
+        float fadeUp = pow(max(1.0 - vUv.y, 0.0), 2.4);
+        float shimmer = 0.90 + 0.10 * sin(vUv.x * 18.0 + uTime * 0.55);
+        vec3 col = mix(vec3(0.58, 0.85, 1.0), vec3(1.0, 0.93, 0.70), max(1.0 - vUv.y * 1.4, 0.0));
+        gl_FragColor = vec4(col, fadeUp * shimmer * 0.36);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `,
+  }));
+  const sillGlowBand = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(132.0, 5.2)), skySillGlowMat);
+  sillGlowBand.position.set(0, 6.1, -0.35);
+  clerestoryFrameGroup.add(sillGlowBand);
+
+  skyRevealGroup.add(clerestoryFrameGroup);
+
   // ==========================================================================
   // Pre-allocated scratch variables for allocation-free update()
   // ==========================================================================
@@ -2226,6 +2462,17 @@ export function createHaikyuuGymEnvironment(toonMap) {
   const _defaultSpikeDir = new THREE.Vector3(0.88, -0.44, 0.14).normalize();
   const _tmpQuat = new THREE.Quaternion();
   const _upY = new THREE.Vector3(0, 1, 0);
+  const _lampOffCol = new THREE.Color(0x525866);
+  const _lampOnCol = new THREE.Color(0xfff0c2);
+  const _lampHotCol = new THREE.Color(0xfff8dc);
+  const _sunTwilCol = new THREE.Color(0x9fb8db);
+  const _sunWarmCol = new THREE.Color(0xffdfaa);
+  const _sunPeakCol = new THREE.Color(0xffebc2);
+  const _hemiSkyTwilCol = new THREE.Color(0x52678f);
+  const _hemiSkyWarmCol = new THREE.Color(0xfff1d6);
+  const _hemiGndTwilCol = new THREE.Color(0x3a2f28);
+  const _hemiGndWarmCol = new THREE.Color(0xb8844c);
+  let _netWasDeformed = false;
 
   function update(t = 0, dt = 0.016, meta = null, ballState = null) {
     const safeT = Number.isFinite(t) ? t : 0;
@@ -2238,6 +2485,9 @@ export function createHaikyuuGymEnvironment(toonMap) {
     if (showSky) {
       skyDomeMat.uniforms.uTime.value = safeT;
       fMat.uniforms.uTime.value = safeT;
+      if (skySillGlowMat) {
+        skySillGlowMat.uniforms.uTime.value = safeT;
+      }
       for (let i = 0; i < clouds.length; i++) {
         const c = clouds[i];
         c.group.position.x = c.baseX + Math.sin(safeT * 0.06 * c.speed + i * 1.1) * 8.0;
@@ -2245,16 +2495,189 @@ export function createHaikyuuGymEnvironment(toonMap) {
       return;
     }
 
-    // --- Gym environment ambient shader time ---
+    // --- Dynamic penumbra-to-sunlit ramp (meta.gymLightLevel: 0.15 -> 1.25) ---
+    let lightLevel;
+    if (meta && Number.isFinite(meta.gymLightLevel)) {
+      lightLevel = Math.max(0.05, Math.min(1.35, meta.gymLightLevel));
+    } else if (safeT < 14.0) {
+      lightLevel = 0.15 + 0.85 * smoothstep(0.0, 14.0, safeT);
+    } else if (safeT >= 74.5 && safeT <= 82.0) {
+      const finEnv = smoothstep(74.5, 76.0, safeT) * (1.0 - smoothstep(80.6, 82.0, safeT));
+      lightLevel = 1.0 + finEnv * (0.18 + 0.07 * Math.sin(safeT * 3.8));
+    } else {
+      lightLevel = 1.0;
+    }
+    const day01 = clamp01((lightLevel - 0.15) / 0.85);
+    const over01 = clamp01((lightLevel - 1.0) / 0.25);
+
+    // --- Overhead gym lamps click on progressively from 0.0s to 14.0s ---
+    for (let i = 0; i < gymLamps.length; i++) {
+      const lamp = gymLamps[i];
+      const elapsed = safeT - lamp.onTime;
+      let onAmt;
+      if (elapsed <= 0.0) {
+        onAmt = 0.06;
+      } else if (elapsed < 0.26) {
+        // Crisp quick ramp with brief ballast ignition click flicker
+        const r = clamp01(elapsed / 0.08);
+        const flicker = elapsed > 0.08 && elapsed < 0.16 ? 0.58 : 1.0;
+        onAmt = 0.06 + (0.94 * r * flicker);
+      } else {
+        onAmt = 1.0;
+      }
+      if (over01 > 0.001) {
+        lamp.bulbMat.color.lerpColors(_lampOnCol, _lampHotCol, over01);
+      } else {
+        lamp.bulbMat.color.lerpColors(_lampOffCol, _lampOnCol, onAmt);
+      }
+      lamp.glowMat.opacity = onAmt * (0.34 + over01 * 0.22);
+    }
+
+    // --- Gym environment ambient shader time & light scaling ---
     windowGlowMat.uniforms.uTime.value = safeT;
+    windowGlowMat.uniforms.uIntensity.value = 0.28 + 0.72 * day01 + over01 * 0.34;
+    for (let i = 0; i < windowGlowBarMats.length; i++) {
+      windowGlowBarMats[i].opacity = 0.16 * lightLevel;
+    }
+
     sunbeamUniforms.uTime.value = safeT;
+    const beamPulse = 0.90 + 0.12 * Math.sin(safeT * 0.65);
+    sunbeamUniforms.uIntensity.value = beamPulse * lightLevel;
+
     dustMat.uniforms.uTime.value = safeT;
+    dustMat.uniforms.uIntensity.value = 0.24 + 0.76 * lightLevel;
+
     trailMat.uniforms.uTime.value = safeT;
 
-    const beamPulse = 0.90 + 0.12 * Math.sin(safeT * 0.65);
-    sunbeamUniforms.uIntensity.value = beamPulse;
+    sunDirLight.intensity = 1.85 * lightLevel;
+    if (over01 > 0.001) {
+      sunDirLight.color.lerpColors(_sunWarmCol, _sunPeakCol, over01);
+    } else {
+      sunDirLight.color.lerpColors(_sunTwilCol, _sunWarmCol, day01);
+    }
+
+    hemiLight.intensity = Math.max(0.14, 1.05 * lightLevel);
+    hemiLight.color.lerpColors(_hemiSkyTwilCol, _hemiSkyWarmCol, day01);
+    hemiLight.groundColor.lerpColors(_hemiGndTwilCol, _hemiGndWarmCol, day01);
+
     for (let i = 0; i < floorPoolMats.length; i++) {
-      floorPoolMats[i].opacity = 0.22 + 0.06 * Math.sin(safeT * 0.55 + i * 0.7);
+      floorPoolMats[i].opacity = (0.22 + 0.06 * Math.sin(safeT * 0.55 + i * 0.7)) * lightLevel;
+    }
+
+    // --- Animated volleyball net deformation (meta.netImpact, 0..1) ---
+    const netImpact = meta && Number.isFinite(meta.netImpact) ? clamp01(meta.netImpact) : 0.0;
+    if (netImpact > 0.001) {
+      const waveTime = safeT >= SPIKE_IMPACT_TIME ? (safeT - SPIKE_IMPACT_TIME) : safeT;
+      const posAttr = netPlane.geometry.attributes.position;
+      const posArr = posAttr.array;
+      const vCount = posAttr.count;
+      for (let i = 0; i < vCount; i++) {
+        const idx = i * 3;
+        const rx = netRestPos[idx];
+        const ry = netRestPos[idx + 1];
+        const rz = netRestPos[idx + 2];
+        // Note: netPlane.rotation.y = +PI/2 maps local (x, y, z) -> world (z, y, -x)
+        const wz = -rx;
+        const wy = 1.935 + ry;
+        const dz = wz - 0.55;
+        const dy = wy - 2.25;
+        const dist = Math.hypot(dz, dy * 1.4);
+        const edgePin = smoothstep(0.0, 0.55, 4.6 - Math.abs(rx));
+        const botPin = smoothstep(0.0, 0.24, wy - 1.42);
+        const env = Math.exp(-dist * 0.52) * edgePin * botPin;
+        const wave = Math.sin(dist * 4.4 - waveTime * 20.0) * 0.72 +
+          Math.cos(waveTime * 28.0 - dist * 2.1) * 0.28;
+        const bulge = Math.exp(-dist * dist * 0.85) * 0.42;
+        posArr[idx + 2] = rz + netImpact * env * (bulge + wave * 0.24);
+      }
+      posAttr.needsUpdate = true;
+      netPlane.geometry.computeVertexNormals();
+      const tapeShake = netImpact * 0.045 * Math.sin(waveTime * 22.0);
+      topTape.position.x = tapeShake;
+      topPinStripe.position.x = tapeShake;
+      _netWasDeformed = true;
+    } else if (_netWasDeformed) {
+      const posAttr = netPlane.geometry.attributes.position;
+      posAttr.array.set(netRestPos);
+      posAttr.needsUpdate = true;
+      netPlane.geometry.computeVertexNormals();
+      topTape.position.x = 0;
+      topPinStripe.position.x = 0;
+      _netWasDeformed = false;
+    }
+
+    // --- Footstep chalk/dust puffs (44.0-48.0s approach & 70.5s impact burst) ---
+    const approachCtrl = meta && Number.isFinite(meta.footstepDust)
+      ? clamp01(meta.footstepDust)
+      : smoothstep(APPROACH_START - 0.1, APPROACH_START + 0.15, safeT) *
+        (1.0 - smoothstep(APPROACH_END, APPROACH_END + 1.0, safeT));
+    const approachWindow = safeT >= APPROACH_START - 0.05 && safeT <= APPROACH_END + 1.25 && approachCtrl > 0.005;
+    const burstAge = safeT - BALL_FLOOR_IMPACT_TIME;
+    const burstWindow = burstAge >= 0.0 && burstAge <= 1.7;
+
+    if (approachWindow || burstWindow) {
+      footstepDustPoints.visible = true;
+      const fdPos = footstepDustGeo.attributes.position.array;
+      const fdSize = footstepDustGeo.attributes.aSize.array;
+      const fdAlpha = footstepDustGeo.attributes.aAlpha.array;
+      const dustLightGain = 0.55 + 0.45 * clamp01(lightLevel);
+
+      // Part A: Approach run footsteps (indices 0 .. DUST_APPROACH_COUNT - 1)
+      for (let i = 0; i < DUST_APPROACH_COUNT; i++) {
+        const idx = i * 3;
+        if (!approachWindow) {
+          fdAlpha[i] = 0.0;
+          continue;
+        }
+        const st = fdSpawnTime[i];
+        const age = safeT - st;
+        if (age < 0.0 || age > 1.15) {
+          fdAlpha[i] = 0.0;
+          continue;
+        }
+        const life = age / 1.15;
+        const spread = 1.0 - Math.exp(-age * 4.2);
+        fdPos[idx] = fdBaseX[i] + fdVelX[i] * spread;
+        const py = fdBaseY[i] + fdVelY[i] * spread;
+        fdPos[idx + 1] = py < 0.05 ? 0.05 : (py > 0.58 ? 0.58 : py);
+        fdPos[idx + 2] = fdBaseZ[i] + fdVelZ[i] * spread;
+        fdSize[i] = fdBaseSize[i] * (0.65 + life * 1.45);
+        const fadeIn = smoothstep(0.0, 0.08, life);
+        const fadeOut = 1.0 - smoothstep(0.28, 1.0, life);
+        fdAlpha[i] = fadeIn * fadeOut * approachCtrl * 0.62 * dustLightGain;
+      }
+
+      // Part B: Back-court ball impact burst at (+7.8, 0.24, +0.8) around t = 70.5s
+      const burstStart = DUST_APPROACH_COUNT;
+      const burstEnd = DUST_TOTAL_COUNT;
+      for (let i = burstStart; i < burstEnd; i++) {
+        const idx = i * 3;
+        if (!burstWindow) {
+          fdAlpha[i] = 0.0;
+          continue;
+        }
+        const delayedAge = burstAge - fdSpawnTime[i];
+        if (delayedAge < 0.0 || delayedAge > 1.55) {
+          fdAlpha[i] = 0.0;
+          continue;
+        }
+        const life = delayedAge / 1.55;
+        const spread = 1.0 - Math.exp(-delayedAge * 3.6);
+        fdPos[idx] = fdBaseX[i] + fdVelX[i] * spread;
+        const py = fdBaseY[i] + fdVelY[i] * spread;
+        fdPos[idx + 1] = py < 0.06 ? 0.06 : (py > 0.58 ? 0.58 : py);
+        fdPos[idx + 2] = fdBaseZ[i] + fdVelZ[i] * spread;
+        fdSize[i] = fdBaseSize[i] * (0.75 + life * 1.85);
+        const fadeIn = smoothstep(0.0, 0.05, life);
+        const fadeOut = 1.0 - smoothstep(0.22, 1.0, life);
+        fdAlpha[i] = fadeIn * fadeOut * 0.78 * dustLightGain;
+      }
+
+      footstepDustGeo.attributes.position.needsUpdate = true;
+      footstepDustGeo.attributes.aSize.needsUpdate = true;
+      footstepDustGeo.attributes.aAlpha.needsUpdate = true;
+    } else {
+      footstepDustPoints.visible = false;
     }
 
     // --- Hero volleyball state ---
@@ -2275,17 +2698,25 @@ export function createHaikyuuGymEnvironment(toonMap) {
       }
     }
 
-    // --- Spike glow halo & velocity speed-streak trail ---
-    const isSpikeWindow = safeT >= 32.0;
+    // --- Golden impact shockwave ring at (-0.85, 3.35, +0.55) ---
+    const ip = meta && Number.isFinite(meta.impactProgress) ? clamp01(meta.impactProgress) : 0.0;
+
+    // --- Spike glow halo & velocity speed-streak trail (t >= 63.6s) ---
+    const isSpikeWindow = safeT >= SPIKE_GLOW_START;
     const spikeRamp = isSpikeWindow
-      ? smoothstep(32.0, 32.22, safeT) * (1.0 - smoothstep(34.2, 36.2, safeT))
+      ? smoothstep(SPIKE_GLOW_START, SPIKE_IMPACT_TIME + 0.08, safeT) *
+        (1.0 - smoothstep(70.2, 72.4, safeT))
+      : 0.0;
+    const stateStreak = ballState && Number.isFinite(ballState.speedStreak)
+      ? ballState.speedStreak
       : 0.0;
     const extraIntensity = ballState && Number.isFinite(ballState.spikeIntensity)
       ? ballState.spikeIntensity
       : (meta && Number.isFinite(meta.spikeIntensity) ? meta.spikeIntensity : 0.0);
-    const trailStrength = clamp01(Math.max(spikeRamp, extraIntensity));
+    const trailStrength = clamp01(Math.max(spikeRamp, stateStreak, extraIntensity));
 
-    haloMat.uniforms.uIntensity.value = 0.10 + trailStrength * 1.15;
+    const haloImpactBoost = ip > 0.001 && ip < 0.999 ? (1.0 - ip) * 0.6 : 0.0;
+    haloMat.uniforms.uIntensity.value = (0.08 + trailStrength * 1.15 + haloImpactBoost) * (0.35 + 0.65 * day01);
     trailMat.uniforms.uIntensity.value = trailStrength;
     trailGroup.visible = ballMesh.visible && trailStrength > 0.02;
 
@@ -2303,14 +2734,13 @@ export function createHaikyuuGymEnvironment(toonMap) {
       trailGroup.scale.set(0.85 + trailStrength * 0.45, sLen, 0.85 + trailStrength * 0.45);
     }
 
-    // --- Golden impact shockwave ring at (-0.85, 3.35, +0.55) ---
-    const ip = meta && Number.isFinite(meta.impactProgress) ? clamp01(meta.impactProgress) : 0.0;
+    const baseBounce = 1.15 * lightLevel;
     if (ip > 0.001 && ip < 0.999) {
       impactRing.visible = true;
       const easeOut = 1.0 - Math.pow(1.0 - ip, 3.0);
       const fadeOut = 1.0 - smoothstep(0.28, 1.0, ip);
 
-      // Flash sphere pops right at t = 32.2s hitstop
+      // Flash sphere pops right at t = 64.0s hitstop
       const flashPop = Math.max(0.0, 1.0 - ip * 4.8);
       flashMat.opacity = flashPop * 0.92;
       const fs = 0.55 + (1.0 - flashPop) * 1.85;
@@ -2340,10 +2770,10 @@ export function createHaikyuuGymEnvironment(toonMap) {
       spikeMat.opacity = fadeOut * 0.92;
 
       // Surge bounce light briefly on spike impact
-      bounceLight.intensity = 1.15 + flashPop * 1.45 + fadeOut * 0.35;
+      bounceLight.intensity = baseBounce + flashPop * 1.45 + fadeOut * 0.35;
     } else {
       impactRing.visible = false;
-      bounceLight.intensity = 1.15;
+      bounceLight.intensity = baseBounce;
     }
   }
 

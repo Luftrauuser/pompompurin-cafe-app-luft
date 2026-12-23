@@ -2221,7 +2221,7 @@ export function createApothecaryCast(toonMap = null) {
  * accumulates across mode switches or long runs.
  *
  * @param {Object} rig - Character rig `{ name, group, parts, meta, dispose }`.
- * @param {'walk'|'idle'|'float'} mode - Animation mode (unknown modes fall back to 'idle').
+ * @param {'walk'|'idle'|'float'|'inspect'} mode - Animation mode (unknown modes fall back to 'idle').
  * @param {number} t - Elapsed time in seconds.
  */
 export function animateApothecaryCharacter(rig, mode = 'idle', t = 0) {
@@ -2273,7 +2273,20 @@ export function animateApothecaryCharacter(rig, mode = 'idle', t = 0) {
     for (let i = 0; i < cloakFlaps.length; i++) resetToRest(cloakFlaps[i]);
   }
 
-  const resolvedMode = mode === 'walk' || mode === 'float' ? mode : 'idle';
+  // Helper: Badtz-Maru's decisive folded/crossed-arms court official stance over his indigo-gold sash
+  const applyBadtzCrossedArms = (bobY = 0, swayX = 0, swayZ = 0) => {
+    if (leftArm) {
+      leftArm.position.set(0.23, 0.46 + bobY, 0.165);
+      leftArm.rotation.set(-0.40 + swayX, 0.48, -1.32 + swayZ);
+    }
+    if (rightArm) {
+      rightArm.position.set(-0.23, 0.442 + bobY * 0.9, 0.19);
+      rightArm.rotation.set(-0.42 + swayX, -0.52, 1.32 - swayZ);
+    }
+  };
+
+  const resolvedMode =
+    mode === 'walk' || mode === 'float' || mode === 'inspect' ? mode : 'idle';
   const walkSpeed = meta.walkSpeed || 6.2;
   const walkBob = meta.walkBob || 0.06;
 
@@ -2284,28 +2297,30 @@ export function animateApothecaryCharacter(rig, mode = 'idle', t = 0) {
     const bounce = Math.abs(s);
 
     const legSwing =
-      name === 'badtzMaru' ? 0.36 :
+      name === 'badtzMaru' ? 0.34 :
       name === 'piplup' ? 0.40 :
       name === 'hollowKnight' ? 0.42 : 0.50;
 
     if (leftLeg) leftLeg.rotation.x += s * legSwing;
     if (rightLeg) rightLeg.rotation.x -= s * legSwing;
 
-    if (leftArm) leftArm.rotation.x -= s * (name === 'badtzMaru' ? 0.24 : 0.40);
-    if (rightArm) {
-      // Pompompurin cradles the medicinal herb sprig carefully while strolling
-      rightArm.rotation.x += name === 'pompompurin' ? s * 0.14 : s * (name === 'badtzMaru' ? 0.24 : 0.40);
+    if (name !== 'badtzMaru') {
+      if (leftArm) leftArm.rotation.x -= s * 0.40;
+      if (rightArm) {
+        // Pompompurin cradles the medicinal herb sprig carefully while strolling
+        rightArm.rotation.x += name === 'pompompurin' ? s * 0.14 : s * 0.40;
+      }
     }
 
     if (root) {
       root.position.y += bounce * walkBob;
-      root.rotation.x += name === 'badtzMaru' ? 0.018 : 0.04;
-      root.rotation.z += s * (name === 'piplup' ? 0.13 : name === 'badtzMaru' ? 0.032 : 0.05);
+      root.rotation.x += name === 'badtzMaru' ? 0.012 : 0.04;
+      root.rotation.z += s * (name === 'piplup' ? 0.13 : name === 'badtzMaru' ? 0.026 : 0.05);
     }
 
     if (head) {
-      head.rotation.z -= s * (name === 'piplup' ? 0.065 : 0.025);
-      head.rotation.y += name === 'pompompurin' ? Math.sin(t * 1.15) * 0.16 : c * 0.035;
+      head.rotation.z -= s * (name === 'piplup' ? 0.065 : name === 'badtzMaru' ? 0.016 : 0.025);
+      head.rotation.y += name === 'pompompurin' ? Math.sin(t * 1.15) * 0.16 : c * (name === 'badtzMaru' ? 0.024 : 0.035);
     }
 
     if (name === 'pompompurin') {
@@ -2321,12 +2336,11 @@ export function animateApothecaryCharacter(rig, mode = 'idle', t = 0) {
       if (sash) sash.rotation.y += s * 0.035;
       if (tail) tail.rotation.y += Math.sin(w * 2) * 0.42;
     } else if (name === 'badtzMaru') {
-      // Calm, dignified court attendant stride
-      if (head) head.rotation.x -= 0.04;
-      if (leftArm) leftArm.rotation.z += 0.16;
-      if (rightArm) rightArm.rotation.z -= 0.16;
-      if (sash) sash.rotation.y += s * 0.022;
-      if (tail) tail.rotation.y += s * 0.18;
+      // Dignified court official / bodyguard stride with folded arms and upright head posture
+      if (head) head.rotation.x -= 0.045;
+      applyBadtzCrossedArms(bounce * 0.011, bounce * 0.024, s * 0.018);
+      if (sash) sash.rotation.y += s * 0.018;
+      if (tail) tail.rotation.y += s * 0.14;
     } else if (name === 'keroppi') {
       if (haori) haori.rotation.x += bounce * 0.045;
     } else if (name === 'piplup') {
@@ -2348,6 +2362,85 @@ export function animateApothecaryCharacter(rig, mode = 'idle', t = 0) {
         }
       }
       if (nail) nail.rotation.z += s * 0.035;
+    }
+  } else if (resolvedMode === 'inspect') {
+    // 'inspect' — curious apothecary inspection pose (19.5–24.5s for Pompompurin)
+    const sway = Math.sin(t * 1.15);
+    const breath = Math.sin(t * 1.85);
+    if (name === 'pompompurin') {
+      if (root) {
+        root.rotation.x += 0.22 + Math.sin(t * 1.3) * 0.024;
+        root.rotation.z += sway * 0.03;
+        root.scale.y += breath * 0.018;
+        root.scale.x -= breath * 0.009;
+        root.scale.z -= breath * 0.009;
+      }
+      if (head) {
+        head.rotation.x += 0.28 + Math.sin(t * 1.65) * 0.026;
+        head.rotation.z += Math.sin(t * 1.4) * 0.14;
+        head.rotation.y += Math.sin(t * 0.9) * 0.18;
+      }
+      // Raise right paw gently up and forward to inspect the green medicinal herb sprig
+      if (rightArm) {
+        rightArm.rotation.set(
+          -1.02 + Math.sin(t * 1.55) * 0.045,
+          0.28 + Math.sin(t * 0.95) * 0.05,
+          0.34 + Math.sin(t * 1.25) * 0.035
+        );
+      }
+      // Left paw balances softly behind
+      if (leftArm) {
+        leftArm.rotation.x += 0.38 + Math.sin(t * 1.45) * 0.055;
+        leftArm.rotation.z += 0.14 + Math.sin(t * 1.2) * 0.035;
+      }
+      // Beret and floppy ears dip softly with curiosity
+      if (beret) {
+        beret.rotation.x += 0.085 + Math.sin(t * 1.5) * 0.022;
+        beret.rotation.z += Math.sin(t * 1.4 - 0.35) * 0.048;
+      }
+      if (leftEar) {
+        leftEar.rotation.x -= 0.09 + Math.sin(t * 1.4 - 0.4) * 0.04;
+        leftEar.rotation.z -= 0.055 - Math.sin(t * 1.4 - 0.45) * 0.07;
+      }
+      if (rightEar) {
+        rightEar.rotation.x -= 0.09 + Math.sin(t * 1.4 - 0.4) * 0.04;
+        rightEar.rotation.z += 0.055 + Math.sin(t * 1.4 - 0.45) * 0.07;
+      }
+      if (herbSprig) {
+        herbSprig.rotation.set(
+          1.28 + Math.sin(t * 1.8) * 0.06,
+          0.10 + Math.sin(t * 0.95) * 0.16,
+          0.22 + Math.sin(t * 1.45) * 0.10
+        );
+      }
+      if (pouch) pouch.rotation.z += Math.sin(t * 1.35 - 0.3) * 0.065;
+      if (sash) sash.rotation.y += sway * 0.022;
+      if (tail) tail.rotation.y += Math.sin(t * 2.2) * 0.24;
+    } else if (name === 'badtzMaru') {
+      if (root) {
+        root.rotation.x += 0.08;
+        root.scale.y += breath * 0.014;
+      }
+      if (head) {
+        head.rotation.x += 0.12;
+        head.rotation.y += Math.sin(t * 0.85) * 0.12;
+        head.rotation.z += Math.sin(t * 1.2) * 0.045;
+      }
+      applyBadtzCrossedArms(breath * 0.006, breath * 0.016, 0);
+      if (sash) sash.rotation.z += Math.sin(t * 1.3) * 0.012;
+      if (tail) tail.rotation.y += Math.sin(t * 1.35) * 0.055;
+    } else {
+      if (root) {
+        root.rotation.x += 0.14 + Math.sin(t * 1.3) * 0.018;
+        root.scale.y += breath * 0.018;
+      }
+      if (head) {
+        head.rotation.x += 0.20;
+        head.rotation.z += Math.sin(t * 1.3) * 0.09;
+        head.rotation.y += Math.sin(t * 0.85) * 0.12;
+      }
+      if (leftEar) leftEar.rotation.z += Math.sin(t * 1.6 - 0.3) * 0.07;
+      if (rightEar) rightEar.rotation.z -= Math.sin(t * 1.6 - 0.3) * 0.07;
     }
   } else if (resolvedMode === 'float') {
     const hover = Math.sin(t * 2.2);
@@ -2410,12 +2503,14 @@ export function animateApothecaryCharacter(rig, mode = 'idle', t = 0) {
       if (pouch) pouch.rotation.z += Math.sin(t * 1.55) * 0.075;
       if (tail) tail.rotation.y += Math.sin(t * 2.4) * 0.20;
     } else if (name === 'badtzMaru') {
+      // Crossed-arms court official / bodyguard idle stance with subtle breathing bob
       const breath = Math.sin(t * 1.4);
       if (root) root.scale.y += breath * 0.014;
       if (head) {
         head.rotation.y += Math.sin(t * 0.65) * 0.065;
-        head.rotation.x -= 0.025;
+        head.rotation.x -= 0.035;
       }
+      applyBadtzCrossedArms(breath * 0.008, breath * 0.018, Math.sin(t * 1.1) * 0.01);
       if (sash) sash.rotation.z += Math.sin(t * 1.3) * 0.014;
       if (tail) tail.rotation.y += Math.sin(t * 1.35) * 0.055;
     } else if (name === 'hollowKnight') {

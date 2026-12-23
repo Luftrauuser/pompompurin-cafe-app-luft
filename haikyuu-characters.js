@@ -873,23 +873,280 @@ function buildPompompurin(tracker, toonMap) {
   const rightArm = buildArm(-1);
   root.add(rightArm);
 
-  // Stubby golden legs resting strictly at local y = 0
-  const legGeo = tracker.geo(new THREE.CapsuleGeometry(0.105, 0.08, 6, 12));
-  legGeo.translate(0, -0.045, 0.02);
+  // Stubby golden legs + iconic low-poly toon athletic court sneakers resting strictly at local y = 0
+  const gumSoleMat = makeToonMaterial(tracker, toonMap, '#DCBA7D');
+  const creamMidMat = makeToonMaterial(tracker, toonMap, '#F7F3EA');
+
   const legY = 0.19;
+  const calfGeo = tracker.geo(new THREE.CapsuleGeometry(0.088, 0.06, 6, 12));
+  calfGeo.translate(0, 0.012, 0.005);
+
+  // Shared analytical court sneaker footprint (heel z = -0.115 -> toe z = +0.185)
+  const shoeZMin = -0.115;
+  const shoeZMax = 0.185;
+  const shoeLen = shoeZMax - shoeZMin;
+  const shoeHalfWidth = (z, scale = 1.0) => {
+    const u = clamp01((z - shoeZMin) / shoeLen);
+    if (u <= 0 || u >= 1) return 0;
+    return 0.165 * Math.pow(u, 0.42) * Math.pow(1 - u, 0.36) * scale;
+  };
+  const upperSlope = (z) => {
+    const u = clamp01((z - shoeZMin) / shoeLen);
+    return lerp(1.0, 0.56, easeInOutQuad(smoothstep(0.32, 0.96, u)));
+  };
+  const upperRawH = 0.082;
+  const upperEffH = upperRawH + 0.012;
+  const upperBaseY = 0.042;
+  const upperWallX = (z, y, baseY = upperBaseY, rawH = upperEffH, scale = 0.99) => {
+    const ny = clamp01((y - baseY) / Math.max(0.001, rawH * upperSlope(z)));
+    return shoeHalfWidth(z, scale) * (1 - 0.14 * ny * ny);
+  };
+  const makeShoeFootprintShape = (scale = 1.0, clipMinZ = shoeZMin, clipMaxZ = shoeZMax, steps = 16) => {
+    const shape = new THREE.Shape();
+    const z0 = clamp01((clipMinZ - shoeZMin) / shoeLen) * shoeLen + shoeZMin;
+    const z1 = clamp01((clipMaxZ - shoeZMin) / shoeLen) * shoeLen + shoeZMin;
+    // Shape uses (sx, sy); after rotateX(-PI/2), (sx, sy, sz) -> (sx, sz, -sy), so sy = -z
+    for (let i = 0; i <= steps; i++) {
+      const z = lerp(z0, z1, i / steps);
+      const hw = shoeHalfWidth(z, scale);
+      if (i === 0) shape.moveTo(hw, -z);
+      else shape.lineTo(hw, -z);
+    }
+    for (let i = steps; i >= 0; i--) {
+      const z = lerp(z0, z1, i / steps);
+      const hw = shoeHalfWidth(z, scale);
+      if ((i === steps || i === 0) && hw === 0) continue;
+      shape.lineTo(-hw, -z);
+    }
+    shape.closePath();
+    return shape;
+  };
+  const sculptUpperGeo = (geo, rawH, baseY = 0.044, zShift = 0, toeExtraDrop = 0.011) => {
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      let x = pos.getX(i);
+      let y = pos.getY(i);
+      let z = pos.getZ(i) + zShift;
+      const u = clamp01((z - shoeZMin) / shoeLen);
+      const slope = upperSlope(z);
+      const ny = clamp01(y / rawH);
+      x *= 1 - 0.14 * ny * ny;
+      let newY = y * slope;
+      if (u > 0.84) {
+        const dt = (u - 0.84) / 0.16;
+        newY -= dt * dt * toeExtraDrop * ny;
+      }
+      pos.setXYZ(i, x, Math.max(0, newY), z);
+    }
+    geo.computeVertexNormals();
+    geo.translate(0, baseY, 0);
+    return tracker.geo(geo);
+  };
+
+  // 1. Gum-rubber court outsole (bottom strictly at local y = 0.000, top at y = 0.020)
+  const outsoleGeo = tracker.geo(
+    new THREE.ExtrudeGeometry(makeShoeFootprintShape(1.035), {
+      depth: 0.020,
+      bevelEnabled: false,
+      curveSegments: 10,
+    })
+  );
+  outsoleGeo.rotateX(-Math.PI / 2);
+
+  // 2. Crisp cream midsole strip (y = 0.020 to y = 0.046)
+  const midsoleGeo = tracker.geo(
+    new THREE.ExtrudeGeometry(makeShoeFootprintShape(1.015), {
+      depth: 0.024,
+      bevelEnabled: true,
+      bevelThickness: 0.002,
+      bevelSize: 0.002,
+      bevelSegments: 1,
+      curveSegments: 10,
+    })
+  );
+  midsoleGeo.rotateX(-Math.PI / 2);
+  midsoleGeo.translate(0, 0.021, 0);
+
+  // 3. Sculpted bright white athletic sneaker upper (y = 0.042 to ~0.136)
+  const upperBaseGeo = new THREE.ExtrudeGeometry(makeShoeFootprintShape(0.99), {
+    depth: upperRawH,
+    bevelEnabled: true,
+    bevelThickness: 0.006,
+    bevelSize: 0.004,
+    bevelSegments: 2,
+    curveSegments: 10,
+  });
+  upperBaseGeo.rotateX(-Math.PI / 2);
+  // Shift bottom bevel up slightly before sculpting so bottom starts cleanly at y = 0
+  upperBaseGeo.translate(0, 0.006, 0);
+  const upperGeo = sculptUpperGeo(upperBaseGeo, upperEffH, upperBaseY, 0, 0.011);
+
+  // 4. Bold orange toe-cap wrapping the front nose (z >= 0.088)
+  const toeCapRawH = 0.082;
+  const toeCapBaseGeo = new THREE.ExtrudeGeometry(
+    makeShoeFootprintShape(1.035, 0.088, shoeZMax, 12),
+    {
+      depth: toeCapRawH,
+      bevelEnabled: true,
+      bevelThickness: 0.005,
+      bevelSize: 0.003,
+      bevelSegments: 2,
+      curveSegments: 8,
+    }
+  );
+  toeCapBaseGeo.rotateX(-Math.PI / 2);
+  toeCapBaseGeo.translate(0, 0.005, 0);
+  const toeCapGeo = sculptUpperGeo(toeCapBaseGeo, toeCapRawH + 0.010, 0.043, 0.004, 0.010);
+
+  // 5. Dark navy-espresso heel counter wrapping rear curve (z <= -0.042)
+  const heelRawH = 0.082;
+  const heelBaseGeo = new THREE.ExtrudeGeometry(
+    makeShoeFootprintShape(1.045, shoeZMin, -0.042, 12),
+    {
+      depth: heelRawH,
+      bevelEnabled: true,
+      bevelThickness: 0.005,
+      bevelSize: 0.003,
+      bevelSegments: 2,
+      curveSegments: 8,
+    }
+  );
+  heelBaseGeo.rotateX(-Math.PI / 2);
+  heelBaseGeo.translate(0, 0.005, 0);
+  const heelGeo = sculptUpperGeo(heelBaseGeo, heelRawH + 0.010, 0.043, -0.004, 0.0);
+
+  // 6. Side accent stripe tubes (sweeping volleyball-shoe orange speed slashes on both sides)
+  const makeSideStripeGeo = (side, zStart, yStart, zMid, yMid, zEnd, yEnd, radius) => {
+    const pts = [
+      new THREE.Vector3(side * (upperWallX(zStart, yStart) + 0.0025), yStart, zStart),
+      new THREE.Vector3(side * (upperWallX(zMid, yMid) + 0.0035), yMid, zMid),
+      new THREE.Vector3(side * (upperWallX(zEnd, yEnd) + 0.0025), yEnd, zEnd),
+    ];
+    return tracker.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 10, radius, 6, false));
+  };
+  const stripeGeos = [];
+  for (const side of [-1, 1]) {
+    stripeGeos.push(makeSideStripeGeo(side, 0.072, 0.056, 0.006, 0.078, -0.064, 0.105, 0.0095));
+    stripeGeos.push(makeSideStripeGeo(side, 0.036, 0.051, -0.012, 0.069, -0.068, 0.086, 0.0062));
+  }
+
+  // 7. Dark navy-espresso collar ring, raised tongue, orange tongue tag, heel tab, laces & sock cuff
+  const collarRingGeo = tracker.geo(new THREE.TorusGeometry(0.068, 0.017, 8, 18));
+  collarRingGeo.rotateX(Math.PI / 2);
+  collarRingGeo.scale(1.0, 1.0, 1.18);
+
+  const tongueGeo = tracker.geo(new THREE.BoxGeometry(0.078, 0.062, 0.022));
+  const tongueTagGeo = tracker.geo(new THREE.BoxGeometry(0.044, 0.018, 0.008));
+  const heelTabGeo = tracker.geo(new THREE.TorusGeometry(0.018, 0.0055, 6, 12, Math.PI));
+  const sockGeo = tracker.geo(new THREE.CylinderGeometry(0.064, 0.068, 0.042, 14));
+  const laceGeos = [0.048, 0.072, 0.095].map((lz) => {
+    const ly = upperBaseY + upperEffH * upperSlope(lz) - 0.004;
+    const hw = upperWallX(lz, ly, upperBaseY, upperEffH, 0.99) * 0.72;
+    const curve = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(-hw, ly - 0.006, lz),
+      new THREE.Vector3(0, ly + 0.009, lz + 0.003),
+      new THREE.Vector3(hw, ly - 0.006, lz)
+    );
+    return tracker.geo(new THREE.TubeGeometry(curve, 8, 0.0055, 6, false));
+  });
+  const eyeletGeo = tracker.geo(new THREE.SphereGeometry(0.007, 6, 6));
+
+  const buildCourtSneaker = (sign) => {
+    const shoe = new THREE.Group();
+    shoe.position.set(0, -legY, 0);
+    shoe.rotation.y = sign * 0.085;
+
+    // Outsole (scale y = 1.0 on outline keeps bottom strictly flush at y = 0)
+    const outsole = createMesh(outsoleGeo, gumSoleMat);
+    addOutline(outsole, outlineMat, [1.038, 1.0, 1.038]);
+    shoe.add(outsole);
+
+    // Cream midsole strip
+    const midsole = createMesh(midsoleGeo, creamMidMat);
+    addOutline(midsole, outlineMat, [1.035, 1.03, 1.035]);
+    shoe.add(midsole);
+
+    // Bright white upper
+    const upper = createMesh(upperGeo, whiteMat);
+    addOutline(upper, outlineMat, 1.038);
+    shoe.add(upper);
+
+    // Orange toe-cap
+    const toeCap = createMesh(toeCapGeo, orangeMat);
+    addOutline(toeCap, outlineMat, 1.038);
+    shoe.add(toeCap);
+
+    // Dark navy-espresso heel counter
+    const heel = createMesh(heelGeo, trimMat);
+    addOutline(heel, outlineMat, 1.036);
+    shoe.add(heel);
+
+    // Crisp orange side accent stripes (both outer & inner sides)
+    for (const sGeo of stripeGeos) {
+      const stripe = createMesh(sGeo, orangeMat, { castShadow: false, receiveShadow: false });
+      shoe.add(stripe);
+    }
+
+    // Dark navy-espresso padded ankle collar
+    const shoeCollar = createMesh(collarRingGeo, trimMat);
+    shoeCollar.position.set(0, 0.132, -0.025);
+    shoeCollar.rotation.x = 0.14;
+    addOutline(shoeCollar, outlineMat, 1.04);
+    shoe.add(shoeCollar);
+
+    // Subtle white ankle sock cuff meeting golden leg
+    const sock = createMesh(sockGeo, whiteMat, { castShadow: false, receiveShadow: true });
+    sock.position.set(0, 0.146, -0.020);
+    shoe.add(sock);
+
+    // Raised dark navy-espresso tongue + orange woven tag
+    const tongue = createMesh(tongueGeo, trimMat);
+    tongue.position.set(0, 0.138, 0.044);
+    tongue.rotation.x = 0.44;
+    addOutline(tongue, outlineMat, 1.06);
+    shoe.add(tongue);
+
+    const tongueTag = createMesh(tongueTagGeo, orangeMat, { castShadow: false, receiveShadow: false });
+    tongueTag.position.set(0, 0.015, 0.011);
+    tongue.add(tongueTag);
+
+    // Crisp rear orange heel pull-tab
+    const heelTab = createMesh(heelTabGeo, orangeMat, { castShadow: false, receiveShadow: false });
+    heelTab.position.set(0, 0.136, -0.106);
+    heelTab.rotation.x = -0.25;
+    shoe.add(heelTab);
+
+    // Crisp athletic white laces & dark eyelets
+    for (let i = 0; i < laceGeos.length; i++) {
+      const lace = createMesh(laceGeos[i], whiteMat, { castShadow: false, receiveShadow: false });
+      shoe.add(lace);
+      const lz = [0.048, 0.072, 0.095][i];
+      const ly = upperBaseY + upperEffH * upperSlope(lz) - 0.004;
+      const hw = upperWallX(lz, ly, upperBaseY, upperEffH, 0.99) * 0.72;
+      for (const side of [-1, 1]) {
+        const eyelet = createMesh(eyeletGeo, trimMat, { castShadow: false, receiveShadow: false });
+        eyelet.position.set(side * hw, ly - 0.006, lz);
+        shoe.add(eyelet);
+      }
+    }
+
+    return shoe;
+  };
 
   const leftLeg = new THREE.Group();
   leftLeg.position.set(0.18, legY, 0.01);
-  const leftLegMesh = createMesh(legGeo, furMat);
+  const leftLegMesh = createMesh(calfGeo, furMat);
   addOutline(leftLegMesh, outlineMat, 1.07);
   leftLeg.add(leftLegMesh);
+  leftLeg.add(buildCourtSneaker(1));
   root.add(leftLeg);
 
   const rightLeg = new THREE.Group();
   rightLeg.position.set(-0.18, legY, 0.01);
-  const rightLegMesh = createMesh(legGeo, furMat);
+  const rightLegMesh = createMesh(calfGeo, furMat);
   addOutline(rightLegMesh, outlineMat, 1.07);
   rightLeg.add(rightLegMesh);
+  rightLeg.add(buildCourtSneaker(-1));
   root.add(rightLeg);
 
   // Tiny wagging puff tail
@@ -2291,7 +2548,7 @@ export function createHaikyuuCast(toonMap = null) {
  * Resets all animated parts to rest transforms each call so zero drift occurs.
  *
  * @param {Object} rig - Character descriptor `{ name, group, parts, dispose }`.
- * @param {'idle'|'run'|'set'|'spike'|'block'|'referee'|'float'|'bench'} mode - Animation mode.
+ * @param {'idle'|'breathe'|'spinBall'|'run'|'set'|'spike'|'block'|'referee'|'float'|'bench'} mode - Animation mode.
  * @param {number} t - Elapsed time in seconds.
  * @param {number} [phase=0] - Normalized choreography phase in [0, 1].
  */
@@ -2702,6 +2959,108 @@ export function animateHaikyuuCharacter(rig, mode = 'idle', t = 0, phase = 0) {
         }
       }
       if (nail) nail.rotation.z += breath * 0.015;
+      break;
+    }
+
+    case 'breathe': {
+      // Focused pre-match deep inhalation/exhalation cycle (14.0–20.0s)
+      const cycle = Math.sin(time * 1.45);
+      const inhale = (cycle + 1) * 0.5;
+      const lag = Math.sin(time * 1.45 - 0.35);
+      const earLag = Math.sin(time * 1.45 - 0.45);
+
+      // Gentle torso/chest expansion & lift while keeping feet strictly rooted at y = 0
+      if (root) {
+        root.scale.y += inhale * 0.032;
+        root.scale.x += cycle * 0.014;
+        root.scale.z += cycle * 0.022;
+        root.rotation.x -= inhale * 0.025;
+      }
+
+      // Shoulders rising subtly with calm readiness
+      if (leftArm) {
+        leftArm.position.y += inhale * 0.022;
+        leftArm.rotation.x += 0.06 - inhale * 0.05;
+        leftArm.rotation.z += cycle * 0.035;
+      }
+      if (rightArm) {
+        rightArm.position.y += inhale * 0.022;
+        rightArm.rotation.x += 0.06 - inhale * 0.05;
+        rightArm.rotation.z -= cycle * 0.035;
+      }
+
+      // Head lifting gently with resolute eyes fixed ahead
+      if (head) {
+        head.position.y += inhale * 0.018;
+        head.rotation.x -= 0.06 + inhale * 0.07;
+        head.rotation.z += Math.sin(time * 0.725) * 0.015;
+      }
+
+      // Subtle beret & ear bounce with soft phase lag
+      if (beret) {
+        beret.position.y += inhale * 0.012;
+        beret.rotation.x -= lag * 0.035;
+      }
+      if (leftEar) {
+        leftEar.rotation.z += earLag * 0.065 + inhale * 0.03;
+      }
+      if (rightEar) {
+        rightEar.rotation.z -= earLag * 0.065 + inhale * 0.03;
+      }
+
+      // Calm rooted court stance (soles stay flat on the floor)
+      if (leftLeg) leftLeg.rotation.z += 0.015;
+      if (rightLeg) rightLeg.rotation.z -= 0.015;
+
+      if (tail) tail.rotation.y += cycle * 0.05;
+      if (spikes) spikes.rotation.x -= inhale * 0.03;
+      if (cloak) cloak.rotation.x += cycle * 0.02;
+      break;
+    }
+
+    case 'spinBall': {
+      // Serious Kageyama-style poised stance (20.0–25.5s):
+      // Right flipper raised steadily forward & up aimed toward the volleyball at world (-1.32, 1.25, -0.18)
+      // when Badtz-Maru stands at (-1.65, 0, -0.55), rotY = 0.65 (bottom contact at (-1.32, 1.01, -0.18)).
+      const breath = Math.sin(time * 1.6);
+      const bounce = Math.sin(time * 5.2);
+      const micro = Math.sin(time * 10.4) * 0.012;
+
+      if (root) {
+        root.scale.y += breath * 0.015;
+        root.scale.x -= breath * 0.007;
+        root.scale.z -= breath * 0.007;
+        root.rotation.x -= 0.045;
+        root.rotation.y += 0.04;
+      }
+
+      // Right flipper raised out in front/upward with subtle wrist micro-bounce to spin the ball
+      if (rightArm) {
+        rightArm.position.x += 0.03;
+        rightArm.position.y += 0.04 + bounce * 0.010;
+        rightArm.position.z += 0.06;
+        rightArm.rotation.set(-2.319 + bounce * 0.042, micro, 0.377 + micro * 0.5);
+        rightArm.scale.y = 1.42 + bounce * 0.028;
+      }
+
+      // Left flipper poised calmly at his side as athletic counterbalance
+      if (leftArm) {
+        leftArm.rotation.set(0.18, -0.08, 0.44 + bounce * 0.025);
+      }
+
+      // Focused tilted head gaze locked up toward the spinning volleyball
+      if (head) {
+        head.rotation.x -= 0.42 + bounce * 0.018;
+        head.rotation.y += 0.08;
+        head.rotation.z += 0.065;
+      }
+
+      // Grounded stance with slight confident toe stagger (feet remain flat at y = 0)
+      if (leftLeg) leftLeg.rotation.y += 0.10;
+      if (rightLeg) rightLeg.rotation.y -= 0.08;
+
+      if (spikes) spikes.rotation.x -= 0.06 + bounce * 0.03;
+      if (tail) tail.rotation.y += Math.sin(time * 2.1) * 0.05;
       break;
     }
 

@@ -1,11 +1,11 @@
-// SMORS CAFE — Inner Palace Sunset Stroll (Los Diarios de la Boticaria, 52 s)
+// SMORS CAFE — Inner Palace Sunset Stroll (Los Diarios de la Boticaria, 91 s)
 // Zero-dependency ES module for audio-locked playback and 2.35:1 vermilion-lacquer & antique-gold cinema UI.
 
 export const DEFAULT_AUDIO_URL = './musica/The%20Apothecary%20Diaries%20Opening%20Hana%20ni%20Natte%20by%20-%20Crunchyroll.mp3';
 
 const STYLE_ID = 'apothecary-cinematic-styles';
 const OVERLAY_ID = 'apothecary-cinematic-overlay';
-const DEFAULT_DURATION = 52.0;
+const DEFAULT_DURATION = 91.0;
 const MAX_FALLBACK_DT = 0.5;
 const VOLUME_SMOOTH_FACTOR = 0.25;
 
@@ -858,7 +858,7 @@ export function createApothecaryAudioUI(options = {}) {
       <div id="ap-start-prompt" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Iniciar cinemática del Palacio Interior">
         <div class="ap-prompt-card">
           <p class="ap-prompt-title">🌸 Toca para entrar al Palacio Interior</p>
-          <p class="ap-prompt-subtitle">Con Hana ni Natte • 0:52</p>
+          <p class="ap-prompt-subtitle">Con Hana ni Natte • 1:31</p>
           <button type="button" class="ap-prompt-btn">▶ Iniciar cinemática</button>
         </div>
       </div>

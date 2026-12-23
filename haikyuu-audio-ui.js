@@ -1,11 +1,11 @@
-// SMORS CAFE — Haikyuu!! Epic Volleyball Spike (42 s) Audio & Cinema Overlay Controller
+// SMORS CAFE — Haikyuu!! Epic Volleyball Spike (91 s) Audio & Cinema Overlay Controller
 // Zero-dependency ES module for audio-locked playback and 2.35:1 sunlit gym-amber cinema UI.
 
 export const DEFAULT_AUDIO_URL = './musica/Haikyuu%20(Season%201)%20Opening%201%20-Imagination-%20-%20Shin%20Chan%20TV%20Anime.mp3';
 
 const STYLE_ID = 'haikyuu-cinematic-styles';
 const OVERLAY_ID = 'haikyuu-cinematic-overlay';
-const DEFAULT_DURATION = 42.0;
+const DEFAULT_DURATION = 91.0;
 const MAX_FALLBACK_DT = 0.5;
 const VOLUME_SMOOTH_FACTOR = 0.25;
 
@@ -878,7 +878,7 @@ export function createHaikyuuAudioUI(options = {}) {
       <div id="hq-start-prompt" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Iniciar cinemática de voleibol">
         <div class="hq-prompt-card">
           <p class="hq-prompt-title">🏐 Toca para saltar a la cancha</p>
-          <p class="hq-prompt-subtitle">Con Imagination (Haikyuu!! OP) • 0:42</p>
+          <p class="hq-prompt-subtitle">Con Imagination (Haikyuu!! OP) • 1:31</p>
           <button type="button" class="hq-prompt-btn">▶ Iniciar cinemática</button>
         </div>
       </div>

@@ -1,5 +1,5 @@
 // =========================================================================
-// SMORS CAFE — ApothecaryPalaceCinematic.js (52.0 s)
+// SMORS CAFE — ApothecaryPalaceCinematic.js (91.0 s)
 // =========================================================================
 // Cinemática modular ES6 en Three.js: paseo al atardecer por el Jardín del
 // Palacio Interior (inspirado en Los Diarios de la Boticaria), con faroles
@@ -129,9 +129,13 @@ export class ApothecaryPalaceCinematic {
     this._savedCamQuat = new THREE.Quaternion();
     this._savedCamFov = 39;
 
-    // Atmósfera cálida de atardecer en el Palacio Interior
+    // Atmósfera cálida de atardecer en el Palacio Interior (colores pre-asignados, cero allocs por frame)
     this._cineFog = null;
-    this._cineBgColor = new THREE.Color('#7a3a4d');
+    this._sunsetBgStart = new THREE.Color('#8c4856');
+    this._sunsetBgEnd = new THREE.Color('#5b2538');
+    this._sunsetFogStart = new THREE.Color('#c97a66');
+    this._sunsetFogEnd = new THREE.Color('#b55240');
+    this._cineBgColor = new THREE.Color('#8c4856');
 
     this._lastTime = 0;
   }
@@ -192,7 +196,8 @@ export class ApothecaryPalaceCinematic {
       }
     }
 
-    this._cineFog = new THREE.FogExp2('#c96a58', 0.0085);
+    this._cineBgColor.copy(this._sunsetBgStart);
+    this._cineFog = new THREE.FogExp2('#c97a66', 0.0085);
     this.scene.fog = this._cineFog;
     this.scene.background = this._cineBgColor;
     this.scene.add(this._env.root);
@@ -217,6 +222,14 @@ export class ApothecaryPalaceCinematic {
   }
 
   _updateWorldState(t, dt, meta) {
+    const rawSunset = meta && Number.isFinite(meta.sunsetDepth) ? meta.sunsetDepth : 0;
+    const sunset = Math.max(0, Math.min(1, rawSunset));
+    this._cineBgColor.copy(this._sunsetBgStart).lerp(this._sunsetBgEnd, sunset);
+    if (this._cineFog) {
+      this._cineFog.color.copy(this._sunsetFogStart).lerp(this._sunsetFogEnd, sunset);
+      this._cineFog.density = 0.0085 + (0.0072 - 0.0085) * sunset;
+    }
+
     if (this._cast) {
       const states = getPalaceCharacterStates(t) || {};
       for (const [key, rig] of Object.entries(this._cast)) {

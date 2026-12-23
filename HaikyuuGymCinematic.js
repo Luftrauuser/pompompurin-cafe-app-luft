@@ -1,5 +1,5 @@
 // =========================================================================
-// SMORS CAFE — HaikyuuGymCinematic.js (42.0 s)
+// SMORS CAFE — HaikyuuGymCinematic.js (91.0 s)
 // =========================================================================
 // Cinemática modular ES6 en Three.js: épico remate de voleibol en un
 // gimnasio bañado por el sol al estilo anime deportivo, protagonizada por
@@ -17,7 +17,16 @@
 import * as THREE from 'three';
 import { createToonGradientMap, createHaikyuuGymEnvironment } from './haikyuu-court-lighting.js';
 import { createHaikyuuCast, animateHaikyuuCharacter } from './haikyuu-characters.js';
-import { CINEMATIC_DURATION, SPIKE_IMPACT_TIME, getPompompurinState, getBallState, getDefenderStates, createHaikyuuTimeline } from './haikyuu-camera-timeline.js';
+import {
+  CINEMATIC_DURATION,
+  SPIKE_IMPACT_TIME,
+  getPompompurinState,
+  getBadtzMaruState,
+  getCinnamorollState,
+  getBallState,
+  getDefenderStates,
+  createHaikyuuTimeline,
+} from './haikyuu-camera-timeline.js';
 import { DEFAULT_AUDIO_URL, createHaikyuuAudioUI } from './haikyuu-audio-ui.js';
 
 function clamp01(value) {
@@ -119,12 +128,19 @@ export class HaikyuuGymCinematic {
     this._savedCamQuat = new THREE.Quaternion();
     this._savedCamFov = 39;
 
-    // Atmósferas: gimnasio soleado y cielo anime luminoso
-    this._gymBgColor = new THREE.Color('#f0cfa8');
-    this._gymFog = new THREE.FogExp2('#e8c396', 0.014);
+    // Atmósferas: gimnasio tenso en penumbra -> gimnasio soleado -> cielo anime luminoso
+    this._dimGymBgColor = new THREE.Color('#241c1a');
+    this._dimGymFogColor = new THREE.Color('#1f1816');
+    this._dimGymFogDensity = 0.018;
+    this._sunGymBgColor = new THREE.Color('#f0cfa8');
+    this._sunGymFogColor = new THREE.Color('#e8c396');
+    this._sunGymFogDensity = 0.014;
+    this._gymBgColor = new THREE.Color('#241c1a');
+    this._gymFog = new THREE.FogExp2('#1f1816', 0.018);
     this._skyBgColor = new THREE.Color('#64bdf8');
     this._skyFog = new THREE.FogExp2('#a8dcff', 0.004);
     this._isSkyMode = null;
+    this._lastGymLightLevel = null;
 
     this._lastTime = 0;
   }
@@ -152,6 +168,7 @@ export class HaikyuuGymCinematic {
     this._active = true;
     this._finishing = false;
     this._isSkyMode = null;
+    this._lastGymLightLevel = null;
     this._lastTime = 0;
 
     if (this.onBeforeStart) {
@@ -183,8 +200,6 @@ export class HaikyuuGymCinematic {
       const { badtzMaru, pompompurin, piplup, keroppi, cinnamoroll, hollowKnight } = this._cast;
 
       if (badtzMaru?.group) {
-        badtzMaru.group.position.set(-1.65, 0.0, -0.55);
-        badtzMaru.group.rotation.set(0, 0.65, 0);
         castParent.add(badtzMaru.group);
       }
       if (pompompurin?.group) {
@@ -197,8 +212,6 @@ export class HaikyuuGymCinematic {
         castParent.add(keroppi.group);
       }
       if (cinnamoroll?.group) {
-        cinnamoroll.group.position.set(0.0, 3.15, -5.1);
-        cinnamoroll.group.rotation.set(0, 0, 0);
         castParent.add(cinnamoroll.group);
       }
       if (hollowKnight?.group) {
@@ -208,7 +221,7 @@ export class HaikyuuGymCinematic {
       }
     }
 
-    this._applyAtmosphere(false);
+    this._applyAtmosphere(false, 0.15);
     this.scene.add(this._env.root);
 
     // 3. Arrancar audio y overlay cinematográfico
@@ -230,34 +243,49 @@ export class HaikyuuGymCinematic {
     this._audioUI.setOverlayState(initialMeta);
   }
 
-  _applyAtmosphere(showSkyReveal) {
+  _applyAtmosphere(showSkyReveal, gymLightLevel = 1.0) {
     const skyMode = Boolean(showSkyReveal);
-    if (this._isSkyMode === skyMode) return;
-    this._isSkyMode = skyMode;
+    const rawLevel = Number.isFinite(gymLightLevel) ? gymLightLevel : 1.0;
+    const mix = clamp01((rawLevel - 0.15) / 0.85);
 
-    if (this.scene) {
-      this.scene.background = skyMode ? this._skyBgColor : this._gymBgColor;
-      this.scene.fog = skyMode ? this._skyFog : this._gymFog;
+    if (!skyMode) {
+      if (this._lastGymLightLevel === null || Math.abs(mix - this._lastGymLightLevel) > 1e-4) {
+        this._lastGymLightLevel = mix;
+        this._gymBgColor.copy(this._dimGymBgColor).lerp(this._sunGymBgColor, mix);
+        this._gymFog.color.copy(this._dimGymFogColor).lerp(this._sunGymFogColor, mix);
+        this._gymFog.density = this._dimGymFogDensity + (this._sunGymFogDensity - this._dimGymFogDensity) * mix;
+      }
     }
-    if (this._env?.gymGroup) {
-      this._env.gymGroup.visible = !skyMode;
+
+    if (this._isSkyMode !== skyMode) {
+      this._isSkyMode = skyMode;
+      if (this.scene) {
+        this.scene.background = skyMode ? this._skyBgColor : this._gymBgColor;
+        this.scene.fog = skyMode ? this._skyFog : this._gymFog;
+      }
+      if (this._env?.gymGroup) {
+        this._env.gymGroup.visible = !skyMode;
+      }
     }
   }
 
   _updateWorldState(t, dt, meta) {
-    this._applyAtmosphere(meta?.showSkyReveal);
+    this._applyAtmosphere(meta?.showSkyReveal, meta?.gymLightLevel);
 
     if (this._cast) {
       const { badtzMaru, pompompurin, piplup, keroppi, cinnamoroll, hollowKnight } = this._cast;
 
       if (badtzMaru) {
-        if (badtzMaru.group) {
-          badtzMaru.group.position.set(-1.65, 0.0, -0.55);
-          badtzMaru.group.rotation.set(0, 0.65, 0);
+        const badtzState = getBadtzMaruState(t);
+        if (badtzMaru.group && badtzState) {
+          applyEntityTransform(badtzMaru.group, badtzState);
         }
-        const isSetting = t >= 11.2 && t <= 13.6;
-        const setPhase = isSetting ? clamp01((t - 11.2) / 2.0) : 0;
-        animateHaikyuuCharacter(badtzMaru, isSetting ? 'set' : 'idle', t, setPhase);
+        animateHaikyuuCharacter(
+          badtzMaru,
+          badtzState?.mode || 'idle',
+          t,
+          Number.isFinite(badtzState?.phase) ? badtzState.phase : 0,
+        );
       }
 
       if (pompompurin) {
@@ -298,11 +326,16 @@ export class HaikyuuGymCinematic {
       }
 
       if (cinnamoroll) {
-        if (cinnamoroll.group) {
-          cinnamoroll.group.position.set(0.0, 3.15 + Math.sin(t * 2.2) * 0.16, -5.1);
-          cinnamoroll.group.rotation.set(0, 0, 0);
+        const cinnState = getCinnamorollState(t);
+        if (cinnamoroll.group && cinnState) {
+          applyEntityTransform(cinnamoroll.group, cinnState);
         }
-        animateHaikyuuCharacter(cinnamoroll, 'referee', t, 0);
+        animateHaikyuuCharacter(
+          cinnamoroll,
+          cinnState?.mode || 'referee',
+          t,
+          Number.isFinite(cinnState?.phase) ? cinnState.phase : 0,
+        );
       }
 
       if (hollowKnight) {
@@ -399,6 +432,7 @@ export class HaikyuuGymCinematic {
     }
 
     this._isSkyMode = null;
+    this._lastGymLightLevel = null;
     this._timeline = null;
 
     // 3. Restaurar estado exacto previo de escena y cámara
