@@ -312,6 +312,66 @@ export const RECIPES_CATALOG = [
     buffDuration: 120,
     requiresKitchen: true,
     speech: '¡Caldito marino calentito y súper reconfortante! ¡El mejor ramen de la cafetería! 🍲🐟✨'
+  },
+  // === RECETAS NAVIDEÑAS DE TEMPORADA (Solo hasta el 31 de enero • usan Menta de Caramelo 🍬) ===
+  {
+    id: 'recipe_xmas_candycane_cocoa',
+    name: 'Galleta Bastón de Caramelo',
+    icon: '🍬',
+    desc: 'Receta de Navidad 🎄 (hasta 31 Ene): galleta crujiente con Menta de Caramelo recién cosechada. +45% 🍮/s durante 85s.',
+    unlockCost: 0,
+    unlockCurrency: 'garden',
+    fromGarden: true,
+    seasonal: 'xmas_2026',
+    ingredientCropId: 'crop_candycane',
+    ingredientQty: 1,
+    cookCost: 0,
+    difficulty: 2,
+    tummy: 34,
+    mood: 28,
+    energy: 14,
+    buffMult: 0.45,
+    buffDuration: 85,
+    requiresKitchen: true,
+    speech: '¡Mmmm, qué fresquito y dulce este bastón de caramelo navideño! 🍬🎄'
+  },
+  {
+    id: 'recipe_xmas_strawberry_log',
+    name: 'Tronco de Navidad de Fresa y Menta',
+    icon: '🪵',
+    desc: 'Receta de Navidad 🎄 (hasta 31 Ene): bizcocho enrollado con crema de fresas y bastón de caramelo. +60% 🍮/s durante 100s.',
+    unlockCost: 14000,
+    unlockCurrency: 'puddings',
+    seasonal: 'xmas_2026',
+    cookCost: 0,
+    ingredientsReq: [{ cropId: 'crop_candycane', qty: 1 }, { cropId: 'crop_strawberry', qty: 1 }],
+    difficulty: 3,
+    tummy: 44,
+    mood: 34,
+    energy: 16,
+    buffMult: 0.60,
+    buffDuration: 100,
+    requiresKitchen: true,
+    speech: '¡Tronco de Navidad de Fresa y Menta! ¡El postre perfecto para las fiestas! 🪵🍓🍬'
+  },
+  {
+    id: 'recipe_xmas_star_gingerbread',
+    name: 'Pudin Estelar de Navidad',
+    icon: '🎄',
+    desc: 'Receta Suprema de Navidad 🎄 (hasta 31 Ene): pudin festivo con menta de caramelo, cacao y fruta estrella. +90% 🍮/s durante 140s.',
+    unlockCost: 8,
+    unlockCurrency: 'golden',
+    seasonal: 'xmas_2026',
+    cookCost: 0,
+    ingredientsReq: [{ cropId: 'crop_candycane', qty: 1 }, { cropId: 'crop_cocoa', qty: 1 }, { cropId: 'crop_starfruit', qty: 1 }],
+    difficulty: 4,
+    tummy: 60,
+    mood: 46,
+    energy: 28,
+    buffMult: 0.90,
+    buffDuration: 140,
+    requiresKitchen: true,
+    speech: '¡Pudin Estelar de Navidad! ¡Brilla tanto como la estrella del árbol! 🎄⭐✨'
   }
 ];
 
@@ -825,6 +885,62 @@ export function createFoodDishMesh(THREE, recipeId) {
     const fishSlice = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.11), mat('#FB7185', 0.35));
     fishSlice.position.set(0.08, 0.325, 0.11);
     jp.add(bowl, broth, egg, yolk, naruto, fishSlice);
+  } else if (recipeId === 'recipe_xmas_candycane_cocoa') {
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.30, 0.05, 22), mat('#FEF2F2', 0.3));
+    plate.position.y = 0.025;
+    const cookie = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.07, 18), mat('#B45309', 0.72));
+    cookie.position.y = 0.085;
+    const icing = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.02, 18), mat('#FFFFFF', 0.45));
+    icing.position.y = 0.13;
+    const caneStem = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.28, 12), mat('#EF4444', 0.35));
+    caneStem.rotation.z = Math.PI / 2.2;
+    caneStem.position.set(0, 0.175, 0.02);
+    const caneHook = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.03, 10, 14, Math.PI), mat('#FFFFFF', 0.35));
+    caneHook.position.set(0.12, 0.19, 0.02);
+    caneHook.rotation.z = -Math.PI / 2.2;
+    const berry1 = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 10), mat('#DC2626', 0.3));
+    berry1.position.set(-0.08, 0.17, -0.06);
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), mat('#16A34A', 0.55));
+    leaf.scale.set(1.3, 0.45, 0.75);
+    leaf.position.set(-0.12, 0.155, -0.02);
+    jp.add(plate, cookie, icing, caneStem, caneHook, berry1, leaf);
+  } else if (recipeId === 'recipe_xmas_strawberry_log') {
+    const board = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.05, 0.38), mat('#FFF7ED', 0.35));
+    board.position.y = 0.025;
+    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.48, 20), mat('#7C3F18', 0.65));
+    log.rotation.z = Math.PI / 2;
+    log.position.y = 0.18;
+    const snow = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.24), mat('#FFFFFF', 0.5));
+    snow.position.set(0, 0.32, 0);
+    const swirlL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.02, 16), mat('#FDE68A', 0.45));
+    swirlL.rotation.z = Math.PI / 2;
+    swirlL.position.set(-0.245, 0.18, 0);
+    const swirlR = swirlL.clone();
+    swirlR.position.x = 0.245;
+    [-0.12, 0.12].forEach(sx => {
+      const st = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.11, 10), mat('#EF4444', 0.35));
+      st.position.set(sx, 0.38, 0);
+      jp.add(st);
+    });
+    const mint = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.18, 10), mat('#EF4444', 0.3));
+    mint.rotation.set(0.35, 0, -0.4);
+    mint.position.set(0, 0.40, 0.02);
+    jp.add(board, log, snow, swirlL, swirlR, mint);
+  } else if (recipeId === 'recipe_xmas_star_gingerbread') {
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.32, 0.05, 22), mat('#FEF3C7', 0.28, 0.2));
+    plate.position.y = 0.025;
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.30, 0.30, 22), mat('#92400E', 0.45));
+    base.position.y = 0.18;
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.23, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), mat('#FFFDF8', 0.42));
+    cap.position.y = 0.31;
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.10, 0), mat('#FDE047', 0.15, 0.7, '#F59E0B', 0.75));
+    star.position.y = 0.58;
+    [-0.14, 0.14].forEach((sx, i) => {
+      const deco = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), mat(i === 0 ? '#EF4444' : '#22C55E', 0.3));
+      deco.position.set(sx, 0.41, 0.12);
+      jp.add(deco);
+    });
+    jp.add(plate, base, cap, star);
   } else {
     // Flan clásico
     const body = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 0.34, 24), mat('#FFE169', 0.35));
@@ -961,7 +1077,9 @@ export const VIP_CUSTOMERS_CATALOG = [
   { id: 'badtzmaru', name: 'Badtz-Maru', title: 'VIP • El Cuervo Travieso', icon: '🐧🖤', isVip: true, vipStyle: 'badtzmaru', bodyColor: 0x222228, bellyColor: 0xffffff, scarfColor: 0xef4444, shirtColor: 0x222228, minDishes: 2, maxDishes: 3 },
   { id: 'mymelody', name: 'My Melody', title: 'VIP • Conejita Pastel', icon: '🐰🌸', isVip: true, vipStyle: 'mymelody', bodyColor: 0xffffff, bellyColor: 0xffffff, scarfColor: 0xff8fab, shirtColor: 0xffb3c6, minDishes: 2, maxDishes: 3 },
   { id: 'hellokitty', name: 'Hello Kitty', title: 'VIP • Icono del Lazo Rojo', icon: '🎀🐱', isVip: true, vipStyle: 'hellokitty', bodyColor: 0xffffff, bellyColor: 0xffffff, scarfColor: 0xe63946, shirtColor: 0x3b82f6, minDishes: 2, maxDishes: 3 },
-  { id: 'tuxedosam', name: 'Tuxedosam', title: 'VIP • Pingüino Marinero', icon: '🐧🎀', isVip: true, vipStyle: 'tuxedosam', bodyColor: 0x7dd3fc, bellyColor: 0xffffff, scarfColor: 0xe63946, shirtColor: 0x7dd3fc, minDishes: 2, maxDishes: 3 }
+  { id: 'tuxedosam', name: 'Tuxedosam', title: 'VIP • Pingüino Marinero', icon: '🐧🎀', isVip: true, vipStyle: 'tuxedosam', bodyColor: 0x7dd3fc, bellyColor: 0xffffff, scarfColor: 0xe63946, shirtColor: 0x7dd3fc, minDishes: 2, maxDishes: 3 },
+  { id: 'piplup', name: 'Piplup', title: 'VIP Navideño • Pingüino Orgulloso', icon: '🐧❄️', isVip: true, vipStyle: 'piplup', battlePassLevel: 50, seasonalRecipesOnly: 'xmas_2026', bodyColor: 0x38bdf8, bellyColor: 0xe0f2fe, scarfColor: 0x1d4ed8, shirtColor: 0x38bdf8, minDishes: 2, maxDishes: 3 },
+  { id: 'hollow_knight', name: 'El Caballerito', title: 'VIP Navideño • Vasija Silenciosa', icon: '⚔️🪲', isVip: true, vipStyle: 'hollow_knight', battlePassLevel: 100, seasonalRecipesOnly: 'xmas_2026', bodyColor: 0x1e293b, bellyColor: 0xf8fafc, scarfColor: 0x475569, shirtColor: 0x334155, minDishes: 2, maxDishes: 3 }
 ];
 
 // Calcula recompensas según receta, precisión del minijuego, racha, si es cliente VIP y bono de propinas
@@ -1212,7 +1330,90 @@ export function createCustomerMesh(THREE, customerDef, status = 'waiting') {
   g.add(head);
 
   // Rasgos faciales y detalles específicos por personaje
-  if (vipStyle === 'keroppi') {
+  if (vipStyle === 'piplup') {
+    const deepBlueMat = new THREE.MeshToonMaterial({ color: 0x1d4ed8 });
+    const lightBlueMat = new THREE.MeshToonMaterial({ color: 0x38bdf8 });
+    const creamFaceMat = new THREE.MeshToonMaterial({ color: 0xf8fafc });
+    // Cabeza azul oscuro encima de la cabeza base + antifaz blanco + cresta
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.322, 18, 16), deepBlueMat);
+    cap.position.set(0, 1.11, -0.02);
+    g.add(cap);
+    const faceL = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), creamFaceMat);
+    faceL.scale.set(0.95, 1.05, 0.55);
+    faceL.position.set(-0.10, 1.09, 0.22);
+    const faceR = faceL.clone();
+    faceR.position.x = 0.10;
+    g.add(faceL, faceR);
+    // Cresta/coronita celeste en la frente
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), lightBlueMat);
+    crown.scale.set(1.1, 0.75, 0.7);
+    crown.position.set(0, 1.32, 0.22);
+    g.add(crown);
+    // Ojos redondos brillantes
+    [-0.11, 0.11].forEach(sx => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.044, 12, 12), blackMat);
+      eye.scale.set(1.0, 1.25, 0.75);
+      eye.position.set(sx, 1.12, 0.285);
+      g.add(eye);
+      const sh = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), shineMat);
+      sh.position.set(sx - 0.012, 1.145, 0.315);
+      g.add(sh);
+    });
+    // Pico amarillo
+    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.13, 10), yellowMat);
+    beak.rotation.x = Math.PI / 2;
+    beak.position.set(0, 1.045, 0.33);
+    g.add(beak);
+    // Cuello celeste con 2 botones blancos de pingüino
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.065, 10, 20), deepBlueMat);
+    collar.rotation.x = Math.PI / 2;
+    collar.position.y = 0.85;
+    g.add(collar);
+    [-0.08, 0.08].forEach(bx => {
+      const btn = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 10), whiteMat);
+      btn.scale.set(1.0, 1.0, 0.55);
+      btn.position.set(bx, 0.68, 0.26);
+      g.add(btn);
+    });
+  } else if (vipStyle === 'hollow_knight') {
+    const ivoryMat = new THREE.MeshToonMaterial({ color: 0xf8fafc });
+    const voidMat = new THREE.MeshBasicMaterial({ color: 0x090b12 });
+    const cloakMat = new THREE.MeshToonMaterial({ color: 0x475569 });
+    const bladeMat = new THREE.MeshToonMaterial({ color: 0xcbd5e1 });
+    // Máscara marfil ligeramente cuadrada característica de El Caballerito
+    const mask = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 16), ivoryMat);
+    mask.scale.set(1.05, 1.12, 0.96);
+    mask.position.set(0, 1.12, 0.01);
+    mask.castShadow = true;
+    g.add(mask);
+    // Ojos ovalados vacíos negros
+    [-0.12, 0.12].forEach(sx => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.072, 12, 12), voidMat);
+      eye.scale.set(0.76, 1.24, 0.45);
+      eye.position.set(sx, 1.09, 0.295);
+      g.add(eye);
+    });
+    // Dos cuernos curvos hacia arriba
+    [-1, 1].forEach(side => {
+      const hBase = new THREE.Mesh(new THREE.CapsuleGeometry(0.056, 0.18, 8, 12), ivoryMat);
+      hBase.position.set(side * 0.22, 1.43, 0.0);
+      hBase.rotation.z = -side * 0.52;
+      const hTip = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.22, 10), ivoryMat);
+      hTip.position.set(side * 0.26, 1.60, 0.0);
+      hTip.rotation.z = side * 0.22;
+      g.add(hBase, hTip);
+    });
+    // Capa gris-índigo acogedora
+    const cloak = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.52, 14), cloakMat);
+    cloak.position.set(0, 0.66, 0);
+    cloak.castShadow = true;
+    g.add(cloak);
+    // Aguijón a la espalda
+    const nail = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.56, 0.03), bladeMat);
+    nail.position.set(0.18, 0.80, -0.27);
+    nail.rotation.z = -0.45;
+    g.add(nail);
+  } else if (vipStyle === 'keroppi') {
     // Ojos grandes saltones blancos de Keroppi arriba de la cabeza
     [-0.14, 0.14].forEach(sx => {
       const eyeBall = new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 14), whiteMat);
@@ -1593,6 +1794,25 @@ export const GARDEN_CROPS_CATALOG = [
     fruitColor: 0xfbbf24,
     leafColor: 0x34d399,
     desc: 'Cultivo Supremo 🌟 (8h): desbloqueo y semillas con 🌟. Desbloquea el Pudin Celestial de Estrella.'
+  },
+  {
+    id: 'crop_candycane',
+    name: 'Menta de Caramelo',
+    fertilizerCost: 1,
+    icon: '🍬',
+    ingredientName: 'Bastón de Caramelo',
+    seasonal: 'xmas_2026',
+    seasonalLabel: 'Navidad (hasta 31 Ene)',
+    unlockCost: 3500,
+    unlockCurrency: 'puddings',
+    seedCost: 600,
+    seedCurrency: 'puddings',
+    growSeconds: 900, // 15 minutos
+    yieldQty: 2,
+    recipeId: 'recipe_xmas_candycane_cocoa',
+    fruitColor: 0xef4444,
+    leafColor: 0x16a34a,
+    desc: 'Cultivo navideño de temporada (15 min, solo plantable hasta el 31 de enero). Al cosecharlo desbloquea la Galleta Bastón de Caramelo.'
   }
 ];
 
@@ -1678,13 +1898,25 @@ export function createGardenPlotMesh(THREE, plotState, cropDef, progress = 0) {
 
     // Frutos visibles cuando está listo (>= 100%)
     if (clamped >= 1) {
-      const fruitGeo = cropDef.id === 'crop_starfruit'
-        ? new THREE.OctahedronGeometry(0.085, 0)
-        : new THREE.SphereGeometry(0.072, 10, 10);
-      const fruit = new THREE.Mesh(fruitGeo, fruitMat);
-      fruit.position.set((idx % 2 === 0 ? 0.06 : -0.06), 0.34, 0.05);
-      fruit.castShadow = true;
-      pg.add(fruit);
+      if (cropDef.id === 'crop_candycane') {
+        const whiteCaneMat = new THREE.MeshToonMaterial({ color: 0xffffff });
+        const redCaneMat = new THREE.MeshToonMaterial({ color: 0xef4444 });
+        const stemC = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.24, 10), redCaneMat);
+        stemC.position.set(idx % 2 === 0 ? 0.05 : -0.05, 0.36, 0.04);
+        const stripeC = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.06, 10), whiteCaneMat);
+        stripeC.position.set(idx % 2 === 0 ? 0.05 : -0.05, 0.38, 0.04);
+        const hookC = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.028, 8, 12, Math.PI), whiteCaneMat);
+        hookC.position.set((idx % 2 === 0 ? 0.05 : -0.05) + 0.055, 0.47, 0.04);
+        pg.add(stemC, stripeC, hookC);
+      } else {
+        const fruitGeo = cropDef.id === 'crop_starfruit'
+          ? new THREE.OctahedronGeometry(0.085, 0)
+          : new THREE.SphereGeometry(0.072, 10, 10);
+        const fruit = new THREE.Mesh(fruitGeo, fruitMat);
+        fruit.position.set((idx % 2 === 0 ? 0.06 : -0.06), 0.34, 0.05);
+        fruit.castShadow = true;
+        pg.add(fruit);
+      }
     }
 
     g.add(pg);
@@ -1789,6 +2021,18 @@ export const VIP_FRIENDSHIP_MILESTONES = {
     { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_tuxedosam', icon: '🧸', name: 'Peluche de Tuxedosam', desc: 'Peluche 3D de Tuxedosam con su pajarita roja y gorrito marinero.' },
     { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_tuxedosam', icon: '⛵', name: 'Gorrito Marinero de Tuxedosam', desc: 'Elegante gorrito marinero blanco con cinta azul de Tuxedosam.' },
     { level: 4, xp: 270, type: 'miniature', rewardId: 'tuxedosam', icon: '✨', name: 'Miniatura Interactiva de Tuxedosam', desc: 'Tuxedosam en miniatura te acompaña en la sala con estilo elegante.' }
+  ],
+  piplup: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_piplup', icon: '🖼️', name: 'Cuadro Retrato de Piplup', desc: 'Cuadro 3D invernal con el retrato de Piplup.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_piplup', icon: '🧸', name: 'Peluche de Piplup', desc: 'Adorable peluche 3D esponjoso de Piplup sobre cojín azul.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_piplup', icon: '🐧', name: 'Gorrito Pingüino de Piplup', desc: 'Gorrito azul con la cresta celeste y piquito amarillo de Piplup para Purin.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'piplup', icon: '✨', name: 'Miniatura Interactiva de Piplup', desc: 'Piplup en miniatura te acompaña en la sala con energía helada.' }
+  ],
+  hollow_knight: [
+    { level: 1, xp: 30, type: 'furniture', rewardId: 'vip_portrait_hollow_knight', icon: '🖼️', name: 'Cuadro Retrato de El Caballerito', desc: 'Cuadro 3D solemne con el retrato de El Caballerito.' },
+    { level: 2, xp: 85, type: 'furniture', rewardId: 'vip_plush_hollow_knight', icon: '🧸', name: 'Peluche de El Caballerito', desc: 'Peluche 3D de El Caballerito con su capa gris y cuernos marfil.' },
+    { level: 3, xp: 165, type: 'cloth', rewardId: 'vip_hat_hollow_knight', icon: '⚔️', name: 'Cuernos Vasija de El Caballerito', desc: 'Máscara y cuernos marfil curvos de El Caballerito para Pompompurin.' },
+    { level: 4, xp: 270, type: 'miniature', rewardId: 'hollow_knight', icon: '✨', name: 'Miniatura Interactiva de El Caballerito', desc: 'El Caballerito en miniatura custodia tu cafetería en silencio.' }
   ]
 };
 
@@ -1835,7 +2079,9 @@ export function createVipPortraitMesh(THREE, vipDef, vipThumbUrl = null) {
     badtzmaru: ['#FEF3C7', '#E5E7EB'],
     mymelody: ['#FFE4F2', '#FBCFE8'],
     hellokitty: ['#FFF1F2', '#FECDD3'],
-    tuxedosam: ['#E0F2FE', '#DBEAFE']
+    tuxedosam: ['#E0F2FE', '#DBEAFE'],
+    piplup: ['#E0F2FE', '#93C5FD'],
+    hollow_knight: ['#E2E8F0', '#CBD5E1']
   };
   const [c1, c2] = bgMap[vipDef?.id] || ['#FFF3D4', '#FFE4B5'];
 
@@ -2015,6 +2261,56 @@ export function createVipHatMesh(THREE, hatId) {
     const bow = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), redMat);
     bow.position.set(0, 0.14, 0.32);
     g.add(hatBase, hatBand, bow);
+  } else if (hatId === 'vip_hat_piplup') {
+    const deepBlueMat = new THREE.MeshToonMaterial({ color: 0x1d4ed8 });
+    const yellowBeakMat = new THREE.MeshToonMaterial({ color: 0xfacc15 });
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.50, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), deepBlueMat);
+    cap.position.y = 0.04;
+    g.add(cap);
+    // Cresta celeste de Piplup
+    const crest = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), skyMat);
+    crest.scale.set(1.15, 0.85, 0.72);
+    crest.position.set(0, 0.42, 0.32);
+    // Piquito amarillo frontal
+    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.18, 10), yellowBeakMat);
+    beak.rotation.x = Math.PI / 2;
+    beak.position.set(0, 0.16, 0.49);
+    // Antifaz blanco en ambos lados
+    [-0.18, 0.18].forEach(sx => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), whiteMat);
+      eye.scale.set(1.0, 1.0, 0.45);
+      eye.position.set(sx, 0.24, 0.43);
+      const pup = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), blackMat);
+      pup.position.set(sx, 0.24, 0.48);
+      g.add(eye, pup);
+    });
+    g.add(crest, beak);
+  } else if (hatId === 'vip_hat_hollow_knight') {
+    const ivoryMat = new THREE.MeshToonMaterial({ color: 0xf8fafc });
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.055, 10, 24), new THREE.MeshToonMaterial({ color: 0x334155 }));
+    band.rotation.x = Math.PI / 2;
+    band.position.y = 0.06;
+    g.add(band);
+    [-1, 1].forEach(side => {
+      const hBase = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.28, 8, 12), ivoryMat);
+      hBase.position.set(side * 0.36, 0.34, 0.0);
+      hBase.rotation.z = -side * 0.52;
+      const hTip = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.32, 10), ivoryMat);
+      hTip.position.set(side * 0.43, 0.60, 0.0);
+      hTip.rotation.z = side * 0.20;
+      g.add(hBase, hTip);
+    });
+    // Pequeña máscara frontal decorativa con ojos vacíos
+    const miniMask = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), ivoryMat);
+    miniMask.scale.set(1.15, 0.9, 0.35);
+    miniMask.position.set(0, 0.19, 0.45);
+    g.add(miniMask);
+    [-0.065, 0.065].forEach(ex => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), blackMat);
+      eye.scale.set(0.75, 1.25, 0.5);
+      eye.position.set(ex, 0.19, 0.50);
+      g.add(eye);
+    });
   } else {
     // vip_hat_badtzmaru
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.18, 18), blackMat);

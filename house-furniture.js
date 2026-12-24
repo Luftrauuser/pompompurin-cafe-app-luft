@@ -992,6 +992,17 @@ export const BUILDER_FURNITURE_CATALOG = [
   { id: 'vip_plush_hellokitty', cat: 'living', name: 'Peluche de Hello Kitty', icon: '🧸', desc: 'Peluche 3D de Hello Kitty con su lazo rojo (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
   { id: 'vip_portrait_tuxedosam', cat: 'living', name: 'Cuadro de Tuxedosam', icon: '🖼️', desc: 'Retrato marinero de Tuxedosam (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
   { id: 'vip_plush_tuxedosam', cat: 'living', name: 'Peluche de Tuxedosam', icon: '🧸', desc: 'Peluche 3D de Tuxedosam con su pajarita roja (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_piplup', cat: 'living', name: 'Cuadro de Piplup', icon: '🖼️', desc: 'Retrato invernal de Piplup (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_piplup', cat: 'living', name: 'Peluche de Piplup', icon: '🧸', desc: 'Peluche 3D esponjoso de Piplup (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_portrait_hollow_knight', cat: 'living', name: 'Cuadro de El Caballerito', icon: '🖼️', desc: 'Retrato solemne de El Caballerito (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  { id: 'vip_plush_hollow_knight', cat: 'living', name: 'Peluche de El Caballerito', icon: '🧸', desc: 'Peluche 3D de El Caballerito con su capa (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
+  // === RECOMPENSAS EXCLUSIVAS DEL PASE NAVIDEÑO (Temporada hasta 31 de Enero) ===
+  { id: 'xmas_wreath_stand', cat: 'living', name: 'Corona Navideña con Pedestal', icon: '🎄', desc: 'Exclusivo Pase Navideño (Nv.5): corona festiva con lazo rojo y bayas doradas.', cost: 0, currency: 'puddings', ppsBonus: 0.25, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_present_pile', cat: 'living', name: 'Montaña de Regalos Navideños', icon: '🎁', desc: 'Exclusivo Pase Navideño (Nv.20): pila de regalos envueltos con lazos dorados.', cost: 0, currency: 'puddings', ppsBonus: 0.28, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_gingerbread_house', cat: 'kitchen', name: 'Casita de Jengibre Gigante', icon: '🏠', desc: 'Exclusivo Pase Navideño (Nv.35): casita de galleta con glaseado blanco y caramelos.', cost: 0, currency: 'puddings', ppsBonus: 0.32, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_snowman_lamp', cat: 'garden', name: 'Muñeco de Nieve Luminoso', icon: '⛄', desc: 'Exclusivo Pase Navideño (Nv.55): muñeco de nieve con bufanda roja y farol cálido.', cost: 0, currency: 'puddings', ppsBonus: 0.35, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_fireplace', cat: 'living', name: 'Chimenea Navideña con Calcetines', icon: '🔥', desc: 'Exclusivo Pase Navideño (Nv.70): chimenea con fuego acogedor, guirnalda y calcetines.', cost: 0, currency: 'puddings', ppsBonus: 0.40, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_tree_grand', cat: 'living', name: 'Gran Árbol de Navidad SMORS', icon: '🌟', desc: 'Exclusivo Pase Navideño (Nv.85): abeto gigante decorado con bolas y estrella dorada.', cost: 0, currency: 'puddings', ppsBonus: 0.45, maxOwned: 1, battlePassOnly: true },
   // === RECOMPENSAS EXCLUSIVAS DE GACHAPON (Centro Lúdico / Casino Purin) ===
   { id: 'gacha_mini_capsule', cat: 'living', name: 'Capsulero Pastel Gacha', icon: '🔮', desc: 'Expositor 3D con cápsulas coleccionables del Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
   { id: 'gacha_plush_claw', cat: 'living', name: 'Osito de Máquina Gancho', icon: '🧸', desc: 'Adorable peluche pastel con lazo ganado en el Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
@@ -2291,6 +2302,202 @@ export function createBuilderFurnitureMesh(THREE, itemId) {
       addCyl(0.06, 0.10, 0.68, cream, 0, 0.36, 0.12, 12);
       addSph(0.11, gold, -0.14, 0.84, 0.12);
       addCyl(0.10, 0.10, 0.22, pastelPink, 0.16, 0.86, 0.12, 14);
+      break;
+    }
+    // === MUEBLES 3D EXCLUSIVOS DEL PASE NAVIDEÑO ===
+    case 'xmas_wreath_stand': {
+      const pine = mat('#15803D', 0.8);
+      const red = mat('#DC2626', 0.4);
+      const goldBerry = mat('#FACC15', 0.25, 0.55, '#F59E0B', 0.3);
+      addCyl(0.32, 0.38, 0.12, gold, 0, 0.06, 0, 18);
+      addCyl(0.05, 0.06, 1.05, wood, 0, 0.60, -0.02, 12);
+      const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.13, 12, 24), pine);
+      wreath.position.set(0, 1.26, 0.03);
+      wreath.castShadow = true;
+      g.add(wreath);
+      // Lazo rojo superior
+      addSph(0.08, red, 0, 1.66, 0.14, 1.0, 0.9, 0.7);
+      addBox(0.22, 0.11, 0.06, red, -0.14, 1.68, 0.12);
+      addBox(0.22, 0.11, 0.06, red, 0.14, 1.68, 0.12);
+      // Bayas doradas y rojas alrededor de la corona
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        addSph(0.055, i % 2 === 0 ? goldBerry : red, Math.cos(a) * 0.42, 1.26 + Math.sin(a) * 0.42, 0.15);
+      }
+      break;
+    }
+    case 'xmas_present_pile': {
+      const red = mat('#DC2626', 0.45);
+      const green = mat('#16A34A', 0.45);
+      const blue = mat('#2563EB', 0.45);
+      const pink = mat('#EC4899', 0.45);
+      const ribbon = mat('#FACC15', 0.25, 0.5, '#D97706', 0.25);
+      // Regalo grande rojo
+      addBox(0.62, 0.48, 0.56, red, -0.26, 0.24, 0.02);
+      addBox(0.66, 0.08, 0.60, red, -0.26, 0.48, 0.02);
+      addBox(0.09, 0.54, 0.60, ribbon, -0.26, 0.27, 0.02);
+      addBox(0.66, 0.54, 0.09, ribbon, -0.26, 0.27, 0.02);
+      // Regalo mediano verde
+      addBox(0.50, 0.40, 0.48, green, 0.36, 0.20, 0.10);
+      addBox(0.54, 0.07, 0.52, green, 0.36, 0.40, 0.10);
+      addBox(0.07, 0.45, 0.52, ribbon, 0.36, 0.225, 0.10);
+      // Regalo superior azul
+      addBox(0.38, 0.34, 0.38, blue, -0.24, 0.69, 0.04);
+      addBox(0.06, 0.36, 0.40, cream, -0.24, 0.70, 0.04);
+      addSph(0.075, ribbon, -0.24, 0.90, 0.04, 1.3, 0.7, 0.9);
+      // Regalo pequeño rosa delante
+      addBox(0.32, 0.26, 0.32, pink, 0.14, 0.13, 0.46);
+      addBox(0.05, 0.28, 0.34, cream, 0.14, 0.14, 0.46);
+      addSph(0.06, gold, 0.14, 0.30, 0.46, 1.2, 0.6, 0.8);
+      break;
+    }
+    case 'xmas_gingerbread_house': {
+      const cookie = mat('#B45309', 0.8);
+      const icing = mat('#FFFDF8', 0.55);
+      const red = mat('#EF4444', 0.35);
+      const mint = mat('#22C55E', 0.35);
+      const winGlow = mat('#FDE68A', 0.2, 0.1, '#F59E0B', 0.65);
+      // Base nevada
+      addBox(1.30, 0.08, 1.10, icing, 0, 0.04, 0);
+      // Paredes de galleta de jengibre
+      addBox(0.96, 0.76, 0.80, cookie, 0, 0.46, 0);
+      // Tejado a dos aguas (prisma triangular simulado con planos gruesos)
+      const roofL = addBox(0.66, 0.09, 0.94, icing, -0.28, 1.02, 0);
+      roofL.rotation.z = 0.68;
+      const roofR = addBox(0.66, 0.09, 0.94, icing, 0.28, 1.02, 0);
+      roofR.rotation.z = -0.68;
+      // Puerta y ventanas cálidas
+      addBox(0.24, 0.38, 0.05, red, 0, 0.27, 0.41);
+      addBox(0.20, 0.20, 0.05, winGlow, -0.28, 0.52, 0.41);
+      addBox(0.20, 0.20, 0.05, winGlow, 0.28, 0.52, 0.41);
+      // Chimenea y caramelos de goma
+      addBox(0.18, 0.34, 0.18, cookie, 0.26, 1.18, -0.18);
+      addSph(0.10, icing, 0.26, 1.38, -0.18, 1.1, 0.6, 1.1);
+      [-0.36, -0.12, 0.12, 0.36].forEach((cx, i) => {
+        addSph(0.065, i % 2 === 0 ? red : mint, cx, 0.88, 0.44);
+      });
+      // Bastones en la entrada
+      addCyl(0.032, 0.032, 0.34, red, -0.22, 0.24, 0.48, 8);
+      addCyl(0.032, 0.032, 0.34, red, 0.22, 0.24, 0.48, 8);
+      break;
+    }
+    case 'xmas_snowman_lamp': {
+      const snow = mat('#F8FAFC', 0.6);
+      const red = mat('#DC2626', 0.55);
+      const orange = mat('#F97316', 0.45);
+      const black = mat('#1E293B', 0.6);
+      const glow = mat('#FEF08A', 0.15, 0.1, '#F59E0B', 0.85);
+      // Base de nieve
+      addCyl(0.56, 0.62, 0.08, snow, 0, 0.04, 0, 20);
+      // Cuerpo 3 bolas
+      addSph(0.42, snow, 0, 0.40, 0, 1.05, 0.92, 1.05);
+      addSph(0.30, snow, 0, 0.92, 0, 1.02, 0.94, 1.02);
+      addSph(0.22, snow, 0, 1.34, 0);
+      // Bufanda roja
+      const sc = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.055, 10, 20), red);
+      sc.rotation.x = Math.PI / 2;
+      sc.position.set(0, 1.15, 0);
+      g.add(sc);
+      addBox(0.10, 0.30, 0.06, red, 0.16, 1.00, 0.21);
+      // Sombrero de copa negro con cinta roja
+      addCyl(0.26, 0.26, 0.04, black, 0, 1.54, 0, 18);
+      addCyl(0.16, 0.18, 0.28, black, 0, 1.69, 0, 18);
+      addCyl(0.185, 0.185, 0.06, red, 0, 1.59, 0, 18);
+      // Ojos y nariz de zanahoria
+      addSph(0.032, black, -0.075, 1.39, 0.19);
+      addSph(0.032, black, 0.075, 1.39, 0.19);
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.18, 10), orange);
+      nose.rotation.x = Math.PI / 2;
+      nose.position.set(0, 1.33, 0.26);
+      g.add(nose);
+      // Botones carbón
+      addSph(0.035, black, 0, 0.98, 0.28);
+      addSph(0.035, black, 0, 0.85, 0.29);
+      // Farol cálido sostenido al lado
+      addBox(0.04, 0.55, 0.04, wood, 0.44, 0.96, 0.08);
+      addBox(0.18, 0.24, 0.18, glow, 0.44, 1.24, 0.08);
+      addCyl(0.03, 0.16, 0.10, black, 0.44, 1.40, 0.08, 4);
+      break;
+    }
+    case 'xmas_fireplace': {
+      const brick = mat('#9A3412', 0.85);
+      const mantle = mat('#FFF7ED', 0.5);
+      const hearth = mat('#334155', 0.8);
+      const fireOuter = mat('#F97316', 0.2, 0.0, '#EA580C', 0.85);
+      const fireInner = mat('#FDE047', 0.1, 0.0, '#FACC15', 0.95);
+      const pine = mat('#15803D', 0.8);
+      const red = mat('#DC2626', 0.5);
+      const white = mat('#FFFFFF', 0.65);
+      // Base y cuerpo principal
+      addBox(1.56, 0.12, 0.72, hearth, 0, 0.06, 0.04);
+      addBox(1.42, 1.26, 0.58, brick, 0, 0.72, -0.02);
+      // Hueco negro y llamas
+      addBox(0.84, 0.68, 0.12, mat('#0F172A', 0.9), 0, 0.46, 0.23);
+      addBox(0.56, 0.12, 0.14, wood, 0, 0.20, 0.25);
+      const flame1 = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.42, 10), fireOuter);
+      flame1.position.set(0, 0.42, 0.26);
+      g.add(flame1);
+      const flame2 = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.28, 10), fireInner);
+      flame2.position.set(0.06, 0.36, 0.28);
+      g.add(flame2);
+      // Repisa superior blanca con guirnalda
+      addBox(1.62, 0.14, 0.72, mantle, 0, 1.40, 0.02);
+      addBox(1.44, 0.12, 0.16, pine, 0, 1.50, 0.32);
+      [-0.45, -0.15, 0.15, 0.45].forEach((gx, i) => {
+        addSph(0.055, i % 2 === 0 ? gold : red, gx, 1.50, 0.40);
+      });
+      // Calcetines navideños colgando
+      [-0.42, 0, 0.42].forEach((sx, i) => {
+        addBox(0.16, 0.28, 0.06, i === 1 ? pine : red, sx, 1.18, 0.32);
+        addBox(0.20, 0.08, 0.08, white, sx, 1.32, 0.32);
+        addBox(0.22, 0.10, 0.06, i === 1 ? pine : red, sx + 0.05, 1.06, 0.32);
+      });
+      break;
+    }
+    case 'xmas_tree_grand': {
+      const pine = mat('#166534', 0.8);
+      const pineLight = mat('#15803D', 0.78);
+      const red = mat('#EF4444', 0.25, 0.45, '#DC2626', 0.2);
+      const blue = mat('#38BDF8', 0.25, 0.45, '#0284C7', 0.25);
+      const starGold = mat('#FDE047', 0.15, 0.7, '#F59E0B', 0.85);
+      const goldOrb = mat('#FACC15', 0.2, 0.6, '#D97706', 0.3);
+      // Alfombra roja circular bajo el árbol
+      addCyl(0.92, 0.94, 0.04, red, 0, 0.02, 0, 24);
+      // Tronco
+      addCyl(0.15, 0.20, 0.42, wood, 0, 0.24, 0, 14);
+      // 4 niveles de conos frondosos
+      [
+        { r: 0.86, h: 0.72, y: 0.72, m: pine },
+        { r: 0.68, h: 0.66, y: 1.18, m: pineLight },
+        { r: 0.48, h: 0.56, y: 1.60, m: pine },
+        { r: 0.30, h: 0.46, y: 1.96, m: pineLight }
+      ].forEach(tier => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(tier.r, tier.h, 16), tier.m);
+        cone.position.y = tier.y;
+        cone.castShadow = true;
+        cone.receiveShadow = true;
+        g.add(cone);
+      });
+      // Bolas y luces alrededor de cada nivel
+      const orbColors = [red, goldOrb, blue];
+      [
+        { r: 0.76, y: 0.50, n: 8 },
+        { r: 0.58, y: 0.98, n: 7 },
+        { r: 0.38, y: 1.44, n: 6 }
+      ].forEach((ring, ri) => {
+        for (let i = 0; i < ring.n; i++) {
+          const a = (i / ring.n) * Math.PI * 2 + ri * 0.4;
+          addSph(0.068, orbColors[(i + ri) % 3], Math.cos(a) * ring.r, ring.y, Math.sin(a) * ring.r);
+        }
+      });
+      // Gran estrella brillante en la cima
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.19, 0), starGold);
+      star.position.y = 2.28;
+      star.scale.set(1.0, 1.2, 0.55);
+      g.add(star);
+      // Mini regalos al pie
+      addBox(0.28, 0.22, 0.28, goldOrb, -0.44, 0.14, 0.38);
+      addBox(0.24, 0.20, 0.24, blue, 0.46, 0.13, 0.32);
       break;
     }
     default: {

@@ -519,6 +519,12 @@
             <span id="friendship-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#A855F7] to-[#7E22CE] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">★</span>
           </button>
 
+          <!-- Botón Pase Navideño (100 niveles hasta el 31 de enero) -->
+          <button id="btn-battle-pass" class="tama-btn bg-[#FEF2F2] border-[#FCA5A5] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Pase Navideño SMORS: 100 niveles de recompensas hasta el 31 de enero" aria-label="Pase Navideño">
+            🎄
+            <span id="battle-pass-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-b from-[#EF4444] to-[#B91C1C] text-white border-2 border-[#FFFDF5] text-[10px] font-extrabold flex items-center justify-center shadow-sm">!</span>
+          </button>
+
           <!-- Botón Mover / Reorganizar Muebles en 3D -->
           <button id="btn-arrange-mode" class="tama-btn bg-[#FFF7EC] border-[#E8C89E] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg" title="Modo Mover Muebles 3D: arrastra y gira tus muebles por la habitación" aria-label="Mover muebles">
             🛋️
@@ -957,6 +963,9 @@
         </div>
         <button id="btn-open-tutorial" type="button" class="tama-btn bg-[#FFF4DC] hover:bg-[#FCE8BE] text-[#4A2618] border-[#E5C17A] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
           📖 Repasar tutorial inicial
+        </button>
+        <button id="btn-open-patch-notes" type="button" class="tama-btn bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#7F1D1D] border-[#FCA5A5] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
+          📜 Notas de parche (v81)
         </button>
         <button id="btn-reset-step1" class="w-full py-2 rounded-2xl bg-[#FFE5E5] hover:bg-[#FFD4D4] text-[#A83838] border border-[#F2B8B8] font-display font-semibold text-xs transition">
           🗑️ Reiniciar partida (Local y Nube)
@@ -1656,6 +1665,73 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL PASE NAVIDEÑO (100 NIVELES) ==================== -->
+  <div id="battle-pass-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="cozy-panel rounded-[30px] max-w-2xl w-full p-4 sm:p-5 flex flex-col gap-3 max-h-[92vh] border-2 border-[#FCA5A5]">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-3xl">🎄</span>
+          <div>
+            <h3 class="font-display text-xl font-bold text-[#7F1D1D] leading-tight">Pase Navideño SMORS</h3>
+            <p id="battle-pass-time" class="text-[11px] font-extrabold text-[#B91C1C]">Hasta el 31 de enero • 100 Niveles</p>
+          </div>
+        </div>
+        <button id="btn-close-battle-pass" type="button" class="w-8 h-8 rounded-full bg-[#FEE2E2] hover:bg-[#FECACA] text-[#7F1D1D] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-gradient-to-r from-[#FEF2F2] via-[#FFFBEB] to-[#ECFDF5] border-2 border-[#FCA5A5] p-3 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span id="battle-pass-level-text" class="px-2.5 py-0.5 rounded-full bg-[#B91C1C] text-white font-display font-bold text-xs">Nv. 1 / 100</span>
+            <span id="battle-pass-xp-text" class="text-xs font-extrabold text-[#7F1D1D]">0 / 100 XP</span>
+          </div>
+          <button id="btn-claim-all-bp" type="button" class="hidden tama-btn tama-btn-gold px-3 py-1 rounded-xl font-display font-bold text-[11px] text-[#4A2618]">🎁 Reclamar todo</button>
+        </div>
+        <div class="w-full h-3 rounded-full bg-white/90 border border-[#FECACA] overflow-hidden">
+          <div id="battle-pass-xp-bar" class="h-full rounded-full bg-gradient-to-r from-[#DC2626] via-[#F59E0B] to-[#16A34A] transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div id="battle-pass-daily-summary" class="text-[11px] font-extrabold text-[#7F1D1D] bg-white/80 border border-[#FECACA] rounded-xl px-2.5 py-1 text-center">Hoy: <b>0 / 500 XP</b> • Actividades: <b>0/250</b> • Diarios: <b>0/250</b></div>
+        <details class="text-[10px] font-bold text-[#7A543E] bg-white/65 border border-[#F3DEC0] rounded-xl px-2.5 py-1.5">
+          <summary class="cursor-pointer font-display font-bold text-[#7F1D1D] select-none">ℹ️ ¿Cómo se gana XP? (máx. 5 niveles/día)</summary>
+          <div class="mt-1 space-y-0.5 leading-snug">
+            <div>• <b>Bonos diarios (máx. 250 XP/día):</b> Racha de entrada <b>+60</b>, cada misión diaria <b>+45</b> y bono 3/3 <b>+55</b>.</div>
+            <div>• <b>Actividades (máx. 250 XP/día):</b> Comanda VIP <b>+35</b>, cita Noria <b>+35</b>, minijuego <b>+25</b>, donar Museo <b>+25</b>, excavación <b>+20</b>, estrella fugaz <b>+20</b>, servir plato <b>+15</b>, pesca/bichos/baño/feria <b>+15</b>, cocinar <b>+12</b>, huerto <b>+10</b>, foto <b>+10</b>.</div>
+            <div>• <b>Acciones rápidas con tope diario anti-spam:</b> caricias (máx. 15 XP), lámpara/neón (máx. 9 XP), tour Museo (máx. 12 XP), siesta (máx. 10 XP), fotos (máx. 20 XP), comer/jugar (máx. 24 XP c/u).</div>
+            <div>• ¡<b>Nv.50 Piplup</b> y <b>Nv.100 El Caballerito</b>! Tras el 31 de enero podrás seguir cocinando recetas ya desbloqueadas si conservas ingredientes navideños.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto cozy-scroll pb-0.5">
+        <button type="button" data-bp-jump-current="1" class="px-2.5 py-1 rounded-xl text-[11px] font-display font-bold bg-[#FEF3C7] text-[#78350F] border border-[#F59E0B] hover:bg-[#FDE68A] shrink-0">📍 Mi nivel</button>
+        <button type="button" data-bp-filter="all">Todos</button>
+        <button type="button" data-bp-filter="highlights">Destacados ⭐</button>
+        <button type="button" data-bp-filter="1-25">1–25</button>
+        <button type="button" data-bp-filter="26-50">26–50</button>
+        <button type="button" data-bp-filter="51-75">51–75</button>
+        <button type="button" data-bp-filter="76-100">76–100</button>
+      </div>
+
+      <div id="battle-pass-list" class="flex-1 overflow-y-auto cozy-scroll pr-1 space-y-2 min-h-0"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NOTAS DE PARCHE / VERSIÓN ==================== -->
+  <div id="patch-notes-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="cozy-panel rounded-[30px] max-w-lg w-full p-4 sm:p-6 flex flex-col gap-3.5 max-h-[90vh]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="patch-notes-title" class="font-display text-xl font-bold text-[#4A2618]">🎄✨ Novedades v81</h3>
+          <p id="patch-notes-sub" class="text-[11px] font-extrabold text-[#8D5B3C]">Notas de actualización de SMORS CAFE</p>
+        </div>
+        <button id="btn-close-patch-notes" type="button" class="w-8 h-8 rounded-full bg-[#F3E2C6] hover:bg-[#E8CFA8] text-[#4A2618] font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <select id="patch-notes-version-select" class="hidden w-full rounded-xl bg-white border-2 border-[#E6CFA6] px-3 py-1.5 text-xs font-bold text-[#4A2618]"></select>
+      <div id="patch-notes-body" class="flex-1 overflow-y-auto cozy-scroll pr-1 space-y-3 min-h-0"></div>
+      <button id="btn-ack-patch-notes" type="button" class="tama-btn tama-btn-gold w-full py-2.5 rounded-2xl font-display font-bold text-sm text-[#4A2618]">¡Genial, a jugar! 🍮</button>
+    </div>
+  </div>
+
   <!-- ==================== MODAL MISIONES DIARIAS Y RACHA DE 7 DÍAS ==================== -->
   <div id="daily-modal" class="hidden fixed inset-0 z-50 bg-[#3B2314]/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="cozy-panel rounded-[30px] max-w-lg w-full p-4 sm:p-6 flex flex-col gap-3.5 max-h-[92vh] overflow-y-auto cozy-scroll">
@@ -1969,6 +2045,8 @@
     import { HogwartsLakeCinematic } from './HogwartsLakeCinematic.js';
     import { HaikyuuGymCinematic } from './HaikyuuGymCinematic.js';
     import { ApothecaryPalaceCinematic } from './ApothecaryPalaceCinematic.js';
+    import { BATTLE_PASS_SEASON, BATTLE_PASS_REWARDS, BATTLE_PASS_XP_TABLE, BATTLE_PASS_DAILY_ACTIVITY_CAP, BATTLE_PASS_DAILY_BONUS_CAP, BATTLE_PASS_BONUS_SOURCES, BATTLE_PASS_ACTION_DAILY_CAPS, isBattlePassSeasonActive, getBattlePassTimeRemainingText, getBattlePassLevelFromXp, getBattlePassLevelProgress } from './battle-pass.js';
+    import { CURRENT_GAME_VERSION, PATCH_NOTES_STORAGE_KEY, PATCH_NOTES_HISTORY } from './patch-notes.js';
 
     // =========================================================================
     // 1. MOTOR DE AUDIO PROCEDURAL 3.0 (6 Músicas Desbloqueables, Voces y Silencio en Segundo Plano)
@@ -2335,6 +2413,42 @@
               659.25, 783.99, 987.77, 783.99, 523.25, 659.25, 783.99, 659.25,
               783.99, 1174.66, 1318.51, 1174.66, 987.77, 880.00, 783.99, 739.99,
               783.99, 0, 587.33, 739.99, 783.99, 987.77, 783.99, 0
+            ]
+          },
+          music_xmas_bells: {
+            // Campanillas de Caramelo (estilo Jingle Bells alegre y brillante)
+            tempo: 270,
+            waveChord: 'sine',
+            waveMel: 'triangle',
+            chords: [
+              [261.63, 329.63, 392.00],
+              [261.63, 329.63, 392.00],
+              [174.61, 220.00, 261.63],
+              [196.00, 246.94, 293.66]
+            ],
+            melody: [
+              659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0,
+              659.25, 783.99, 523.25, 587.33, 659.25, 0, 0, 0,
+              698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25,
+              659.25, 587.33, 587.33, 659.25, 587.33, 0, 783.99, 0
+            ]
+          },
+          music_xmas_snowfall: {
+            // Vals de Nieve en la Chimenea (melodía invernal suave y acogedora)
+            tempo: 480,
+            waveChord: 'sine',
+            waveMel: 'sine',
+            chords: [
+              [196.00, 246.94, 293.66],
+              [146.83, 220.00, 293.66],
+              [130.81, 196.00, 261.63],
+              [196.00, 246.94, 293.66]
+            ],
+            melody: [
+              587.33, 659.25, 587.33, 493.88, 0, 587.33, 659.25, 587.33,
+              493.88, 0, 880.00, 880.00, 739.99, 0, 783.99, 783.99,
+              587.33, 0, 659.25, 659.25, 783.99, 739.99, 659.25, 587.33,
+              659.25, 587.33, 493.88, 0, 587.33, 0, 392.00, 0
             ]
           },
           music_wonderwall: {
@@ -3260,7 +3374,9 @@
       { id: 'music_wonderwall', name: 'Wonderwall (Oasis • Café)', icon: '🎸', desc: 'Clásico acústico de Oasis versionado al estilo cálido de la cafetería.', cost: 18, currency: 'golden' },
       { id: 'music_everlong', name: 'Everlong Acoustic (Foo Fighters)', icon: '🌟', desc: 'Edición Pudines Dorados: versión acústica y soñadora de Everlong para tardes tranquilas.', cost: 16, currency: 'golden' },
       { id: 'music_wherever', name: 'Wherever You Will Go (The Calling)', icon: '🌙', desc: 'Edición Diamante: balada acústica nostálgica con melodía suave de cafetería.', cost: 12, currency: 'diamond' },
-      { id: 'music_pompom_beat', name: 'Pompom Beat☆ (Purin & Muffin)', icon: '🍮', desc: '¡El tema oficial de Pompompurin y Muffin en MIDI a 150 BPM! Alegre, saltarín y súper kawaii.', cost: 12, currency: 'golden' }
+      { id: 'music_pompom_beat', name: 'Pompom Beat☆ (Purin & Muffin)', icon: '🍮', desc: '¡El tema oficial de Pompompurin y Muffin en MIDI a 150 BPM! Alegre, saltarín y súper kawaii.', cost: 12, currency: 'golden' },
+      { id: 'music_xmas_bells', name: 'Campanillas de Caramelo (Navidad)', icon: '🔔', desc: 'Exclusivo Pase Navideño (Nv.15): melodía festiva y alegre de cascabeles invernales.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 15 },
+      { id: 'music_xmas_snowfall', name: 'Vals de Nieve en la Chimenea', icon: '❄️', desc: 'Exclusivo Pase Navideño (Nv.65): vals navideño cálido y relajante para las noches de invierno.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 65 }
     ];
 
     // Fondos Editables 3D: Papel de Pared, Suelo y Ventana
@@ -4303,7 +4419,19 @@
       // Traje de Pescador Maestro (efectos especiales en Playa Caramelo 🏖️)
       { id: 'head_fisher_hat', slot: 'head', setId: 'set_fisher', name: 'Sombrero de Pescador', icon: '🎣', style: 'Playa 🏖️', desc: 'Gorro impermeable amarillo con cinta marina y flotador rojo. ¡Potencia tu pesca en Playa Caramelo!', cost: 6500, currency: 'puddings', ppsBonus: 0.15, clickBonus: 1 },
       { id: 'top_fisher_vest', slot: 'top', setId: 'set_fisher', name: 'Chaleco de Pescador', icon: '🦺', style: 'Playa 🏖️', desc: 'Chaleco multibolsillos caqui-crema con pañuelo marinero. Reduce la tensión del sedal al pescar.', cost: 11500, currency: 'puddings', ppsBonus: 0.2, clickBonus: 1 },
-      { id: 'shoes_fisher_boots', slot: 'shoes', setId: 'set_fisher', name: 'Botas de Agua Amarillas', icon: '🥾', style: 'Playa 🏖️', desc: 'Botitas impermeables para pisar la orilla sin resbalar. ¡Con el traje completo ganas +1 🐚 extra por pez!', cost: 8500, currency: 'puddings', ppsBonus: 0.15, clickBonus: 1 }
+      { id: 'shoes_fisher_boots', slot: 'shoes', setId: 'set_fisher', name: 'Botas de Agua Amarillas', icon: '🥾', style: 'Playa 🏖️', desc: 'Botitas impermeables para pisar la orilla sin resbalar. ¡Con el traje completo ganas +1 🐚 extra por pez!', cost: 8500, currency: 'puddings', ppsBonus: 0.15, clickBonus: 1 },
+      // Gorros exclusivos de amistad VIP (Piplup y El Caballerito)
+      { id: 'vip_hat_piplup', slot: 'head', name: 'Gorrito Pingüino de Piplup', icon: '🐧', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Piplup: gorrito azul con cresta celeste y piquito amarillo.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'vip_hat_hollow_knight', slot: 'head', name: 'Cuernos Vasija de El Caballerito', icon: '⚔️', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de El Caballerito: cuernos marfil curvos y mini máscara.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      // Atuendos navideños exclusivos del Pase Navideño (Elfo, Reno y Papá Noel)
+      { id: 'head_xmas_elf', slot: 'head', name: 'Gorro de Elfo Navideño', icon: '🧝', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.12): gorrito verde de elfo con ribete rojo y cascabel dorado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
+      { id: 'top_xmas_elf', slot: 'top', name: 'Túnica de Elfo de Taller', icon: '🧝', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.28): abrigo verde de elfo con cuello rojo y cinturón dorado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
+      { id: 'shoes_xmas_elf', slot: 'shoes', name: 'Botitas de Elfo con Cascabel', icon: '🥾', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.32): botitas verdes festivas con cascabel dorado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'head_xmas_reindeer', slot: 'head', name: 'Diadema de Reno con Nariz Roja', icon: '🦌', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.42): cuernos de reno, orejitas y adorno de nariz roja brillante.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
+      { id: 'top_xmas_reindeer', slot: 'top', name: 'Jersey Invernal de Reno', icon: '🧶', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.46): jersey cálido de punto marrón con pompón rojo.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
+      { id: 'head_xmas_santa', slot: 'head', name: 'Gorro de Papá Noel', icon: '🎅', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.78): clásico gorro rojo de terciopelo con borde blanco y pompón.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.22, clickBonus: 2 },
+      { id: 'top_xmas_santa', slot: 'top', name: 'Abrigo de Papá Noel', icon: '🧥', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.82): chaqueta roja acolchada con ribete blanco y hebilla dorada.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.25, clickBonus: 2 },
+      { id: 'shoes_xmas_santa', slot: 'shoes', name: 'Botas Invernales de Santa', icon: '👢', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.88): botas rojas y negras con ribete mullido blanco.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 }
     ];
 
     // 20 Trajes Completos combinados (13 por 🍮 + 3 exclusivos por 🌟 + 4 desbloqueables con Minijuegos 🎮)
@@ -5106,7 +5234,7 @@
       { id: 'title_treasure_50', icon: '💠', name: 'Cazador de Reliquias', desc: 'Reúne los 50 tesoros únicos.', isUnlocked: (s) => (s.museum?.foundRelics?.length || 0) >= 50 },
       { id: 'title_chef_20', icon: '🍳', name: 'Chef de Pudines', desc: 'Sirve 20 pedidos en el Comedor.', isUnlocked: (s) => (s.cooking?.ordersServed || 0) >= 20 },
       { id: 'title_chef_100', icon: '👨‍🍳', name: 'Chef 5 Estrellas', desc: 'Sirve 100 pedidos en el Comedor.', isUnlocked: (s) => (s.cooking?.ordersServed || 0) >= 100 },
-      { id: 'title_garden_6', icon: '🌻', name: 'Alma Botánica', desc: 'Cosecha los 5 cultivos distintos del Huerto.', isUnlocked: (s) => (s.garden?.harvestedCrops?.length || 0) >= GARDEN_CROPS_CATALOG.length },
+      { id: 'title_garden_6', icon: '🌻', name: 'Alma Botánica', desc: 'Cosecha los 5 cultivos distintos del Huerto.', isUnlocked: (s) => GARDEN_CROPS_CATALOG.filter(c => !c.seasonal).every(c => (s.garden?.harvestedCrops || []).includes(c.id)) },
       { id: 'title_fashion_25', icon: '👗', name: 'Icono de Moda', desc: 'Colecciona 25 prendas de ropa.', isUnlocked: (s) => (s.ownedClothes?.length || 0) >= 25 },
       { id: 'title_room_15', icon: '🏰', name: 'Arquitecto Cozy', desc: 'Desbloquea 15 muebles de la sala.', isUnlocked: (s) => (s.ownedRoom?.length || 0) >= 15 },
       { id: 'title_arcade_10', icon: '🕹️', name: 'As del Arcade', desc: 'Gana 10 partidas en los minijuegos Arcade.', isUnlocked: (s) => Object.values(s.minigameWins || {}).reduce((a, v) => a + (Number(v) || 0), 0) >= 10 },
@@ -5468,7 +5596,18 @@
         profile: {
           equippedTitleId: '',
           economyVersion: 2,
+          lastSeenVersion: '',
           unlockedDestinations: []
+        },
+        battlePass: {
+          seasonId: BATTLE_PASS_SEASON.id,
+          xp: 0,
+          claimedLevels: [],
+          unlockedVips: [],
+          dailyDate: '',
+          dailyActivityXp: 0,
+          dailyBonusXp: 0,
+          dailyActionXp: {}
         },
         daily: {
           streak: 0,
@@ -5621,10 +5760,11 @@
 
     function ensureProfileDefaults() {
       if (!state.profile || typeof state.profile !== 'object') {
-        state.profile = { equippedTitleId: '', economyVersion: 2, unlockedDestinations: [] };
+        state.profile = { equippedTitleId: '', economyVersion: 2, lastSeenVersion: '', unlockedDestinations: [] };
       }
       if (typeof state.profile.equippedTitleId !== 'string') state.profile.equippedTitleId = '';
       if (!state.profile.economyVersion) state.profile.economyVersion = 2;
+      if (typeof state.profile.lastSeenVersion !== 'string') state.profile.lastSeenVersion = '';
       if (!Array.isArray(state.profile.unlockedDestinations)) state.profile.unlockedDestinations = [];
     }
 
@@ -6096,7 +6236,9 @@
         'park-date-modal',
         'park-shop-modal',
         'forest-dex-modal',
-        'gachapon-modal'
+        'gachapon-modal',
+        'battle-pass-modal',
+        'patch-notes-modal'
       ];
       return blockingIds.some(id => {
         const el = document.getElementById(id);
@@ -8956,8 +9098,75 @@
       hatPivot.add(g);
     }
 
+    // === GORROS 3D NAVIDEÑOS (PASE NAVIDEÑO) ===
+    // 1) Gorro de Elfo Navideño
+    {
+      const g = new THREE.Group();
+      const greenM = new THREE.MeshStandardMaterial({ color: '#15803D', roughness: 0.55 });
+      const redM = new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.5 });
+      const goldM = new THREE.MeshStandardMaterial({ color: '#FACC15', roughness: 0.25, metalness: 0.6 });
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.085, 10, 24), redM);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = 0.08;
+      const cone = createOutlinedMesh(new THREE.ConeGeometry(0.38, 0.68, 20), greenM, outlineThinMat);
+      cone.position.set(0.06, 0.38, -0.04);
+      cone.rotation.z = -0.25;
+      const bell = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), goldM);
+      bell.position.set(0.22, 0.68, -0.06);
+      g.add(rim, cone, bell);
+      g.visible = false;
+      headMeshes.head_xmas_elf = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
+    // 2) Diadema de Reno con Nariz Roja
+    {
+      const g = new THREE.Group();
+      const brownM = new THREE.MeshStandardMaterial({ color: '#78350F', roughness: 0.65 });
+      const lightBrownM = new THREE.MeshStandardMaterial({ color: '#A16207', roughness: 0.65 });
+      const redGlowM = new THREE.MeshStandardMaterial({ color: '#EF4444', roughness: 0.25, emissive: '#DC2626', emissiveIntensity: 0.45 });
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.40, 0.042, 10, 24, Math.PI), brownM);
+      band.position.y = 0.02;
+      g.add(band);
+      [-1, 1].forEach(side => {
+        const antler = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.42, 8, 10), brownM);
+        antler.position.set(side * 0.28, 0.36, 0);
+        antler.rotation.z = -side * 0.38;
+        const tine = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.20, 6, 8), brownM);
+        tine.position.set(side * 0.42, 0.42, 0.02);
+        tine.rotation.z = -side * 0.95;
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), lightBrownM);
+        ear.scale.set(1.3, 0.65, 0.5);
+        ear.position.set(side * 0.42, 0.16, -0.02);
+        g.add(antler, tine, ear);
+      });
+      const redNose = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), redGlowM);
+      redNose.position.set(0, 0.18, 0.44);
+      g.add(redNose);
+      g.visible = false;
+      headMeshes.head_xmas_reindeer = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
+    // 3) Gorro de Papá Noel
+    {
+      const g = new THREE.Group();
+      const redM = new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.55 });
+      const whiteM = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.78 });
+      const fluff = new THREE.Mesh(new THREE.TorusGeometry(0.41, 0.105, 12, 24), whiteM);
+      fluff.rotation.x = Math.PI / 2;
+      fluff.position.y = 0.08;
+      const cone = createOutlinedMesh(new THREE.ConeGeometry(0.40, 0.64, 20), redM, outlineThinMat);
+      cone.position.set(-0.08, 0.36, -0.04);
+      cone.rotation.z = 0.32;
+      const pom = new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 12), whiteM);
+      pom.position.set(-0.26, 0.64, -0.08);
+      g.add(fluff, cone, pom);
+      g.visible = false;
+      headMeshes.head_xmas_santa = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
+
     // Gorros exclusivos del Libro de Amistad VIP
-    ['vip_hat_pochacco', 'vip_hat_cinnamoroll', 'vip_hat_keroppi', 'vip_hat_kuromi', 'vip_hat_badtzmaru', 'vip_hat_mymelody', 'vip_hat_hellokitty', 'vip_hat_tuxedosam'].forEach(hid => {
+    ['vip_hat_pochacco', 'vip_hat_cinnamoroll', 'vip_hat_keroppi', 'vip_hat_kuromi', 'vip_hat_badtzmaru', 'vip_hat_mymelody', 'vip_hat_hellokitty', 'vip_hat_tuxedosam', 'vip_hat_piplup', 'vip_hat_hollow_knight'].forEach(hid => {
       const hg = createVipHatMesh(THREE, hid);
       hg.visible = false;
       headMeshes[hid] = markAsPurinInteractive(hg);
@@ -10329,6 +10538,89 @@
       purinPivot.add(g);
     }
 
+    // === ATUENDOS SUPERIORES 3D NAVIDEÑOS (PASE NAVIDEÑO) ===
+    // 1) Túnica de Elfo de Taller
+    {
+      const g = new THREE.Group();
+      const greenM = new THREE.MeshStandardMaterial({ color: '#15803D', roughness: 0.6 });
+      const redM = new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.5 });
+      const goldM = new THREE.MeshStandardMaterial({ color: '#FACC15', roughness: 0.25, metalness: 0.55 });
+      const bodyGeo = new THREE.CylinderGeometry(0.95, 1.12, 0.72, 24);
+      bodyGeo.scale(1.02, 1.0, 0.92);
+      const body = createOutlinedMesh(bodyGeo, greenM, outlineThinMat);
+      body.position.set(0, 0.80, 0);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.10, 10, 22), redM);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.set(0, 1.16, 0.02);
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.08, 0.11, 24), new THREE.MeshStandardMaterial({ color: '#1E293B', roughness: 0.5 }));
+      belt.scale.set(1.02, 1.0, 0.93);
+      belt.position.set(0, 0.72, 0);
+      const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.06), goldM);
+      buckle.position.set(0, 0.72, 0.99);
+      const bell = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), goldM);
+      bell.position.set(0, 1.08, 0.84);
+      g.add(body, collar, belt, buckle, bell);
+      addArmSleeves('top_xmas_elf', '#15803D', '#DC2626', 0.66);
+      g.visible = false;
+      topMeshes.top_xmas_elf = markAsPurinInteractive(g);
+      purinPivot.add(g);
+    }
+    // 2) Jersey Invernal de Reno
+    {
+      const g = new THREE.Group();
+      const brownM = new THREE.MeshStandardMaterial({ color: '#92400E', roughness: 0.72 });
+      const creamM = new THREE.MeshStandardMaterial({ color: '#FEF3C7', roughness: 0.68 });
+      const redM = new THREE.MeshStandardMaterial({ color: '#EF4444', roughness: 0.55 });
+      const bodyGeo = new THREE.CylinderGeometry(0.95, 1.10, 0.70, 24);
+      bodyGeo.scale(1.02, 1.0, 0.92);
+      const body = createOutlinedMesh(bodyGeo, brownM, outlineThinMat);
+      body.position.set(0, 0.80, 0);
+      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(1.01, 1.04, 0.16, 24), creamM);
+      stripe.scale.set(1.02, 1.0, 0.93);
+      stripe.position.set(0, 0.82, 0);
+      const trim = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.09, 10, 22), redM);
+      trim.rotation.x = Math.PI / 2;
+      trim.position.set(0, 1.15, 0.02);
+      const pom = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), redM);
+      pom.position.set(0, 0.84, 0.98);
+      g.add(body, stripe, trim, pom);
+      addArmSleeves('top_xmas_reindeer', '#92400E', '#FEF3C7', 0.66);
+      g.visible = false;
+      topMeshes.top_xmas_reindeer = markAsPurinInteractive(g);
+      purinPivot.add(g);
+    }
+    // 3) Abrigo de Papá Noel
+    {
+      const g = new THREE.Group();
+      const redM = new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.55 });
+      const whiteM = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.75 });
+      const blackM = new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.5 });
+      const goldM = new THREE.MeshStandardMaterial({ color: '#FACC15', roughness: 0.25, metalness: 0.6 });
+      const bodyGeo = new THREE.CylinderGeometry(0.96, 1.14, 0.76, 24);
+      bodyGeo.scale(1.02, 1.0, 0.92);
+      const body = createOutlinedMesh(bodyGeo, redM, outlineThinMat);
+      body.position.set(0, 0.79, 0);
+      const hem = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.11, 10, 24), whiteM);
+      hem.rotation.x = Math.PI / 2;
+      hem.scale.set(1.02, 0.92, 1.0);
+      hem.position.set(0, 0.45, 0);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.11, 10, 22), whiteM);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.set(0, 1.17, 0.02);
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.72, 0.08), whiteM);
+      strip.position.set(0, 0.80, 0.96);
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(1.06, 1.09, 0.12, 24), blackM);
+      belt.scale.set(1.02, 1.0, 0.93);
+      belt.position.set(0, 0.72, 0);
+      const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.07), goldM);
+      buckle.position.set(0, 0.72, 1.01);
+      g.add(body, hem, collar, strip, belt, buckle);
+      addArmSleeves('top_xmas_santa', '#DC2626', '#FFFFFF', 0.66);
+      g.visible = false;
+      topMeshes.top_xmas_santa = markAsPurinInteractive(g);
+      purinPivot.add(g);
+    }
+
     // ==================== C) ZAPATILLAS / CALZADO: 22 PARES CON SUELAS REDONDEADAS ====================
     // Helper de suela ovalada suave (reemplaza todas las antiguas cajas planas tipo tabla)
     function createRoundedSole(rx, h, rz, mat, outlined = true) {
@@ -10355,7 +10647,9 @@
       { id: 'gacha_shoes_lucky', body: '#15803D', sole: '#FEF08A', trim: '#F59E0B', crystal: false },
       { id: 'gacha_shoes_neon', body: '#4C1D95', sole: '#38BDF8', trim: '#FF5AA5', crystal: true },
       { id: 'gacha_shoes_crystal', body: '#BAE6FD', sole: '#38BDF8', trim: '#FDE047', crystal: true },
-      { id: 'shoes_fisher_boots', body: '#FACC15', sole: '#1E3A8A', trim: '#EF4444', crystal: false }
+      { id: 'shoes_fisher_boots', body: '#FACC15', sole: '#1E3A8A', trim: '#EF4444', crystal: false },
+      { id: 'shoes_xmas_elf', body: '#15803D', sole: '#7C2D12', trim: '#FACC15', crystal: false },
+      { id: 'shoes_xmas_santa', body: '#DC2626', sole: '#1E293B', trim: '#FFFFFF', crystal: false }
     ].forEach(sc => {
       registerShoePair(sc.id, () => {
         const g = new THREE.Group();
@@ -12742,7 +13036,12 @@
 
     function updateDreamSystem(dt, elapsedSec) {
       if (!elDreamBubble) return;
-      if (!purinRoot.visible || (typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom)) {
+      if (
+        !purinRoot.visible ||
+        (typeof museumAquariumZoom !== 'undefined' && museumAquariumZoom) ||
+        (typeof isAnyIntroCinematicActive === 'function' && isAnyIntroCinematicActive()) ||
+        (typeof photoStudio !== 'undefined' && photoStudio.active)
+      ) {
         elDreamBubble.classList.add('hidden');
         if (elDreamRestorePill) elDreamRestorePill.classList.add('hidden');
         return;
@@ -15384,10 +15683,36 @@
           profile: {
             equippedTitleId: typeof state.profile?.equippedTitleId === 'string' ? state.profile.equippedTitleId : '',
             economyVersion: 2,
+            lastSeenVersion: typeof state.profile?.lastSeenVersion === 'string' ? state.profile.lastSeenVersion : '',
             unlockedDestinations: Array.isArray(state.profile?.unlockedDestinations)
               ? [...new Set(state.profile.unlockedDestinations.map(String).filter(id => VALID_UNLOCKABLE_DESTINATIONS.includes(id)))]
               : []
-          }
+          },
+          battlePass: (() => {
+            const bp = (state.battlePass && typeof state.battlePass === 'object') ? state.battlePass : {};
+            const sameSeason = bp.seasonId === BATTLE_PASS_SEASON.id;
+            const cleanActionXp = {};
+            if (sameSeason && bp.dailyActionXp && typeof bp.dailyActionXp === 'object' && !Array.isArray(bp.dailyActionXp)) {
+              Object.keys(bp.dailyActionXp).forEach(k => {
+                const v = Math.max(0, Math.floor(Number(bp.dailyActionXp[k]) || 0));
+                if (v > 0) cleanActionXp[String(k)] = v;
+              });
+            }
+            return {
+              seasonId: BATTLE_PASS_SEASON.id,
+              xp: sameSeason ? Math.max(0, Math.floor(Number(bp.xp) || 0)) : 0,
+              claimedLevels: (sameSeason && Array.isArray(bp.claimedLevels))
+                ? [...new Set(bp.claimedLevels.map(Number).filter(n => n >= 1 && n <= BATTLE_PASS_SEASON.maxLevel))]
+                : [],
+              unlockedVips: (sameSeason && Array.isArray(bp.unlockedVips))
+                ? [...new Set(bp.unlockedVips.map(String))]
+                : [],
+              dailyDate: (sameSeason && typeof bp.dailyDate === 'string') ? bp.dailyDate : '',
+              dailyActivityXp: sameSeason ? Math.max(0, Math.floor(Number(bp.dailyActivityXp) || 0)) : 0,
+              dailyBonusXp: sameSeason ? Math.max(0, Math.floor(Number(bp.dailyBonusXp) || 0)) : 0,
+              dailyActionXp: cleanActionXp
+            };
+          })()
         },
         lastSavedAt: now
       };
@@ -15958,10 +16283,38 @@
         profile: {
           equippedTitleId: typeof rawExtras.profile?.equippedTitleId === 'string' ? rawExtras.profile.equippedTitleId : '',
           economyVersion: 2,
+          lastSeenVersion: typeof rawExtras.profile?.lastSeenVersion === 'string' ? rawExtras.profile.lastSeenVersion : '',
           unlockedDestinations: Array.isArray(rawExtras.profile?.unlockedDestinations)
             ? [...new Set(rawExtras.profile.unlockedDestinations.map(String).filter(id => VALID_UNLOCKABLE_DESTINATIONS.includes(id)))]
             : []
         },
+        battlePass: (() => {
+          const rbp = (rawExtras.battlePass && typeof rawExtras.battlePass === 'object') ? rawExtras.battlePass : null;
+          if (!rbp || rbp.seasonId !== BATTLE_PASS_SEASON.id) {
+            return { seasonId: BATTLE_PASS_SEASON.id, xp: 0, claimedLevels: [], unlockedVips: [], dailyDate: '', dailyActivityXp: 0, dailyBonusXp: 0, dailyActionXp: {} };
+          }
+          const cleanActionXp = {};
+          if (rbp.dailyActionXp && typeof rbp.dailyActionXp === 'object' && !Array.isArray(rbp.dailyActionXp)) {
+            Object.keys(rbp.dailyActionXp).forEach(k => {
+              const v = Math.max(0, Math.floor(Number(rbp.dailyActionXp[k]) || 0));
+              if (v > 0) cleanActionXp[String(k)] = v;
+            });
+          }
+          return {
+            seasonId: BATTLE_PASS_SEASON.id,
+            xp: Math.max(0, Math.floor(Number(rbp.xp) || 0)),
+            claimedLevels: Array.isArray(rbp.claimedLevels)
+              ? [...new Set(rbp.claimedLevels.map(Number).filter(n => n >= 1 && n <= BATTLE_PASS_SEASON.maxLevel))]
+              : [],
+            unlockedVips: Array.isArray(rbp.unlockedVips)
+              ? [...new Set(rbp.unlockedVips.map(String))]
+              : [],
+            dailyDate: typeof rbp.dailyDate === 'string' ? rbp.dailyDate : '',
+            dailyActivityXp: Math.max(0, Math.floor(Number(rbp.dailyActivityXp) || 0)),
+            dailyBonusXp: Math.max(0, Math.floor(Number(rbp.dailyBonusXp) || 0)),
+            dailyActionXp: cleanActionXp
+          };
+        })(),
         daily: srcDaily ? {
           streak: Math.max(0, Math.floor(Number(srcDaily.streak) || 0)),
           lastLoginClaimDate: typeof srcDaily.lastLoginClaimDate === 'string' ? srcDaily.lastLoginClaimDate : '',
@@ -16598,7 +16951,7 @@
       const roomToolbar = document.getElementById('room-toolbar');
       const subtitle = document.getElementById('shop-subtitle');
       if (subtitle) {
-        const furnCount = BUILDER_FURNITURE_CATALOG.filter(f => !f.vipRewardOnly && !f.gachaRewardOnly).length;
+        const furnCount = BUILDER_FURNITURE_CATALOG.filter(f => !f.vipRewardOnly && !f.gachaRewardOnly && !f.battlePassOnly).length;
         subtitle.textContent = `${UPGRADES_CATALOG.length} mejoras, ${furnCount} muebles 3D + ${ROOM_ITEMS_CATALOG.length} clásicos, ${CLOTHES_CATALOG.length} prendas y ${OUTFIT_SETS.length} trajes`;
       }
       if (toolbar) toolbar.classList.toggle('hidden', currentShopTab !== 'wardrobe');
@@ -16769,8 +17122,8 @@
 
         if (['beds', 'kitchen', 'bathroom', 'bedroom', 'living', 'garden', 'vip_stars'].includes(currentRoomFilter)) {
           const catItems = currentRoomFilter === 'vip_stars'
-            ? BUILDER_FURNITURE_CATALOG.filter(f => f.currency === 'golden' && !f.vipRewardOnly && !f.gachaRewardOnly)
-            : BUILDER_FURNITURE_CATALOG.filter(f => f.cat === currentRoomFilter && !f.vipRewardOnly && !f.gachaRewardOnly);
+            ? BUILDER_FURNITURE_CATALOG.filter(f => f.currency === 'golden' && !f.vipRewardOnly && !f.gachaRewardOnly && !f.battlePassOnly)
+            : BUILDER_FURNITURE_CATALOG.filter(f => f.cat === currentRoomFilter && !f.vipRewardOnly && !f.gachaRewardOnly && !f.battlePassOnly);
           const activeBed = getActiveBedInstance();
           const catLabels = { beds: '🛏️ Camas', kitchen: '🍳 Cocina', bathroom: '🛁 Baño', bedroom: '🛌 Dorm.', living: '🛋️ Salón', garden: '🌸 Jardín' };
 
@@ -17005,7 +17358,7 @@
 
         const arcadeReadyCloth = state.debugInfinite || isTravelDestinationUnlocked('arcade');
         const filtered = CLOTHES_CATALOG.filter(c =>
-          ((!c.vipRewardOnly && !c.gachaRewardOnly) || state.ownedClothes.includes(c.id)) &&
+          ((!c.vipRewardOnly && !c.gachaRewardOnly && !c.battlePassOnly) || state.ownedClothes.includes(c.id)) &&
           (currentWardrobeFilter === 'all' || c.slot === currentWardrobeFilter)
         );
 
@@ -17728,6 +18081,8 @@
           btnHtml = `<span class="shrink-0 px-3 py-1.5 rounded-xl bg-[#FFE57F] text-[#4A2618] border border-[#DFB03B] font-display font-bold text-xs">Sonando ♪</span>`;
         } else if (owned) {
           btnHtml = `<button data-play-music="${track.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">▶ Poner</button>`;
+        } else if (track.battlePassOnly) {
+          btnHtml = `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#FEE2E2] text-[#991B1B] border border-[#FCA5A5] font-display font-bold text-[10px]">🎄 Pase Nv.${track.battlePassLevel || '?'}</span>`;
         } else {
           btnHtml = `<button data-buy-music="${track.id}" class="shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
             afford ? (isDiamond ? 'tama-btn tama-btn-diamond' : (isGold ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold')) : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'
@@ -17736,7 +18091,7 @@
 
         const card = document.createElement('div');
         card.className = `rounded-2xl p-3 border-2 flex items-center gap-3 ${
-          playing ? 'bg-[#FFF6DA] border-[#E8BE54]' : (owned ? 'bg-[#F8FDF6] border-[#CFE6C7]' : (isDiamond ? 'bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] border-[#7DD3FC]' : 'bg-[#FFFDF7] border-[#EFE0C5]'))
+          playing ? 'bg-[#FFF6DA] border-[#E8BE54]' : (owned ? 'bg-[#F8FDF6] border-[#CFE6C7]' : (track.battlePassOnly ? 'bg-gradient-to-r from-[#FEF2F2] to-[#FFFBEB] border-[#FCA5A5]' : (isDiamond ? 'bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE] border-[#7DD3FC]' : 'bg-[#FFFDF7] border-[#EFE0C5]')))
         }`;
         card.innerHTML = `
           <div class="w-11 h-11 rounded-2xl ${isDiamond ? 'bg-[#DFF4FF] border-[#7DD3FC]' : (isGold ? 'bg-[#FFE78A] border-[#D9A226]' : 'bg-[#FFF3D4] border-[#EBD3AE]')} border flex items-center justify-center text-2xl shrink-0">${track.icon}</div>
@@ -17767,7 +18122,7 @@
       if (!btn) return;
       if (btn.dataset.buyMusic) {
         const tr = MUSIC_CATALOG.find(m => m.id === btn.dataset.buyMusic);
-        if (!tr || state.ownedMusic.includes(tr.id) || !canAffordItem(tr)) return;
+        if (!tr || tr.battlePassOnly || state.ownedMusic.includes(tr.id) || !canAffordItem(tr)) return;
         if (!state.debugInfinite) {
           if (tr.currency === 'diamond') state.diamondCurrency = Math.max(0, (state.diamondCurrency || 0) - tr.cost);
           else if (tr.currency === 'golden') state.goldenCurrency -= tr.cost;
@@ -18101,6 +18456,8 @@
           if (elNameModal) elNameModal.classList.add('hidden');
           const sm = document.getElementById('settings-modal');
           if (sm) sm.classList.add('hidden');
+          if (typeof elDreamBubble !== 'undefined' && elDreamBubble) elDreamBubble.classList.add('hidden');
+          if (typeof elDreamRestorePill !== 'undefined' && elDreamRestorePill) elDreamRestorePill.classList.add('hidden');
           setHudVisibleForCinematic(false);
           savedCineControlsEnabled = controls.enabled;
           savedCineControlsTarget.copy(controls.target);
@@ -18152,6 +18509,7 @@
               if (!skipped) {
                 showPurinSpeech('pet', finishLine);
               }
+              if (typeof maybeShowPatchNotesOnBoot === 'function' && maybeShowPatchNotesOnBoot()) return;
               if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
             }
           } else if (activeIntroCineMode === 'replay') {
@@ -19402,6 +19760,9 @@
       ensureDailyStateFresh();
       const prev = Number(state.daily.missionProgress[type]) || 0;
       state.daily.missionProgress[type] = prev + amount;
+      if (typeof addBattlePassXp === 'function' && BATTLE_PASS_XP_TABLE[type]) {
+        addBattlePassXp(BATTLE_PASS_XP_TABLE[type] * amount, type);
+      }
       updateDailyBadgeUI();
       if (elDailyModal && !elDailyModal.classList.contains('hidden')) {
         renderDailyModal();
@@ -19556,6 +19917,10 @@
         const parts = [`+${formatNum(pudGain)} 🍮`];
         if (r.golden) parts.push(`+${r.golden} 🌟`);
         if (r.diamond) parts.push(`+${r.diamond} 💎`);
+        if (typeof addBattlePassXp === 'function') {
+          const bpGain = addBattlePassXp(BATTLE_PASS_XP_TABLE.dailyStreak, 'dailyStreak');
+          if (bpGain > 0) parts.push(`+${bpGain} XP Pase`);
+        }
         showToast(r.day === 7 ? '🎁' : '📅', `¡Racha Día ${nextDay} recogida!`, parts.join(' • '), true);
         renderDailyModal();
         updateHUD();
@@ -19581,12 +19946,14 @@
         addPuddings(scaledPud);
         if (m.golden) addGoldenCurrency(m.golden);
         if (m.diamond) addDiamondCurrency(m.diamond);
+        if (typeof addBattlePassXp === 'function') addBattlePassXp(BATTLE_PASS_XP_TABLE.dailyMissionClaim, 'dailyMissionClaim');
 
         let bonusText = '';
         if (!state.daily.allBonusClaimed && missions.every(x => state.daily.missionClaimed.includes(x.id))) {
           state.daily.allBonusClaimed = true;
           addDiamondCurrency(1);
-          bonusText = ' • ¡3/3 completadas: +1 💎!';
+          if (typeof addBattlePassXp === 'function') addBattlePassXp(BATTLE_PASS_XP_TABLE.dailyAllBonus, 'dailyAllBonus');
+          bonusText = ` • ¡3/3 completadas: +1 💎 y +${BATTLE_PASS_XP_TABLE.dailyAllBonus} XP Pase!`;
         }
 
         audio.playGolden();
@@ -19636,7 +20003,9 @@
       { id: 'cinnamoroll', x: 1.75, z: 1.45, ry: -0.50, color: '#0284C7', lines: ['¡Flotando entre nubes de crema! ☁️🐶', '¡Cinnamoroll te manda un abrazo esponjoso! 💙', '¡Huele a canela y caramelo! ✨'] },
       { id: 'keroppi', x: -2.35, z: 0.35, ry: 0.70, color: '#16A34A', lines: ['¡Croac! ¡Qué día tan genial! 🐸✨', '¡Keroppi da un saltito feliz por ti! 💚', '¡Tus postres me dan mil fuerzas! 🍮'] },
       { id: 'kuromi', x: 2.35, z: 0.35, ry: -0.70, color: '#9333EA', lines: ['¡Hmph! Bueno... ¡tus dulces molan mucho! 😈🎀', '¡Kuromi aprueba esta cafetería! 💜', '¡No le digas a nadie que me encantan tus flanes! ✨'] },
-      { id: 'badtzmaru', x: 0.0, z: 2.15, ry: Math.PI, color: '#334155', lines: ['¡Eh! ¡Guárdame el mejor postre, jefe! 🐧🖤', '¡Badtz-Maru te hace un saludo súper cool! ⭐', '¡Esta cafetería tiene nivel VIP! 🍮'] }
+      { id: 'badtzmaru', x: 0.0, z: 2.15, ry: Math.PI, color: '#334155', lines: ['¡Eh! ¡Guárdame el mejor postre, jefe! 🐧🖤', '¡Badtz-Maru te hace un saludo súper cool! ⭐', '¡Esta cafetería tiene nivel VIP! 🍮'] },
+      { id: 'piplup', x: -1.15, z: 2.05, ry: 2.75, color: '#0284C7', lines: ['¡Pip-lup! ¡Estoy orgulloso de este café! 🐧❄️', '¡Las recetas de menta y caramelo son lo más! 🍬', '¡Gracias por invitarme, amigo! 💙'] },
+      { id: 'hollow_knight', x: 1.15, z: 2.05, ry: -2.75, color: '#475569', lines: ['... (asiente en silencio sosteniendo su aguijón) ⚔️', '... (el aroma a bastón de caramelo llena de paz la sala) 🍬', '... (se sienta tranquilo junto a Pompompurin) ✨'] }
     ];
     VIP_MINI_SPOTS.forEach(sp => {
       const vipDef = VIP_CUSTOMERS_CATALOG.find(v => v.id === sp.id);
@@ -19850,7 +20219,12 @@
       VIP_CUSTOMERS_CATALOG.forEach(v => {
         const { xp, level, maxXp } = getVipFriendshipLevel(v.id);
         const met = xp > 0;
+        const isBpVip = Boolean(v.battlePassLevel);
+        const bpUnlocked = !isBpVip || (typeof isBattlePassVipUnlocked === 'function' && isBattlePassVipUnlocked(v.id));
         const pct = Math.min(100, Math.round((xp / Math.max(1, maxXp)) * 100));
+        const subText = met
+          ? `❤️ Nv.${level}/4 • ${xp} pts`
+          : (isBpVip ? (bpUnlocked ? '🎄 Desbloqueado • Esperando visita' : `🔒 Pase Nv.${v.battlePassLevel}`) : 'Sin conocer aún');
         const card = document.createElement('button');
         card.type = 'button';
         card.disabled = !met;
@@ -19858,12 +20232,12 @@
         card.className = `rounded-2xl border-2 p-3 flex flex-col items-center gap-1.5 text-center transition ${
           met
             ? 'bg-gradient-to-b from-[#FFFDF7] to-[#FAF5FF] border-[#C084FC] hover:border-[#9333EA] active:scale-95 cursor-pointer shadow-sm'
-            : 'bg-[#F5F1F8] border-[#E2D6EE] opacity-75 cursor-not-allowed'
+            : (isBpVip && !bpUnlocked ? 'bg-[#FEF2F2] border-[#FECACA] opacity-85 cursor-not-allowed' : 'bg-[#F5F1F8] border-[#E2D6EE] opacity-75 cursor-not-allowed')
         }`;
         card.innerHTML = `
-          <div class="w-14 h-14 rounded-2xl ${met ? 'bg-[#F3E8FF] border-2 border-[#D8B4FE]' : 'bg-[#E9E1F0] border border-[#D4C5E2]'} flex items-center justify-center text-3xl overflow-hidden">${met ? renderThumbHtml(getVipThumb(v.id), v.icon, 'w-12 h-12') : '❓'}</div>
-          <div class="font-display font-bold text-xs text-[#4A2618]">${met ? v.name : '???'}</div>
-          <div class="text-[10px] font-extrabold ${met ? 'text-[#7E22CE]' : 'text-[#8E7B9C]'}">${met ? `❤️ Nv.${level}/4 • ${xp} pts` : 'Sin conocer aún'}</div>
+          <div class="w-14 h-14 rounded-2xl ${met ? 'bg-[#F3E8FF] border-2 border-[#D8B4FE]' : (isBpVip && !bpUnlocked ? 'bg-[#FEE2E2] border border-[#FCA5A5]' : 'bg-[#E9E1F0] border border-[#D4C5E2]')} flex items-center justify-center text-3xl overflow-hidden">${met ? renderThumbHtml(getVipThumb(v.id), v.icon, 'w-12 h-12') : (isBpVip && bpUnlocked ? v.icon : (isBpVip ? '🎄' : '❓'))}</div>
+          <div class="font-display font-bold text-xs text-[#4A2618]">${met || (isBpVip && bpUnlocked) ? v.name : '???'}</div>
+          <div class="text-[10px] font-extrabold ${met ? 'text-[#7E22CE]' : (isBpVip && !bpUnlocked ? 'text-[#991B1B]' : 'text-[#8E7B9C]')}">${subText}</div>
           ${met ? `<div class="w-full h-1.5 rounded-full bg-[#EFE2FA] overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-[#C084FC] to-[#EC4899]" style="width:${pct}%"></div></div>` : ''}
         `;
         elFriendshipGrid.appendChild(card);
@@ -21667,7 +22041,11 @@
       // Posibles premios de consumibles especiales (solo semillas si ya se desbloqueó el Jardín)
       if (rarity === 'common' && state.house?.unlockedRooms?.includes('garden') && Math.random() < 0.55) {
         ensureGardenDefaults();
-        const unlocked = state.garden.unlockedSeeds.length ? state.garden.unlockedSeeds : ['crop_strawberry'];
+        const plantableUnlocked = state.garden.unlockedSeeds.filter(id => {
+          const c = GARDEN_CROPS_CATALOG.find(x => x.id === id);
+          return c && isCropPlantableNow(c);
+        });
+        const unlocked = plantableUnlocked.length ? plantableUnlocked : ['crop_strawberry'];
         const pickCropId = unlocked[Math.floor(Math.random() * unlocked.length)];
         const crop = GARDEN_CROPS_CATALOG.find(c => c.id === pickCropId) || GARDEN_CROPS_CATALOG[0];
         state.garden.seeds[crop.id] = (state.garden.seeds[crop.id] || 0) + 2;
@@ -23647,7 +24025,7 @@
               </div>
             </div>
             <div class="grid grid-cols-2 gap-1.5">
-              ${VIP_CUSTOMERS_CATALOG.map(v => {
+              ${VIP_CUSTOMERS_CATALOG.filter(v => !v.battlePassLevel || isBattlePassVipUnlocked(v.id)).map(v => {
                 const met = (state.friendship.xp[v.id] || 0) > 0;
                 return `
                   <button type="button" data-park-wish-vip="${v.id}" class="rounded-xl p-2 border-2 text-left flex items-center gap-2 transition ${
@@ -23686,6 +24064,7 @@
 
             audio.playRankUp();
             triggerPurinJoyHop(1.3);
+            if (typeof addBattlePassXp === 'function') addBattlePassXp(BATTLE_PASS_XP_TABLE.parkDate, 'parkDate');
             startParkDateCinematic(vip);
             checkAchievements();
             renderParkDateModal();
@@ -25518,6 +25897,7 @@
             updateMuseumCloseUpLabel();
             if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
             if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+            if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(1);
             checkAchievements();
             updateHUD();
             saveGame();
@@ -25577,6 +25957,7 @@
             renderMuseumStatusBar();
             updateMuseumCloseUpLabel();
             if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+            if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(1);
             checkAchievements();
             updateHUD();
             saveGame();
@@ -25640,6 +26021,7 @@
             renderMuseumStatusBar();
             updateMuseumCloseUpLabel();
             if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+            if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(1);
             checkAchievements();
             updateHUD();
             saveGame();
@@ -25724,6 +26106,7 @@
             updateMuseumCloseUpLabel();
             if (museumAquariumZoom) focusMuseumCloseUpCamera(true);
             if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+            if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(1);
             checkAchievements();
             updateHUD();
             saveGame();
@@ -25866,6 +26249,7 @@
               renderMuseumGalleryPanel();
               renderMuseumStatusBar();
               if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+              if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(n);
               checkAchievements();
               updateHUD();
               saveGame();
@@ -25888,6 +26272,7 @@
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+            if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(1);
             checkAchievements();
             updateHUD();
             saveGame();
@@ -25947,6 +26332,7 @@
               renderMuseumGalleryPanel();
               renderMuseumStatusBar();
               if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+              if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(n);
               checkAchievements();
               updateHUD();
               saveGame();
@@ -25966,6 +26352,7 @@
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+            if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(1);
             checkAchievements();
             updateHUD();
             saveGame();
@@ -26045,6 +26432,7 @@
               renderMuseumGalleryPanel();
               renderMuseumStatusBar();
               if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+              if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(n);
               checkAchievements();
               updateHUD();
               saveGame();
@@ -26070,6 +26458,7 @@
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+            if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(1);
             checkAchievements();
             updateHUD();
             saveGame();
@@ -26130,6 +26519,7 @@
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+            if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(n);
             checkAchievements();
             updateHUD();
             saveGame();
@@ -26151,6 +26541,7 @@
             renderMuseumGalleryPanel();
             renderMuseumStatusBar();
             if (typeof trackDailyProgress === 'function') trackDailyProgress('museumTour', 1);
+            if (typeof rewardMuseumDonationBpXp === 'function') rewardMuseumDonationBpXp(1);
             checkAchievements();
             updateHUD();
             saveGame();
@@ -27404,7 +27795,7 @@
       const pl = state.garden.plots[idx];
 
       if (!pl) {
-        const unlockedCrops = GARDEN_CROPS_CATALOG.filter(c => state.garden.unlockedSeeds.includes(c.id));
+        const unlockedCrops = GARDEN_CROPS_CATALOG.filter(c => state.garden.unlockedSeeds.includes(c.id) && isCropPlantableNow(c));
         const hasAnySeed = unlockedCrops.some(c => state.debugInfinite || (state.garden.seeds[c.id] || 0) > 0);
         elGardenPlotPopoverCard.innerHTML = `
           <div class="flex items-center justify-between gap-2">
@@ -27561,6 +27952,11 @@
       ensureGardenDefaults();
       const crop = GARDEN_CROPS_CATALOG.find(c => c.id === cropId);
       if (!crop || state.garden.unlockedSeeds.includes(cropId)) return false;
+      if (!isCropPlantableNow(crop)) {
+        audio.playError();
+        showToast('❄️', 'Cultivo fuera de temporada', 'La Menta de Caramelo solo puede desbloquearse hasta el 31 de enero.');
+        return false;
+      }
       const isGold = crop.unlockCurrency === 'golden';
       const canPay = state.debugInfinite || (isGold ? ((state.goldenCurrency || 0) >= crop.unlockCost) : (state.puddings >= crop.unlockCost));
       if (!canPay) return false;
@@ -27582,6 +27978,11 @@
       ensureGardenDefaults();
       const crop = GARDEN_CROPS_CATALOG.find(c => c.id === cropId);
       if (!crop || !state.garden.unlockedSeeds.includes(cropId)) return false;
+      if (!isCropPlantableNow(crop)) {
+        audio.playError();
+        showToast('❄️', 'Semilla fuera de temporada', 'Las semillas navideñas solo están disponibles hasta el 31 de enero.');
+        return false;
+      }
       const isGold = crop.seedCurrency === 'golden';
       const total = crop.seedCost * qty;
       const canPay = state.debugInfinite || (isGold ? ((state.goldenCurrency || 0) >= total) : (state.puddings >= total));
@@ -27604,6 +28005,11 @@
       if (plotIdx < 0 || plotIdx >= state.garden.plotCount || state.garden.plots[plotIdx]) return false;
       const crop = GARDEN_CROPS_CATALOG.find(c => c.id === cropId);
       if (!crop || !state.garden.unlockedSeeds.includes(cropId)) return false;
+      if (!isCropPlantableNow(crop)) {
+        audio.playError();
+        showToast('❄️', 'Fuera de temporada', 'Este cultivo navideño solo puede plantarse hasta el 31 de enero.');
+        return false;
+      }
       const owned = state.garden.seeds[cropId] || 0;
       if (!state.debugInfinite && owned <= 0) return false;
       if (!state.debugInfinite) state.garden.seeds[cropId] = Math.max(0, owned - 1);
@@ -27778,11 +28184,13 @@
       elGardenSeedsList.innerHTML = '';
       GARDEN_CROPS_CATALOG.forEach(crop => {
         const unlocked = state.garden.unlockedSeeds.includes(crop.id);
+        const plantableNow = isCropPlantableNow(crop);
+        const isSeasonal = Boolean(crop.seasonal);
         const isGoldUnlock = crop.unlockCurrency === 'golden';
         const isGoldSeed = crop.seedCurrency === 'golden';
-        const canUnlock = state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= crop.unlockCost) : (state.puddings >= crop.unlockCost));
-        const canBuy1 = state.debugInfinite || (isGoldSeed ? ((state.goldenCurrency || 0) >= crop.seedCost) : (state.puddings >= crop.seedCost));
-        const canBuy3 = state.debugInfinite || (isGoldSeed ? ((state.goldenCurrency || 0) >= crop.seedCost * 3) : (state.puddings >= crop.seedCost * 3));
+        const canUnlock = plantableNow && (state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= crop.unlockCost) : (state.puddings >= crop.unlockCost)));
+        const canBuy1 = plantableNow && (state.debugInfinite || (isGoldSeed ? ((state.goldenCurrency || 0) >= crop.seedCost) : (state.puddings >= crop.seedCost)));
+        const canBuy3 = plantableNow && (state.debugInfinite || (isGoldSeed ? ((state.goldenCurrency || 0) >= crop.seedCost * 3) : (state.puddings >= crop.seedCost * 3)));
         const seedQty = state.garden.seeds[crop.id] || 0;
         const ingQty = state.garden.ingredients[crop.id] || 0;
         const rec = RECIPES_CATALOG.find(r => r.id === crop.recipeId);
@@ -27790,23 +28198,30 @@
         const seedSym = isGoldSeed ? '🌟' : '🍮';
 
         const row = document.createElement('div');
-        row.className = `rounded-2xl border-2 p-2.5 flex items-center gap-2.5 ${unlocked ? 'bg-[#FFFDF7] border-[#D8E8D4]' : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF7F0] border-[#E6DBC8]')}`;
+        row.className = `rounded-2xl border-2 p-2.5 flex items-center gap-2.5 ${
+          isSeasonal && plantableNow
+            ? 'bg-gradient-to-r from-[#FEF2F2] to-[#FFFBEB] border-[#FCA5A5]'
+            : (unlocked ? 'bg-[#FFFDF7] border-[#D8E8D4]' : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF7F0] border-[#E6DBC8]'))
+        }`;
         row.innerHTML = `
           <div class="w-11 h-11 rounded-2xl ${isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#ECF9EC]'} border border-[#CBE5C8] flex items-center justify-center text-2xl shrink-0">${crop.icon}</div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1">
               <span class="font-display font-bold text-xs sm:text-sm text-[#4A2618]">${crop.name}</span>
+              ${isSeasonal ? `<span class="px-1.5 py-0.5 rounded-md ${plantableNow ? 'bg-[#DC2626] text-white' : 'bg-[#94A3B8] text-white'} text-[9px] font-extrabold">${plantableNow ? '🎄 Hasta 31 Ene' : '❄️ Finalizada'}</span>` : ''}
               <span class="px-1.5 py-0.5 rounded-md bg-[#EBF7EB] text-[#2F5E34] text-[9px] font-extrabold">⏱️ ${formatGardenDuration(crop.growSeconds)}</span>
               <span class="px-1.5 py-0.5 rounded-md bg-[#FFF0C2] text-[#7A4400] text-[9px] font-extrabold">${unlocked ? `🌱 x${seedQty} • ` : ''}🧺 Frutas: x${ingQty}</span>
             </div>
             <p class="text-[10px] font-bold text-[#7A5C43] leading-snug mt-0.5">${rec ? `${recUnlocked ? '✅ Receta aprendida:' : '📖 Al cosechar aprenderás:'} <b>${rec.icon} ${rec.name}</b>` : crop.desc}</p>
           </div>
-          ${!unlocked
-            ? `<button type="button" data-unlock-seed="${crop.id}" class="shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] transition ${canUnlock ? (isGoldUnlock ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]') : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">🔓 Desbloquear<br><span class="text-[9px]">${formatNum(crop.unlockCost)} ${isGoldUnlock ? '🌟' : '🍮'}</span></button>`
-            : `<div class="shrink-0 flex flex-col gap-1">
-                <button type="button" data-buy-seed="${crop.id}" data-buy-qty="1" class="px-2.5 py-1 rounded-xl font-display font-bold text-[10px] ${canBuy1 ? (isGoldSeed ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]') : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+1 🌱 (${formatNum(crop.seedCost)}${seedSym})</button>
-                <button type="button" data-buy-seed="${crop.id}" data-buy-qty="3" class="px-2.5 py-0.5 rounded-xl font-display font-bold text-[9px] ${canBuy3 ? 'bg-[#E5F7E6] hover:bg-[#CEEFD0] border border-[#86CF8E] text-[#1F5E29]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+3 🌱 (${formatNum(crop.seedCost * 3)}${seedSym})</button>
-              </div>`
+          ${!plantableNow
+            ? `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#E2E8F0] text-[#475569] border border-[#CBD5E1] font-display font-bold text-[10px] text-center">❄️ Temporada<br>finalizada</span>`
+            : (!unlocked
+                ? `<button type="button" data-unlock-seed="${crop.id}" class="shrink-0 px-2.5 py-1.5 rounded-xl font-display font-bold text-[11px] transition ${canUnlock ? (isGoldUnlock ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]') : 'bg-[#F0E6D6] text-[#A89276] border border-[#E0D2BC] cursor-not-allowed'}">🔓 Desbloquear<br><span class="text-[9px]">${formatNum(crop.unlockCost)} ${isGoldUnlock ? '🌟' : '🍮'}</span></button>`
+                : `<div class="shrink-0 flex flex-col gap-1">
+                    <button type="button" data-buy-seed="${crop.id}" data-buy-qty="1" class="px-2.5 py-1 rounded-xl font-display font-bold text-[10px] ${canBuy1 ? (isGoldSeed ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]') : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+1 🌱 (${formatNum(crop.seedCost)}${seedSym})</button>
+                    <button type="button" data-buy-seed="${crop.id}" data-buy-qty="3" class="px-2.5 py-0.5 rounded-xl font-display font-bold text-[9px] ${canBuy3 ? 'bg-[#E5F7E6] hover:bg-[#CEEFD0] border border-[#86CF8E] text-[#1F5E29]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+3 🌱 (${formatNum(crop.seedCost * 3)}${seedSym})</button>
+                  </div>`)
           }`;
         elGardenSeedsList.appendChild(row);
       });
@@ -28114,7 +28529,7 @@
 
       const unlockedIds = state.cooking.unlockedRecipes.filter(id => {
         const r = RECIPES_CATALOG.find(x => x.id === id);
-        return r && canMakeWithPool(r, availIngredients);
+        return r && isRecipeAvailableNow(r) && canMakeWithPool(r, availIngredients);
       });
       if (!unlockedIds.length) return null;
 
@@ -28127,8 +28542,17 @@
       const usedCust = new Set(cafeOrders.map(o => o.customer.id));
       let customer;
       if (rollVip) {
-        const availVips = VIP_CUSTOMERS_CATALOG.filter(c => !usedCust.has(c.id));
-        const vipPool = availVips.length ? availVips : VIP_CUSTOMERS_CATALOG;
+        const isVipEligibleNow = (c) => {
+          if (c.battlePassLevel && !isBattlePassVipUnlocked(c.id)) return false;
+          if (c.seasonalRecipesOnly) {
+            const hasSeasonalDish = unlockedIds.some(id => RECIPES_CATALOG.find(x => x.id === id)?.seasonal === c.seasonalRecipesOnly);
+            if (!hasSeasonalDish) return false;
+          }
+          return true;
+        };
+        const allEligibleVips = VIP_CUSTOMERS_CATALOG.filter(isVipEligibleNow);
+        const availVips = allEligibleVips.filter(c => !usedCust.has(c.id));
+        const vipPool = availVips.length ? availVips : (allEligibleVips.length ? allEligibleVips : VIP_CUSTOMERS_CATALOG.filter(c => !c.battlePassLevel));
         let wishedVip = null;
         if (state.park && state.park.vipWish && state.park.vipWish.forDate === today) {
           const wishTarget = vipPool.find(c => c.id === state.park.vipWish.vipId);
@@ -28155,14 +28579,17 @@
       }
 
       const isVip = Boolean(customer.isVip);
+      const allowedRecipeIdsForCustomer = customer.seasonalRecipesOnly
+        ? unlockedIds.filter(id => RECIPES_CATALOG.find(x => x.id === id)?.seasonal === customer.seasonalRecipesOnly)
+        : unlockedIds;
       const dishCount = isVip
-        ? (unlockedIds.length >= 3 && Math.random() < 0.45 ? 3 : 2)
+        ? (allowedRecipeIdsForCustomer.length >= 3 && Math.random() < 0.45 ? 3 : (allowedRecipeIdsForCustomer.length >= 2 ? 2 : 1))
         : 1;
 
       const items = [];
       const orderIngPool = { ...availIngredients };
       for (let k = 0; k < dishCount; k++) {
-        const viableNow = unlockedIds.filter(id => {
+        const viableNow = allowedRecipeIdsForCustomer.filter(id => {
           const r = RECIPES_CATALOG.find(x => x.id === id);
           return r && canMakeWithPool(r, orderIngPool);
         });
@@ -28399,6 +28826,7 @@
               totalDiamonds += 1;
             }
             gainedFriendXp += 10; // bono de amistad al completar toda la comanda VIP
+            if (typeof addBattlePassXp === 'function') addBattlePassXp(BATTLE_PASS_XP_TABLE.vipOrderBonus, 'vipOrder');
           }
         } else {
           // Aún le faltan platos al cliente VIP: gana algo de paciencia
@@ -28440,6 +28868,13 @@
 
     function getRecipeSourceLock(recipe) {
       if (!recipe || state.debugInfinite) return null;
+      if (!isRecipeUnlockableNow(recipe)) {
+        return {
+          label: '❄️ Temporada<br>finalizada',
+          toastTitle: 'Receta fuera de temporada',
+          toastDesc: 'Las recetas navideñas solo están disponibles hasta el 31 de enero.'
+        };
+      }
       ensureHouseDefaults();
       if (!state.house.unlockedRooms.includes('kitchen')) {
         return {
@@ -28618,10 +29053,12 @@
         const unlocked = state.cooking.unlockedRecipes.includes(r.id);
         const isGoldUnlock = r.unlockCurrency === 'golden';
         const isGardenRec = Boolean(r.fromGarden);
+        const isSeasonal = Boolean(r.seasonal);
+        const seasonalAvail = unlocked ? isRecipeCookableNow(r) : isRecipeUnlockableNow(r);
         const ingReqs = getRecipeIngredientReqs(r);
         const cropDef = isGardenRec ? GARDEN_CROPS_CATALOG.find(c => c.id === r.ingredientCropId) : null;
         const srcLock = !unlocked && !isGardenRec ? getRecipeSourceLock(r) : null;
-        const canUnlock = !isGardenRec && !srcLock && (state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= r.unlockCost) : (state.puddings >= r.unlockCost)));
+        const canUnlock = seasonalAvail && !isGardenRec && !srcLock && (state.debugInfinite || (isGoldUnlock ? ((state.goldenCurrency || 0) >= r.unlockCost) : (state.puddings >= r.unlockCost)));
         const canCookCost = ingReqs.length
           ? hasRecipeIngredients(r)
           : (state.debugInfinite || (state.puddings >= r.cookCost));
@@ -28642,7 +29079,9 @@
         if (r.buffMult) effects.push(`🔥 +${Math.round(r.buffMult * 100)}%→+${Math.round(r.buffMult * 150)}% (${r.buffDuration}s)`);
 
         let btnHtml = '';
-        if (!unlocked && isGardenRec) {
+        if (!seasonalAvail) {
+          btnHtml = `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#E2E8F0] text-[#475569] border border-[#CBD5E1] font-display font-bold text-[10px] text-center">❄️ Temporada<br>finalizada</span>`;
+        } else if (!unlocked && isGardenRec) {
           btnHtml = `<button type="button" data-go-garden="1" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#E9F9EA] hover:bg-[#D4F3D6] border-2 border-[#86CF8E] text-[#1F5E29] font-display font-bold text-[10px] text-center transition">🌱 Cosecha<br>${cropDef ? `${cropDef.icon} ${cropDef.name.split(' ')[0]}` : 'Jardín'}</button>`;
         } else if (!unlocked && srcLock) {
           btnHtml = `<span class="shrink-0 px-2.5 py-2 rounded-xl bg-[#F3E6D1] text-[#8A6238] border border-[#DFC7A4] font-display font-bold text-[10px] text-center">${srcLock.label}<br><span class="text-[9px] opacity-85">${formatNum(r.unlockCost)} ${isGoldUnlock ? '🌟' : '🍮'}</span></span>`;
@@ -28681,9 +29120,11 @@
             ? (urgentOrder.isVip
                 ? 'bg-gradient-to-r from-[#FFFDF2] to-[#F3E8FF] border-[#A855F7] ring-2 ring-[#C084FC]/50'
                 : 'bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] border-[#F59E0B] ring-2 ring-[#FBBF24]/50')
-            : (unlocked
-                ? 'bg-[#FFFDF7] border-[#E8CFA8]'
-                : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF5EB] border-[#E6D7BE]'))
+            : (isSeasonal && seasonalAvail
+                ? 'bg-gradient-to-r from-[#FEF2F2] to-[#FFFBEB] border-[#FCA5A5]'
+                : (unlocked
+                    ? 'bg-[#FFFDF7] border-[#E8CFA8]'
+                    : (isGoldUnlock ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FAF5EB] border-[#E6D7BE]')))
         }`;
         card.innerHTML = `
           <div class="w-12 h-12 rounded-2xl ${urgentOrder ? (urgentOrder.isVip ? 'bg-[#E9D5FF]' : 'bg-[#FFE082]') : (isGoldUnlock ? 'bg-[#FFE78A]' : 'bg-[#FFF3D4]')} border border-[#EBD3AE] flex items-center justify-center text-2xl shrink-0 relative overflow-visible">
@@ -28694,6 +29135,7 @@
             <div class="flex items-center flex-wrap gap-1">
               <span class="font-display font-bold text-sm text-[#4A2618]">${r.name}</span>
               ${urgentOrder ? `<span class="px-1.5 py-0.5 rounded-md ${urgentOrder.isVip ? 'bg-[#9333EA]' : 'bg-[#FF5A5F]'} text-white text-[9px] font-extrabold">${urgentOrder.isVip ? '👑 VIP' : '🛎️'} ${urgentOrder.customer.name} (<span data-order-timer="${urgentOrder.id}">${formatOrderTime(urgentOrder.timeLeft)}</span>)</span>` : ''}
+              ${isSeasonal ? `<span class="px-1.5 py-0.5 rounded-md ${seasonalAvail ? 'bg-[#DC2626] text-white' : 'bg-[#94A3B8] text-white'} text-[9px] font-extrabold">${seasonalAvail ? '🎄 Hasta 31 Ene' : '❄️ Finalizada'}</span>` : ''}
               ${isGoldUnlock ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 VIP</span>` : ''}
               <span class="px-1.5 py-0.5 rounded-md bg-[#F6E8CE] text-[#7A4B2A] text-[9px] font-extrabold">${mgCfg.label}</span>
             </div>
@@ -29420,6 +29862,11 @@
         if (btn.dataset.unlockRecipe) {
           const r = RECIPES_CATALOG.find(x => x.id === btn.dataset.unlockRecipe);
           if (!r || state.cooking.unlockedRecipes.includes(r.id)) return;
+          if (!isRecipeUnlockableNow(r)) {
+            audio.playError();
+            showToast('❄️', 'Receta fuera de temporada', 'Las recetas navideñas solo pueden desbloquearse hasta el 31 de enero.');
+            return;
+          }
           const srcLock = getRecipeSourceLock(r);
           if (srcLock) {
             audio.playError();
@@ -29484,6 +29931,11 @@
         } else if (btn.dataset.cookRecipe) {
           const r = RECIPES_CATALOG.find(x => x.id === btn.dataset.cookRecipe);
           if (!r || !state.cooking.unlockedRecipes.includes(r.id)) return;
+          if (!isRecipeCookableNow(r)) {
+            audio.playError();
+            showToast('❄️', 'Sin ingredientes navideños', 'La temporada terminó el 31 de enero. Solo puedes cocinar esta receta si conservas ingredientes en tu despensa.');
+            return;
+          }
           if (r.requiresKitchen && !state.house.unlockedRooms.includes('kitchen')) {
             showToast('🍳', 'Necesitas la Cocina Dulce', 'Desbloquea la sala Cocina Dulce para poder cocinar recetas.');
             return;
@@ -29986,6 +30438,7 @@
       document.getElementById('offline-modal').classList.add('hidden');
       const greetCat = state.tummy < 35 ? 'hungry' : (state.energy < 30 ? 'sleepy' : 'miss');
       setTimeout(() => showPurinSpeech(greetCat), 220);
+      if (typeof maybeShowPatchNotesOnBoot === 'function' && maybeShowPatchNotesOnBoot()) return;
       if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
     });
 
@@ -30086,6 +30539,7 @@
       if (used < MAX_SHOOTING_STARS_PER_DAY) {
         state.weatherPrefs.shootingStarsToday = used + 1;
         addGoldenCurrency(1);
+        if (typeof addBattlePassXp === 'function') addBattlePassXp(BATTLE_PASS_XP_TABLE.shootingStar, 'shootingStar');
         audio.playGolden();
         triggerPurinJoyHop(1.2);
         spawnFloatingPopup('🌠 +1 🌟', clientX, clientY - 14, '#F59E0B', 'text-2xl');
@@ -30899,6 +31353,481 @@
     }
 
     // =========================================================================
+    // 14B. PASE DE BATALLA NAVIDEÑO (100 NIVELES) Y NOTAS DE PARCHE
+    // =========================================================================
+    const elBattlePassModal = document.getElementById('battle-pass-modal');
+    const elBattlePassBadge = document.getElementById('battle-pass-badge');
+    const elBattlePassList = document.getElementById('battle-pass-list');
+    const elBattlePassTime = document.getElementById('battle-pass-time');
+    const elBattlePassLevelText = document.getElementById('battle-pass-level-text');
+    const elBattlePassXpText = document.getElementById('battle-pass-xp-text');
+    const elBattlePassXpBar = document.getElementById('battle-pass-xp-bar');
+    const elBtnClaimAllBp = document.getElementById('btn-claim-all-bp');
+    const elPatchNotesModal = document.getElementById('patch-notes-modal');
+    const elPatchNotesBody = document.getElementById('patch-notes-body');
+    const elPatchNotesTitle = document.getElementById('patch-notes-title');
+    const elPatchNotesSub = document.getElementById('patch-notes-sub');
+    const elPatchNotesVersionSelect = document.getElementById('patch-notes-version-select');
+
+    let currentBattlePassFilter = 'all';
+    let patchNotesPendingCheck = false;
+
+    function ensureBattlePassDefaults() {
+      if (!state.battlePass || typeof state.battlePass !== 'object' || state.battlePass.seasonId !== BATTLE_PASS_SEASON.id) {
+        state.battlePass = {
+          seasonId: BATTLE_PASS_SEASON.id,
+          xp: 0,
+          claimedLevels: [],
+          unlockedVips: [],
+          dailyDate: '',
+          dailyActivityXp: 0,
+          dailyBonusXp: 0,
+          dailyActionXp: {}
+        };
+      }
+      state.battlePass.xp = Math.max(0, Math.floor(Number(state.battlePass.xp) || 0));
+      state.battlePass.claimedLevels = Array.isArray(state.battlePass.claimedLevels)
+        ? [...new Set(state.battlePass.claimedLevels.map(Number).filter(n => n >= 1 && n <= BATTLE_PASS_SEASON.maxLevel))]
+        : [];
+      state.battlePass.unlockedVips = Array.isArray(state.battlePass.unlockedVips)
+        ? [...new Set(state.battlePass.unlockedVips.map(String))]
+        : [];
+      if (typeof state.battlePass.dailyDate !== 'string') state.battlePass.dailyDate = '';
+      state.battlePass.dailyActivityXp = Math.max(0, Math.floor(Number(state.battlePass.dailyActivityXp) || 0));
+      state.battlePass.dailyBonusXp = Math.max(0, Math.floor(Number(state.battlePass.dailyBonusXp) || 0));
+      if (!state.battlePass.dailyActionXp || typeof state.battlePass.dailyActionXp !== 'object' || Array.isArray(state.battlePass.dailyActionXp)) {
+        state.battlePass.dailyActionXp = {};
+      }
+    }
+
+    function ensureBattlePassDailyFresh() {
+      ensureBattlePassDefaults();
+      const today = getLocalDateKey(0);
+      if (state.battlePass.dailyDate !== today) {
+        state.battlePass.dailyDate = today;
+        state.battlePass.dailyActivityXp = 0;
+        state.battlePass.dailyBonusXp = 0;
+        state.battlePass.dailyActionXp = {};
+      }
+    }
+
+    function isBattlePassVipUnlocked(vipId) {
+      ensureBattlePassDefaults();
+      return Boolean(state.debugInfinite || state.battlePass.unlockedVips.includes(vipId));
+    }
+
+    function isCropPlantableNow(crop) {
+      if (!crop || !crop.seasonal) return true;
+      return Boolean(isBattlePassSeasonActive() || state.debugInfinite);
+    }
+
+    function isRecipeUnlockableNow(recipe) {
+      if (!recipe || !recipe.seasonal) return true;
+      return Boolean(isBattlePassSeasonActive() || state.debugInfinite);
+    }
+
+    function isRecipeCookableNow(recipe) {
+      if (!recipe || !recipe.seasonal) return true;
+      if (isBattlePassSeasonActive() || state.debugInfinite) return true;
+      return Boolean(state.cooking?.unlockedRecipes?.includes(recipe.id) && hasRecipeIngredients(recipe));
+    }
+
+    function isRecipeAvailableNow(recipe) {
+      return isRecipeCookableNow(recipe);
+    }
+
+    function getUnclaimedBattlePassLevels() {
+      ensureBattlePassDefaults();
+      const curLevel = getBattlePassLevelFromXp(state.battlePass.xp);
+      const claimedSet = new Set(state.battlePass.claimedLevels);
+      return BATTLE_PASS_REWARDS.filter(r => r.level <= curLevel && !claimedSet.has(r.level)).map(r => r.level);
+    }
+
+    function updateBattlePassBadge() {
+      if (!elBattlePassBadge) return;
+      const unclaimed = getUnclaimedBattlePassLevels().length;
+      if (unclaimed > 0) {
+        elBattlePassBadge.textContent = unclaimed > 99 ? '99+' : String(unclaimed);
+        elBattlePassBadge.classList.remove('hidden');
+      } else {
+        elBattlePassBadge.classList.add('hidden');
+      }
+    }
+
+    function addBattlePassXp(amount, reason = '') {
+      const gain = Math.floor(Number(amount) || 0);
+      if (gain <= 0) return 0;
+      if (!isBattlePassSeasonActive() && !state.debugInfinite) return 0;
+      ensureBattlePassDefaults();
+      ensureBattlePassDailyFresh();
+
+      const isBonus = BATTLE_PASS_BONUS_SOURCES.has(reason);
+      const prevAct = state.battlePass.dailyActivityXp;
+      let effectiveGain = gain;
+
+      if (!state.debugInfinite) {
+        if (isBonus) {
+          const bonusLeft = Math.max(0, BATTLE_PASS_DAILY_BONUS_CAP - state.battlePass.dailyBonusXp);
+          effectiveGain = Math.min(gain, bonusLeft);
+          if (effectiveGain <= 0) return 0;
+          state.battlePass.dailyBonusXp += effectiveGain;
+        } else {
+          const actionCap = BATTLE_PASS_ACTION_DAILY_CAPS[reason];
+          if (Number.isFinite(actionCap)) {
+            const usedAction = Math.max(0, Math.floor(Number(state.battlePass.dailyActionXp[reason]) || 0));
+            const actionLeft = Math.max(0, actionCap - usedAction);
+            effectiveGain = Math.min(effectiveGain, actionLeft);
+          }
+          const actLeft = Math.max(0, BATTLE_PASS_DAILY_ACTIVITY_CAP - state.battlePass.dailyActivityXp);
+          effectiveGain = Math.min(effectiveGain, actLeft);
+          if (effectiveGain <= 0) return 0;
+          state.battlePass.dailyActivityXp += effectiveGain;
+          if (Number.isFinite(actionCap)) {
+            state.battlePass.dailyActionXp[reason] = Math.max(0, Math.floor(Number(state.battlePass.dailyActionXp[reason]) || 0)) + effectiveGain;
+          }
+        }
+      }
+
+      const prevLevel = getBattlePassLevelFromXp(state.battlePass.xp);
+      const maxXp = (BATTLE_PASS_SEASON.maxLevel - 1) * BATTLE_PASS_SEASON.xpPerLevel;
+      state.battlePass.xp = Math.min(maxXp, state.battlePass.xp + effectiveGain);
+      const newLevel = getBattlePassLevelFromXp(state.battlePass.xp);
+      updateBattlePassBadge();
+      if (newLevel > prevLevel) {
+        const reward = BATTLE_PASS_REWARDS.find(r => r.level === newLevel);
+        audio.playGolden();
+        showToast('🎄✨', `¡Pase Navideño Nv.${newLevel}!`, reward ? `Nueva recompensa disponible: ${reward.icon} ${reward.name}` : 'Abre el Pase Navideño para reclamarla.', true);
+        if (typeof saveGame === 'function') saveGame(true, false);
+      } else if (!state.debugInfinite && !isBonus && prevAct < BATTLE_PASS_DAILY_ACTIVITY_CAP && state.battlePass.dailyActivityXp >= BATTLE_PASS_DAILY_ACTIVITY_CAP) {
+        showToast('🎄', `¡Tope diario de actividades alcanzado (${BATTLE_PASS_DAILY_ACTIVITY_CAP}/${BATTLE_PASS_DAILY_ACTIVITY_CAP} XP)!`, 'Aún puedes sumar XP con la Racha y Misiones Diarias.');
+      }
+      if (elBattlePassModal && !elBattlePassModal.classList.contains('hidden')) {
+        renderBattlePassModal();
+      }
+      return effectiveGain;
+    }
+
+    function rewardMuseumDonationBpXp(count = 1) {
+      const n = Math.max(1, Math.floor(Number(count) || 1));
+      if (typeof addBattlePassXp === 'function') {
+        addBattlePassXp(BATTLE_PASS_XP_TABLE.museumDonate * n, 'museumDonate');
+      }
+    }
+
+    function grantBattlePassRewardItem(reward) {
+      if (!reward) return;
+      if (reward.type === 'puddings') {
+        addPuddings(reward.amount || 0);
+      } else if (reward.type === 'golden') {
+        addGoldenCurrency(reward.amount || 0);
+      } else if (reward.type === 'diamond') {
+        addDiamondCurrency(reward.amount || 0);
+      } else if (reward.type === 'seed') {
+        ensureGardenDefaults();
+        if (reward.id && !state.garden.unlockedSeeds.includes(reward.id)) {
+          state.garden.unlockedSeeds.push(reward.id);
+        }
+        if (reward.id) {
+          state.garden.seeds[reward.id] = (state.garden.seeds[reward.id] || 0) + (reward.amount || 1);
+        }
+      } else if (reward.type === 'gachaTicket') {
+        state.gacha.tickets = (state.gacha.tickets || 0) + (reward.amount || 1);
+      } else if (reward.type === 'parkTicket') {
+        state.park.tickets = (state.park.tickets || 0) + (reward.amount || 1);
+      } else if (reward.type === 'furniture') {
+        ensureHouseDefaults();
+        const item = BUILDER_FURNITURE_CATALOG.find(f => f.id === reward.id);
+        const cap = item?.maxOwned || 1;
+        const prev = state.house.furnitureInventory[reward.id] || 0;
+        state.house.furnitureInventory[reward.id] = Math.min(cap, prev + (reward.amount || 1));
+      } else if (reward.type === 'cloth') {
+        if (reward.id && !state.ownedClothes.includes(reward.id)) {
+          state.ownedClothes.push(reward.id);
+        }
+      } else if (reward.type === 'music') {
+        if (reward.id && !state.ownedMusic.includes(reward.id)) {
+          state.ownedMusic.push(reward.id);
+        }
+      } else if (reward.type === 'vip_unlock') {
+        ensureBattlePassDefaults();
+        if (reward.id && !state.battlePass.unlockedVips.includes(reward.id)) {
+          state.battlePass.unlockedVips.push(reward.id);
+        }
+      }
+    }
+
+    function claimBattlePassReward(level, silent = false) {
+      ensureBattlePassDefaults();
+      const lvl = Number(level);
+      const curLevel = getBattlePassLevelFromXp(state.battlePass.xp);
+      if (lvl < 1 || lvl > curLevel || state.battlePass.claimedLevels.includes(lvl)) return false;
+      const reward = BATTLE_PASS_REWARDS.find(r => r.level === lvl);
+      if (!reward) return false;
+      state.battlePass.claimedLevels.push(lvl);
+      grantBattlePassRewardItem(reward);
+      if (!silent) {
+        if (reward.type === 'vip_unlock' || reward.highlight) {
+          audio.playRankUp();
+          triggerPurinJoyHop(1.3);
+        } else {
+          audio.playGolden();
+        }
+        showToast(reward.icon, `¡Nivel ${lvl} reclamado: ${reward.name}!`, reward.desc, Boolean(reward.highlight));
+        updateBattlePassBadge();
+        renderBattlePassModal();
+        updateHUD();
+        if (shopOpen) renderShop();
+        saveGame(true, false);
+      }
+      return true;
+    }
+
+    function claimAllBattlePassRewards() {
+      const unclaimed = getUnclaimedBattlePassLevels();
+      if (!unclaimed.length) return;
+      let count = 0;
+      let specialUnlocked = [];
+      unclaimed.forEach(lvl => {
+        const reward = BATTLE_PASS_REWARDS.find(r => r.level === lvl);
+        if (claimBattlePassReward(lvl, true)) {
+          count++;
+          if (reward && (reward.type === 'vip_unlock' || reward.type === 'furniture' || reward.type === 'music' || reward.type === 'cloth')) {
+            specialUnlocked.push(`${reward.icon} ${reward.name}`);
+          }
+        }
+      });
+      if (count > 0) {
+        audio.playRankUp();
+        triggerPurinJoyHop(1.3);
+        showToast('🎁✨', `¡${count} recompensa${count > 1 ? 's' : ''} del Pase reclamada${count > 1 ? 's' : ''}!`, specialUnlocked.length ? `Destacados: ${specialUnlocked.slice(0, 3).join(', ')}${specialUnlocked.length > 3 ? '...' : ''}` : 'Todas guardadas en tu cafetería.', true);
+        updateBattlePassBadge();
+        renderBattlePassModal();
+        updateHUD();
+        if (shopOpen) renderShop();
+        saveGame(true, false);
+      }
+    }
+
+    function renderBattlePassModal() {
+      if (!elBattlePassList) return;
+      ensureBattlePassDefaults();
+      ensureBattlePassDailyFresh();
+      const prog = getBattlePassLevelProgress(state.battlePass.xp);
+      const unclaimed = getUnclaimedBattlePassLevels();
+      const actXp = Math.min(BATTLE_PASS_DAILY_ACTIVITY_CAP, state.battlePass.dailyActivityXp || 0);
+      const bonXp = Math.min(BATTLE_PASS_DAILY_BONUS_CAP, state.battlePass.dailyBonusXp || 0);
+      const totalDailyXp = actXp + bonXp;
+      const totalDailyCap = BATTLE_PASS_DAILY_ACTIVITY_CAP + BATTLE_PASS_DAILY_BONUS_CAP;
+      const elBpDailySummary = document.getElementById('battle-pass-daily-summary');
+      if (elBpDailySummary) {
+        elBpDailySummary.innerHTML = `Hoy: <b>${totalDailyXp} / ${totalDailyCap} XP</b> • Actividades: <b>${actXp}/${BATTLE_PASS_DAILY_ACTIVITY_CAP}</b> • Diarios: <b>${bonXp}/${BATTLE_PASS_DAILY_BONUS_CAP}</b>`;
+      }
+      if (elBattlePassTime) elBattlePassTime.textContent = getBattlePassTimeRemainingText();
+      if (elBattlePassLevelText) elBattlePassLevelText.textContent = `Nv. ${prog.level} / ${BATTLE_PASS_SEASON.maxLevel}`;
+      if (elBattlePassXpText) elBattlePassXpText.textContent = prog.isMax ? '¡NIVEL MÁXIMO!' : `${prog.xpInLevel} / ${prog.xpNeeded} XP`;
+      if (elBattlePassXpBar) elBattlePassXpBar.style.width = `${prog.pct}%`;
+      if (elBtnClaimAllBp) {
+        elBtnClaimAllBp.classList.toggle('hidden', unclaimed.length === 0);
+        elBtnClaimAllBp.textContent = `🎁 Reclamar todo (${unclaimed.length})`;
+      }
+
+      document.querySelectorAll('[data-bp-filter]').forEach(btn => {
+        const active = btn.dataset.bpFilter === currentBattlePassFilter;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-xl text-[11px] font-display font-bold bg-[#B91C1C] text-white border border-[#991B1B] shrink-0'
+          : 'px-2.5 py-1 rounded-xl text-[11px] font-display font-bold bg-white text-[#7F1D1D] border border-[#FECACA] hover:bg-[#FEF2F2] shrink-0';
+      });
+
+      const claimedSet = new Set(state.battlePass.claimedLevels);
+      let items = BATTLE_PASS_REWARDS;
+      if (currentBattlePassFilter === 'highlights') items = items.filter(r => r.highlight);
+      else if (currentBattlePassFilter === '1-25') items = items.filter(r => r.level >= 1 && r.level <= 25);
+      else if (currentBattlePassFilter === '26-50') items = items.filter(r => r.level >= 26 && r.level <= 50);
+      else if (currentBattlePassFilter === '51-75') items = items.filter(r => r.level >= 51 && r.level <= 75);
+      else if (currentBattlePassFilter === '76-100') items = items.filter(r => r.level >= 76 && r.level <= 100);
+
+      elBattlePassList.innerHTML = '';
+      items.forEach(r => {
+        const unlocked = r.level <= prog.level;
+        const claimed = claimedSet.has(r.level);
+        const isCurrent = r.level === prog.level;
+        const isVipMilestone = r.type === 'vip_unlock';
+        const card = document.createElement('div');
+        card.dataset.bpLevel = String(r.level);
+        card.className = `rounded-2xl border-2 p-2.5 flex items-center gap-2.5 transition ${
+          isCurrent ? 'ring-2 ring-[#B91C1C]/60 ' : ''
+        }${
+          isVipMilestone
+            ? 'bg-gradient-to-r from-[#FFF7ED] via-[#FEF3C7] to-[#EFF6FF] border-[#F59E0B] shadow-md'
+            : claimed
+              ? 'bg-[#F0FDF4] border-[#BBF7D0]'
+              : unlocked
+                ? (r.highlight ? 'bg-gradient-to-r from-[#FEF2F2] to-[#FFFBEB] border-[#DC2626] shadow-sm' : 'bg-[#FFFDF5] border-[#F59E0B]')
+                : (r.highlight ? 'bg-gradient-to-r from-[#FFF7ED] to-[#FEF2F2] border-[#FCA5A5]' : 'bg-[#FAF7F2] border-[#E7DEC8] opacity-85')
+        }`;
+
+        let btnHtml = '';
+        if (claimed) {
+          btnHtml = `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#DCFCE7] border border-[#86EFAC] text-[#166534] font-display font-bold text-[10px]">✅ Listo</span>`;
+        } else if (unlocked) {
+          btnHtml = `<button type="button" data-claim-bp="${r.level}" class="shrink-0 px-3 py-1.5 rounded-xl font-display font-bold text-[11px] ${isVipMilestone ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]'} active:scale-95">Reclamar</button>`;
+        } else {
+          btnHtml = `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#F3ECE1] border border-[#DDD1BE] text-[#8C7A62] font-display font-bold text-[10px]">🔒 Nv.${r.level}</span>`;
+        }
+
+        const typeTagMap = {
+          furniture: '🛋️ Mueble 3D',
+          cloth: '👗 Atuendo',
+          music: '🎼 Gramola',
+          diamond: '💎 Diamantes',
+          vip_unlock: '👑 Cliente VIP',
+          seed: '🌱 Semilla Navidad'
+        };
+        const typeTag = typeTagMap[r.type] || '';
+
+        card.innerHTML = `
+          <div class="w-10 h-10 rounded-xl ${isVipMilestone ? 'bg-[#FDE68A] border-[#D97706]' : (r.highlight ? 'bg-[#FEE2E2] border-[#F87171]' : 'bg-[#FFF7E6] border-[#EED6A4]')} border-2 flex flex-col items-center justify-center shrink-0">
+            <span class="text-[8px] font-extrabold text-[#7F1D1D] leading-none">NV</span>
+            <span class="font-display font-bold text-sm text-[#4A2618] leading-none">${r.level}</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white border border-[#EADCC4] flex items-center justify-center text-2xl shrink-0">${r.icon}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center flex-wrap gap-1">
+              <span class="font-display font-bold text-xs sm:text-sm text-[#4A2618] truncate">${r.name}</span>
+              ${typeTag ? `<span class="px-1.5 py-0.5 rounded-md ${isVipMilestone ? 'bg-[#9333EA] text-white' : 'bg-[#FEE2E2] text-[#991B1B]'} text-[9px] font-extrabold">${typeTag}</span>` : ''}
+            </div>
+            <p class="text-[10px] font-bold text-[#7A543E] leading-snug mt-0.5">${r.desc}</p>
+          </div>
+          ${btnHtml}
+        `;
+        elBattlePassList.appendChild(card);
+      });
+    }
+
+    document.getElementById('btn-battle-pass')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      renderBattlePassModal();
+      elBattlePassModal?.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-battle-pass')?.addEventListener('click', () => {
+      elBattlePassModal?.classList.add('hidden');
+    });
+    elBattlePassModal?.addEventListener('click', (e) => {
+      if (e.target === elBattlePassModal) { elBattlePassModal.classList.add('hidden'); return; }
+      const jBtn = e.target.closest('button[data-bp-jump-current]');
+      if (jBtn) {
+        audio.playUiClick();
+        ensureBattlePassDefaults();
+        const curLvl = getBattlePassLevelFromXp(state.battlePass.xp);
+        currentBattlePassFilter = 'all';
+        renderBattlePassModal();
+        const target = elBattlePassList?.querySelector(`[data-bp-level="${curLvl}"]`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const fBtn = e.target.closest('button[data-bp-filter]');
+      if (fBtn) {
+        audio.playUiClick();
+        currentBattlePassFilter = fBtn.dataset.bpFilter;
+        renderBattlePassModal();
+        return;
+      }
+      const cBtn = e.target.closest('button[data-claim-bp]');
+      if (cBtn) {
+        claimBattlePassReward(Number(cBtn.dataset.claimBp));
+      }
+    });
+    elBtnClaimAllBp?.addEventListener('click', () => claimAllBattlePassRewards());
+
+    // === CONTROLADOR DE NOTAS DE PARCHE / VERSIÓN ===
+    function shouldShowPatchNotesOnBoot() {
+      ensureProfileDefaults();
+      if (!state.petName || !state.petName.trim()) return false;
+      let lsVer = '';
+      try { lsVer = localStorage.getItem(PATCH_NOTES_STORAGE_KEY) || ''; } catch {}
+      return state.profile.lastSeenVersion !== CURRENT_GAME_VERSION && lsVer !== CURRENT_GAME_VERSION;
+    }
+
+    function renderPatchNotesModal(versionId = CURRENT_GAME_VERSION) {
+      if (!elPatchNotesBody) return;
+      const entry = PATCH_NOTES_HISTORY.find(p => p.version === versionId) || PATCH_NOTES_HISTORY[0];
+      if (!entry) return;
+      if (elPatchNotesTitle) elPatchNotesTitle.textContent = `${entry.bannerEmoji || '📜'} Novedades ${entry.version}`;
+      if (elPatchNotesSub) elPatchNotesSub.textContent = `${entry.title} • ${entry.date}`;
+      if (elPatchNotesVersionSelect) {
+        elPatchNotesVersionSelect.innerHTML = PATCH_NOTES_HISTORY.map(p =>
+          `<option value="${p.version}" ${p.version === entry.version ? 'selected' : ''}>${p.version} — ${p.date}</option>`
+        ).join('');
+        elPatchNotesVersionSelect.classList.toggle('hidden', PATCH_NOTES_HISTORY.length <= 1);
+      }
+      elPatchNotesBody.innerHTML = `
+        ${entry.summary ? `<div class="rounded-2xl bg-[#FFF8E6] border-2 border-[#EBD3AE] p-3 text-xs font-bold text-[#5C3419] leading-relaxed">${entry.summary}</div>` : ''}
+        ${(entry.sections || []).map(sec => `
+          <div class="rounded-2xl bg-white border-2 border-[#EFE0C5] p-3 space-y-2">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-display font-bold ${sec.badgeColor || 'bg-[#FFF3D4] text-[#4A2618] border-[#E8BE54]'}">
+              <span>${sec.icon || '•'}</span>
+              <span>${sec.title}</span>
+            </div>
+            <ul class="space-y-1.5">
+              ${(sec.items || []).map(it => `
+                <li class="text-xs leading-snug text-[#4A2618]">
+                  <span class="font-display font-bold">• ${it.title}:</span>
+                  <span class="font-bold text-[#7A543E]"> ${it.desc}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function openPatchNotesModal(versionId = CURRENT_GAME_VERSION) {
+      renderPatchNotesModal(versionId);
+      elPatchNotesModal?.classList.remove('hidden');
+    }
+
+    function closePatchNotesModal(markSeen = true) {
+      elPatchNotesModal?.classList.add('hidden');
+      if (markSeen) {
+        ensureProfileDefaults();
+        state.profile.lastSeenVersion = CURRENT_GAME_VERSION;
+        try { localStorage.setItem(PATCH_NOTES_STORAGE_KEY, CURRENT_GAME_VERSION); } catch {}
+        saveGame(true, false);
+      }
+      if (typeof maybeShowPendingLevelUpModal === 'function') maybeShowPendingLevelUpModal();
+    }
+
+    function maybeShowPatchNotesOnBoot() {
+      if (!shouldShowPatchNotesOnBoot()) return false;
+      if (typeof isAnyIntroCinematicActive === 'function' && isAnyIntroCinematicActive()) {
+        patchNotesPendingCheck = true;
+        return false;
+      }
+      const om = document.getElementById('offline-modal');
+      if (om && !om.classList.contains('hidden')) {
+        patchNotesPendingCheck = true;
+        return false;
+      }
+      patchNotesPendingCheck = false;
+      openPatchNotesModal(CURRENT_GAME_VERSION);
+      return true;
+    }
+
+    document.getElementById('btn-open-patch-notes')?.addEventListener('click', () => {
+      audio.init();
+      audio.playUiClick();
+      document.getElementById('settings-modal')?.classList.add('hidden');
+      openPatchNotesModal(CURRENT_GAME_VERSION);
+    });
+    document.getElementById('btn-close-patch-notes')?.addEventListener('click', () => closePatchNotesModal(true));
+    document.getElementById('btn-ack-patch-notes')?.addEventListener('click', () => closePatchNotesModal(true));
+    elPatchNotesVersionSelect?.addEventListener('change', (e) => renderPatchNotesModal(e.target.value));
+    elPatchNotesModal?.addEventListener('click', (e) => {
+      if (e.target === elPatchNotesModal) closePatchNotesModal(true);
+    });
+
+    // =========================================================================
     // 15. INICIALIZACIÓN AL CARGAR LA VENTANA Y REGISTRO PWA
     // =========================================================================
     let appBooted = false;
@@ -30919,6 +31848,7 @@
       const startupLocalPuddings = state.puddings;
 
       ensureProfileDefaults();
+      ensureBattlePassDefaults();
       ensureWeatherDefaults();
       ensureForestDefaults();
 
@@ -30928,6 +31858,7 @@
       applyRoomLayout();
       renderRoomSwitcherBar();
       updateDailyBadgeUI();
+      updateBattlePassBadge();
       updateEquippedOutfitVisual();
       updateNapButtonUI();
       updateTopIconsUI();

@@ -1,7 +1,7 @@
 # PROJECT_NOTES — SMORS CAFE (Pompom Edition)
 
 > Archivo de contexto compacto para iniciar conversaciones nuevas con el mínimo consumo de tokens.
-> **Último commit de código:** `87845ac` (`main`) • **Caché PWA:** `smors-cafe-v80` ([sw.js](sw.js))
+> **Último commit de código:** `87845ac` (`main`) • **Caché PWA:** `smors-cafe-v81` ([sw.js](sw.js))
 
 ## 1. Resumen y Stack
 - **Juego:** PWA 3D *cozy* en español (Pompompurin Café).
@@ -9,7 +9,7 @@
 - **Idioma:** Toda la UI, textos y respuestas al usuario van en **español**.
 
 ## 2. Reglas Inviolables (Constraints)
-1. **Firestore ≤ 44 claves de nivel superior:** NO añadir claves nuevas en la raíz de `serializeStateForSave()` (`index.html:15013`). Todo dato nuevo va dentro de `extras.*` (p. ej. `extras.profile.*`, `extras.daily.*`, `extras.weatherPrefs.*`).
+1. **Firestore ≤ 44 claves de nivel superior:** NO añadir claves nuevas en la raíz de `serializeStateForSave()` (`index.html:15013`). Todo dato nuevo va dentro de `extras.*` (p. ej. `extras.profile.*`, `extras.daily.*`, `extras.weatherPrefs.*`, `extras.battlePass.*`).
 2. **Economía Cozy V2 (`🍮` Pudines):**
    - Las 16 mejoras de `UPGRADES_CATALOG` están capadas (`maxLevel: 5` en 15 mejoras; `maxLevel: 6` en `golden_magnet`).
    - Escala fija de catálogo: `40 – 165.000 🍮` (único paso `> 250k`: `galactic_cafe` Nv.4→5 = `317.150 🍮`).
@@ -32,7 +32,9 @@
 ## 3. Mapa de Archivos del Repositorio
 | Archivo | Contenido principal |
 |---|---|
-| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v80'`) y lista `ASSETS`. |
+| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v81'`) y lista `ASSETS`. |
+| `battle-pass.js` | Pase Navideño SMORS (`xmas_2026`, 100 niveles hasta el 31 de enero de 2027), límite diario orgánico de **500 XP/día** (`250` bonos racha/misiones + `250` actividades con topes anti-spam), `BATTLE_PASS_XP_TABLE` y `BATTLE_PASS_REWARDS` (diamantes, 6 muebles 3D navideños, 3 atuendos, 2 canciones, semillas navideñas, **Piplup Nv.50** y **El Caballerito Nv.100**). |
+| `patch-notes.js` | Sistema de Notas de Parche / Versión (`CURRENT_GAME_VERSION = 'v81'`, `PATCH_NOTES_STORAGE_KEY`, `PATCH_NOTES_HISTORY` con secciones de funciones nuevas, cambios menores y bug fixes). |
 | `Tokyo3Cinematic.js` | Cinemática inicial modular de 83 s inspirada 1:1 en *Tokyo-III Wakes up* (Evangelion 2.22), sincronizada a `musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3`, rematada con el cartel interactivo `CERRADO → ¡ABIERTO!` de **SMORS CAFE**. Integrada en `OPENING_CINEMATICS_CATALOG` (`index.html`): se reproduce en `newGame` (`allowOnNewGame: true`), en cada arranque (`bootOpening`, rotando con `localStorage` `smors_cafe_last_boot_cine`) y desde Ajustes (`#btn-replay-intro`). Durante cualquier cinemática `audio.setCinematicMusicSuppressed(true)` silencia la gramola/BGM del juego. |
 | `tokyo3-env-city.js` | Ciudad Tokyo-3 cel-shaded (48 rascacielos acorazados emergiendo con `cubic-out`, viaducto, tren elevado, estación `TOKYO-III`, cielo shader, sakura) + interior luminoso de **SMORS CAFE**. |
 | `tokyo3-characters.js` | Modelos 3D procedurales `MeshToonMaterial` + ciclos `walk`/`float`/`idle`/`sit`/`wave` para Pompompurin, Cinnamoroll, Badtz-Maru, Keroppi, Piplup y El Caballerito (Hollow Knight) + pudines. |
@@ -53,8 +55,8 @@
 | `apothecary-characters.js` | Rigs toon con vestuario del Palacio Interior, modo `inspect` para Pompompurin y postura seria de brazos cruzados para Badtz-Maru, más `walk`/`idle`/`float`. |
 | `apothecary-camera-timeline.js` | Timeline determinista de **91 s** (6 actos) con intro simétrica de pasillo, paseo + estanque, Caballerito bajo farol + ráfaga de pétalos con Cinnamoroll, vuelo circular por tejados, panorama y cielo despejado para el título. |
 | `apothecary-audio-ui.js` | Reproductor `HTMLAudioElement` aislado (`#apothecary-cinematic-overlay`), sin cartel de capítulos, subtítulos sin solapamiento, fade de volumen, `tapAnywhereToSkip` y `silentAutoplayFallback` (`1:31`). |
-| `house-furniture.js` (~2,3k líneas) | `HOUSE_ROOMS_CATALOG` (6 estancias: `main` Nv.1, `kitchen` Nv.3 `12k`, `dining` Nv.5 `22k`, `bedroom` Nv.8 `42k`, `garden` Nv.11 `15🌟`, `bathroom` Nv.12 `75k`), `ROOM_EXPANSION_TIERS` (Nv.1/9/16), `BUILDER_FURNITURE_CATALOG` (117 muebles 3D; 47 de pago en `🍮` reequilibrados `≤ 80k 🍮/PPS`, suma 1× = `318.750 🍮`). |
-| `kitchen-photo.js` (~2,0k líneas) | `RECIPES_CATALOG` (17 recetas), `evaluateCookingQuality()` (`masterpiece`/`great`/`good`/`burnt`), `calculateCafeOrderReward()` (`masterpiece` y `perfect` = `1.85×`, `+1 🌟` si `diff ≥ 4`, bono `+550 🍮` por ingrediente extra y `+1.200 🍮` con `crop_starfruit`), `DINING_TABLES_CONFIG` (Nv.1/8/13/18), `GARDEN_PLOTS_CONFIG` (6 macetas), `GARDEN_CROPS_CATALOG` (5 cultivos), `VIP_FRIENDSHIP_MILESTONES`, `getVipFriendshipXpForQuality()` (`20/14/9/3`), catálogos del Modo Foto. |
+| `house-furniture.js` (~2,5k líneas) | `HOUSE_ROOMS_CATALOG` (6 estancias), `ROOM_EXPANSION_TIERS` (Nv.1/9/16), `BUILDER_FURNITURE_CATALOG` (+4 muebles VIP Piplup/Caballerito y +6 muebles navideños 3D exclusivos del Pase Navideño). |
+| `kitchen-photo.js` (~2,3k líneas) | `RECIPES_CATALOG` (20 recetas, incl. 3 navideñas de temporada `xmas_2026`), `GARDEN_CROPS_CATALOG` (6 cultivos, incl. `crop_candycane` hasta 31 Ene), `VIP_CUSTOMERS_CATALOG` (+`piplup` Nv.50 y `hollow_knight` Nv.100), `VIP_FRIENDSHIP_MILESTONES` (4 niveles c/u), modelos 3D y Modo Foto. |
 | `fish-models.js` | 50 especies de peces (`catchPuddings` base `160/400/1050/2800`) y modelos 3D. |
 | `bug-models.js` | 50 especies de insectos (`sellPuddings` base `220/550/1400/3800`) y modelos 3D. |
 | `bug-minigames.js` | 4 minijuegos de captura por categoría de insecto, escalando dificultad según rareza. |
@@ -80,8 +82,11 @@
 - **Economía (`🌟` y `🍮` Cozy V2):** reequilibrio completo, 42 muebles 3D nuevos, 22 precios de muebles reajustados (`≤ 80k 🍮/PPS`), arreglo del bug `masterpiece` vs `perfect` y bono de recetas multi-ingrediente/starfruit.
 - **Logros y Misiones Diarias:** 78 logros con 6 pestañas de filtro y skin secreta a los `70`; 18 misiones diarias (7 base + 11 de nuevas mecánicas) con etiquetas de zona y estabilidad intradía.
 - **Tutoriales y Onboarding:** bienvenida + nombre + mini-tutorial de 4 pasos (repasable desde Ajustes), modal automático de desbloqueos y tutorial en cada subida de nivel con pausa de seguridad de `1,2 s`, bloqueo de cierre por clic fuera y botones `📖 Guía` en el listado de niveles.
+- **Pase Navideño (`battle-pass.js`), Notas de Parche (`patch-notes.js`), Cultivo/Recetas de temporada y VIPs (v81):** pase de 100 niveles hasta el 31 de enero (`xmas_2026`, diamantes, 6 muebles 3D navideños, 3 atuendos Elfo/Reno/Santa, 2 canciones para la Gramola, **Piplup Nv.50** y **El Caballerito Nv.100**), modal automático de notas de parche (funciones nuevas → cambios menores → bug fixes) accesible también desde Ajustes, cultivo **Menta de Caramelo (`crop_candycane`)** y 3 recetas navideñas temporales, con ambos VIPs pidiendo únicamente recetas de temporada y recompensas completas de amistad Nv.1–4.
 
 ## 5. Pendientes / Ideas de Futuras Expansiones
+- [ ] ❄️ **Cierre de temporada navideña (31 de enero):** retirar el cultivo de temporada (`crop_candycane`) limpiando del inventario las semillas y lo ya cosechado, y decidir qué hacer con los desbloqueables/pedidos de **Piplup** y **El Caballerito**.
+- [ ] 🏡 **Residencia / Alojamiento de Clientes VIP** (un sitio donde guardar o poner a vivir a los clientes VIP).
 - [ ] 📋 **Tablón de Encargos de VIPs + Minijuego «Hora Punta» en el Comedor** (combinando cocina, pesca, bichos y huerto).
 - [ ] 🔭 **Colina del Observatorio** (nuevo destino nocturno con telescopio 3D y constelaciones).
 - [ ] 🐾 **Compañeros con habilidades pasivas en viajes** (Muffin, Scone, Macaron, Bagel...).
