@@ -2,10 +2,67 @@
 // SMORS CAFE — SISTEMA DE NOTAS DE PARCHE / VERSIÓN
 // =========================================================================
 
-export const CURRENT_GAME_VERSION = 'v81';
+export const CURRENT_GAME_VERSION = 'v82';
 export const PATCH_NOTES_STORAGE_KEY = 'smors_cafe_last_seen_version';
 
 export const PATCH_NOTES_HISTORY = [
+  {
+    version: 'v82',
+    date: '24 de diciembre de 2026',
+    title: 'Rediseño del Pase Navideño y arreglo del menú HUD 🎁',
+    bannerEmoji: '🎁✨',
+    summary: '¡Las 100 recompensas del Pase Navideño han sido renovadas! Ahora casi todos los niveles ofrecen premios únicos (muebles, ropa por piezas, papeles, suelos, ventanas, skins, música, fondos/marcos de foto y títulos), con 18 diamantes exactos.',
+    sections: [
+      {
+        id: 'features',
+        title: 'Funciones y contenido nuevo',
+        icon: '✨',
+        badgeColor: 'bg-[#FFF0CC] text-[#7A4400] border-[#E8BE54]',
+        items: [
+          {
+            title: '100 recompensas únicas en el Pase Navideño',
+            desc: 'Sin relleno de pudines ni estrellas: 24 muebles 3D navideños (18 nuevos), 27 prendas por piezas (9 conjuntos completos), 4 papeles pintados, 3 suelos, 3 ventanas, 3 skins, 4 canciones, 3 fondos y 3 marcos de Estudio de Fotos, 3 títulos de perfil y 3 packs de semillas de Menta de Caramelo.'
+          },
+          {
+            title: '18 Diamantes exactos en hitos clave',
+            desc: 'Recibe +1 💎 cada 5 niveles (excepto en el Nv.50 de Piplup y el Nv.100 de El Caballerito, que mantienen sus desbloqueos VIP).'
+          },
+          {
+            title: 'Semillas de Menta de Caramelo con Estrellas (🌟)',
+            desc: 'Además de pudines (🍮), ahora puedes comprar packs de 2 semillas de Menta de Caramelo por 1 🌟 directamente en el Huerto.'
+          }
+        ]
+      },
+      {
+        id: 'minor',
+        title: 'Cambios menores',
+        icon: '🔧',
+        badgeColor: 'bg-[#E6F4FF] text-[#1D4E89] border-[#93C5FD]',
+        items: [
+          {
+            title: 'Reclamación retroactiva de niveles modificados',
+            desc: 'Si ya habías alcanzado y reclamado niveles en la v81 cuyas recompensas cambiaron, esos niveles vuelven a estar disponibles para que reclames los nuevos premios sin perder ni duplicar lo que ya tenías.'
+          },
+          {
+            title: 'Bloqueos visuales de temporada',
+            desc: 'Papeles, suelos, ventanas, skins, fondos y marcos exclusivos del pase muestran su insignia «🎄 Pase Nv.X» hasta desbloquearlos.'
+          }
+        ]
+      },
+      {
+        id: 'fixes',
+        title: 'Corrección de errores',
+        icon: '🐛',
+        badgeColor: 'bg-[#FFE4E6] text-[#9F1239] border-[#FDA4AF]',
+        items: [
+          {
+            title: 'Menú superior derecho recortado en móvil',
+            desc: 'Corregido el desbordamiento de los botones rápidos y el menú desplegable (☰) en la esquina superior derecha provocado por el botón del Pase Navideño.'
+          }
+        ]
+      }
+    ]
+  },
   {
     version: 'v81',
     date: '24 de diciembre de 2026',

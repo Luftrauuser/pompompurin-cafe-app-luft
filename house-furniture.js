@@ -997,12 +997,30 @@ export const BUILDER_FURNITURE_CATALOG = [
   { id: 'vip_portrait_hollow_knight', cat: 'living', name: 'Cuadro de El Caballerito', icon: '🖼️', desc: 'Retrato solemne de El Caballerito (Amistad Nv.1).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
   { id: 'vip_plush_hollow_knight', cat: 'living', name: 'Peluche de El Caballerito', icon: '🧸', desc: 'Peluche 3D de El Caballerito con su capa (Amistad Nv.2).', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, vipRewardOnly: true },
   // === RECOMPENSAS EXCLUSIVAS DEL PASE NAVIDEÑO (Temporada hasta 31 de Enero) ===
-  { id: 'xmas_wreath_stand', cat: 'living', name: 'Corona Navideña con Pedestal', icon: '🎄', desc: 'Exclusivo Pase Navideño (Nv.5): corona festiva con lazo rojo y bayas doradas.', cost: 0, currency: 'puddings', ppsBonus: 0.25, maxOwned: 1, battlePassOnly: true },
-  { id: 'xmas_present_pile', cat: 'living', name: 'Montaña de Regalos Navideños', icon: '🎁', desc: 'Exclusivo Pase Navideño (Nv.20): pila de regalos envueltos con lazos dorados.', cost: 0, currency: 'puddings', ppsBonus: 0.28, maxOwned: 1, battlePassOnly: true },
-  { id: 'xmas_gingerbread_house', cat: 'kitchen', name: 'Casita de Jengibre Gigante', icon: '🏠', desc: 'Exclusivo Pase Navideño (Nv.35): casita de galleta con glaseado blanco y caramelos.', cost: 0, currency: 'puddings', ppsBonus: 0.32, maxOwned: 1, battlePassOnly: true },
-  { id: 'xmas_snowman_lamp', cat: 'garden', name: 'Muñeco de Nieve Luminoso', icon: '⛄', desc: 'Exclusivo Pase Navideño (Nv.55): muñeco de nieve con bufanda roja y farol cálido.', cost: 0, currency: 'puddings', ppsBonus: 0.35, maxOwned: 1, battlePassOnly: true },
-  { id: 'xmas_fireplace', cat: 'living', name: 'Chimenea Navideña con Calcetines', icon: '🔥', desc: 'Exclusivo Pase Navideño (Nv.70): chimenea con fuego acogedor, guirnalda y calcetines.', cost: 0, currency: 'puddings', ppsBonus: 0.40, maxOwned: 1, battlePassOnly: true },
-  { id: 'xmas_tree_grand', cat: 'living', name: 'Gran Árbol de Navidad SMORS', icon: '🌟', desc: 'Exclusivo Pase Navideño (Nv.85): abeto gigante decorado con bolas y estrella dorada.', cost: 0, currency: 'puddings', ppsBonus: 0.45, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_wreath_stand', cat: 'living', name: 'Corona Navideña con Pedestal', icon: '🎄', desc: 'Exclusivo Pase Navideño: corona festiva con lazo rojo y bayas doradas.', cost: 0, currency: 'puddings', ppsBonus: 0.25, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_present_pile', cat: 'living', name: 'Montaña de Regalos Navideños', icon: '🎁', desc: 'Exclusivo Pase Navideño: pila de regalos envueltos con lazos dorados.', cost: 0, currency: 'puddings', ppsBonus: 0.28, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_gingerbread_house', cat: 'kitchen', name: 'Casita de Jengibre Gigante', icon: '🏠', desc: 'Exclusivo Pase Navideño: casita de galleta con glaseado blanco y caramelos.', cost: 0, currency: 'puddings', ppsBonus: 0.32, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_snowman_lamp', cat: 'garden', name: 'Muñeco de Nieve Luminoso', icon: '⛄', desc: 'Exclusivo Pase Navideño: muñeco de nieve con bufanda roja y farol cálido.', cost: 0, currency: 'puddings', ppsBonus: 0.35, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_fireplace', cat: 'living', name: 'Chimenea Navideña con Calcetines', icon: '🔥', desc: 'Exclusivo Pase Navideño: chimenea con fuego acogedor, guirnalda y calcetines.', cost: 0, currency: 'puddings', ppsBonus: 0.40, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_tree_grand', cat: 'living', name: 'Gran Árbol de Navidad SMORS', icon: '🌟', desc: 'Exclusivo Pase Navideño: abeto gigante decorado con bolas y estrella dorada.', cost: 0, currency: 'puddings', ppsBonus: 0.45, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_candycane_lamp', cat: 'living', name: 'Farola de Bastón de Caramelo', icon: '🍬', desc: 'Exclusivo Pase Navideño: farola a rayas rojas y blancas con globo cálido.', cost: 0, currency: 'puddings', ppsBonus: 0.24, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_cocoa_cart', cat: 'kitchen', name: 'Carrito de Chocolate Caliente', icon: '☕', desc: 'Exclusivo Pase Navideño: carrito festivo con caldera humeante y tazas.', cost: 0, currency: 'puddings', ppsBonus: 0.28, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_nutcracker', cat: 'living', name: 'Figura de Cascanueces Real', icon: '💂', desc: 'Exclusivo Pase Navideño: soldadito cascanueces pintado en rojo y oro.', cost: 0, currency: 'puddings', ppsBonus: 0.30, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_snowglobe', cat: 'living', name: 'Bola de Nieve Gigante', icon: '🔮', desc: 'Exclusivo Pase Navideño: cúpula de cristal con pino nevado y peana dorada.', cost: 0, currency: 'puddings', ppsBonus: 0.30, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_sleigh_bed', cat: 'beds', uniqueGroup: 'bed', name: 'Cama Trineo de Santa', icon: '🛷', desc: 'Exclusivo Pase Navideño: acogedora cama con forma de trineo rojo y mantita.', cost: 0, currency: 'puddings', ppsBonus: 0.36, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_cookie_table', cat: 'kitchen', name: 'Mesa de Galletas Navideñas', icon: '🍪', desc: 'Exclusivo Pase Navideño: mesa redonda llena de galletas decoradas y leche.', cost: 0, currency: 'puddings', ppsBonus: 0.30, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_train_set', cat: 'living', name: 'Tren de Juguete Polar', icon: '🚂', desc: 'Exclusivo Pase Navideño: locomotora roja y dorada sobre vías nevadas.', cost: 0, currency: 'puddings', ppsBonus: 0.32, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_northpole_mailbox', cat: 'garden', name: 'Buzón del Polo Norte', icon: '📮', desc: 'Exclusivo Pase Navideño: buzón rojo nevado para las cartas a Santa.', cost: 0, currency: 'puddings', ppsBonus: 0.28, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_star_rug', cat: 'living', name: 'Alfombra Estrella Invernal', icon: '⭐', desc: 'Exclusivo Pase Navideño: alfombra circular roja con estrella dorada bordada.', cost: 0, currency: 'puddings', ppsBonus: 0.25, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_velvet_armchair', cat: 'living', name: 'Sillón de Terciopelo Navideño', icon: '🛋️', desc: 'Exclusivo Pase Navideño: sillón mullido burdeos con cojín de nieve.', cost: 0, currency: 'puddings', ppsBonus: 0.32, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_cuckoo_clock', cat: 'living', name: 'Reloj Cuco de Cabaña', icon: '🕰️', desc: 'Exclusivo Pase Navideño: reloj alpino de madera con tejado nevado.', cost: 0, currency: 'puddings', ppsBonus: 0.30, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_ice_bench', cat: 'garden', name: 'Banco de Cristal de Hielo', icon: '🧊', desc: 'Exclusivo Pase Navideño: banco translúcido azul glacial con brillo suave.', cost: 0, currency: 'puddings', ppsBonus: 0.34, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_mistletoe_arch', cat: 'garden', name: 'Arco de Muérdago y Luces', icon: '🌿', desc: 'Exclusivo Pase Navideño: arco festivo cubierto de pino, bayas y luces.', cost: 0, currency: 'puddings', ppsBonus: 0.38, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_reindeer_statue', cat: 'garden', name: 'Escultura de Reno Dorado', icon: '🦌', desc: 'Exclusivo Pase Navideño: elegante reno dorado sobre peana de nieve.', cost: 0, currency: 'puddings', ppsBonus: 0.40, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_story_bookshelf', cat: 'living', name: 'Estantería de Cuentos de Invierno', icon: '📚', desc: 'Exclusivo Pase Navideño: librero de madera decorado con guirnaldas y tomos.', cost: 0, currency: 'puddings', ppsBonus: 0.36, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_white_piano', cat: 'living', name: 'Piano de Cola Nevada', icon: '🎹', desc: 'Exclusivo Pase Navideño: piano blanco reluciente con lazo rojo de gala.', cost: 0, currency: 'puddings', ppsBonus: 0.42, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_hot_tub_winter', cat: 'garden', name: 'Termal Invernal de Madera', icon: '♨️', desc: 'Exclusivo Pase Navideño: bañera japonesa de cedro con vapor cálido y nieve.', cost: 0, currency: 'puddings', ppsBonus: 0.44, maxOwned: 1, battlePassOnly: true },
+  { id: 'xmas_carousel_mini', cat: 'living', name: 'Tiovivo Musical de Navidad', icon: '🎠', desc: 'Exclusivo Pase Navideño: tiovivo en miniatura dorado con carpa roja y blanca.', cost: 0, currency: 'puddings', ppsBonus: 0.48, maxOwned: 1, battlePassOnly: true },
   // === RECOMPENSAS EXCLUSIVAS DE GACHAPON (Centro Lúdico / Casino Purin) ===
   { id: 'gacha_mini_capsule', cat: 'living', name: 'Capsulero Pastel Gacha', icon: '🔮', desc: 'Expositor 3D con cápsulas coleccionables del Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
   { id: 'gacha_plush_claw', cat: 'living', name: 'Osito de Máquina Gancho', icon: '🧸', desc: 'Adorable peluche pastel con lazo ganado en el Centro Lúdico.', cost: 0, currency: 'puddings', ppsBonus: 0.2, maxOwned: 1, gachaRewardOnly: true },
@@ -2498,6 +2516,271 @@ export function createBuilderFurnitureMesh(THREE, itemId) {
       // Mini regalos al pie
       addBox(0.28, 0.22, 0.28, goldOrb, -0.44, 0.14, 0.38);
       addBox(0.24, 0.20, 0.24, blue, 0.46, 0.13, 0.32);
+      break;
+    }
+    case 'xmas_candycane_lamp': {
+      const red = mat('#DC2626', 0.35);
+      const white = mat('#FFFFFF', 0.45);
+      const globe = mat('#FEF08A', 0.15, 0.0, '#FDE047', 0.9);
+      addCyl(0.24, 0.30, 0.10, gold, 0, 0.05, 0, 16);
+      for (let i = 0; i < 8; i++) {
+        addCyl(0.065, 0.065, 0.18, i % 2 === 0 ? red : white, 0, 0.19 + i * 0.18, 0, 12);
+      }
+      addCyl(0.055, 0.055, 0.22, red, 0.11, 1.62, 0, 10).rotation.z = Math.PI * 0.48;
+      addSph(0.18, globe, 0.22, 1.44, 0);
+      addCyl(0.08, 0.11, 0.08, gold, 0.22, 1.62, 0, 12);
+      break;
+    }
+    case 'xmas_cocoa_cart': {
+      const red = mat('#B91C1C', 0.55);
+      const white = mat('#FFF7ED', 0.6);
+      const cocoa = mat('#451A03', 0.35);
+      addBox(1.18, 0.10, 0.68, wood, 0, 0.22, 0);
+      addBox(1.12, 0.64, 0.62, red, 0, 0.59, 0);
+      addBox(1.24, 0.08, 0.72, white, 0, 0.95, 0);
+      [[-0.46, 0.34], [0.46, 0.34], [-0.46, -0.34], [0.46, -0.34]].forEach(([wx, wz]) => {
+        const w = addCyl(0.16, 0.16, 0.07, gold, wx, 0.16, wz, 14);
+        w.rotation.x = Math.PI / 2;
+      });
+      addCyl(0.20, 0.18, 0.32, gold, -0.22, 1.15, 0, 16);
+      addCyl(0.17, 0.17, 0.04, cocoa, -0.22, 1.32, 0, 14);
+      [0.16, 0.38].forEach(cx => {
+        addCyl(0.08, 0.07, 0.14, white, cx, 1.06, 0.08, 12);
+        addCyl(0.065, 0.065, 0.02, cocoa, cx, 1.13, 0.08, 10);
+      });
+      break;
+    }
+    case 'xmas_nutcracker': {
+      const red = mat('#DC2626', 0.45);
+      const navy = mat('#1E3A8A', 0.55);
+      const skin = mat('#FDE6C4', 0.65);
+      const white = mat('#F8FAFC', 0.7);
+      addBox(0.56, 0.10, 0.56, gold, 0, 0.05, 0);
+      addBox(0.14, 0.34, 0.16, navy, -0.10, 0.27, 0);
+      addBox(0.14, 0.34, 0.16, navy, 0.10, 0.27, 0);
+      addBox(0.38, 0.48, 0.26, red, 0, 0.68, 0);
+      addBox(0.40, 0.07, 0.28, gold, 0, 0.48, 0);
+      addBox(0.12, 0.38, 0.12, red, -0.26, 0.68, 0);
+      addBox(0.12, 0.38, 0.12, red, 0.26, 0.68, 0);
+      addBox(0.32, 0.30, 0.28, skin, 0, 1.07, 0);
+      addBox(0.28, 0.14, 0.08, white, 0, 0.96, 0.15);
+      addCyl(0.18, 0.19, 0.36, mat('#0F172A', 0.6), 0, 1.38, 0, 14);
+      addBox(0.32, 0.06, 0.12, gold, 0, 1.24, 0.14);
+      break;
+    }
+    case 'xmas_snowglobe': {
+      const glass = new THREE.MeshStandardMaterial({ color: '#E0F2FE', transparent: true, opacity: 0.42, roughness: 0.08, metalness: 0.12 });
+      const snow = mat('#FFFFFF', 0.85);
+      const pine = mat('#15803D', 0.8);
+      addCyl(0.44, 0.50, 0.28, wood, 0, 0.14, 0, 18);
+      addCyl(0.46, 0.46, 0.06, gold, 0, 0.30, 0, 18);
+      addCyl(0.34, 0.38, 0.10, snow, 0, 0.36, 0, 16);
+      const tree = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.38, 12), pine);
+      tree.position.set(0, 0.58, 0);
+      g.add(tree);
+      addSph(0.05, mat('#FDE047', 0.15, 0.5, '#FACC15', 0.7), 0, 0.79, 0);
+      addSph(0.42, glass, 0, 0.68, 0);
+      break;
+    }
+    case 'xmas_sleigh_bed': {
+      const red = mat('#B91C1C', 0.45);
+      const sheet = mat('#FFF7ED', 0.78);
+      const blanket = mat('#166534', 0.82);
+      // Patines dorados
+      addBox(0.10, 0.10, 1.84, gold, -0.56, 0.05, 0);
+      addBox(0.10, 0.10, 1.84, gold, 0.56, 0.05, 0);
+      // Cuerpo del trineo
+      addBox(1.24, 0.42, 1.66, red, 0, 0.31, 0);
+      addBox(1.28, 0.38, 0.14, red, 0, 0.68, -0.78);
+      addBox(1.28, 0.22, 0.14, gold, 0, 0.58, 0.78);
+      // Colchón, almohada y mantita
+      addBox(1.06, 0.18, 1.44, sheet, 0, 0.56, 0);
+      addBox(1.06, 0.12, 0.92, blanket, 0, 0.66, 0.24);
+      addBox(0.84, 0.16, 0.34, mat('#FFFFFF', 0.8), 0, 0.70, -0.46);
+      break;
+    }
+    case 'xmas_cookie_table': {
+      const red = mat('#DC2626', 0.72);
+      const white = mat('#FFFDF5', 0.65);
+      const cookie = mat('#B45309', 0.75);
+      addCyl(0.12, 0.16, 0.62, wood, 0, 0.31, 0, 14);
+      addCyl(0.32, 0.36, 0.08, wood, 0, 0.04, 0, 16);
+      addCyl(0.66, 0.66, 0.08, red, 0, 0.64, 0, 20);
+      addCyl(0.28, 0.28, 0.04, white, -0.14, 0.70, 0, 16);
+      [[-0.22, 0.05], [-0.08, -0.06], [-0.14, 0.10]].forEach(([x, z]) => {
+        addCyl(0.065, 0.065, 0.03, cookie, x, 0.73, z, 10);
+      });
+      addCyl(0.075, 0.075, 0.20, mat('#F8FAFC', 0.25), 0.28, 0.78, 0.04, 12);
+      break;
+    }
+    case 'xmas_train_set': {
+      const red = mat('#DC2626', 0.42);
+      const green = mat('#15803D', 0.5);
+      const dark = mat('#1E293B', 0.65);
+      addBox(1.52, 0.06, 0.56, mat('#E2E8F0', 0.85), 0, 0.03, 0);
+      addBox(0.48, 0.26, 0.30, red, -0.34, 0.24, 0);
+      addCyl(0.12, 0.12, 0.32, dark, -0.16, 0.26, 0, 12).rotation.z = Math.PI / 2;
+      addCyl(0.055, 0.075, 0.22, gold, -0.10, 0.44, 0, 10);
+      addBox(0.42, 0.24, 0.28, green, 0.22, 0.22, 0);
+      addBox(0.30, 0.22, 0.26, gold, 0.60, 0.21, 0);
+      [-0.46, -0.18, 0.12, 0.34, 0.58].forEach(wx => {
+        const w1 = addCyl(0.08, 0.08, 0.05, dark, wx, 0.11, 0.17, 10);
+        w1.rotation.x = Math.PI / 2;
+        const w2 = addCyl(0.08, 0.08, 0.05, dark, wx, 0.11, -0.17, 10);
+        w2.rotation.x = Math.PI / 2;
+      });
+      break;
+    }
+    case 'xmas_northpole_mailbox': {
+      const red = mat('#DC2626', 0.38);
+      const snow = mat('#FFFFFF', 0.85);
+      addCyl(0.22, 0.28, 0.12, snow, 0, 0.06, 0, 14);
+      addBox(0.14, 0.84, 0.14, wood, 0, 0.52, 0);
+      addBox(0.42, 0.34, 0.54, red, 0, 1.06, 0);
+      addCyl(0.21, 0.21, 0.54, red, 0, 1.23, 0, 14).rotation.x = Math.PI / 2;
+      addBox(0.46, 0.07, 0.56, snow, 0, 1.42, 0);
+      addBox(0.04, 0.20, 0.04, gold, 0.24, 1.18, 0.08);
+      addBox(0.05, 0.10, 0.14, gold, 0.24, 1.28, 0.14);
+      break;
+    }
+    case 'xmas_star_rug': {
+      const red = mat('#B91C1C', 0.88);
+      const creamRim = mat('#FFF7ED', 0.85);
+      const starGold = mat('#FACC15', 0.5, 0.25);
+      addCyl(0.98, 1.00, 0.03, creamRim, 0, 0.015, 0, 28);
+      addCyl(0.88, 0.90, 0.036, red, 0, 0.02, 0, 28);
+      const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), starGold);
+      st.scale.set(1.0, 0.12, 1.0);
+      st.position.y = 0.045;
+      g.add(st);
+      break;
+    }
+    case 'xmas_velvet_armchair': {
+      const velvet = mat('#881337', 0.86);
+      const cushion = mat('#FFF7ED', 0.82);
+      [[-0.42, 0.38], [0.42, 0.38], [-0.42, -0.38], [0.42, -0.38]].forEach(([lx, lz]) => {
+        addCyl(0.05, 0.04, 0.18, wood, lx, 0.09, lz, 10);
+      });
+      addBox(1.04, 0.32, 0.92, velvet, 0, 0.32, 0);
+      addBox(1.04, 0.72, 0.22, velvet, 0, 0.76, -0.36);
+      addBox(0.20, 0.44, 0.88, velvet, -0.44, 0.56, 0.02);
+      addBox(0.20, 0.44, 0.88, velvet, 0.44, 0.56, 0.02);
+      addBox(0.46, 0.30, 0.16, cushion, 0, 0.62, -0.18);
+      break;
+    }
+    case 'xmas_cuckoo_clock': {
+      const pine = mat('#166534', 0.8);
+      const snow = mat('#FFFFFF', 0.85);
+      addBox(0.72, 1.24, 0.42, wood, 0, 0.62, 0);
+      addBox(0.78, 0.16, 0.48, snow, 0, 1.32, 0);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.42, 4), snow);
+      roof.position.set(0, 1.54, 0);
+      roof.rotation.y = Math.PI / 4;
+      g.add(roof);
+      addCyl(0.20, 0.20, 0.05, mat('#FFFDF5', 0.5), 0, 0.92, 0.22, 18).rotation.x = Math.PI / 2;
+      addBox(0.03, 0.14, 0.03, mat('#0F172A', 0.6), 0, 0.98, 0.26);
+      addBox(0.11, 0.03, 0.03, mat('#0F172A', 0.6), 0.05, 0.92, 0.26);
+      addBox(0.60, 0.10, 0.12, pine, 0, 1.22, 0.22);
+      addCyl(0.05, 0.05, 0.42, gold, 0, 0.42, 0.22, 10);
+      addSph(0.09, gold, 0, 0.22, 0.22);
+      break;
+    }
+    case 'xmas_ice_bench': {
+      const ice = new THREE.MeshStandardMaterial({ color: '#BAE6FD', transparent: true, opacity: 0.78, roughness: 0.15, metalness: 0.2, emissive: '#38BDF8', emissiveIntensity: 0.18 });
+      const frost = mat('#F0F9FF', 0.45);
+      addBox(0.18, 0.44, 0.48, ice, -0.58, 0.22, 0);
+      addBox(0.18, 0.44, 0.48, ice, 0.58, 0.22, 0);
+      addBox(1.52, 0.12, 0.58, ice, 0, 0.48, 0);
+      addBox(1.54, 0.05, 0.60, frost, 0, 0.55, 0);
+      break;
+    }
+    case 'xmas_mistletoe_arch': {
+      const pine = mat('#166534', 0.8);
+      const red = mat('#EF4444', 0.35);
+      const light = mat('#FEF08A', 0.2, 0.0, '#FACC15', 0.85);
+      addCyl(0.14, 0.18, 1.48, wood, -0.82, 0.74, 0, 12);
+      addCyl(0.14, 0.18, 1.48, wood, 0.82, 0.74, 0, 12);
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.14, 12, 24, Math.PI), pine);
+      arch.position.set(0, 1.46, 0);
+      g.add(arch);
+      for (let i = 0; i <= 6; i++) {
+        const a = (i / 6) * Math.PI;
+        addSph(0.06, i % 2 === 0 ? red : light, Math.cos(a) * 0.82, 1.46 + Math.sin(a) * 0.82, 0.12);
+      }
+      break;
+    }
+    case 'xmas_reindeer_statue': {
+      const goldStat = mat('#FACC15', 0.22, 0.72, '#D97706', 0.2);
+      const snow = mat('#FFFFFF', 0.85);
+      addBox(0.88, 0.16, 0.56, snow, 0, 0.08, 0);
+      [[-0.22, 0.12], [0.22, 0.12], [-0.22, -0.12], [0.22, -0.12]].forEach(([lx, lz]) => {
+        addCyl(0.04, 0.035, 0.42, goldStat, lx, 0.36, lz, 8);
+      });
+      addBox(0.62, 0.28, 0.28, goldStat, 0, 0.64, 0);
+      addCyl(0.09, 0.11, 0.38, goldStat, 0.28, 0.90, 0, 10).rotation.z = -0.3;
+      addSph(0.13, goldStat, 0.38, 1.12, 0);
+      addCyl(0.025, 0.025, 0.30, goldStat, 0.34, 1.32, 0.09, 8).rotation.x = 0.4;
+      addCyl(0.025, 0.025, 0.30, goldStat, 0.34, 1.32, -0.09, 8).rotation.x = -0.4;
+      break;
+    }
+    case 'xmas_story_bookshelf': {
+      const pine = mat('#15803D', 0.8);
+      const colors = [mat('#DC2626', 0.6), mat('#1D4ED8', 0.6), mat('#F59E0B', 0.6), mat('#15803D', 0.6)];
+      addBox(1.24, 1.62, 0.44, wood, 0, 0.81, 0);
+      [0.42, 0.88, 1.32].forEach((sy, r) => {
+        addBox(1.10, 0.06, 0.38, cream, 0, sy - 0.16, 0.06);
+        for (let b = 0; b < 5; b++) {
+          addBox(0.16, 0.28, 0.26, colors[(b + r) % colors.length], -0.40 + b * 0.20, sy + 0.02, 0.08);
+        }
+      });
+      addBox(1.30, 0.12, 0.18, pine, 0, 1.66, 0.20);
+      addSph(0.06, gold, -0.36, 1.66, 0.28);
+      addSph(0.06, mat('#EF4444', 0.4), 0, 1.66, 0.28);
+      addSph(0.06, gold, 0.36, 1.66, 0.28);
+      break;
+    }
+    case 'xmas_white_piano': {
+      const white = mat('#FFFFFF', 0.25, 0.08);
+      const dark = mat('#0F172A', 0.4);
+      const red = mat('#DC2626', 0.4);
+      [[-0.56, 0.42], [0.56, 0.42], [0, -0.48]].forEach(([lx, lz]) => {
+        addCyl(0.055, 0.045, 0.64, white, lx, 0.32, lz, 10);
+      });
+      addBox(1.36, 0.30, 1.18, white, 0, 0.78, -0.02);
+      addBox(1.24, 0.08, 0.24, dark, 0, 0.74, 0.56);
+      const lid = addBox(1.32, 0.05, 1.10, white, 0, 1.08, -0.10);
+      lid.rotation.x = -0.32;
+      addBox(0.32, 0.12, 0.12, red, 0.58, 0.96, 0.48);
+      break;
+    }
+    case 'xmas_hot_tub_winter': {
+      const cedar = mat('#9A3412', 0.72);
+      const water = new THREE.MeshStandardMaterial({ color: '#38BDF8', transparent: true, opacity: 0.78, roughness: 0.12, emissive: '#0EA5E9', emissiveIntensity: 0.18 });
+      const snow = mat('#FFFFFF', 0.88);
+      addCyl(0.84, 0.88, 0.68, cedar, 0, 0.34, 0, 22);
+      addCyl(0.74, 0.74, 0.08, water, 0, 0.66, 0, 20);
+      addCyl(0.87, 0.87, 0.07, gold, 0, 0.22, 0, 22);
+      addCyl(0.86, 0.86, 0.07, gold, 0, 0.52, 0, 22);
+      addBox(0.42, 0.12, 0.26, snow, -0.54, 0.72, 0.36);
+      addSph(0.14, mat('#F8FAFC', 0.9), -0.14, 0.88, 0.08);
+      addSph(0.11, mat('#F8FAFC', 0.9), 0.18, 0.96, -0.10);
+      break;
+    }
+    case 'xmas_carousel_mini': {
+      const red = mat('#DC2626', 0.42);
+      const white = mat('#FFFFFF', 0.6);
+      addCyl(0.76, 0.80, 0.16, gold, 0, 0.08, 0, 22);
+      addCyl(0.08, 0.08, 1.24, gold, 0, 0.72, 0, 12);
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2;
+        addCyl(0.025, 0.025, 1.12, gold, Math.cos(a) * 0.52, 0.68, Math.sin(a) * 0.52, 8);
+        addBox(0.20, 0.16, 0.12, i % 2 === 0 ? white : red, Math.cos(a) * 0.52, 0.46, Math.sin(a) * 0.52);
+      }
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.84, 0.46, 16), red);
+      roof.position.y = 1.48;
+      g.add(roof);
+      addCyl(0.82, 0.82, 0.08, white, 0, 1.26, 0, 18);
+      addSph(0.10, gold, 0, 1.76, 0);
       break;
     }
     default: {

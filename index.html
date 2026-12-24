@@ -379,7 +379,7 @@
     <div class="flex items-start justify-between gap-2 max-w-7xl mx-auto w-full">
 
       <!-- Izquierda: Título, Rango, Puntos de Pudin, Divisa Dorada y Barras de Estado -->
-      <div class="pointer-events-auto flex flex-col gap-1.5 sm:gap-2 max-w-[74%] sm:max-w-none">
+      <div class="pointer-events-auto flex flex-col gap-1.5 sm:gap-2 min-w-0 flex-1 max-w-[64%] sm:max-w-none">
         <!-- Insignia del título principal + Rango de Cafetería -->
         <div class="flex items-center flex-wrap gap-1.5">
           <div class="cozy-panel rounded-full px-3 py-1 w-fit flex items-center gap-1.5 shadow-sm">
@@ -505,8 +505,8 @@
       </div>
 
       <!-- Derecha: Botones Rápidos Condensados + Menú Desplegable -->
-      <div class="pointer-events-auto flex flex-col items-end gap-1.5 relative">
-        <div class="flex items-center justify-end gap-1 sm:gap-1.5">
+      <div class="pointer-events-auto flex flex-col items-end gap-1.5 relative shrink-0 max-w-[132px] sm:max-w-none">
+        <div class="flex flex-wrap items-center justify-end gap-1 sm:gap-1.5">
           <!-- Botón Misiones Diarias y Racha de 7 días -->
           <button id="btn-daily" class="tama-btn bg-[#EEF9FF] border-[#9AD2F8] w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-base sm:text-lg relative" title="Misiones Diarias y Racha de 7 días: ¡gana 🍮, 🌟 y 💎 Pudines de Diamante!" aria-label="Misiones diarias">
             📅
@@ -538,7 +538,7 @@
         </div>
 
         <!-- Menú Desplegable Condensado -->
-        <div id="hud-more-menu" class="hidden absolute right-0 top-[44px] sm:top-[48px] w-60 sm:w-64 cozy-panel rounded-3xl p-2.5 shadow-2xl border-2 border-[#E6C792] bg-[#FFFDF5]/98 z-50 flex flex-col gap-2">
+        <div id="hud-more-menu" class="hidden absolute right-0 top-full mt-1.5 w-60 sm:w-64 max-w-[calc(100vw-20px)] cozy-panel rounded-3xl p-2.5 shadow-2xl border-2 border-[#E6C792] bg-[#FFFDF5]/98 z-50 flex flex-col gap-2">
           <div class="text-[10px] font-display font-bold uppercase tracking-wider text-[#9A6B3E] px-1">Cafetería y Viajes</div>
           <div class="grid grid-cols-2 gap-1.5">
             <!-- Botón Menú de Cocina / Recetas 3D -->
@@ -965,7 +965,7 @@
           📖 Repasar tutorial inicial
         </button>
         <button id="btn-open-patch-notes" type="button" class="tama-btn bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#7F1D1D] border-[#FCA5A5] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
-          📜 Notas de parche (v81)
+          📜 Notas de parche (v82)
         </button>
         <button id="btn-reset-step1" class="w-full py-2 rounded-2xl bg-[#FFE5E5] hover:bg-[#FFD4D4] text-[#A83838] border border-[#F2B8B8] font-display font-semibold text-xs transition">
           🗑️ Reiniciar partida (Local y Nube)
@@ -2045,7 +2045,7 @@
     import { HogwartsLakeCinematic } from './HogwartsLakeCinematic.js';
     import { HaikyuuGymCinematic } from './HaikyuuGymCinematic.js';
     import { ApothecaryPalaceCinematic } from './ApothecaryPalaceCinematic.js';
-    import { BATTLE_PASS_SEASON, BATTLE_PASS_REWARDS, BATTLE_PASS_XP_TABLE, BATTLE_PASS_DAILY_ACTIVITY_CAP, BATTLE_PASS_DAILY_BONUS_CAP, BATTLE_PASS_BONUS_SOURCES, BATTLE_PASS_ACTION_DAILY_CAPS, isBattlePassSeasonActive, getBattlePassTimeRemainingText, getBattlePassLevelFromXp, getBattlePassLevelProgress } from './battle-pass.js';
+    import { BATTLE_PASS_SEASON, BATTLE_PASS_REWARDS, BATTLE_PASS_XP_TABLE, BATTLE_PASS_DAILY_ACTIVITY_CAP, BATTLE_PASS_DAILY_BONUS_CAP, BATTLE_PASS_BONUS_SOURCES, BATTLE_PASS_ACTION_DAILY_CAPS, BATTLE_PASS_REWARD_REV, getBattlePassRewardKey, isBattlePassSeasonActive, getBattlePassTimeRemainingText, getBattlePassLevelFromXp, getBattlePassLevelProgress } from './battle-pass.js';
     import { CURRENT_GAME_VERSION, PATCH_NOTES_STORAGE_KEY, PATCH_NOTES_HISTORY } from './patch-notes.js';
 
     // =========================================================================
@@ -2449,6 +2449,42 @@
               493.88, 0, 880.00, 880.00, 739.99, 0, 783.99, 783.99,
               587.33, 0, 659.25, 659.25, 783.99, 739.99, 659.25, 587.33,
               659.25, 587.33, 493.88, 0, 587.33, 0, 392.00, 0
+            ]
+          },
+          music_xmas_carol: {
+            // Villancico de las Estrellas (melodía coral suave estilo Noche de Paz)
+            tempo: 460,
+            waveChord: 'sine',
+            waveMel: 'triangle',
+            chords: [
+              [261.63, 329.63, 392.00],
+              [196.00, 246.94, 293.66],
+              [174.61, 220.00, 261.63],
+              [261.63, 329.63, 392.00]
+            ],
+            melody: [
+              392.00, 440.00, 392.00, 329.63, 0, 392.00, 440.00, 392.00,
+              329.63, 0, 587.33, 587.33, 493.88, 0, 523.25, 523.25,
+              392.00, 0, 440.00, 440.00, 523.25, 493.88, 440.00, 392.00,
+              440.00, 392.00, 329.63, 0, 392.00, 0, 261.63, 0
+            ]
+          },
+          music_xmas_nutcracker: {
+            // Suite del Cascanueces SMORS (danza juguetona estilo Hada de Azúcar)
+            tempo: 255,
+            waveChord: 'sine',
+            waveMel: 'triangle',
+            chords: [
+              [220.00, 261.63, 329.63],
+              [174.61, 220.00, 261.63],
+              [196.00, 246.94, 293.66],
+              [220.00, 261.63, 329.63]
+            ],
+            melody: [
+              783.99, 659.25, 783.99, 0, 739.99, 0, 659.25, 0,
+              587.33, 659.25, 698.46, 659.25, 587.33, 0, 523.25, 0,
+              659.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33,
+              523.25, 659.25, 587.33, 493.88, 440.00, 0, 523.25, 0
             ]
           },
           music_wonderwall: {
@@ -3375,8 +3411,10 @@
       { id: 'music_everlong', name: 'Everlong Acoustic (Foo Fighters)', icon: '🌟', desc: 'Edición Pudines Dorados: versión acústica y soñadora de Everlong para tardes tranquilas.', cost: 16, currency: 'golden' },
       { id: 'music_wherever', name: 'Wherever You Will Go (The Calling)', icon: '🌙', desc: 'Edición Diamante: balada acústica nostálgica con melodía suave de cafetería.', cost: 12, currency: 'diamond' },
       { id: 'music_pompom_beat', name: 'Pompom Beat☆ (Purin & Muffin)', icon: '🍮', desc: '¡El tema oficial de Pompompurin y Muffin en MIDI a 150 BPM! Alegre, saltarín y súper kawaii.', cost: 12, currency: 'golden' },
-      { id: 'music_xmas_bells', name: 'Campanillas de Caramelo (Navidad)', icon: '🔔', desc: 'Exclusivo Pase Navideño (Nv.15): melodía festiva y alegre de cascabeles invernales.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 15 },
-      { id: 'music_xmas_snowfall', name: 'Vals de Nieve en la Chimenea', icon: '❄️', desc: 'Exclusivo Pase Navideño (Nv.65): vals navideño cálido y relajante para las noches de invierno.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 65 }
+      { id: 'music_xmas_bells', name: 'Campanillas de Caramelo (Navidad)', icon: '🔔', desc: 'Exclusivo Pase Navideño (Nv.31): melodía festiva y alegre de cascabeles invernales.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 31 },
+      { id: 'music_xmas_snowfall', name: 'Vals de Nieve en la Chimenea', icon: '❄️', desc: 'Exclusivo Pase Navideño (Nv.46): vals navideño cálido y relajante para las noches de invierno.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 46 },
+      { id: 'music_xmas_carol', name: 'Villancico de las Estrellas', icon: '🎶', desc: 'Exclusivo Pase Navideño (Nv.78): melodía coral mágica para las veladas de invierno.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 78 },
+      { id: 'music_xmas_nutcracker', name: 'Suite del Cascanueces SMORS', icon: '🥁', desc: 'Exclusivo Pase Navideño (Nv.97): clásico navideño juguetón adaptado para la Gramola.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 97 }
     ];
 
     // Fondos Editables 3D: Papel de Pared, Suelo y Ventana
@@ -3388,7 +3426,11 @@
       { id: 'wall_kpop', name: 'Estudio Neón Seúl', icon: '🎤', desc: 'Papel lila estrellado con destellos pop para conciertos.', cost: 45000, currency: 'puddings', bg: '#EAE0FF', stripe: '#D8C5FF', accent: '#FF70C6', pattern: 'stars', curtain: '#C59BFF', trim: '#5C3A8C' },
       { id: 'wall_royal', name: 'Salón Real Dorado VIP', icon: '👑', desc: 'Exclusivo 🌟: papel marfil con rombos y destellos de oro.', cost: 18, currency: 'golden', bg: '#FFF7E0', stripe: '#F8E3A3', accent: '#E6AF2E', pattern: 'diamonds', curtain: '#D94B6A', trim: '#9B6514' },
       { id: 'wall_sakura_gold', name: 'Jardín Sakura y Oro VIP', icon: '🌸', desc: 'Exclusivo 🌟: papel rosa seda con pétalos de cerezo y detalles dorados.', cost: 14, currency: 'golden', bg: '#FFF0F6', stripe: '#FFD9E8', accent: '#E6AF2E', pattern: 'sakura', curtain: '#F9A8D4', trim: '#A84E68' },
-      { id: 'wall_celestial', name: 'Palacio Estelar VIP', icon: '🌙', desc: 'Exclusivo 🌟: terciopelo azul noche con lunas crecientes y constelaciones de oro.', cost: 22, currency: 'golden', bg: '#1E2554', stripe: '#2A3370', accent: '#FDE047', pattern: 'celestial', curtain: '#6366F1', trim: '#D97706' }
+      { id: 'wall_celestial', name: 'Palacio Estelar VIP', icon: '🌙', desc: 'Exclusivo 🌟: terciopelo azul noche con lunas crecientes y constelaciones de oro.', cost: 22, currency: 'golden', bg: '#1E2554', stripe: '#2A3370', accent: '#FDE047', pattern: 'celestial', curtain: '#6366F1', trim: '#D97706' },
+      { id: 'wall_xmas_cabin', name: 'Cabaña Navideña', icon: '🪵', desc: 'Exclusivo Pase Navideño (Nv.18): madera cálida con guirnalda de pino y luces.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 18, bg: '#D6A679', stripe: '#C38F62', accent: '#15803D', pattern: 'xmas_cabin', curtain: '#B91C1C', trim: '#6B3E26' },
+      { id: 'wall_xmas_snow', name: 'Bosque Nevado', icon: '🌨️', desc: 'Exclusivo Pase Navideño (Nv.43): cielo invernal pastel salpicado de copos.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 43, bg: '#E0F2FE', stripe: '#BAE6FD', accent: '#FFFFFF', pattern: 'xmas_snow', curtain: '#F8FAFC', trim: '#0284C7' },
+      { id: 'wall_xmas_candycane', name: 'Bastones de Caramelo', icon: '🍬', desc: 'Exclusivo Pase Navideño (Nv.68): rayas diagonales dulces rojas y crema.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 68, bg: '#FFF5F5', stripe: '#DC2626', accent: '#FFFFFF', pattern: 'xmas_candycane', curtain: '#FEF2F2', trim: '#991B1B' },
+      { id: 'wall_xmas_workshop', name: 'Taller de Santa', icon: '🧸', desc: 'Exclusivo Pase Navideño (Nv.87): rayas festivas verde pino y rojo con destellos de oro.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 87, bg: '#166534', stripe: '#991B1B', accent: '#FACC15', pattern: 'xmas_workshop', curtain: '#FDE68A', trim: '#451A03' }
     ];
 
     const FLOOR_CATALOG = [
@@ -3398,7 +3440,10 @@
       { id: 'floor_terrazzo', name: 'Terrazo Pastel Kawaii', icon: '🎨', desc: 'Piedra crema pulida con destellos pastel rosa, menta y caramelo.', cost: 22000, currency: 'puddings', c1: '#FDF6EA', c2: '#F6E8D5', line: '#D9B99B', pattern: 'terrazzo' },
       { id: 'floor_tatami', name: 'Tatami Japonés Zen', icon: '🎋', desc: 'Esteras de tatami tradicional con ribete verde bosque.', cost: 38000, currency: 'puddings', c1: '#DCE3B3', c2: '#CED7A0', line: '#566E45', pattern: 'tatami' },
       { id: 'floor_marble', name: 'Mármol Blanco y Oro VIP', icon: '✨', desc: 'Exclusivo 🌟: baldosas de mármol brillante con vetas doradas.', cost: 16, currency: 'golden', c1: '#FFFDF8', c2: '#F6EFE0', line: '#E2BA58', pattern: 'marble' },
-      { id: 'floor_starry_carpet', name: 'Alfombra Galaxia Real VIP', icon: '🌌', desc: 'Exclusivo 🌟: moqueta azul zafiro bordada con estrellas y ribete dorado.', cost: 18, currency: 'golden', c1: '#1E295E', c2: '#2C3A7A', line: '#FACC15', pattern: 'starry_carpet' }
+      { id: 'floor_starry_carpet', name: 'Alfombra Galaxia Real VIP', icon: '🌌', desc: 'Exclusivo 🌟: moqueta azul zafiro bordada con estrellas y ribete dorado.', cost: 18, currency: 'golden', c1: '#1E295E', c2: '#2C3A7A', line: '#FACC15', pattern: 'starry_carpet' },
+      { id: 'floor_xmas_snowwood', name: 'Madera Escarchada', icon: '❄️', desc: 'Exclusivo Pase Navideño (Nv.28): tarima clara invernal con veta escarchada.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 28, c1: '#E5EEF5', c2: '#D4E2ED', line: '#94A3B8', pattern: 'planks' },
+      { id: 'floor_xmas_carpet', name: 'Alfombra Roja Navideña', icon: '🎄', desc: 'Exclusivo Pase Navideño (Nv.58): moqueta burdeos festiva con ribete dorado.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 58, c1: '#7F1D1D', c2: '#991B1B', line: '#FACC15', pattern: 'xmas_carpet' },
+      { id: 'floor_xmas_ice', name: 'Pista de Hielo', icon: '🧊', desc: 'Exclusivo Pase Navideño (Nv.84): baldosas heladas azul celeste brillantes.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 84, c1: '#BAE6FD', c2: '#E0F2FE', line: '#7DD3FC', pattern: 'xmas_ice' }
     ];
 
     const WINDOW_CATALOG = [
@@ -3408,7 +3453,10 @@
       { id: 'win_starry', name: 'Noche Estrellada y Luna', icon: '🌙', desc: 'Cielo nocturno añil lleno de estrellas y media luna brillante.', cost: 42000, currency: 'puddings', theme: 'starry' },
       { id: 'win_aurora', name: 'Aurora Boreal Mágica VIP', icon: '🌌', desc: 'Exclusivo 🌟: cortinas luminosas turquesa y violeta en el cielo.', cost: 18, currency: 'golden', theme: 'aurora' },
       { id: 'win_rainbow_clouds', name: 'Arcoíris entre Nubes VIP', icon: '🌈', desc: 'Exclusivo 🌟: cielo pastel despejado con gran arcoíris brillante y nubecitas.', cost: 14, currency: 'golden', theme: 'rainbow' },
-      { id: 'win_lantern_festival', name: 'Festival de Farolillos VIP', icon: '🏮', desc: 'Exclusivo 🌟: cielo nocturno violeta iluminado por decenas de farolillos dorados flotantes.', cost: 20, currency: 'golden', theme: 'lanterns' }
+      { id: 'win_lantern_festival', name: 'Festival de Farolillos VIP', icon: '🏮', desc: 'Exclusivo 🌟: cielo nocturno violeta iluminado por decenas de farolillos dorados flotantes.', cost: 20, currency: 'golden', theme: 'lanterns' },
+      { id: 'win_xmas_snowfall', name: 'Nevada de Invierno', icon: '🌨️', desc: 'Exclusivo Pase Navideño (Nv.33): cielo azul invernal con suaves copos cayendo.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 33, theme: 'xmas_snowfall' },
+      { id: 'win_xmas_aurora', name: 'Aurora Invernal', icon: '🌌', desc: 'Exclusivo Pase Navideño (Nv.71): aurora boreal mágica sobre la noche helada.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 71, theme: 'xmas_aurora' },
+      { id: 'win_xmas_lanterns', name: 'Farolillos de Nieve', icon: '🏮', desc: 'Exclusivo Pase Navideño (Nv.96): farolillos dorados flotando en la noche navideña.', cost: 0, currency: 'secret', battlePassOnly: true, battlePassLevel: 96, theme: 'xmas_lanterns' }
     ];
 
     // 4 Minijuegos Jugables (Vencer 3 veces cada uno desbloquea un Traje Completo en el Armario)
@@ -4423,15 +4471,34 @@
       // Gorros exclusivos de amistad VIP (Piplup y El Caballerito)
       { id: 'vip_hat_piplup', slot: 'head', name: 'Gorrito Pingüino de Piplup', icon: '🐧', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de Piplup: gorrito azul con cresta celeste y piquito amarillo.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
       { id: 'vip_hat_hollow_knight', slot: 'head', name: 'Cuernos Vasija de El Caballerito', icon: '⚔️', style: 'Amistad VIP 📓', desc: 'Regalo de amistad Nv.3 de El Caballerito: cuernos marfil curvos y mini máscara.', cost: 0, currency: 'secret', vipRewardOnly: true, ppsBonus: 0.15, clickBonus: 1 },
-      // Atuendos navideños exclusivos del Pase Navideño (Elfo, Reno y Papá Noel)
-      { id: 'head_xmas_elf', slot: 'head', name: 'Gorro de Elfo Navideño', icon: '🧝', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.12): gorrito verde de elfo con ribete rojo y cascabel dorado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
-      { id: 'top_xmas_elf', slot: 'top', name: 'Túnica de Elfo de Taller', icon: '🧝', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.28): abrigo verde de elfo con cuello rojo y cinturón dorado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
-      { id: 'shoes_xmas_elf', slot: 'shoes', name: 'Botitas de Elfo con Cascabel', icon: '🥾', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.32): botitas verdes festivas con cascabel dorado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.15, clickBonus: 1 },
-      { id: 'head_xmas_reindeer', slot: 'head', name: 'Diadema de Reno con Nariz Roja', icon: '🦌', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.42): cuernos de reno, orejitas y adorno de nariz roja brillante.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
-      { id: 'top_xmas_reindeer', slot: 'top', name: 'Jersey Invernal de Reno', icon: '🧶', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.46): jersey cálido de punto marrón con pompón rojo.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
-      { id: 'head_xmas_santa', slot: 'head', name: 'Gorro de Papá Noel', icon: '🎅', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.78): clásico gorro rojo de terciopelo con borde blanco y pompón.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.22, clickBonus: 2 },
-      { id: 'top_xmas_santa', slot: 'top', name: 'Abrigo de Papá Noel', icon: '🧥', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.82): chaqueta roja acolchada con ribete blanco y hebilla dorada.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.25, clickBonus: 2 },
-      { id: 'shoes_xmas_santa', slot: 'shoes', name: 'Botas Invernales de Santa', icon: '👢', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.88): botas rojas y negras con ribete mullido blanco.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 }
+      // Atuendos navideños exclusivos del Pase Navideño (9 conjuntos por piezas = 27 prendas)
+      { id: 'head_xmas_elf', slot: 'head', name: 'Gorro de Elfo Navideño', icon: '🧝', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.3): gorrito verde de elfo con ribete rojo y cascabel dorado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
+      { id: 'top_xmas_elf', slot: 'top', name: 'Túnica de Elfo de Taller', icon: '🧝', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.4): abrigo verde de elfo con cuello rojo y cinturón dorado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
+      { id: 'shoes_xmas_elf', slot: 'shoes', name: 'Botitas de Elfo con Cascabel', icon: '🥾', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.6): botitas verdes festivas con cascabel dorado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.15, clickBonus: 1 },
+      { id: 'head_xmas_reindeer', slot: 'head', name: 'Diadema de Reno', icon: '🦌', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.8): cuernos de reno, orejitas y adorno de nariz roja brillante.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
+      { id: 'top_xmas_reindeer', slot: 'top', name: 'Jersey Invernal de Reno', icon: '🧶', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.9): jersey cálido de punto marrón con pompón rojo.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
+      { id: 'shoes_xmas_reindeer', slot: 'shoes', name: 'Botitas de Reno', icon: '🦌', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.11): botitas mullidas marrones con borde nevado.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.16, clickBonus: 1 },
+      { id: 'head_xmas_santa', slot: 'head', name: 'Gorro de Papá Noel', icon: '🎅', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.13): clásico gorro rojo de terciopelo con borde blanco y pompón.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.22, clickBonus: 2 },
+      { id: 'top_xmas_santa', slot: 'top', name: 'Abrigo de Papá Noel', icon: '🧥', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.14): chaqueta roja acolchada con ribete blanco y hebilla dorada.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.25, clickBonus: 2 },
+      { id: 'shoes_xmas_santa', slot: 'shoes', name: 'Botas Invernales de Santa', icon: '👢', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.16): botas rojas y negras con ribete mullido blanco.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
+      { id: 'head_xmas_snowman', slot: 'head', name: 'Sombrero de Muñeco de Nieve', icon: '⛄', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.23): chistera invernal con cinta roja festiva.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
+      { id: 'top_xmas_snowman', slot: 'top', name: 'Bufanda de Muñeco de Nieve', icon: '🧣', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.24): jersey nevado con bufanda roja y botones.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
+      { id: 'shoes_xmas_snowman', slot: 'shoes', name: 'Zapatos de Nieve', icon: '🥾', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.26): calzado azul glacial con ribete rojo.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.16, clickBonus: 1 },
+      { id: 'head_xmas_nutcracker', slot: 'head', name: 'Gorro de Cascanueces', icon: '💂', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.36): morrión real con visera dorada.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
+      { id: 'top_xmas_nutcracker', slot: 'top', name: 'Casaca de Cascanueces', icon: '🎖️', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.38): uniforme rojo con alamares dorados.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.22, clickBonus: 2 },
+      { id: 'shoes_xmas_nutcracker', slot: 'shoes', name: 'Botas de Cascanueces', icon: '👢', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.39): botas de gala azul marino y oro.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
+      { id: 'head_xmas_ice', slot: 'head', name: 'Tiara de Hada de Hielo', icon: '🧊', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.51): corona cristalina azul hielo.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.22, clickBonus: 2 },
+      { id: 'top_xmas_ice', slot: 'top', name: 'Capa de Hada de Hielo', icon: '💎', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.53): capa celestial escarchada.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.24, clickBonus: 2 },
+      { id: 'shoes_xmas_ice', slot: 'shoes', name: 'Zapatos de Cristal Helado', icon: '🥿', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.57): calzado translúcido celeste.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
+      { id: 'head_xmas_ginger', slot: 'head', name: 'Boina de Galleta Glaseada', icon: '🍪', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.61): boina cálida con glaseado blanco.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 1 },
+      { id: 'top_xmas_ginger', slot: 'top', name: 'Traje de Galleta de Jengibre', icon: '🍪', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.63): traje especiado con botones de caramelo.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.24, clickBonus: 2 },
+      { id: 'shoes_xmas_ginger', slot: 'shoes', name: 'Zapatitos de Caramelo', icon: '👞', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.67): calzado color canela y nata.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.18, clickBonus: 1 },
+      { id: 'head_xmas_angel', slot: 'head', name: 'Aureola de Estrella Navideña', icon: '👼', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.73): halo dorado brillante con estrella.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.24, clickBonus: 2 },
+      { id: 'top_xmas_angel', slot: 'top', name: 'Túnica de Ángel de Invierno', icon: '🕊️', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.74): túnica blanca con bordes de oro.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.26, clickBonus: 2 },
+      { id: 'shoes_xmas_angel', slot: 'shoes', name: 'Botines Dorados Celestiales', icon: '✨', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.77): botines blancos y dorados brillantes.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.22, clickBonus: 2 },
+      { id: 'head_xmas_pajama', slot: 'head', name: 'Gorro de Pijama Polar', icon: '🌙', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.88): gorro de dormir rojo acogedor.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.22, clickBonus: 2 },
+      { id: 'top_xmas_pajama', slot: 'top', name: 'Pijama Polar Navideño', icon: '🛌', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.91): conjuntito suave de franela roja.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.26, clickBonus: 2 },
+      { id: 'shoes_xmas_pajama', slot: 'shoes', name: 'Calcetines Mullidos Polares', icon: '🧦', style: 'Pase Navideño 🎄', desc: 'Exclusivo Pase Navideño (Nv.92): pantuflas invernales cálidas.', cost: 0, currency: 'secret', battlePassOnly: true, ppsBonus: 0.20, clickBonus: 2 }
     ];
 
     // 20 Trajes Completos combinados (13 por 🍮 + 3 exclusivos por 🌟 + 4 desbloqueables con Minijuegos 🎮)
@@ -5095,6 +5162,72 @@
         outlineColor: '#3B287A',
         swatches: ['#A8F0FF', '#F3B0FF', '#FFF199'],
         effect: 'prism_legend'
+      },
+      {
+        id: 'skin_xmas_gingerbread',
+        name: 'Galleta de Jengibre',
+        icon: '🍪',
+        desc: 'Exclusivo Pase Navideño (Nv.29): tono galleta especiada con boina glaseada blanca.',
+        effectLabel: '🍪 Peluche festivo',
+        cost: 0,
+        currency: 'secret',
+        battlePassOnly: true,
+        battlePassLevel: 29,
+        ppsBonus: 0.45,
+        bodyColor: '#D69E66',
+        bodyEmissive: '#4A2C12',
+        bodyEmissiveIntensity: 0.12,
+        roughness: 0.82,
+        metalness: 0.0,
+        beretColor: '#FFF7ED',
+        beretEmissive: '#6E5B4B',
+        outlineColor: '#5C3419',
+        swatches: ['#D69E66', '#FFF7ED', '#5C3419'],
+        effect: null
+      },
+      {
+        id: 'skin_xmas_snowflake',
+        name: 'Copo de Nieve',
+        icon: '❄️',
+        desc: 'Exclusivo Pase Navideño (Nv.48): acabado azul hielo con brillo suave ártico.',
+        effectLabel: '❄️ Brillo invernal',
+        cost: 0,
+        currency: 'secret',
+        battlePassOnly: true,
+        battlePassLevel: 48,
+        ppsBonus: 0.55,
+        bodyColor: '#E0F2FE',
+        bodyEmissive: '#0284C7',
+        bodyEmissiveIntensity: 0.18,
+        roughness: 0.35,
+        metalness: 0.22,
+        beretColor: '#38BDF8',
+        beretEmissive: '#0369A1',
+        outlineColor: '#0C4A6E',
+        swatches: ['#E0F2FE', '#38BDF8', '#0C4A6E'],
+        effect: 'golden'
+      },
+      {
+        id: 'skin_xmas_candycane',
+        name: 'Bastón de Caramelo',
+        icon: '🍬',
+        desc: 'Exclusivo Pase Navideño (Nv.98): tono crema menta con boina roja brillante de gala.',
+        effectLabel: '🍬 Espíritu Navideño',
+        cost: 0,
+        currency: 'secret',
+        battlePassOnly: true,
+        battlePassLevel: 98,
+        ppsBonus: 0.85,
+        bodyColor: '#FFF5F5',
+        bodyEmissive: '#DC2626',
+        bodyEmissiveIntensity: 0.14,
+        roughness: 0.32,
+        metalness: 0.18,
+        beretColor: '#DC2626',
+        beretEmissive: '#7F1D1D',
+        outlineColor: '#7F1D1D',
+        swatches: ['#FFF5F5', '#DC2626', '#16A34A'],
+        effect: 'golden'
       }
     ];
 
@@ -5239,7 +5372,10 @@
       { id: 'title_room_15', icon: '🏰', name: 'Arquitecto Cozy', desc: 'Desbloquea 15 muebles de la sala.', isUnlocked: (s) => (s.ownedRoom?.length || 0) >= 15 },
       { id: 'title_arcade_10', icon: '🕹️', name: 'As del Arcade', desc: 'Gana 10 partidas en los minijuegos Arcade.', isUnlocked: (s) => Object.values(s.minigameWins || {}).reduce((a, v) => a + (Number(v) || 0), 0) >= 10 },
       { id: 'title_ach_30', icon: '🏆', name: 'Coleccionista Imparable', desc: 'Desbloquea 30 logros de la Cafetería.', isUnlocked: (s) => (s.unlockedAchievements?.length || 0) >= 30 },
-      { id: 'title_ach_60', icon: '👑', name: 'Maestro de Logros', desc: 'Desbloquea 60 logros de la Cafetería.', isUnlocked: (s) => (s.unlockedAchievements?.length || 0) >= 60 }
+      { id: 'title_ach_60', icon: '👑', name: 'Maestro de Logros', desc: 'Desbloquea 60 logros de la Cafetería.', isUnlocked: (s) => (s.unlockedAchievements?.length || 0) >= 60 },
+      { id: 'title_xmas_elf', icon: '🧝', name: 'Ayudante de Santa', desc: 'Exclusivo Pase Navideño (Nv.42).', isUnlocked: (s) => Boolean(s.battlePass?.unlockedTitles?.includes('title_xmas_elf')) },
+      { id: 'title_xmas_winter', icon: '❄️', name: 'Espíritu Invernal', desc: 'Exclusivo Pase Navideño (Nv.82).', isUnlocked: (s) => Boolean(s.battlePass?.unlockedTitles?.includes('title_xmas_winter')) },
+      { id: 'title_xmas_legend', icon: '👑', name: 'Leyenda de Navidad', desc: 'Exclusivo Pase Navideño (Nv.99).', isUnlocked: (s) => Boolean(s.battlePass?.unlockedTitles?.includes('title_xmas_legend')) }
     ];
 
     const SECRET_SKIN_ACHIEVEMENTS_REQ = 70;
@@ -5604,6 +5740,9 @@
           xp: 0,
           claimedLevels: [],
           unlockedVips: [],
+          unlockedTitles: [],
+          rewardRev: BATTLE_PASS_REWARD_REV,
+          claimedRewardKeys: {},
           dailyDate: '',
           dailyActivityXp: 0,
           dailyBonusXp: 0,
@@ -6855,6 +6994,33 @@
           ctx.arc(sx, sy, i % 3 === 0 ? 4.5 : 2.5, 0, Math.PI * 2);
           ctx.fill();
         }
+      } else if (f.pattern === 'xmas_carpet') {
+        ctx.fillStyle = f.c1;
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = f.c2;
+        ctx.fillRect(32, 32, 448, 448);
+        ctx.strokeStyle = f.line;
+        ctx.lineWidth = 10;
+        ctx.strokeRect(20, 20, 472, 472);
+        ctx.fillStyle = f.line;
+        for (let x = 64; x < 460; x += 64) {
+          for (let y = 64; y < 460; y += 64) {
+            ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      } else if (f.pattern === 'xmas_ice') {
+        const size = 64;
+        for (let y = 0; y < 512; y += size) {
+          for (let x = 0; x < 512; x += size) {
+            ctx.fillStyle = ((x / size + y / size) % 2 === 0) ? f.c1 : f.c2;
+            ctx.fillRect(x, y, size, size);
+            ctx.strokeStyle = f.line;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, size, size);
+          }
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.beginPath(); ctx.moveTo(0, 120); ctx.lineTo(180, 0); ctx.lineTo(240, 0); ctx.lineTo(0, 180); ctx.closePath(); ctx.fill();
       } else {
         // Tablones de madera cálida (roble o cerezo pastel)
         const planks = 8;
@@ -7028,6 +7194,49 @@
         ctx.beginPath(); ctx.arc(256, 130, 26, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = w.bg;
         ctx.beginPath(); ctx.arc(268, 122, 22, 0, Math.PI * 2); ctx.fill();
+      } else if (w.pattern === 'xmas_cabin') {
+        for (let y = 0; y < 355; y += 36) {
+          ctx.fillStyle = (y / 36) % 2 === 0 ? w.bg : w.stripe;
+          ctx.fillRect(0, y, 512, 34);
+          ctx.fillStyle = w.trim;
+          ctx.globalAlpha = 0.25;
+          ctx.fillRect(0, y + 32, 512, 3);
+          ctx.globalAlpha = 1;
+        }
+        ctx.fillStyle = '#15803D';
+        ctx.fillRect(0, 12, 512, 22);
+        for (let x = 24; x < 512; x += 48) {
+          ctx.fillStyle = (x / 48) % 2 === 0 ? '#EF4444' : '#FACC15';
+          ctx.beginPath(); ctx.arc(x, 26, 7, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (w.pattern === 'xmas_snow') {
+        ctx.fillStyle = w.stripe;
+        ctx.globalAlpha = 0.45;
+        for (let x = 0; x < 512; x += 48) ctx.fillRect(x, 0, 20, 355);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = w.accent;
+        for (let i = 0; i < 36; i++) {
+          ctx.beginPath(); ctx.arc((i * 83) % 496 + 8, (i * 47) % 330 + 12, (i % 3) + 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (w.pattern === 'xmas_candycane') {
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, 0, 512, 355); ctx.clip();
+        ctx.fillStyle = w.stripe;
+        for (let x = -355; x < 860; x += 46) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0); ctx.lineTo(x + 22, 0); ctx.lineTo(x + 377, 355); ctx.lineTo(x + 355, 355);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      } else if (w.pattern === 'xmas_workshop') {
+        ctx.fillStyle = w.stripe;
+        ctx.fillRect(0, 0, 512, 355);
+        ctx.fillStyle = w.bg;
+        for (let x = 0; x < 512; x += 64) ctx.fillRect(x, 0, 32, 355);
+        ctx.fillStyle = w.accent;
+        for (let i = 0; i < 20; i++) {
+          ctx.beginPath(); ctx.arc((i * 97) % 480 + 16, (i * 61) % 310 + 18, 5, 0, Math.PI * 2); ctx.fill();
+        }
       } else {
         // Rayas verticales clásicas
         ctx.fillStyle = w.stripe;
@@ -7168,6 +7377,57 @@
           ctx.beginPath(); ctx.ellipse(lx, ly, lr * 0.72, lr, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#FFF5B8';
           ctx.beginPath(); ctx.ellipse(lx, ly + lr * 0.25, lr * 0.42, lr * 0.52, 0, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (w.theme === 'xmas_snowfall') {
+        const grad = ctx.createLinearGradient(0, 0, 0, 440);
+        grad.addColorStop(0, '#93C5FD');
+        grad.addColorStop(1, '#EFF6FF');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 440);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(130, 430, 170, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(380, 440, 190, Math.PI, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 36; i++) {
+          ctx.beginPath(); ctx.arc((i * 73) % 496 + 8, (i * 47) % 390 + 10, (i % 3) + 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (w.theme === 'xmas_aurora') {
+        const grad = ctx.createLinearGradient(0, 0, 0, 440);
+        grad.addColorStop(0, '#0F172A');
+        grad.addColorStop(0.6, '#1E3A8A');
+        grad.addColorStop(1, '#312E81');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 440);
+        const aur = ctx.createLinearGradient(0, 40, 512, 200);
+        aur.addColorStop(0, 'rgba(52, 211, 153, 0.55)');
+        aur.addColorStop(0.5, 'rgba(56, 189, 248, 0.5)');
+        aur.addColorStop(1, 'rgba(167, 139, 250, 0.55)');
+        ctx.strokeStyle = aur;
+        ctx.lineWidth = 54;
+        ctx.beginPath(); ctx.moveTo(-20, 140); ctx.bezierCurveTo(150, 40, 320, 220, 532, 90); ctx.stroke();
+        ctx.fillStyle = '#E0F2FE';
+        for (let i = 0; i < 28; i++) {
+          ctx.beginPath(); ctx.arc((i * 89) % 490 + 10, (i * 37) % 320 + 10, i % 4 === 0 ? 3 : 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (w.theme === 'xmas_lanterns') {
+        const grad = ctx.createLinearGradient(0, 0, 0, 440);
+        grad.addColorStop(0, '#1E1B4B');
+        grad.addColorStop(1, '#0F2B28');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 440);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        for (let i = 0; i < 26; i++) {
+          ctx.beginPath(); ctx.arc((i * 67) % 496 + 8, (i * 53) % 380 + 10, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+        [[96, 190, 22], [216, 120, 26], [336, 210, 24], [430, 140, 20]].forEach(([lx, ly, lr]) => {
+          const glow = ctx.createRadialGradient(lx, ly, 4, lx, ly, lr * 1.9);
+          glow.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+          glow.addColorStop(1, 'rgba(234, 179, 8, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(lx, ly, lr * 1.9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#F59E0B';
+          ctx.beginPath(); ctx.ellipse(lx, ly, lr * 0.7, lr, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FEF08A';
+          ctx.beginPath(); ctx.ellipse(lx, ly + lr * 0.2, lr * 0.38, lr * 0.48, 0, 0, Math.PI * 2); ctx.fill();
         });
       } else {
         // Cielo soleado clásico
@@ -9164,6 +9424,108 @@
       headMeshes.head_xmas_santa = markAsPurinInteractive(g);
       hatPivot.add(g);
     }
+    // 6 nuevos gorros del Pase Navideño v82
+    {
+      // Sombrero de Muñeco de Nieve
+      const g = new THREE.Group();
+      const blk = new THREE.MeshStandardMaterial({ color: '#1E293B', roughness: 0.55 });
+      const red = new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.45 });
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.06, 20), blk);
+      brim.position.y = 0.08;
+      const top = createOutlinedMesh(new THREE.CylinderGeometry(0.28, 0.30, 0.46, 18), blk, outlineThinMat);
+      top.position.y = 0.32;
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.305, 0.31, 0.09, 18), red);
+      band.position.y = 0.16;
+      g.add(brim, top, band);
+      g.visible = false;
+      headMeshes.head_xmas_snowman = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
+    {
+      // Gorro de Cascanueces
+      const g = new THREE.Group();
+      const dark = new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.5 });
+      const goldM = new THREE.MeshStandardMaterial({ color: '#FACC15', roughness: 0.25, metalness: 0.65 });
+      const red = new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.45 });
+      const body = createOutlinedMesh(new THREE.CylinderGeometry(0.32, 0.34, 0.54, 18), dark, outlineThinMat);
+      body.position.y = 0.30;
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.08, 0.14), goldM);
+      stripe.position.set(0, 0.12, 0.26);
+      const badge = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), red);
+      badge.position.set(0, 0.36, 0.31);
+      g.add(body, stripe, badge);
+      g.visible = false;
+      headMeshes.head_xmas_nutcracker = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
+    {
+      // Tiara de Hada de Hielo
+      const g = new THREE.Group();
+      const iceM = new THREE.MeshStandardMaterial({ color: '#BAE6FD', roughness: 0.15, metalness: 0.35, emissive: '#38BDF8', emissiveIntensity: 0.35 });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.045, 10, 22), iceM);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.14;
+      g.add(ring);
+      [-0.22, 0, 0.22].forEach((sx, i) => {
+        const sp = new THREE.Mesh(new THREE.ConeGeometry(0.08, i === 1 ? 0.32 : 0.22, 6), iceM);
+        sp.position.set(sx, i === 1 ? 0.30 : 0.24, 0.26 - Math.abs(sx) * 0.4);
+        g.add(sp);
+      });
+      g.visible = false;
+      headMeshes.head_xmas_ice = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
+    {
+      // Boina de Galleta Glaseada
+      const g = new THREE.Group();
+      const choco = new THREE.MeshStandardMaterial({ color: '#B45309', roughness: 0.65 });
+      const icing = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.55 });
+      const baseGeo = new THREE.SphereGeometry(0.42, 18, 12);
+      baseGeo.scale(1.05, 0.42, 1.05);
+      const base = createOutlinedMesh(baseGeo, choco, outlineThinMat);
+      base.position.y = 0.14;
+      const trim = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.055, 8, 20), icing);
+      trim.rotation.x = Math.PI / 2;
+      trim.position.y = 0.10;
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), icing);
+      dot.position.y = 0.32;
+      g.add(base, trim, dot);
+      g.visible = false;
+      headMeshes.head_xmas_ginger = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
+    {
+      // Aureola de Estrella Navideña
+      const g = new THREE.Group();
+      const goldGlow = new THREE.MeshStandardMaterial({ color: '#FDE047', roughness: 0.15, metalness: 0.7, emissive: '#FACC15', emissiveIntensity: 0.65 });
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.04, 12, 26), goldGlow);
+      halo.rotation.x = Math.PI / 2;
+      halo.position.y = 0.48;
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), goldGlow);
+      star.position.set(0, 0.52, 0.36);
+      g.add(halo, star);
+      g.visible = false;
+      headMeshes.head_xmas_angel = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
+    {
+      // Gorro de Pijama Polar
+      const g = new THREE.Group();
+      const red = new THREE.MeshStandardMaterial({ color: '#B91C1C', roughness: 0.75 });
+      const creamM = new THREE.MeshStandardMaterial({ color: '#FEF2F2', roughness: 0.8 });
+      const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.09, 10, 22), creamM);
+      cuff.rotation.x = Math.PI / 2;
+      cuff.position.y = 0.08;
+      const cap = createOutlinedMesh(new THREE.ConeGeometry(0.36, 0.58, 16), red, outlineThinMat);
+      cap.position.set(0.14, 0.30, -0.04);
+      cap.rotation.z = -0.58;
+      const pom = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), creamM);
+      pom.position.set(0.42, 0.46, -0.06);
+      g.add(cuff, cap, pom);
+      g.visible = false;
+      headMeshes.head_xmas_pajama = markAsPurinInteractive(g);
+      hatPivot.add(g);
+    }
 
     // Gorros exclusivos del Libro de Amistad VIP
     ['vip_hat_pochacco', 'vip_hat_cinnamoroll', 'vip_hat_keroppi', 'vip_hat_kuromi', 'vip_hat_badtzmaru', 'vip_hat_mymelody', 'vip_hat_hellokitty', 'vip_hat_tuxedosam', 'vip_hat_piplup', 'vip_hat_hollow_knight'].forEach(hid => {
@@ -10620,6 +10982,40 @@
       topMeshes.top_xmas_santa = markAsPurinInteractive(g);
       purinPivot.add(g);
     }
+    // 6 nuevos conjuntos de cuerpo del Pase Navideño v82
+    [
+      { id: 'top_xmas_snowman', body: '#F8FAFC', trim: '#DC2626', accent: '#0F172A', metal: false },
+      { id: 'top_xmas_nutcracker', body: '#DC2626', trim: '#FACC15', accent: '#1E3A8A', metal: true },
+      { id: 'top_xmas_ice', body: '#BAE6FD', trim: '#FFFFFF', accent: '#38BDF8', metal: true },
+      { id: 'top_xmas_ginger', body: '#B45309', trim: '#FFFFFF', accent: '#EF4444', metal: false },
+      { id: 'top_xmas_angel', body: '#FFFBEB', trim: '#FACC15', accent: '#FDE047', metal: true },
+      { id: 'top_xmas_pajama', body: '#B91C1C', trim: '#FEF2F2', accent: '#166534', metal: false }
+    ].forEach(tc => {
+      const g = new THREE.Group();
+      const bodyM = new THREE.MeshStandardMaterial({ color: tc.body, roughness: tc.metal ? 0.35 : 0.68, metalness: tc.metal ? 0.25 : 0.0 });
+      const trimM = new THREE.MeshStandardMaterial({ color: tc.trim, roughness: 0.45, metalness: tc.metal ? 0.4 : 0.0 });
+      const accM = new THREE.MeshStandardMaterial({ color: tc.accent, roughness: 0.4, metalness: tc.metal ? 0.35 : 0.0 });
+      const bodyGeo = new THREE.CylinderGeometry(0.84, 1.12, 0.72, 26, 1, false);
+      bodyGeo.scale(1.02, 1.0, 0.93);
+      const body = createOutlinedMesh(bodyGeo, bodyM, outlineThinMat);
+      body.position.set(0, 0.80, 0);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.10, 10, 22), trimM);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.set(0, 1.16, 0.02);
+      const hem = new THREE.Mesh(new THREE.TorusGeometry(1.07, 0.085, 10, 24), trimM);
+      hem.rotation.x = Math.PI / 2;
+      hem.scale.set(1.02, 0.92, 1.0);
+      hem.position.set(0, 0.46, 0);
+      const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), accM);
+      b1.position.set(0, 0.96, 0.95);
+      const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), accM);
+      b2.position.set(0, 0.72, 1.01);
+      g.add(body, collar, hem, b1, b2);
+      addArmSleeves(tc.id, tc.body, tc.trim, 0.66);
+      g.visible = false;
+      topMeshes[tc.id] = markAsPurinInteractive(g);
+      purinPivot.add(g);
+    });
 
     // ==================== C) ZAPATILLAS / CALZADO: 22 PARES CON SUELAS REDONDEADAS ====================
     // Helper de suela ovalada suave (reemplaza todas las antiguas cajas planas tipo tabla)
@@ -10649,7 +11045,14 @@
       { id: 'gacha_shoes_crystal', body: '#BAE6FD', sole: '#38BDF8', trim: '#FDE047', crystal: true },
       { id: 'shoes_fisher_boots', body: '#FACC15', sole: '#1E3A8A', trim: '#EF4444', crystal: false },
       { id: 'shoes_xmas_elf', body: '#15803D', sole: '#7C2D12', trim: '#FACC15', crystal: false },
-      { id: 'shoes_xmas_santa', body: '#DC2626', sole: '#1E293B', trim: '#FFFFFF', crystal: false }
+      { id: 'shoes_xmas_santa', body: '#DC2626', sole: '#1E293B', trim: '#FFFFFF', crystal: false },
+      { id: 'shoes_xmas_reindeer', body: '#78350F', sole: '#451A03', trim: '#FFF7ED', crystal: false },
+      { id: 'shoes_xmas_snowman', body: '#E0F2FE', sole: '#0284C7', trim: '#DC2626', crystal: false },
+      { id: 'shoes_xmas_nutcracker', body: '#1E3A8A', sole: '#0F172A', trim: '#FACC15', crystal: false },
+      { id: 'shoes_xmas_ice', body: '#BAE6FD', sole: '#38BDF8', trim: '#FFFFFF', crystal: true },
+      { id: 'shoes_xmas_ginger', body: '#B45309', sole: '#78350F', trim: '#FFFFFF', crystal: false },
+      { id: 'shoes_xmas_angel', body: '#FFFBEB', sole: '#FACC15', trim: '#FDE047', crystal: true },
+      { id: 'shoes_xmas_pajama', body: '#B91C1C', sole: '#FEF2F2', trim: '#FFFFFF', crystal: false }
     ].forEach(sc => {
       registerShoePair(sc.id, () => {
         const g = new THREE.Group();
@@ -15698,6 +16101,14 @@
                 if (v > 0) cleanActionXp[String(k)] = v;
               });
             }
+            const cleanRewardKeys = {};
+            if (sameSeason && bp.claimedRewardKeys && typeof bp.claimedRewardKeys === 'object' && !Array.isArray(bp.claimedRewardKeys)) {
+              Object.keys(bp.claimedRewardKeys).forEach(k => {
+                if (typeof bp.claimedRewardKeys[k] === 'string' && bp.claimedRewardKeys[k]) {
+                  cleanRewardKeys[String(k)] = bp.claimedRewardKeys[k];
+                }
+              });
+            }
             return {
               seasonId: BATTLE_PASS_SEASON.id,
               xp: sameSeason ? Math.max(0, Math.floor(Number(bp.xp) || 0)) : 0,
@@ -15707,6 +16118,11 @@
               unlockedVips: (sameSeason && Array.isArray(bp.unlockedVips))
                 ? [...new Set(bp.unlockedVips.map(String))]
                 : [],
+              unlockedTitles: (sameSeason && Array.isArray(bp.unlockedTitles))
+                ? [...new Set(bp.unlockedTitles.map(String))]
+                : [],
+              rewardRev: sameSeason ? Math.max(0, Math.floor(Number(bp.rewardRev) || 0)) : BATTLE_PASS_REWARD_REV,
+              claimedRewardKeys: cleanRewardKeys,
               dailyDate: (sameSeason && typeof bp.dailyDate === 'string') ? bp.dailyDate : '',
               dailyActivityXp: sameSeason ? Math.max(0, Math.floor(Number(bp.dailyActivityXp) || 0)) : 0,
               dailyBonusXp: sameSeason ? Math.max(0, Math.floor(Number(bp.dailyBonusXp) || 0)) : 0,
@@ -16291,13 +16707,21 @@
         battlePass: (() => {
           const rbp = (rawExtras.battlePass && typeof rawExtras.battlePass === 'object') ? rawExtras.battlePass : null;
           if (!rbp || rbp.seasonId !== BATTLE_PASS_SEASON.id) {
-            return { seasonId: BATTLE_PASS_SEASON.id, xp: 0, claimedLevels: [], unlockedVips: [], dailyDate: '', dailyActivityXp: 0, dailyBonusXp: 0, dailyActionXp: {} };
+            return { seasonId: BATTLE_PASS_SEASON.id, xp: 0, claimedLevels: [], unlockedVips: [], unlockedTitles: [], rewardRev: BATTLE_PASS_REWARD_REV, claimedRewardKeys: {}, dailyDate: '', dailyActivityXp: 0, dailyBonusXp: 0, dailyActionXp: {} };
           }
           const cleanActionXp = {};
           if (rbp.dailyActionXp && typeof rbp.dailyActionXp === 'object' && !Array.isArray(rbp.dailyActionXp)) {
             Object.keys(rbp.dailyActionXp).forEach(k => {
               const v = Math.max(0, Math.floor(Number(rbp.dailyActionXp[k]) || 0));
               if (v > 0) cleanActionXp[String(k)] = v;
+            });
+          }
+          const cleanRewardKeys = {};
+          if (rbp.claimedRewardKeys && typeof rbp.claimedRewardKeys === 'object' && !Array.isArray(rbp.claimedRewardKeys)) {
+            Object.keys(rbp.claimedRewardKeys).forEach(k => {
+              if (typeof rbp.claimedRewardKeys[k] === 'string' && rbp.claimedRewardKeys[k]) {
+                cleanRewardKeys[String(k)] = rbp.claimedRewardKeys[k];
+              }
             });
           }
           return {
@@ -16309,6 +16733,11 @@
             unlockedVips: Array.isArray(rbp.unlockedVips)
               ? [...new Set(rbp.unlockedVips.map(String))]
               : [],
+            unlockedTitles: Array.isArray(rbp.unlockedTitles)
+              ? [...new Set(rbp.unlockedTitles.map(String))]
+              : [],
+            rewardRev: Math.max(0, Math.floor(Number(rbp.rewardRev) || 0)),
+            claimedRewardKeys: cleanRewardKeys,
             dailyDate: typeof rbp.dailyDate === 'string' ? rbp.dailyDate : '',
             dailyActivityXp: Math.max(0, Math.floor(Number(rbp.dailyActivityXp) || 0)),
             dailyBonusXp: Math.max(0, Math.floor(Number(rbp.dailyBonusXp) || 0)),
@@ -16440,6 +16869,8 @@
       if (typeof syncPetHintVisibility === 'function') syncPetHintVisibility();
       checkAchievements(true);
       checkRankUp(true);
+      if (typeof reconcileBattlePassRewardRevision === 'function') reconcileBattlePassRewardRevision();
+      if (typeof updateBattlePassBadge === 'function') updateBattlePassBadge();
       updateAchievementBadgeUI();
       if (typeof updateDailyBadgeUI === 'function') updateDailyBadgeUI();
 
@@ -16908,6 +17339,7 @@
         const owned = ownedList.includes(item.id);
         const equipped = equippedId === item.id;
         const isGold = item.currency === 'golden';
+        const isBp = Boolean(item.battlePassOnly);
         const canAfford = canAffordItem(item);
 
         let btnHtml = '';
@@ -16915,6 +17347,8 @@
           btnHtml = `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#FFE57F] text-[#4A2618] border border-[#DFB03B] font-display font-bold text-xs">Activo ✨</span>`;
         } else if (owned) {
           btnHtml = `<button ${equipAttr}="${item.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">Usar</button>`;
+        } else if (isBp) {
+          btnHtml = `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#FEE2E2] text-[#991B1B] border border-[#FCA5A5] font-display font-bold text-[10px]">🎄 Pase Nv.${item.battlePassLevel || '?'}</span>`;
         } else {
           btnHtml = `<button ${buyAttr}="${item.id}" data-cost="${item.cost}" data-currency="${item.currency || 'puddings'}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
             canAfford
@@ -16927,16 +17361,16 @@
         card.className = `border-2 rounded-2xl p-3 flex items-center gap-3 shadow-sm ${
           equipped
             ? 'bg-[#FFF7DF] border-[#E8BE54]'
-            : (owned ? 'bg-[#F9FDF7] border-[#D4E6CA]' : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FFFDF7] border-[#EFE0C5]'))
+            : (owned ? 'bg-[#F9FDF7] border-[#D4E6CA]' : (isBp ? 'bg-gradient-to-r from-[#FEF2F2] to-[#FFFBEB] border-[#FCA5A5]' : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FFFDF7] border-[#EFE0C5]')))
         }`;
         card.innerHTML = `
-          <div class="w-11 h-11 rounded-2xl ${isGold ? 'bg-[#FFE78A] border-[#D9A226]' : 'bg-[#FFF3D4] border-[#EBD3AE]'} border flex items-center justify-center text-2xl shrink-0">
+          <div class="w-11 h-11 rounded-2xl ${isBp ? 'bg-[#FEE2E2] border-[#FCA5A5]' : (isGold ? 'bg-[#FFE78A] border-[#D9A226]' : 'bg-[#FFF3D4] border-[#EBD3AE]')} border flex items-center justify-center text-2xl shrink-0">
             ${item.icon}
           </div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center flex-wrap gap-1">
               <span class="font-display font-bold text-sm text-[#4A2618] truncate">${item.name}</span>
-              ${isGold ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 VIP</span>` : ''}
+              ${isBp ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FEE2E2] text-[#991B1B] text-[9px] font-extrabold">🎄 Pase Navideño</span>` : (isGold ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 VIP</span>` : '')}
             </div>
             <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${item.desc}</p>
           </div>
@@ -17462,6 +17896,8 @@
             btnHtml = `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#FFE57F] text-[#4A2618] border border-[#DFB03B] font-display font-bold text-xs">Equipado ✨</span>`;
           } else if (owned) {
             btnHtml = `<button data-equip-skin="${skin.id}" class="tama-btn bg-[#FFF4DC] shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs text-[#4A2618]">Equipar</button>`;
+          } else if (skin.battlePassOnly) {
+            btnHtml = `<span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#FEE2E2] text-[#991B1B] border border-[#FCA5A5] font-display font-bold text-[10px]">🎄 Pase Nv.${skin.battlePassLevel || '?'}</span>`;
           } else {
             btnHtml = `<button data-buy-skin="${skin.id}" data-cost="${skin.cost}" data-currency="${skin.currency || 'puddings'}" class="shop-buy-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs transition ${
               canAfford
@@ -17476,7 +17912,7 @@
               ? 'bg-[#FFF7DF] border-[#E8BE54]'
               : (owned
                   ? (isSecret ? 'bg-gradient-to-r from-[#F4EEFF] via-[#EAF8FF] to-[#FFF4FA] border-[#A98CF5]' : 'bg-[#F9FDF7] border-[#D4E6CA]')
-                  : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FFFDF7] border-[#EFE0C5]'))
+                  : (skin.battlePassOnly ? 'bg-gradient-to-r from-[#FEF2F2] to-[#FFFBEB] border-[#FCA5A5]' : (isGold ? 'bg-gradient-to-r from-[#FFFDF2] to-[#FFF2C4] border-[#E5B43B]' : 'bg-[#FFFDF7] border-[#EFE0C5]')))
           }`;
           card.innerHTML = `
             <div class="w-12 h-12 rounded-2xl border-2 flex flex-col items-center justify-center shrink-0 relative overflow-hidden" style="background:${skin.swatches[0]}; border-color:${skin.swatches[2]};">
@@ -17490,7 +17926,7 @@
             <div class="flex-1 min-w-0">
               <div class="flex items-center flex-wrap gap-1.5">
                 <span class="font-display font-bold text-sm text-[#4A2618] leading-tight">${skin.name}</span>
-                ${isSecret ? `<span class="px-1.5 py-0.5 rounded-md bg-[#E7DCFF] text-[#4D2E8C] text-[9px] font-extrabold">🌈 Secreta 🏆</span>` : (isGold ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 Exclusiva</span>` : '')}
+                ${isSecret ? `<span class="px-1.5 py-0.5 rounded-md bg-[#E7DCFF] text-[#4D2E8C] text-[9px] font-extrabold">🌈 Secreta 🏆</span>` : (skin.battlePassOnly ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FEE2E2] text-[#991B1B] text-[9px] font-extrabold">🎄 Pase Navideño</span>` : (isGold ? `<span class="px-1.5 py-0.5 rounded-md bg-[#FFE28A] text-[#6B3B00] text-[9px] font-extrabold">🌟 Exclusiva</span>` : ''))}
                 <span class="px-1.5 py-0.5 rounded-md bg-[#F2E9FF] text-[#5B3E8C] text-[9px] font-extrabold">${skin.effectLabel}</span>
               </div>
               <p class="text-[11px] font-bold text-[#8D5B3C] leading-snug mt-0.5">${skin.desc}</p>
@@ -17683,7 +18119,7 @@
         const item = WALLPAPER_CATALOG.find(w => w.id === id);
         if (!item) return;
         if (btn.dataset.buyWall) {
-          if (state.ownedWallpapers.includes(id) || !canAffordItem(item)) return;
+          if (item.battlePassOnly || state.ownedWallpapers.includes(id) || !canAffordItem(item)) return;
           if (!state.debugInfinite) {
             if (item.currency === 'golden') state.goldenCurrency -= item.cost;
             else state.puddings -= item.cost;
@@ -17710,7 +18146,7 @@
         const item = FLOOR_CATALOG.find(f => f.id === id);
         if (!item) return;
         if (btn.dataset.buyFloor) {
-          if (state.ownedFloors.includes(id) || !canAffordItem(item)) return;
+          if (item.battlePassOnly || state.ownedFloors.includes(id) || !canAffordItem(item)) return;
           if (!state.debugInfinite) {
             if (item.currency === 'golden') state.goldenCurrency -= item.cost;
             else state.puddings -= item.cost;
@@ -17737,7 +18173,7 @@
         const item = WINDOW_CATALOG.find(w => w.id === id);
         if (!item) return;
         if (btn.dataset.buyWindow) {
-          if (state.ownedWindows.includes(id) || !canAffordItem(item)) return;
+          if (item.battlePassOnly || state.ownedWindows.includes(id) || !canAffordItem(item)) return;
           if (!state.debugInfinite) {
             if (item.currency === 'golden') state.goldenCurrency -= item.cost;
             else state.puddings -= item.cost;
@@ -17828,7 +18264,7 @@
         unequipOutfitSlot(btn.dataset.unequipSlot);
       } else if (btn.dataset.buySkin) {
         const skin = SKINS_CATALOG.find(s => s.id === btn.dataset.buySkin);
-        if (!skin || state.ownedSkins.includes(skin.id) || !canAffordItem(skin)) return;
+        if (!skin || skin.battlePassOnly || state.ownedSkins.includes(skin.id) || !canAffordItem(skin)) return;
         if (!state.debugInfinite) {
           if (skin.currency === 'golden') state.goldenCurrency -= skin.cost;
           else state.puddings -= skin.cost;
@@ -28000,6 +28436,38 @@
       return true;
     }
 
+    function buyGardenSeedAlt(cropId) {
+      ensureGardenDefaults();
+      const crop = GARDEN_CROPS_CATALOG.find(c => c.id === cropId);
+      if (!crop || !crop.altSeedCost || !state.garden.unlockedSeeds.includes(cropId)) return false;
+      if (!isCropPlantableNow(crop)) {
+        audio.playError();
+        showToast('❄️', 'Semilla fuera de temporada', 'Las semillas navideñas solo están disponibles hasta el 31 de enero.');
+        return false;
+      }
+      const curr = crop.altSeedCurrency || 'golden';
+      const cost = crop.altSeedCost;
+      const qty = crop.altSeedQty || 1;
+      const canPay = state.debugInfinite || (
+        curr === 'diamond' ? ((state.diamondCurrency || 0) >= cost) :
+        curr === 'golden' ? ((state.goldenCurrency || 0) >= cost) :
+        (state.puddings >= cost)
+      );
+      if (!canPay) return false;
+      if (!state.debugInfinite) {
+        if (curr === 'diamond') state.diamondCurrency -= cost;
+        else if (curr === 'golden') state.goldenCurrency -= cost;
+        else state.puddings -= cost;
+      }
+      state.garden.seeds[cropId] = (state.garden.seeds[cropId] || 0) + qty;
+      audio.playGolden();
+      showToast('🌱', `+${qty} semilla${qty > 1 ? 's' : ''} de ${crop.name}`, `Tienes ${state.garden.seeds[cropId]} semillas en tu bolsa.`);
+      renderGardenModal();
+      updateHUD();
+      saveGame();
+      return true;
+    }
+
     function plantGardenPlot(plotIdx, cropId) {
       ensureGardenDefaults();
       if (plotIdx < 0 || plotIdx >= state.garden.plotCount || state.garden.plots[plotIdx]) return false;
@@ -28221,6 +28689,16 @@
                 : `<div class="shrink-0 flex flex-col gap-1">
                     <button type="button" data-buy-seed="${crop.id}" data-buy-qty="1" class="px-2.5 py-1 rounded-xl font-display font-bold text-[10px] ${canBuy1 ? (isGoldSeed ? 'tama-btn tama-btn-exclusive' : 'tama-btn tama-btn-gold text-[#4A2618]') : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+1 🌱 (${formatNum(crop.seedCost)}${seedSym})</button>
                     <button type="button" data-buy-seed="${crop.id}" data-buy-qty="3" class="px-2.5 py-0.5 rounded-xl font-display font-bold text-[9px] ${canBuy3 ? 'bg-[#E5F7E6] hover:bg-[#CEEFD0] border border-[#86CF8E] text-[#1F5E29]' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+3 🌱 (${formatNum(crop.seedCost * 3)}${seedSym})</button>
+                    ${crop.altSeedCost ? (() => {
+                      const altSym = crop.altSeedCurrency === 'diamond' ? '💎' : (crop.altSeedCurrency === 'golden' ? '🌟' : '🍮');
+                      const altQty = crop.altSeedQty || 1;
+                      const canAlt = plantableNow && (state.debugInfinite || (
+                        crop.altSeedCurrency === 'diamond' ? ((state.diamondCurrency || 0) >= crop.altSeedCost) :
+                        crop.altSeedCurrency === 'golden' ? ((state.goldenCurrency || 0) >= crop.altSeedCost) :
+                        (state.puddings >= crop.altSeedCost)
+                      ));
+                      return `<button type="button" data-buy-seed-alt="${crop.id}" class="px-2.5 py-0.5 rounded-xl font-display font-bold text-[9px] ${canAlt ? 'tama-btn tama-btn-exclusive' : 'bg-[#F0E6D6] text-[#A89276] cursor-not-allowed'}">+${altQty} 🌱 (${formatNum(crop.altSeedCost)}${altSym})</button>`;
+                    })() : ''}
                   </div>`)
           }`;
         elGardenSeedsList.appendChild(row);
@@ -28236,6 +28714,7 @@
         if (!b) return;
         if (b.dataset.buyGardenPlot) buyNextGardenPlot();
         else if (b.dataset.unlockSeed) unlockGardenSeed(b.dataset.unlockSeed);
+        else if (b.dataset.buySeedAlt) buyGardenSeedAlt(b.dataset.buySeedAlt);
         else if (b.dataset.buySeed) buyGardenSeed(b.dataset.buySeed, Number(b.dataset.buyQty) || 1);
       });
     }
@@ -30059,27 +30538,35 @@
           : 'ptab-btn py-1 px-1 rounded-xl font-display text-[10px] font-bold bg-[#F7EBD5] text-[#6E3B23]';
       });
 
-      const makeChip = ({ icon, label, active, lockedCost, lockedCurrency, onClick }) => {
+      const makeChip = ({ icon, label, active, lockedCost, lockedCurrency, bpLevel = null, onClick }) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         const isGold = lockedCurrency === 'golden';
+        const isBp = Boolean(bpLevel);
         btn.className = `shrink-0 px-2.5 py-1.5 rounded-2xl border-2 flex items-center gap-1.5 font-display font-bold text-[11px] transition active:scale-95 ${
           active
             ? 'bg-[#FFE57F] border-[#DFB03B] text-[#4A2618]'
-            : (lockedCost !== null
-                ? (isGold ? 'bg-[#FFF6D6] border-[#E5B43B] text-[#6B3B00]' : 'bg-[#FAF4E8] border-[#DFCFAF] text-[#6E3B23]')
-                : 'bg-white hover:bg-[#FFF5E0] border-[#EBD3AE] text-[#4A2618]')
+            : (isBp
+                ? 'bg-[#FEF2F2] border-[#FCA5A5] text-[#991B1B]'
+                : (lockedCost !== null
+                    ? (isGold ? 'bg-[#FFF6D6] border-[#E5B43B] text-[#6B3B00]' : 'bg-[#FAF4E8] border-[#DFCFAF] text-[#6E3B23]')
+                    : 'bg-white hover:bg-[#FFF5E0] border-[#EBD3AE] text-[#4A2618]'))
         }`;
         btn.innerHTML = `
           <span class="text-sm leading-none">${icon}</span>
           <span>${label}</span>
-          ${lockedCost !== null ? `<span class="px-1.5 py-0.5 rounded-lg ${isGold ? 'bg-[#FFE07A] text-[#5C3104]' : 'bg-[#EFE2C8] text-[#5C3419]'} text-[9px] font-extrabold">🔒 ${formatNum(lockedCost)} ${isGold ? '🌟' : '🍮'}</span>` : ''}
+          ${isBp ? `<span class="px-1.5 py-0.5 rounded-lg bg-[#FEE2E2] text-[#991B1B] text-[9px] font-extrabold">🎄 Pase Nv.${bpLevel}</span>` : (lockedCost !== null ? `<span class="px-1.5 py-0.5 rounded-lg ${isGold ? 'bg-[#FFE07A] text-[#5C3104]' : 'bg-[#EFE2C8] text-[#5C3419]'} text-[9px] font-extrabold">🔒 ${formatNum(lockedCost)} ${isGold ? '🌟' : '🍮'}</span>` : '')}
         `;
         btn.addEventListener('click', onClick);
         elPhotoOptionsStrip.appendChild(btn);
       };
 
       const buyPhotoUnlock = (item, ownedArr, onSuccess) => {
+        if (item.battlePassOnly) {
+          audio.playMinigameMiss();
+          showToast('🎄', 'Exclusivo del Pase Navideño', `Desbloquéalo al alcanzar el Nivel ${item.battlePassLevel || '?'} del Pase Navideño.`);
+          return;
+        }
         const isGold = item.currency === 'golden';
         const afford = state.debugInfinite || (isGold ? ((state.goldenCurrency || 0) >= item.cost) : (state.puddings >= item.cost));
         if (!afford) {
@@ -30131,6 +30618,7 @@
             active: owned && photoStudio.bgId === bg.id,
             lockedCost: owned ? null : bg.cost,
             lockedCurrency: bg.currency,
+            bpLevel: (!owned && bg.battlePassOnly) ? (bg.battlePassLevel || '?') : null,
             onClick: () => {
               if (!owned) {
                 buyPhotoUnlock(bg, state.photo.ownedBgs, () => {
@@ -30154,6 +30642,7 @@
             active: owned && photoStudio.frameId === fr.id,
             lockedCost: owned ? null : fr.cost,
             lockedCurrency: fr.currency,
+            bpLevel: (!owned && fr.battlePassOnly) ? (fr.battlePassLevel || '?') : null,
             onClick: () => {
               if (!owned) {
                 buyPhotoUnlock(fr, state.photo.ownedFrames, () => {
@@ -31379,6 +31868,9 @@
           xp: 0,
           claimedLevels: [],
           unlockedVips: [],
+          unlockedTitles: [],
+          rewardRev: BATTLE_PASS_REWARD_REV,
+          claimedRewardKeys: {},
           dailyDate: '',
           dailyActivityXp: 0,
           dailyBonusXp: 0,
@@ -31392,12 +31884,65 @@
       state.battlePass.unlockedVips = Array.isArray(state.battlePass.unlockedVips)
         ? [...new Set(state.battlePass.unlockedVips.map(String))]
         : [];
+      state.battlePass.unlockedTitles = Array.isArray(state.battlePass.unlockedTitles)
+        ? [...new Set(state.battlePass.unlockedTitles.map(String))]
+        : [];
+      state.battlePass.rewardRev = Math.max(0, Math.floor(Number(state.battlePass.rewardRev) || 0));
+      if (!state.battlePass.claimedRewardKeys || typeof state.battlePass.claimedRewardKeys !== 'object' || Array.isArray(state.battlePass.claimedRewardKeys)) {
+        state.battlePass.claimedRewardKeys = {};
+      }
       if (typeof state.battlePass.dailyDate !== 'string') state.battlePass.dailyDate = '';
       state.battlePass.dailyActivityXp = Math.max(0, Math.floor(Number(state.battlePass.dailyActivityXp) || 0));
       state.battlePass.dailyBonusXp = Math.max(0, Math.floor(Number(state.battlePass.dailyBonusXp) || 0));
       if (!state.battlePass.dailyActionXp || typeof state.battlePass.dailyActionXp !== 'object' || Array.isArray(state.battlePass.dailyActionXp)) {
         state.battlePass.dailyActionXp = {};
       }
+    }
+
+    function hasOwnedBattlePassUniqueReward(reward) {
+      if (!reward || !reward.id) return false;
+      if (reward.type === 'furniture') return (state.house?.furnitureInventory?.[reward.id] || 0) >= 1;
+      if (reward.type === 'cloth') return Array.isArray(state.ownedClothes) && state.ownedClothes.includes(reward.id);
+      if (reward.type === 'music') return Array.isArray(state.ownedMusic) && state.ownedMusic.includes(reward.id);
+      if (reward.type === 'wallpaper') return Array.isArray(state.ownedWallpapers) && state.ownedWallpapers.includes(reward.id);
+      if (reward.type === 'floor') return Array.isArray(state.ownedFloors) && state.ownedFloors.includes(reward.id);
+      if (reward.type === 'window') return Array.isArray(state.ownedWindows) && state.ownedWindows.includes(reward.id);
+      if (reward.type === 'skin') return Array.isArray(state.ownedSkins) && state.ownedSkins.includes(reward.id);
+      if (reward.type === 'photoBg') return Array.isArray(state.photo?.ownedBgs) && state.photo.ownedBgs.includes(reward.id);
+      if (reward.type === 'photoFrame') return Array.isArray(state.photo?.ownedFrames) && state.photo.ownedFrames.includes(reward.id);
+      if (reward.type === 'title') return Array.isArray(state.battlePass?.unlockedTitles) && state.battlePass.unlockedTitles.includes(reward.id);
+      if (reward.type === 'vip_unlock') return Array.isArray(state.battlePass?.unlockedVips) && state.battlePass.unlockedVips.includes(reward.id);
+      return false;
+    }
+
+    // Reconcilia partidas guardadas en versiones anteriores del pase (ej. v81 -> v82):
+    // los niveles cuya recompensa cambió vuelven a quedar disponibles para reclamar,
+    // sin perder ni duplicar premios únicos que ya estuvieran en el inventario.
+    function reconcileBattlePassRewardRevision() {
+      ensureBattlePassDefaults();
+      if (state.battlePass.rewardRev === BATTLE_PASS_REWARD_REV) return false;
+      const oldClaimed = new Set(state.battlePass.claimedLevels);
+      const oldKeys = (state.battlePass.claimedRewardKeys && typeof state.battlePass.claimedRewardKeys === 'object')
+        ? state.battlePass.claimedRewardKeys
+        : {};
+      // Hitos idénticos entre v81 (rev 0/1) y v82 (rev 2): Nv.10 (1 💎), Nv.50 (Piplup), Nv.100 (El Caballerito)
+      const unchangedLegacyLevels = new Set([10, 50, 100]);
+      const nextClaimed = [];
+      const nextKeys = {};
+      BATTLE_PASS_REWARDS.forEach(r => {
+        if (!oldClaimed.has(r.level)) return;
+        const key = getBattlePassRewardKey(r);
+        const savedKey = oldKeys[String(r.level)] || '';
+        const keep = savedKey === key || hasOwnedBattlePassUniqueReward(r) || (state.battlePass.rewardRev < 2 && unchangedLegacyLevels.has(r.level));
+        if (keep) {
+          nextClaimed.push(r.level);
+          nextKeys[String(r.level)] = key;
+        }
+      });
+      state.battlePass.claimedLevels = nextClaimed;
+      state.battlePass.claimedRewardKeys = nextKeys;
+      state.battlePass.rewardRev = BATTLE_PASS_REWARD_REV;
+      return true;
     }
 
     function ensureBattlePassDailyFresh() {
@@ -31548,6 +32093,37 @@
         if (reward.id && !state.ownedMusic.includes(reward.id)) {
           state.ownedMusic.push(reward.id);
         }
+      } else if (reward.type === 'wallpaper') {
+        if (reward.id && !state.ownedWallpapers.includes(reward.id)) {
+          state.ownedWallpapers.push(reward.id);
+        }
+      } else if (reward.type === 'floor') {
+        if (reward.id && !state.ownedFloors.includes(reward.id)) {
+          state.ownedFloors.push(reward.id);
+        }
+      } else if (reward.type === 'window') {
+        if (reward.id && !state.ownedWindows.includes(reward.id)) {
+          state.ownedWindows.push(reward.id);
+        }
+      } else if (reward.type === 'skin') {
+        if (reward.id && !state.ownedSkins.includes(reward.id)) {
+          state.ownedSkins.push(reward.id);
+        }
+      } else if (reward.type === 'photoBg') {
+        ensurePhotoDefaults();
+        if (reward.id && !state.photo.ownedBgs.includes(reward.id)) {
+          state.photo.ownedBgs.push(reward.id);
+        }
+      } else if (reward.type === 'photoFrame') {
+        ensurePhotoDefaults();
+        if (reward.id && !state.photo.ownedFrames.includes(reward.id)) {
+          state.photo.ownedFrames.push(reward.id);
+        }
+      } else if (reward.type === 'title') {
+        ensureBattlePassDefaults();
+        if (reward.id && !state.battlePass.unlockedTitles.includes(reward.id)) {
+          state.battlePass.unlockedTitles.push(reward.id);
+        }
       } else if (reward.type === 'vip_unlock') {
         ensureBattlePassDefaults();
         if (reward.id && !state.battlePass.unlockedVips.includes(reward.id)) {
@@ -31564,6 +32140,8 @@
       const reward = BATTLE_PASS_REWARDS.find(r => r.level === lvl);
       if (!reward) return false;
       state.battlePass.claimedLevels.push(lvl);
+      state.battlePass.claimedRewardKeys[String(lvl)] = getBattlePassRewardKey(reward);
+      state.battlePass.rewardRev = BATTLE_PASS_REWARD_REV;
       grantBattlePassRewardItem(reward);
       if (!silent) {
         if (reward.type === 'vip_unlock' || reward.highlight) {
@@ -31591,7 +32169,7 @@
         const reward = BATTLE_PASS_REWARDS.find(r => r.level === lvl);
         if (claimBattlePassReward(lvl, true)) {
           count++;
-          if (reward && (reward.type === 'vip_unlock' || reward.type === 'furniture' || reward.type === 'music' || reward.type === 'cloth')) {
+          if (reward && reward.type !== 'seed') {
             specialUnlocked.push(`${reward.icon} ${reward.name}`);
           }
         }
@@ -31679,9 +32257,16 @@
           furniture: '🛋️ Mueble 3D',
           cloth: '👗 Atuendo',
           music: '🎼 Gramola',
-          diamond: '💎 Diamantes',
+          diamond: '💎 Diamante',
           vip_unlock: '👑 Cliente VIP',
-          seed: '🌱 Semilla Navidad'
+          seed: '🌱 Semilla Navidad',
+          wallpaper: '🪵 Papel pared',
+          floor: '❄️ Suelo 3D',
+          window: '🌨️ Ventana',
+          skin: '✨ Skin',
+          photoBg: '📸 Fondo foto',
+          photoFrame: '🖼️ Marco foto',
+          title: '🏷️ Título'
         };
         const typeTag = typeTagMap[r.type] || '';
 
@@ -31849,6 +32434,7 @@
 
       ensureProfileDefaults();
       ensureBattlePassDefaults();
+      reconcileBattlePassRewardRevision();
       ensureWeatherDefaults();
       ensureForestDefaults();
 

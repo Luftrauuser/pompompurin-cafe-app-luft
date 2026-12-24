@@ -554,7 +554,10 @@ export const PHOTO_BGS_CATALOG = [
   { id: 'bg_mint_sky', name: 'Cielo Menta', icon: '☁️', cost: 6500, currency: 'puddings', hideRoom: true, color: '#D6F5EB' },
   { id: 'bg_sunset_gold', name: 'Atardecer', icon: '🌇', cost: 20000, currency: 'puddings', hideRoom: true, color: '#FFD9B3' },
   { id: 'bg_kpop_stage', name: 'Neón K-Pop', icon: '💜', cost: 10, currency: 'golden', hideRoom: true, color: '#2B1B4D' },
-  { id: 'bg_starlight', name: 'Galaxia VIP', icon: '🌌', cost: 18, currency: 'golden', hideRoom: true, color: '#181A3D' }
+  { id: 'bg_starlight', name: 'Galaxia VIP', icon: '🌌', cost: 18, currency: 'golden', hideRoom: true, color: '#181A3D' },
+  { id: 'bg_xmas_snow', name: 'Bosque Nevado', icon: '❄️', cost: 0, currency: 'puddings', hideRoom: true, color: '#D8ECFF', battlePassOnly: true, battlePassLevel: 19 },
+  { id: 'bg_xmas_hearth', name: 'Chimenea Cálida', icon: '🔥', cost: 0, currency: 'puddings', hideRoom: true, color: '#5A2218', battlePassOnly: true, battlePassLevel: 54 },
+  { id: 'bg_xmas_pine', name: 'Noche de Pinos', icon: '🌲', cost: 0, currency: 'puddings', hideRoom: true, color: '#0F2B28', battlePassOnly: true, battlePassLevel: 81 }
 ];
 
 export const PHOTO_FRAMES_CATALOG = [
@@ -562,7 +565,10 @@ export const PHOTO_FRAMES_CATALOG = [
   { id: 'frame_polaroid', name: 'Polaroid', icon: '🖼️', cost: 0, currency: 'puddings' },
   { id: 'frame_lace', name: 'Coquette', icon: '🎀', cost: 3500, currency: 'puddings' },
   { id: 'frame_magazine', name: 'Revista Idol', icon: '✨', cost: 9, currency: 'golden' },
-  { id: 'frame_royal_gold', name: 'Real Dorado', icon: '👑', cost: 16, currency: 'golden' }
+  { id: 'frame_royal_gold', name: 'Real Dorado', icon: '👑', cost: 16, currency: 'golden' },
+  { id: 'frame_xmas_candycane', name: 'Bastón Caramelo', icon: '🍬', cost: 0, currency: 'puddings', battlePassOnly: true, battlePassLevel: 34 },
+  { id: 'frame_xmas_snowflakes', name: 'Copos de Nieve', icon: '❄️', cost: 0, currency: 'puddings', battlePassOnly: true, battlePassLevel: 64 },
+  { id: 'frame_xmas_golden_star', name: 'Estrella Dorada', icon: '🌟', cost: 0, currency: 'puddings', battlePassOnly: true, battlePassLevel: 94 }
 ];
 
 export const PHOTO_FILTERS_CATALOG = [
@@ -1026,6 +1032,57 @@ export function drawPhotoOverlayOnCanvas(ctx, W, H, frameId, petName, activeStic
     ctx.fillStyle = '#FFFDF5';
     ctx.font = `800 ${Math.round(minDim * 0.038)}px Fredoka, sans-serif`;
     ctx.fillText(`✨ ${petName} • SMORS ROYAL ✨`, W * 0.5, H - b * 1.45);
+  } else if (frameId === 'frame_xmas_candycane') {
+    const b = Math.round(minDim * 0.038);
+    ctx.strokeStyle = '#DC2626';
+    ctx.lineWidth = b * 1.3;
+    ctx.strokeRect(b * 0.5, b * 0.5, W - b, H - b);
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = Math.max(4, b * 0.42);
+    ctx.setLineDash([Math.round(minDim * 0.045), Math.round(minDim * 0.045)]);
+    ctx.strokeRect(b * 0.5, b * 0.5, W - b, H - b);
+    ctx.setLineDash([]);
+    ctx.font = `${Math.round(minDim * 0.062)}px sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('🍬', b * 1.4, b * 1.4);
+    ctx.fillText('🍬', W - b * 1.4, b * 1.4);
+    ctx.fillText('🎄', b * 1.4, H - b * 1.4);
+    ctx.fillText('🎄', W - b * 1.4, H - b * 1.4);
+  } else if (frameId === 'frame_xmas_snowflakes') {
+    const b = Math.round(minDim * 0.036);
+    ctx.strokeStyle = '#7DD3FC';
+    ctx.lineWidth = b * 1.2;
+    ctx.strokeRect(b * 0.5, b * 0.5, W - b, H - b);
+    ctx.strokeStyle = '#F0F9FF';
+    ctx.lineWidth = Math.max(3, minDim * 0.005);
+    ctx.strokeRect(b * 1.2, b * 1.2, W - b * 2.4, H - b * 2.4);
+    ctx.font = `${Math.round(minDim * 0.056)}px sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('❄️', b * 1.5, b * 1.5);
+    ctx.fillText('❄️', W - b * 1.5, b * 1.5);
+    ctx.fillText('⛄', b * 1.5, H - b * 1.5);
+    ctx.fillText('⛄', W - b * 1.5, H - b * 1.5);
+    ctx.fillStyle = '#E0F2FE';
+    ctx.font = `800 ${Math.round(minDim * 0.034)}px Fredoka, sans-serif`;
+    ctx.fillText(`❄️ INVIERNO CON ${petName.toUpperCase()} ❄️`, W * 0.5, H - b * 1.35);
+  } else if (frameId === 'frame_xmas_golden_star') {
+    const b = Math.round(minDim * 0.042);
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#B91C1C');
+    grad.addColorStop(0.5, '#FACC15');
+    grad.addColorStop(1, '#166534');
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = b * 1.3;
+    ctx.strokeRect(b * 0.5, b * 0.5, W - b, H - b);
+    ctx.strokeStyle = '#FEF08A';
+    ctx.lineWidth = Math.max(3, minDim * 0.004);
+    ctx.strokeRect(b * 1.3, b * 1.3, W - b * 2.6, H - b * 2.6);
+    ctx.font = `${Math.round(minDim * 0.072)}px sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('🌟', W * 0.5, b * 1.25);
+    ctx.fillStyle = '#FFFDF5';
+    ctx.font = `800 ${Math.round(minDim * 0.036)}px Fredoka, sans-serif`;
+    ctx.fillText(`🎄 NAVIDAD SMORS • ${petName} 🎄`, W * 0.5, H - b * 1.4);
   }
 
   // Pegatinas activas
@@ -1807,6 +1864,9 @@ export const GARDEN_CROPS_CATALOG = [
     unlockCurrency: 'puddings',
     seedCost: 600,
     seedCurrency: 'puddings',
+    altSeedCost: 1,
+    altSeedCurrency: 'golden',
+    altSeedQty: 2,
     growSeconds: 900, // 15 minutos
     yieldQty: 2,
     recipeId: 'recipe_xmas_candycane_cocoa',
