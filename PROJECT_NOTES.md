@@ -1,7 +1,7 @@
 # PROJECT_NOTES — SMORS CAFE (Pompom Edition)
 
 > Archivo de contexto compacto para iniciar conversaciones nuevas con el mínimo consumo de tokens.
-> **Último commit de código:** `47999ac` (`main`) • **Caché PWA:** `smors-cafe-v79` ([sw.js](sw.js))
+> **Último commit de código:** `87845ac` (`main`) • **Caché PWA:** `smors-cafe-v80` ([sw.js](sw.js))
 
 ## 1. Resumen y Stack
 - **Juego:** PWA 3D *cozy* en español (Pompompurin Café).
@@ -32,7 +32,7 @@
 ## 3. Mapa de Archivos del Repositorio
 | Archivo | Contenido principal |
 |---|---|
-| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v79'`) y lista `ASSETS`. |
+| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v80'`) y lista `ASSETS`. |
 | `Tokyo3Cinematic.js` | Cinemática inicial modular de 83 s inspirada 1:1 en *Tokyo-III Wakes up* (Evangelion 2.22), sincronizada a `musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3`, rematada con el cartel interactivo `CERRADO → ¡ABIERTO!` de **SMORS CAFE**. Integrada en `OPENING_CINEMATICS_CATALOG` (`index.html`): se reproduce en `newGame` (`allowOnNewGame: true`), en cada arranque (`bootOpening`, rotando con `localStorage` `smors_cafe_last_boot_cine`) y desde Ajustes (`#btn-replay-intro`). Durante cualquier cinemática `audio.setCinematicMusicSuppressed(true)` silencia la gramola/BGM del juego. |
 | `tokyo3-env-city.js` | Ciudad Tokyo-3 cel-shaded (48 rascacielos acorazados emergiendo con `cubic-out`, viaducto, tren elevado, estación `TOKYO-III`, cielo shader, sakura) + interior luminoso de **SMORS CAFE**. |
 | `tokyo3-characters.js` | Modelos 3D procedurales `MeshToonMaterial` + ciclos `walk`/`float`/`idle`/`sit`/`wave` para Pompompurin, Cinnamoroll, Badtz-Maru, Keroppi, Piplup y El Caballerito (Hollow Knight) + pudines. |

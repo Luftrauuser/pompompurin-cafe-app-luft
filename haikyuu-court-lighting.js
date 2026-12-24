@@ -2681,16 +2681,26 @@ export function createHaikyuuGymEnvironment(toonMap) {
     }
 
     // --- Hero volleyball state ---
+    const prevBallX = ballMesh.position.x;
+    const prevBallY = ballMesh.position.y;
+    const prevBallZ = ballMesh.position.z;
     if (ballState) {
       const p = ballState.position || ballState.pos;
-      if (p) {
+      if (p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z)) {
         ballMesh.position.set(p.x, p.y, p.z);
+      } else if (Number.isFinite(ballState.x) && Number.isFinite(ballState.y) && Number.isFinite(ballState.z)) {
+        ballMesh.position.set(ballState.x, ballState.y, ballState.z);
       }
-      if (ballState.spin) {
-        ballMesh.rotation.x += ballState.spin.x * safeDt;
-        ballMesh.rotation.y += ballState.spin.y * safeDt;
-        ballMesh.rotation.z += ballState.spin.z * safeDt;
-      } else if (ballState.rotation) {
+      if (typeof ballState.spin === 'number' && Number.isFinite(ballState.spin)) {
+        ballMesh.rotation.set(ballState.spin * 0.45, ballState.spin, ballState.spin * 0.25);
+      } else if (ballState.spin && typeof ballState.spin === 'object') {
+        const sx = Number.isFinite(ballState.spin.x) ? ballState.spin.x : 0.0;
+        const sy = Number.isFinite(ballState.spin.y) ? ballState.spin.y : 0.0;
+        const sz = Number.isFinite(ballState.spin.z) ? ballState.spin.z : 0.0;
+        ballMesh.rotation.x += sx * safeDt;
+        ballMesh.rotation.y += sy * safeDt;
+        ballMesh.rotation.z += sz * safeDt;
+      } else if (ballState.rotation && Number.isFinite(ballState.rotation.x) && Number.isFinite(ballState.rotation.y) && Number.isFinite(ballState.rotation.z)) {
         ballMesh.rotation.set(ballState.rotation.x, ballState.rotation.y, ballState.rotation.z);
       }
       if (ballState.visible !== undefined) {
@@ -2726,7 +2736,15 @@ export function createHaikyuuGymEnvironment(toonMap) {
       if (v && (v.x * v.x + v.y * v.y + v.z * v.z) > 1e-4) {
         _velDir.set(v.x, v.y, v.z).normalize();
       } else {
-        _velDir.copy(_defaultSpikeDir);
+        const dvx = ballMesh.position.x - prevBallX;
+        const dvy = ballMesh.position.y - prevBallY;
+        const dvz = ballMesh.position.z - prevBallZ;
+        const distSq = dvx * dvx + dvy * dvy + dvz * dvz;
+        if (distSq > 1e-6) {
+          _velDir.set(dvx, dvy, dvz).normalize();
+        } else {
+          _velDir.copy(_defaultSpikeDir);
+        }
       }
       _tmpQuat.setFromUnitVectors(_upY, _velDir);
       trailGroup.quaternion.copy(_tmpQuat);
