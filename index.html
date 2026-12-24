@@ -95,6 +95,56 @@
       box-shadow: 0 8px 24px rgba(74, 38, 24, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.9);
     }
 
+    /* Modos visuales del panel izquierdo de ganancias y necesidades */
+    #hud-stats-panel[data-hud-mode="translucent"] {
+      opacity: 0.40;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] #hud-earnings-card {
+      padding: 5px 10px;
+      border-radius: 9999px;
+      gap: 4px 8px;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] #hud-needs-card {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      gap: 4px 8px;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] .hud-verbose,
+    #hud-stats-panel[data-hud-mode="compact"] .hud-bar-track,
+    #hud-stats-panel[data-hud-mode="compact"] .hud-pps-row {
+      display: none !important;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] .hud-need-item {
+      width: auto !important;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] .hud-need-row {
+      margin-bottom: 0;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] .hud-main-icon {
+      font-size: 1.05rem;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] #pudding-count {
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] .hud-currency-chip {
+      padding: 2px 7px;
+      border-radius: 9999px;
+      gap: 4px;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] #golden-count,
+    #hud-stats-panel[data-hud-mode="compact"] #diamond-count {
+      font-size: 0.78rem;
+    }
+    #hud-stats-panel[data-hud-mode="compact"] #mood-mult-badge {
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+    }
+    #hud-stats-panel[data-hud-mode="hidden"] {
+      display: none !important;
+    }
+
     /* Botones táctiles tipo Tamagotchi */
     .tama-btn {
       position: relative;
@@ -379,129 +429,135 @@
     <div class="flex items-start justify-between gap-2 max-w-7xl mx-auto w-full">
 
       <!-- Izquierda: Título, Rango, Puntos de Pudin, Divisa Dorada y Barras de Estado -->
-      <div class="pointer-events-auto flex flex-col gap-1.5 sm:gap-2 min-w-0 flex-1 max-w-[64%] sm:max-w-none">
-        <!-- Insignia del título principal + Rango de Cafetería -->
-        <div class="flex items-center flex-wrap gap-1.5">
-          <div class="cozy-panel rounded-full px-3 py-1 w-fit flex items-center gap-1.5 shadow-sm">
-            <span class="text-xs sm:text-sm leading-none">🍮</span>
+      <div class="pointer-events-auto flex flex-col gap-1.5 sm:gap-2 min-w-0 flex-1">
+        <!-- Insignia del título principal + Rango de Cafetería (una sola línea) -->
+        <div class="flex items-center flex-nowrap gap-1 sm:gap-1.5 min-w-0 w-full">
+          <div class="cozy-panel rounded-full px-2 sm:px-3 py-1 min-w-0 max-w-[48%] sm:max-w-none flex items-center gap-1 sm:gap-1.5 shadow-sm shrink">
+            <span class="text-xs sm:text-sm leading-none shrink-0">🍮</span>
             <h1 id="hud-pet-title" class="font-display text-[11px] sm:text-xs font-bold tracking-wide text-[#4A2618] truncate">SMORS CAFE • Purin</h1>
           </div>
-          <button id="rank-pill" type="button" class="cozy-panel rounded-full px-2.5 py-1 flex items-center gap-1.5 shadow-sm cursor-pointer hover:brightness-105 active:scale-95 transition" title="Ver Niveles (1-30) y elegir Título equipable">
-            <span id="rank-icon" class="text-xs leading-none">🥄</span>
-            <span id="rank-badge-text" class="font-display text-[10px] sm:text-[11px] font-bold text-[#6E3B23]">Nv.1 • Bolita de Flan</span>
-            <span class="block w-10 sm:w-14 h-1.5 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
+          <button id="rank-pill" type="button" class="cozy-panel rounded-full px-2 sm:px-2.5 py-1 min-w-0 flex items-center gap-1 sm:gap-1.5 shadow-sm cursor-pointer hover:brightness-105 active:scale-95 transition shrink" title="Ver Niveles (1-30) y elegir Título equipable">
+            <span id="rank-icon" class="text-xs leading-none shrink-0">🥄</span>
+            <span id="rank-badge-text" class="font-display text-[10px] sm:text-[11px] font-bold text-[#6E3B23] truncate">Nv.1 • Bolita de Flan</span>
+            <span class="hidden sm:block w-14 h-1.5 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4] shrink-0">
               <span id="rank-bar" class="block h-full bg-gradient-to-r from-[#FFCE54] to-[#F59E0B] rounded-full transition-all duration-300" style="width: 0%"></span>
             </span>
           </button>
-          <div id="air-streak-pill" class="hidden cozy-panel rounded-full px-2.5 py-1 flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold text-[#2B6CB0] border border-[#90CDF4] bg-[#EBF8FF] shadow-sm animate-pulse">
+          <div id="air-streak-pill" class="hidden shrink-0 whitespace-nowrap cozy-panel rounded-full px-2.5 py-1 flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold text-[#2B6CB0] border border-[#90CDF4] bg-[#EBF8FF] shadow-sm animate-pulse">
             <span>☁️</span><span id="air-streak-text">0s / 60s</span>
           </div>
         </div>
 
-        <!-- Contador de Puntos de Pudin y Pudines Dorados (Divisa Exclusiva) -->
-        <div class="cozy-panel rounded-3xl px-3.5 py-2 sm:px-4 sm:py-2.5 flex items-center flex-wrap gap-x-3 gap-y-1.5">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl sm:text-3xl leading-none drop-shadow-sm">🍮</span>
-            <div>
-              <div id="pudding-count" class="font-display text-xl sm:text-2xl font-bold leading-tight text-[#4A2618]">0</div>
-              <div class="text-[11px] sm:text-xs font-bold text-[#8D5B3C] flex items-center flex-wrap gap-1">
-                <span id="pps-rate">+0,0 🍮/s</span>
-                <span id="nap-bonus-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#EAE4FF] text-[#554485] text-[10px] font-extrabold">💤 Sueño</span>
-                <span id="fever-active-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFE4C4] text-[#B84500] text-[10px] font-extrabold animate-pulse">🔥 x2.5</span>
-                <span id="food-buff-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFEAF2] text-[#A62865] text-[10px] font-extrabold animate-pulse">🍰 +25%</span>
-                <span id="bath-buff-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#E0F6FF] text-[#0369A1] text-[10px] font-extrabold animate-pulse">🫧 +40%</span>
-                <span id="active-set-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFE6F2] text-[#A62865] text-[10px] font-extrabold">✨ Traje</span>
-                <span id="debug-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#E6FFFA] text-[#234E52] text-[10px] font-extrabold">🐞 DEBUG</span>
+        <!-- Panel clicable de Ganancias y Necesidades (Completo → Semitransparente → Compacto → Oculto) -->
+        <div id="hud-stats-panel" data-hud-mode="normal" class="flex flex-col gap-1.5 sm:gap-2 w-fit max-w-full cursor-pointer select-none transition-all duration-200" title="Toca para alternar vista: Completo → Semitransparente → Compacto → Oculto">
+          <!-- Contador de Puntos de Pudin y Pudines Dorados (Divisa Exclusiva) -->
+          <div id="hud-earnings-card" class="cozy-panel rounded-3xl px-3.5 py-2 sm:px-4 sm:py-2.5 flex items-center flex-wrap gap-x-3 gap-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl sm:text-3xl leading-none drop-shadow-sm hud-main-icon">🍮</span>
+              <div>
+                <div id="pudding-count" class="font-display text-xl sm:text-2xl font-bold leading-tight text-[#4A2618]">0</div>
+                <div class="hud-pps-row text-[11px] sm:text-xs font-bold text-[#8D5B3C] flex items-center flex-wrap gap-1">
+                  <span id="pps-rate">+0,0 🍮/s</span>
+                  <span id="nap-bonus-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#EAE4FF] text-[#554485] text-[10px] font-extrabold">💤 Sueño</span>
+                  <span id="fever-active-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFE4C4] text-[#B84500] text-[10px] font-extrabold animate-pulse">🔥 x2.5</span>
+                  <span id="food-buff-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFEAF2] text-[#A62865] text-[10px] font-extrabold animate-pulse">🍰 +25%</span>
+                  <span id="bath-buff-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#E0F6FF] text-[#0369A1] text-[10px] font-extrabold animate-pulse">🫧 +40%</span>
+                  <span id="active-set-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#FFE6F2] text-[#A62865] text-[10px] font-extrabold">✨ Traje</span>
+                  <span id="debug-hud-pill" class="hidden px-1.5 py-0.5 rounded-full bg-[#E6FFFA] text-[#234E52] text-[10px] font-extrabold">🐞 DEBUG</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="h-7 w-[2px] bg-[#EBD3AE] hidden sm:block"></div>
+            <div class="hud-verbose h-7 w-[2px] bg-[#EBD3AE] hidden sm:block"></div>
 
-          <!-- Divisa Exclusiva: Pudines Dorados -->
-          <div class="px-2.5 py-1 rounded-2xl bg-gradient-to-r from-[#FFF5C0] via-[#FFE785] to-[#FFD559] border border-[#E2A829] text-[#5C3104] flex items-center gap-1.5 shadow-sm" title="Pudines Dorados (🌟): divisa exclusiva. Consíguelos atrapando los raros Pudines Dorados voladores y recogiendo logros completados.">
-            <span class="text-base sm:text-lg leading-none">🌟</span>
-            <div class="leading-tight">
-              <div id="golden-count" class="font-display text-sm sm:text-base font-bold leading-none">0</div>
-              <div class="text-[9px] font-extrabold opacity-80">Dorados</div>
+            <!-- Divisa Exclusiva: Pudines Dorados -->
+            <div class="hud-currency-chip px-2.5 py-1 rounded-2xl bg-gradient-to-r from-[#FFF5C0] via-[#FFE785] to-[#FFD559] border border-[#E2A829] text-[#5C3104] flex items-center gap-1.5 shadow-sm" title="Pudines Dorados (🌟): divisa exclusiva. Consíguelos atrapando los raros Pudines Dorados voladores y recogiendo logros completados.">
+              <span class="text-base sm:text-lg leading-none">🌟</span>
+              <div class="leading-tight">
+                <div id="golden-count" class="font-display text-sm sm:text-base font-bold leading-none">0</div>
+                <div class="hud-verbose text-[9px] font-extrabold opacity-80">Dorados</div>
+              </div>
+            </div>
+
+            <!-- Nueva Divisa Suprema: Pudines de Diamante -->
+            <div class="hud-currency-chip px-2.5 py-1 rounded-2xl bg-gradient-to-r from-[#E8F8FF] via-[#CDEEFF] to-[#C2DCFF] border border-[#67AEF5] text-[#153E75] flex items-center gap-1.5 shadow-sm" title="Pudines de Diamante (💎): divisa suprema obtenida en Misiones Diarias y Racha de 7 días para trajes, mascotas y skins exclusivas.">
+              <span class="text-base sm:text-lg leading-none">💎</span>
+              <div class="leading-tight">
+                <div id="diamond-count" class="font-display text-sm sm:text-base font-bold leading-none">0</div>
+                <div class="hud-verbose text-[9px] font-extrabold opacity-80">Diamantes</div>
+              </div>
+            </div>
+
+            <!-- Multiplicador de Ánimo -->
+            <div id="mood-mult-badge" class="px-2.5 py-1 rounded-2xl bg-[#FFF4C2] border border-[#EBC65E] text-[#6E4014] text-xs font-extrabold flex items-center gap-1 shadow-sm" title="¡Cuida el Hambre, Alegría y Energía para multiplicar tus Puntos de Pudin hasta x2.0!">
+              <span id="mood-emoji">💛</span>
+              <span id="mood-mult-text">x1.25</span>
+              <span id="mood-label" class="hud-verbose hidden sm:inline opacity-85">Contento</span>
             </div>
           </div>
 
-          <!-- Nueva Divisa Suprema: Pudines de Diamante -->
-          <div class="px-2.5 py-1 rounded-2xl bg-gradient-to-r from-[#E8F8FF] via-[#CDEEFF] to-[#C2DCFF] border border-[#67AEF5] text-[#153E75] flex items-center gap-1.5 shadow-sm" title="Pudines de Diamante (💎): divisa suprema obtenida en Misiones Diarias y Racha de 7 días para trajes, mascotas y skins exclusivas.">
-            <span class="text-base sm:text-lg leading-none">💎</span>
-            <div class="leading-tight">
-              <div id="diamond-count" class="font-display text-sm sm:text-base font-bold leading-none">0</div>
-              <div class="text-[9px] font-extrabold opacity-80">Diamantes</div>
+          <!-- Barras de Estado: Hambre, Alegría, Energía + Fiebre de Caramelo -->
+          <div id="hud-needs-card" class="cozy-panel rounded-2xl px-3 py-2 flex items-center flex-wrap gap-x-2.5 gap-y-1.5 sm:gap-x-3.5 w-fit">
+            <!-- Hambre -->
+            <div class="flex items-center gap-1.5" title="Hambre: ¡Dale pudin de caramelo para saciarlo poco a poco! También baja cuando estás fuera.">
+              <span class="text-sm sm:text-base">🍰</span>
+              <div class="hud-need-item w-11 sm:w-16">
+                <div class="flex justify-between text-[10px] font-extrabold text-[#7D4B2A] leading-none mb-1 hud-need-row">
+                  <span class="hud-verbose">Hambre</span>
+                  <span id="tummy-val">80%</span>
+                </div>
+                <div class="hud-bar-track h-2 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
+                  <div id="tummy-bar" class="h-full bg-gradient-to-r from-[#FFAE6B] to-[#FF8A5B] rounded-full transition-all duration-300" style="width: 80%"></div>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <!-- Multiplicador de Ánimo -->
-          <div id="mood-mult-badge" class="px-2.5 py-1 rounded-2xl bg-[#FFF4C2] border border-[#EBC65E] text-[#6E4014] text-xs font-extrabold flex items-center gap-1 shadow-sm" title="¡Cuida el Hambre, Alegría y Energía para multiplicar tus Puntos de Pudin hasta x2.0!">
-            <span id="mood-emoji">💛</span>
-            <span id="mood-mult-text">x1.25</span>
-            <span id="mood-label" class="hidden sm:inline opacity-85">Contento</span>
+            <!-- Alegría -->
+            <div class="flex items-center gap-1.5" title="Alegría: ¡Acarícialo y juega con paciencia para que no se aburra y suba el multiplicador!">
+              <span class="text-sm sm:text-base">💖</span>
+              <div class="hud-need-item w-11 sm:w-16">
+                <div class="flex justify-between text-[10px] font-extrabold text-[#7D4B2A] leading-none mb-1 hud-need-row">
+                  <span class="hud-verbose">Alegría</span>
+                  <span id="mood-val">80%</span>
+                </div>
+                <div class="hud-bar-track h-2 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
+                  <div id="mood-bar" class="h-full bg-gradient-to-r from-[#FF9EAB] to-[#FF6B8B] rounded-full transition-all duration-300" style="width: 80%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Energía -->
+            <div class="flex items-center gap-1.5" title="Energía: Baja despierto o fuera de la app. Échalo a dormir la siesta para recargarla lentamente.">
+              <span class="text-sm sm:text-base">⚡</span>
+              <div class="hud-need-item w-11 sm:w-16">
+                <div class="flex justify-between text-[10px] font-extrabold text-[#7D4B2A] leading-none mb-1 hud-need-row">
+                  <span class="hud-verbose">Energía</span>
+                  <span id="energy-val">90%</span>
+                </div>
+                <div class="hud-bar-track h-2 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
+                  <div id="energy-bar" class="h-full bg-gradient-to-r from-[#FFE066] to-[#F4B942] rounded-full transition-all duration-300" style="width: 90%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fiebre de Caramelo (x2.5 🍮 temporal, NO da Pudines Dorados) -->
+            <div class="flex items-center gap-1.5" title="Fiebre de Caramelo: mima, alimenta y juega para activar 30s de x2.5 Puntos de Pudin (🍮).">
+              <span class="text-sm sm:text-base">🔥</span>
+              <div class="hud-need-item w-12 sm:w-16">
+                <div class="flex justify-between text-[10px] font-extrabold text-[#9A4208] leading-none mb-1 hud-need-row">
+                  <span id="fever-label" class="hud-verbose">Fiebre</span>
+                  <span id="fever-val">0%</span>
+                </div>
+                <div class="hud-bar-track h-2 bg-[#F5E8C8] rounded-full overflow-hidden border border-[#E4C26B]">
+                  <div id="fever-bar" class="h-full bg-gradient-to-r from-[#FFB347] via-[#FF7B54] to-[#E63946] rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Barras de Estado: Hambre, Alegría, Energía + Fiebre de Caramelo -->
-        <div class="cozy-panel rounded-2xl px-3 py-2 flex items-center flex-wrap gap-x-2.5 gap-y-1.5 sm:gap-x-3.5 w-fit">
-          <!-- Hambre -->
-          <div class="flex items-center gap-1.5" title="Hambre: ¡Dale pudin de caramelo para saciarlo poco a poco! También baja cuando estás fuera.">
-            <span class="text-sm sm:text-base">🍰</span>
-            <div class="w-11 sm:w-16">
-              <div class="flex justify-between text-[10px] font-extrabold text-[#7D4B2A] leading-none mb-1">
-                <span>Hambre</span>
-                <span id="tummy-val">80%</span>
-              </div>
-              <div class="h-2 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
-                <div id="tummy-bar" class="h-full bg-gradient-to-r from-[#FFAE6B] to-[#FF8A5B] rounded-full transition-all duration-300" style="width: 80%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Alegría -->
-          <div class="flex items-center gap-1.5" title="Alegría: ¡Acarícialo y juega con paciencia para que no se aburra y suba el multiplicador!">
-            <span class="text-sm sm:text-base">💖</span>
-            <div class="w-11 sm:w-16">
-              <div class="flex justify-between text-[10px] font-extrabold text-[#7D4B2A] leading-none mb-1">
-                <span>Alegría</span>
-                <span id="mood-val">80%</span>
-              </div>
-              <div class="h-2 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
-                <div id="mood-bar" class="h-full bg-gradient-to-r from-[#FF9EAB] to-[#FF6B8B] rounded-full transition-all duration-300" style="width: 80%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Energía -->
-          <div class="flex items-center gap-1.5" title="Energía: Baja despierto o fuera de la app. Échalo a dormir la siesta para recargarla lentamente.">
-            <span class="text-sm sm:text-base">⚡</span>
-            <div class="w-11 sm:w-16">
-              <div class="flex justify-between text-[10px] font-extrabold text-[#7D4B2A] leading-none mb-1">
-                <span>Energía</span>
-                <span id="energy-val">90%</span>
-              </div>
-              <div class="h-2 bg-[#EFE2CD] rounded-full overflow-hidden border border-[#DFC7A4]">
-                <div id="energy-bar" class="h-full bg-gradient-to-r from-[#FFE066] to-[#F4B942] rounded-full transition-all duration-300" style="width: 90%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Fiebre de Caramelo (x2.5 🍮 temporal, NO da Pudines Dorados) -->
-          <div class="flex items-center gap-1.5" title="Fiebre de Caramelo: mima, alimenta y juega para activar 30s de x2.5 Puntos de Pudin (🍮).">
-            <span class="text-sm sm:text-base">🔥</span>
-            <div class="w-12 sm:w-16">
-              <div class="flex justify-between text-[10px] font-extrabold text-[#9A4208] leading-none mb-1">
-                <span id="fever-label">Fiebre</span>
-                <span id="fever-val">0%</span>
-              </div>
-              <div class="h-2 bg-[#F5E8C8] rounded-full overflow-hidden border border-[#E4C26B]">
-                <div id="fever-bar" class="h-full bg-gradient-to-r from-[#FFB347] via-[#FF7B54] to-[#E63946] rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- Botón discreto para volver a mostrar el panel cuando está oculto -->
+        <button id="hud-stats-restore-pill" type="button" class="hidden cozy-panel rounded-full px-2.5 py-1 text-[10px] font-display font-bold text-[#6E3B23] opacity-60 hover:opacity-100 flex items-center gap-1 w-fit shadow-sm active:scale-95 transition" title="Mostrar ganancias y necesidades">👁️ <span>Datos</span></button>
       </div>
 
       <!-- Derecha: Botones Rápidos Condensados + Menú Desplegable -->
@@ -965,7 +1021,7 @@
           📖 Repasar tutorial inicial
         </button>
         <button id="btn-open-patch-notes" type="button" class="tama-btn bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#7F1D1D] border-[#FCA5A5] w-full py-2 rounded-2xl font-display font-semibold text-xs transition">
-          📜 Notas de parche (v82)
+          📜 Notas de parche (v83)
         </button>
         <button id="btn-reset-step1" class="w-full py-2 rounded-2xl bg-[#FFE5E5] hover:bg-[#FFD4D4] text-[#A83838] border border-[#F2B8B8] font-display font-semibold text-xs transition">
           🗑️ Reiniciar partida (Local y Nube)
@@ -28231,6 +28287,8 @@
       const pl = state.garden.plots[idx];
 
       if (!pl) {
+        const prevSeedList = document.getElementById('pop-garden-seed-list');
+        const prevScrollTop = prevSeedList ? prevSeedList.scrollTop : 0;
         const unlockedCrops = GARDEN_CROPS_CATALOG.filter(c => state.garden.unlockedSeeds.includes(c.id) && isCropPlantableNow(c));
         const hasAnySeed = unlockedCrops.some(c => state.debugInfinite || (state.garden.seeds[c.id] || 0) > 0);
         elGardenPlotPopoverCard.innerHTML = `
@@ -28239,7 +28297,7 @@
             <button type="button" data-close-popover="1" class="w-7 h-7 rounded-full bg-[#E5F6E6] text-[#2F5E34] font-bold text-xs">✕</button>
           </div>
           <p class="text-xs font-bold text-[#6E8B6B]">Selecciona qué semilla quieres plantar en esta maceta:</p>
-          <div class="flex flex-col gap-1.5 max-h-56 overflow-y-auto cozy-scroll">
+          <div id="pop-garden-seed-list" class="flex flex-col gap-1.5 max-h-56 overflow-y-auto cozy-scroll">
             ${unlockedCrops.length
               ? unlockedCrops.map(c => {
                   const qty = state.garden.seeds[c.id] || 0;
@@ -28267,6 +28325,10 @@
           </div>
           <button type="button" data-pop-open-shop="1" class="tama-btn tama-btn-gold w-full py-2 rounded-2xl font-display font-bold text-xs text-[#4A2618]">🛍️ Tienda de Semillas</button>
         `;
+        if (prevScrollTop > 0) {
+          const nextSeedList = document.getElementById('pop-garden-seed-list');
+          if (nextSeedList) nextSeedList.scrollTop = prevScrollTop;
+        }
       } else {
         const crop = GARDEN_CROPS_CATALOG.find(c => c.id === pl.cropId) || GARDEN_CROPS_CATALOG[0];
         const { progress, remSec, ready } = getGardenPlotProgress(pl);
@@ -28738,7 +28800,7 @@
         }
         gardenLastStages[idx] = stageKey;
       }
-      if (activeGardenPopoverIdx >= 0 && elGardenPlotPopover && !elGardenPlotPopover.classList.contains('hidden')) {
+      if (activeGardenPopoverIdx >= 0 && elGardenPlotPopover && !elGardenPlotPopover.classList.contains('hidden') && state.garden.plots[activeGardenPopoverIdx]) {
         renderGardenPlotPopover();
       }
       if (visualChanged) {
@@ -32412,6 +32474,39 @@
       if (e.target === elPatchNotesModal) closePatchNotesModal(true);
     });
 
+    // Panel izquierdo de ganancias y necesidades: alterna Completo → Semitransparente → Compacto → Oculto
+    const HUD_STATS_MODE_KEY = 'smors_cafe_hud_stats_mode';
+    const HUD_STATS_MODES = ['normal', 'translucent', 'compact', 'hidden'];
+    const elHudStatsPanel = document.getElementById('hud-stats-panel');
+    const elHudStatsRestorePill = document.getElementById('hud-stats-restore-pill');
+
+    function applyHudStatsMode(mode) {
+      const safeMode = HUD_STATS_MODES.includes(mode) ? mode : 'normal';
+      if (elHudStatsPanel) {
+        elHudStatsPanel.dataset.hudMode = safeMode;
+        elHudStatsPanel.classList.toggle('hidden', safeMode === 'hidden');
+      }
+      if (elHudStatsRestorePill) {
+        elHudStatsRestorePill.classList.toggle('hidden', safeMode !== 'hidden');
+      }
+      try {
+        localStorage.setItem(HUD_STATS_MODE_KEY, safeMode);
+      } catch (_) {}
+      return safeMode;
+    }
+
+    elHudStatsPanel?.addEventListener('click', () => {
+      const cur = elHudStatsPanel.dataset.hudMode || 'normal';
+      const nextIdx = (HUD_STATS_MODES.indexOf(cur) + 1) % HUD_STATS_MODES.length;
+      if (typeof audio !== 'undefined' && audio.playUiClick) audio.playUiClick();
+      applyHudStatsMode(HUD_STATS_MODES[nextIdx]);
+    });
+
+    elHudStatsRestorePill?.addEventListener('click', () => {
+      if (typeof audio !== 'undefined' && audio.playUiClick) audio.playUiClick();
+      applyHudStatsMode('normal');
+    });
+
     // =========================================================================
     // 15. INICIALIZACIÓN AL CARGAR LA VENTANA Y REGISTRO PWA
     // =========================================================================
@@ -32437,6 +32532,12 @@
       reconcileBattlePassRewardRevision();
       ensureWeatherDefaults();
       ensureForestDefaults();
+
+      try {
+        applyHudStatsMode(localStorage.getItem(HUD_STATS_MODE_KEY) || 'normal');
+      } catch (_) {
+        applyHudStatsMode('normal');
+      }
 
       syncUnlockablesVisual();
       applySkinVisual();

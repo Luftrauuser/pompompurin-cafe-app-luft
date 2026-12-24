@@ -2,10 +2,55 @@
 // SMORS CAFE — SISTEMA DE NOTAS DE PARCHE / VERSIÓN
 // =========================================================================
 
-export const CURRENT_GAME_VERSION = 'v82';
+export const CURRENT_GAME_VERSION = 'v83';
 export const PATCH_NOTES_STORAGE_KEY = 'smors_cafe_last_seen_version';
 
 export const PATCH_NOTES_HISTORY = [
+  {
+    version: 'v83',
+    date: '24 de diciembre de 2026',
+    title: 'HUD personalizable, cabecera compacta y arreglo del Huerto 🪴',
+    bannerEmoji: '🪴✨',
+    summary: 'Ahora puedes alternar cómo se muestran las ganancias y necesidades tocándolas, la cabecera superior izquierda se mantiene en una sola línea y el selector de semillas de las macetas ya no se reinicia hacia arriba al deslizar.',
+    sections: [
+      {
+        id: 'features',
+        title: 'Funciones y contenido nuevo',
+        icon: '✨',
+        badgeColor: 'bg-[#FFF0CC] text-[#7A4400] border-[#E8BE54]',
+        items: [
+          {
+            title: 'Panel de ganancias y necesidades con 4 modos',
+            desc: 'Toca el panel izquierdo (pudines, estrellas, diamantes y barras de estado) para alternar entre: Completo → Semitransparente → Compacto (solo iconos y valores) → Oculto (con un botón discreto «👁️ Datos» para volver a mostrarlo). Se guarda automáticamente.'
+          }
+        ]
+      },
+      {
+        id: 'minor',
+        title: 'Cambios menores',
+        icon: '🔧',
+        badgeColor: 'bg-[#E6F4FF] text-[#1D4E89] border-[#93C5FD]',
+        items: [
+          {
+            title: 'Cabecera superior izquierda en una sola línea',
+            desc: 'El título de la cafetería y el rango de nivel se mantienen alineados en una única línea horizontal también en pantallas móviles.'
+          }
+        ]
+      },
+      {
+        id: 'fixes',
+        title: 'Corrección de errores',
+        icon: '🐛',
+        badgeColor: 'bg-[#FFE4E6] text-[#9F1239] border-[#FDA4AF]',
+        items: [
+          {
+            title: 'Scroll en el selector de semillas de las macetas',
+            desc: 'Corregido el fallo que hacía subir automáticamente la lista de semillas cada segundo al intentar desplazarse hacia abajo en una maceta vacía.'
+          }
+        ]
+      }
+    ]
+  },
   {
     version: 'v82',
     date: '24 de diciembre de 2026',
