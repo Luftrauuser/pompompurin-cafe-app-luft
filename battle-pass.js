@@ -111,7 +111,7 @@ export function getBattlePassRewardKey(reward) {
 // - 24 muebles 3D, 27 prendas por piezas, 4 papeles, 3 suelos, 3 ventanas,
 //   3 skins, 4 canciones, 3 fondos de foto, 3 marcos de foto, 3 títulos.
 const REWARD_MAP = {
-  1:   { type: 'seed', id: 'crop_candycane', amount: 3, icon: '🍬', name: '3 Semillas de Menta de Caramelo', desc: 'Semillas navideñas de temporada (también comprables con 🍮 o 🌟).' },
+  1:   { type: 'seed', id: 'crop_candycane', amount: 3, icon: '🍬', name: '3 Semillas de Menta de Caramelo', desc: 'Semillas navideñas de temporada (también comprables en el Huerto con 🌟).' },
   2:   { type: 'furniture', id: 'xmas_wreath_stand', amount: 1, icon: '🎄', name: 'Corona Navideña con Pedestal', desc: 'Mueble 3D exclusivo: pedestal festivo con corona y lazo rojo (+0,25 🍮/s).', highlight: true },
   3:   { type: 'cloth', id: 'head_xmas_elf', amount: 1, icon: '🧝', name: 'Gorro de Elfo Navideño', desc: 'Pieza 1/3 del conjunto Elfo: gorrito verde con cascabel dorado.' },
   4:   { type: 'cloth', id: 'top_xmas_elf', amount: 1, icon: '🧝', name: 'Túnica de Elfo de Taller', desc: 'Pieza 2/3 del conjunto Elfo: abrigo verde con cinturón dorado.' },

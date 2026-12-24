@@ -1,7 +1,7 @@
 # PROJECT_NOTES — SMORS CAFE (Pompom Edition)
 
 > Archivo de contexto compacto para iniciar conversaciones nuevas con el mínimo consumo de tokens.
-> **Último commit de código:** `0301370` (`main`) • **Caché PWA:** `smors-cafe-v83` ([sw.js](sw.js))
+> **Último commit de código:** `26198d4` (`main`) • **Caché PWA:** `smors-cafe-v84` ([sw.js](sw.js))
 
 ## 1. Resumen y Stack
 - **Juego:** PWA 3D *cozy* en español (Pompompurin Café).
@@ -32,9 +32,9 @@
 ## 3. Mapa de Archivos del Repositorio
 | Archivo | Contenido principal |
 |---|---|
-| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v83'`) y lista `ASSETS`. |
+| `sw.js` | Service Worker PWA (`CACHE_NAME = 'smors-cafe-v84'`) y lista `ASSETS`. |
 | `battle-pass.js` | Pase Navideño SMORS (`xmas_2026`, `BATTLE_PASS_REWARD_REV = 2`, 100 niveles hasta el 31 de enero de 2027), límite diario orgánico de **500 XP/día** (`250` bonos racha/misiones + `250` actividades con topes anti-spam), **18× `1 💎`** (cada 5 niveles excepto 50 y 100), **Piplup Nv.50**, **El Caballerito Nv.100** y 80 recompensas únicas (24 muebles 3D, 27 prendas por piezas, 4 papeles, 3 suelos, 3 ventanas, 3 skins, 4 canciones, 3 fondos/3 marcos de foto, 3 títulos y 3 packs de semillas). Migración retroactiva via `claimedRewardKeys`. |
-| `patch-notes.js` | Sistema de Notas de Parche / Versión (`CURRENT_GAME_VERSION = 'v83'`, `PATCH_NOTES_STORAGE_KEY`, `PATCH_NOTES_HISTORY` con secciones de funciones nuevas, cambios menores y bug fixes). |
+| `patch-notes.js` | Sistema de Notas de Parche / Versión (`CURRENT_GAME_VERSION = 'v84'`, `PATCH_NOTES_STORAGE_KEY`, `PATCH_NOTES_HISTORY` con secciones de funciones nuevas, cambios menores y bug fixes). |
 | `Tokyo3Cinematic.js` | Cinemática inicial modular de 83 s inspirada 1:1 en *Tokyo-III Wakes up* (Evangelion 2.22), sincronizada a `musica/Evangelion_2_22_-_TOKYO-III_Wakes_up_1080p.mp3`, rematada con el cartel interactivo `CERRADO → ¡ABIERTO!` de **SMORS CAFE**. Integrada en `OPENING_CINEMATICS_CATALOG` (`index.html`): se reproduce en `newGame` (`allowOnNewGame: true`), en cada arranque (`bootOpening`, rotando con `localStorage` `smors_cafe_last_boot_cine`) y desde Ajustes (`#btn-replay-intro`). Durante cualquier cinemática `audio.setCinematicMusicSuppressed(true)` silencia la gramola/BGM del juego. |
 | `tokyo3-env-city.js` | Ciudad Tokyo-3 cel-shaded (48 rascacielos acorazados emergiendo con `cubic-out`, viaducto, tren elevado, estación `TOKYO-III`, cielo shader, sakura) + interior luminoso de **SMORS CAFE**. |
 | `tokyo3-characters.js` | Modelos 3D procedurales `MeshToonMaterial` + ciclos `walk`/`float`/`idle`/`sit`/`wave` para Pompompurin, Cinnamoroll, Badtz-Maru, Keroppi, Piplup y El Caballerito (Hollow Knight) + pudines. |

@@ -2,10 +2,31 @@
 // SMORS CAFE — SISTEMA DE NOTAS DE PARCHE / VERSIÓN
 // =========================================================================
 
-export const CURRENT_GAME_VERSION = 'v83';
+export const CURRENT_GAME_VERSION = 'v84';
 export const PATCH_NOTES_STORAGE_KEY = 'smors_cafe_last_seen_version';
 
 export const PATCH_NOTES_HISTORY = [
+  {
+    version: 'v84',
+    date: '24 de diciembre de 2026',
+    title: 'Ajuste de economía de semillas navideñas 🌟',
+    bannerEmoji: '🍬🌟',
+    summary: 'Las semillas de Menta de Caramelo pasan a comprarse exclusivamente con Estrellas Doradas para darles mayor valor de temporada.',
+    sections: [
+      {
+        id: 'minor',
+        title: 'Cambios menores',
+        icon: '🔧',
+        badgeColor: 'bg-[#E6F4FF] text-[#1D4E89] border-[#93C5FD]',
+        items: [
+          {
+            title: 'Semillas de Menta de Caramelo solo con 🌟',
+            desc: 'Se retira la compra con pudines (🍮). Ahora se adquieren en el Huerto en packs de 2 semillas por 1 🌟 (o 6 semillas por 3 🌟), además de las 9 semillas gratuitas del Pase Navideño.'
+          }
+        ]
+      }
+    ]
+  },
   {
     version: 'v83',
     date: '24 de diciembre de 2026',

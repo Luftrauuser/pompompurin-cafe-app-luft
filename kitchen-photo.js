@@ -1862,17 +1862,15 @@ export const GARDEN_CROPS_CATALOG = [
     seasonalLabel: 'Navidad (hasta 31 Ene)',
     unlockCost: 3500,
     unlockCurrency: 'puddings',
-    seedCost: 600,
-    seedCurrency: 'puddings',
-    altSeedCost: 1,
-    altSeedCurrency: 'golden',
-    altSeedQty: 2,
+    seedCost: 1,
+    seedCurrency: 'golden',
+    seedPackQty: 2,
     growSeconds: 900, // 15 minutos
     yieldQty: 2,
     recipeId: 'recipe_xmas_candycane_cocoa',
     fruitColor: 0xef4444,
     leafColor: 0x16a34a,
-    desc: 'Cultivo navideño de temporada (15 min, solo plantable hasta el 31 de enero). Al cosecharlo desbloquea la Galleta Bastón de Caramelo.'
+    desc: 'Cultivo navideño de temporada (15 min, solo plantable hasta el 31 de enero). Semillas por 1 🌟 (pack de 2). Al cosecharlo desbloquea la Galleta Bastón de Caramelo.'
   }
 ];
 
