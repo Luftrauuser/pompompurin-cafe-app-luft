@@ -2,10 +2,35 @@
 // SMORS CAFE — SISTEMA DE NOTAS DE PARCHE / VERSIÓN
 // =========================================================================
 
-export const CURRENT_GAME_VERSION = 'v84';
+export const CURRENT_GAME_VERSION = 'v85';
 export const PATCH_NOTES_STORAGE_KEY = 'smors_cafe_last_seen_version';
 
 export const PATCH_NOTES_HISTORY = [
+  {
+    version: 'v85',
+    date: '25 de diciembre de 2026',
+    title: '9 Conjuntos Navideños completos con bonus y frases 🎄✨',
+    bannerEmoji: '🧝🎅🎄',
+    summary: 'Los 9 atuendos del Pase Navideño ya funcionan como conjuntos completos (3/3) en el armario, con botón «Vestir 3/3», bonus de ganancias progresivos y frases personalizadas.',
+    sections: [
+      {
+        id: 'features',
+        title: 'Funciones y contenido nuevo',
+        icon: '✨',
+        badgeColor: 'bg-[#FFF0CC] text-[#7A4400] border-[#E8BE54]',
+        items: [
+          {
+            title: '9 conjuntos navideños completos en la pestaña Trajes',
+            desc: 'Elfo del Taller (+25%), Reno Invernal (+30%), Papá Noel SMORS (+38%), Muñeco de Nieve (+45%), Cascanueces Real (+55%), Hada de Hielo (+65%), Galleta de Jengibre (+72%), Ángel de Navidad (+82%) y Pijama Polar (+95%).'
+          },
+          {
+            title: 'Frases personalizadas y equipamiento 3/3',
+            desc: 'Cada conjunto incluye 3 frases navideñas exclusivas para Pompompurin al llevarlo puesto y puede equiparse de un toque con «Vestir 3/3». Las piezas bloqueadas muestran su insignia «🎄 Pase Nv.X».'
+          }
+        ]
+      }
+    ]
+  },
   {
     version: 'v84',
     date: '24 de diciembre de 2026',
